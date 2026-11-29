@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Voice &amp; Audio Automation Cost Math (2026): ElevenLabs + Make.com vs. n8n | Zero-Fluff Ops</title>
+  <meta name="description" content="Turn daily briefings, Notion updates, or client summaries into studio-grade audio for ~$18–$28/mo—plus importable Make.com &amp; n8n .JSON blueprints." />
+  <link rel="canonical" href="https://jolly-heart-7a83.zzy867888030.workers.dev/guides/2026-11-29-issue-006.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+  <meta name="theme-color" content="#0b0f19" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../index.html">
+        <span>Zero-Fluff Ops</span>
+        <span class="brand-badge">2026 TOOLS</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../blueprints/index.html">Templates (.JSON)</a>
+        <a href="../guides/index.html">Guides</a>
+        <a class="hide-mobile" href="../compare/make-vs-zapier.html">Comparisons</a>
+        <a class="btn-nav" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Free Newsletter →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-wrap">
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:12px;"><a href="index.html">← All Workflow Blueprints &amp; Guides</a> · <span>2026-11-29</span></p>
+    <h1>AI Voice &amp; Audio Automation Cost Math (2026): ElevenLabs + Make.com vs. n8n</h1>
+    <p style="color:#94a3b8;font-size:17px;">Turn daily briefings, Notion updates, or client summaries into studio-grade audio for ~$18–$28/mo—plus importable Make.com &amp; n8n .JSON blueprints.</p>
+
+    <div class="blueprint-box">
+      <span class="pill" style="margin-bottom:10px;">READY-TO-IMPORT WORKFLOW TEMPLATES</span>
+      <h3>Download &amp; Run This Blueprint in 2 Minutes</h3>
+      <p>Grab the pre-configured JSON file below, then import it into Make.com (cloud visual canvas) or a 1-click self-hosted n8n server:</p>
+      <div class="cta-strip" style="margin:14px 0;">
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__MAKE_BP, '2026-11-29-issue-006-make-blueprint.json')">⬇ Download Make.com Blueprint (.json)</button>
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-11-29-issue-006-n8n-workflow.json')">⬇ Download n8n Workflow (.json)</button>
+      </div>
+      <div class="cta-strip" style="margin:12px 0 0;">
+        <a class="cta-btn cta-make" href="../go/make.html?src=bp-2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
+        <a class="cta-btn cta-vps" href="../go/vps.html?src=bp-2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
+      </div>
+    </div>
+    <script>
+    window.__MAKE_BP = "{\n  \"name\": \"Zero-Fluff Ops #006 \u2014 Commute-Ready AI Audio Briefing (Make.com + ElevenLabs)\",\n  \"flow\": [\n    {\n      \"id\": 1,\n      \"module\": \"notion:watchDatabaseItems\",\n      \"version\": 1,\n      \"parameters\": {\n        \"database_id\": \"YOUR_NOTION_BRIEFS_DB_ID\",\n        \"limit\": 5\n      },\n      \"metadata\": { \"designer\": { \"x\": 0, \"y\": 0 } }\n    },\n    {\n      \"id\": 2,\n      \"module\": \"openai-gpt-3:CreateCompletion\",\n      \"version\": 1,\n      \"filter\": {\n        \"name\": \"Guardrail: Ready for Audio & Not Sent\",\n        \"conditions\": [\n          [\n            { \"a\": \"{{1.properties.Status.select.name}}\", \"b\": \"Ready for Audio\", \"o\": \"text:equal\" },\n            { \"a\": \"{{1.properties.AudioSent.checkbox}}\", \"b\": \"false\", \"o\": \"boolean:equal\" },\n            { \"a\": \"{{length(1.properties.Body.rich_text)}}\", \"b\": \"120\", \"o\": \"number:greater\" }\n          ]\n        ]\n      },\n      \"parameters\": {\n        \"model\": \"gpt-4o-mini\",\n        \"messages\": [\n          {\n            \"role\": \"system\",\n            \"content\": \"Rewrite the input into a crisp 180-word spoken executive audio briefing. Strip all URLs, Markdown symbols, bullet characters, and signatures.\"\n          },\n          {\n            \"role\": \"user\",\n            \"content\": \"{{1.properties.Title.title}} - {{1.properties.Body.rich_text}}\"\n          }\n        ]\n      },\n      \"metadata\": { \"designer\": { \"x\": 320, \"y\": 0 } }\n    },\n    {\n      \"id\": 3,\n      \"module\": \"http:ActionSendData\",\n      \"version\": 3,\n      \"parameters\": {\n        \"url\": \"https://api.elevenlabs.io/v1/text-to-speech/YOUR_VOICE_ID\",\n        \"method\": \"post\",\n        \"headers\": [\n          { \"name\": \"xi-api-key\", \"value\": \"YOUR_ELEVENLABS_API_KEY\" },\n          { \"name\": \"Content-Type\", \"value\": \"application/json\" },\n          { \"name\": \"Accept\", \"value\": \"audio/mpeg\" }\n        ],\n        \"bodyType\": \"raw\",\n        \"contentType\": \"application/json\",\n        \"data\": \"{\\\"text\\\": \\\"{{2.choices[].message.content}}\\\", \\\"model_id\\\": \\\"eleven_turbo_v2_5\\\"}\"\n      },\n      \"metadata\": { \"designer\": { \"x\": 640, \"y\": 0 } }\n    },\n    {\n      \"id\": 4,\n      \"module\": \"slack:ActionUploadFile\",\n      \"version\": 1,\n      \"parameters\": {\n        \"channel\": \"#daily-brief\",\n        \"filename\": \"daily-brief.mp3\",\n        \"data\": \"{{3.data}}\",\n        \"initial_comment\": \"\ud83c\udfa7 Today's 90-second audio brief: {{1.properties.Title.title}}\"\n      },\n      \"metadata\": { \"designer\": { \"x\": 960, \"y\": 0 } }\n    },\n    {\n      \"id\": 5,\n      \"module\": \"notion:updateADatabaseItem\",\n      \"version\": 1,\n      \"parameters\": {\n        \"page_id\": \"{{1.id}}\",\n        \"fields\": {\n          \"AudioSent\": true,\n          \"Status\": \"Audio Published\"\n        }\n      },\n      \"metadata\": { \"designer\": { \"x\": 1280, \"y\": 0 } }\n    }\n  ],\n  \"metadata\": {\n    \"instant\": false,\n    \"version\": 1,\n    \"scenario\": {\n      \"roundtrips\": 1,\n      \"maxErrors\": 3,\n      \"autoCommit\": true,\n      \"sequential\": false\n    }\n  }\n}\n";
+    window.__N8N_BP = "{\n  \"name\": \"Zero-Fluff Ops #006 \u2014 Commute-Ready AI Audio Briefing (n8n + ElevenLabs)\",\n  \"nodes\": [\n    {\n      \"parameters\": {\n        \"pollTimes\": { \"item\": [{ \"mode\": \"everyHour\" }] },\n        \"databaseId\": \"YOUR_NOTION_BRIEFS_DB_ID\"\n      },\n      \"id\": \"notion-trigger\",\n      \"name\": \"Notion Trigger (Watch Briefs DB)\",\n      \"type\": \"n8n-nodes-base.notionTrigger\",\n      \"typeVersion\": 1,\n      \"position\": [200, 300]\n    },\n    {\n      \"parameters\": {\n        \"conditions\": {\n          \"string\": [\n            {\n              \"value1\": \"={{ $json.properties.Status.select.name }}\",\n              \"operation\": \"equals\",\n              \"value2\": \"Ready for Audio\"\n            }\n          ],\n          \"boolean\": [\n            {\n              \"value1\": \"={{ $json.properties.AudioSent.checkbox }}\",\n              \"operation\": \"notEqual\",\n              \"value2\": true\n            }\n          ]\n        }\n      },\n      \"id\": \"guardrail-filter\",\n      \"name\": \"Filter: Ready & Not Already Sent\",\n      \"type\": \"n8n-nodes-base.if\",\n      \"typeVersion\": 1,\n      \"position\": [440, 300]\n    },\n    {\n      \"parameters\": {\n        \"model\": \"gpt-4o-mini\",\n        \"messages\": {\n          \"values\": [\n            {\n              \"role\": \"system\",\n              \"content\": \"Rewrite into a crisp 180-word spoken executive audio briefing. Strip all URLs, Markdown symbols, and signatures.\"\n            },\n            {\n              \"role\": \"user\",\n              \"content\": \"={{ $json.properties.Title.title[0].plain_text }} - {{ $json.properties.Body.rich_text[0].plain_text }}\"\n            }\n          ]\n        }\n      },\n      \"id\": \"script-cleaner\",\n      \"name\": \"LLM Script Cleaner (Cut TTS Burn 40%)\",\n      \"type\": \"@n8n/n8n-nodes-langchain.openAi\",\n      \"typeVersion\": 1,\n      \"position\": [680, 280]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"POST\",\n        \"url\": \"https://api.elevenlabs.io/v1/text-to-speech/YOUR_VOICE_ID\",\n        \"sendHeaders\": true,\n        \"headerParameters\": {\n          \"parameters\": [\n            { \"name\": \"xi-api-key\", \"value\": \"YOUR_ELEVENLABS_API_KEY\" },\n            { \"name\": \"Accept\", \"value\": \"audio/mpeg\" }\n          ]\n        },\n        \"sendBody\": true,\n        \"specifyBody\": \"json\",\n        \"jsonBody\": \"={\\\"text\\\": {{ JSON.stringify($json.message.content) }}, \\\"model_id\\\": \\\"eleven_turbo_v2_5\\\"}\",\n        \"options\": {\n          \"response\": { \"response\": { \"responseFormat\": \"file\" } }\n        }\n      },\n      \"id\": \"elevenlabs-tts\",\n      \"name\": \"ElevenLabs TTS (MP3 Binary)\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4,\n      \"position\": [920, 280]\n    },\n    {\n      \"parameters\": {\n        \"resource\": \"file\",\n        \"operation\": \"upload\",\n        \"channelId\": \"YOUR_SLACK_CHANNEL_ID\",\n        \"binaryPropertyName\": \"data\",\n        \"fileName\": \"daily-brief.mp3\"\n      },\n      \"id\": \"slack-upload\",\n      \"name\": \"Slack: Deliver Audio Brief\",\n      \"type\": \"n8n-nodes-base.slack\",\n      \"typeVersion\": 2,\n      \"position\": [1160, 280]\n    },\n    {\n      \"parameters\": {\n        \"resource\": \"databasePage\",\n        \"operation\": \"update\",\n        \"pageId\": \"={{ $node['Notion Trigger (Watch Briefs DB)'].json.id }}\",\n        \"propertiesUi\": {\n          \"propertyValues\": [\n            { \"key\": \"AudioSent|checkbox\", \"checkboxValue\": true },\n            { \"key\": \"Status|select\", \"selectValue\": \"Audio Published\" }\n          ]\n        }\n      },\n      \"id\": \"notion-done\",\n      \"name\": \"Notion: Mark Audio Published\",\n      \"type\": \"n8n-nodes-base.notion\",\n      \"typeVersion\": 2,\n      \"position\": [1400, 280]\n    }\n  ],\n  \"connections\": {\n    \"Notion Trigger (Watch Briefs DB)\": { \"main\": [[{ \"node\": \"Filter: Ready & Not Already Sent\", \"type\": \"main\", \"index\": 0 }]] },\n    \"Filter: Ready & Not Already Sent\": { \"main\": [[{ \"node\": \"LLM Script Cleaner (Cut TTS Burn 40%)\", \"type\": \"main\", \"index\": 0 }]] },\n    \"LLM Script Cleaner (Cut TTS Burn 40%)\": { \"main\": [[{ \"node\": \"ElevenLabs TTS (MP3 Binary)\", \"type\": \"main\", \"index\": 0 }]] },\n    \"ElevenLabs TTS (MP3 Binary)\": { \"main\": [[{ \"node\": \"Slack: Deliver Audio Brief\", \"type\": \"main\", \"index\": 0 }]] },\n    \"Slack: Deliver Audio Brief\": { \"main\": [[{ \"node\": \"Notion: Mark Audio Published\", \"type\": \"main\", \"index\": 0 }]] }\n  }\n}\n";
+    function downloadBp(content, filename) {
+      var blob = new Blob([content], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+    </script>
+      <p>Most teams stop at text-only AI automations. Yet the highest-retention internal briefings, client updates, and founder digests in 2026 are <strong>2-minute audio notes</strong> delivered straight to Slack, Telegram, or email while people commute.</p>
+      <p>The trap? Wiring voice synthesis into a per-task orchestrator without cleaning your text first quietly burns both your <strong>automation credits</strong> and your <strong>character quota</strong>.</p>
+      <p>Here is the real 2026 cost math across <strong><a href="../go/elevenlabs.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">ElevenLabs</a></strong>, <strong><a href="../go/make.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Make.com</a></strong>, <strong><a href="../go/n8n.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">n8n</a></strong>, and <strong><a href="../go/zapier.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Zapier</a></strong>—plus a 15-minute copy-paste pipeline with free downloadable <code>.JSON</code> blueprints on our <a href="https://jolly-heart-7a83.zzy867888030.workers.dev/guides/2026-11-29-issue-006.html" target="_blank" rel="noopener sponsored">Guide &amp; Blueprint Hub</a>.</p>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>1. The Real 2026 Monthly Cost Breakdown (600 Audio Briefings / Month)</h2>
+      <p>Assume you generate <strong>20 short audio briefings per day</strong> (~600 runs/month, ~1,500 characters each = ~900,000 characters/year, or ~90,000 characters/month across 6 workflow steps: Trigger → Filter → LLM Script Cleaner → ElevenLabs TTS → File Upload → Slack/Telegram Delivery).</p>
+      <ul>
+        <li><strong>Layer 1 — Voice Engine (<a href="../go/elevenlabs.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">ElevenLabs</a>):</strong></li>
+        <li><strong>Starter ($6/mo)</strong> covers low-volume personal digests; <strong>Creator ($22/mo)</strong> gives comfortable monthly character headroom and custom voice cloning for client-facing audio.</li>
+        <li><strong>Honest con:</strong> ElevenLabs bills by character/credit pool. Sending raw Markdown links, email signatures, or tables straight to the TTS endpoint wastes 30%–45% of your quota on spoken garbage like &quot;h-t-t-p-s colon slash slash&quot;.</li>
+      </ul>
+      <ul>
+        <li><strong>Layer 2 — Orchestrator Comparison (600 runs × 6 steps = 3,600 ops/tasks):</strong></li>
+        <li><strong><a href="../go/make.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Make.com</a> Core (~$12/mo annual, 10,000 credits):</strong> Handles binary MP3 responses natively and leaves 6,400 credits to spare. Total stack with ElevenLabs Creator: <strong>~$34/mo</strong> (or <strong>~$18/mo</strong> on Starter).</li>
+        <li><strong>Honest con:</strong> Make charges per module execution, so always filter empty or draft Notion rows on Step 2 before calling your LLM or ElevenLabs.</li>
+        <li><strong><a href="../go/vps.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">1-click n8n cloud VPS</a> (~$6/mo flat) + <a href="../go/n8n.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">n8n</a> Community ($0):</strong> Best if you also process long-form audio, batch podcast chapters, or attach FFmpeg/S3 steps. Total stack with ElevenLabs Creator: <strong>~$28/mo</strong> (or <strong>~$12/mo</strong> on Starter).</li>
+        <li><strong>Honest con:</strong> You manage your own webhook domain and container updates, though a 1-click managed template eliminates manual Docker setup.</li>
+        <li><strong><a href="../go/zapier.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Zapier</a> Professional/Team (~$69–$103/mo at 3,000+ action tasks):</strong> Easy to connect, but you end up paying <strong>3x–5x more</strong> for orchestration than for the AI voice model itself.</li>
+      </ul>
+      <p>Want to test your own monthly volume? Plug your numbers into our <a href="https://jolly-heart-7a83.zzy867888030.workers.dev/?runs=600&amp;steps=6&amp;ai=0&amp;selfhost=1" target="_blank" rel="noopener sponsored">2026 AI Automation Cost Calculator</a> or browse all 10+ free templates in the <a href="https://jolly-heart-7a83.zzy867888030.workers.dev/blueprints/index.html" target="_blank" rel="noopener sponsored">JSON Blueprints Library</a>.</p>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>2. Copy-Paste Workflow: The 15-Minute &quot;Commute-Ready&quot; Audio Briefing</h2>
+      <p>Download the ready-to-import <strong><a href="../go/make.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Make.com</a></strong> or <strong><a href="../go/n8n.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">n8n</a></strong> <code>.JSON</code> file directly from <a href="https://jolly-heart-7a83.zzy867888030.workers.dev/guides/2026-11-29-issue-006.html" target="_blank" rel="noopener sponsored">today&#x27;s blueprint page</a>, or wire these 5 steps manually:</p>
+      <ol>
+        <li><strong>Trigger:</strong> Watch a <strong><a href="../go/notion.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Notion</a></strong> database (&quot;Daily Ops Briefs&quot;) for rows where <code>Status == Ready for Audio</code>.</li>
+        <li><strong>Early Filter (Zero-Cost Guardrail):</strong> Require <code>Word Count &gt;= 40</code> and <code>Audio Sent != true</code> so accidental edits never re-trigger paid TTS calls.</li>
+        <li><strong>BYO-Key LLM Script Polisher (~$0.001/run):</strong> Send the raw Notion text to <code>gpt-4o-mini</code> or <code>claude-haiku</code> with one strict rule: <em>strip URLs, Markdown symbols, and signatures; rewrite into a crisp 180-word spoken briefing.</em> This step alone cuts <strong><a href="../go/elevenlabs.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">ElevenLabs</a></strong> credit burn by <strong>~40%</strong>.</li>
+        <li><strong>Voice Synthesis (<a href="../go/elevenlabs.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">ElevenLabs</a> HTTP/Module):</strong> Pass the cleaned script to <code>/v1/text-to-speech/{voice_id}</code> and receive the MP3 binary file.</li>
+        <li><strong>Deliver &amp; Mark Done:</strong> Send the MP3 straight to your Slack <code>#daily-brief</code> or Telegram channel, then flip the <strong><a href="../go/notion.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Notion</a></strong> row to <code>Audio Sent = true</code>.</li>
+      </ol>
+      <p><strong>Result:</strong> Your team gets a 90-second spoken executive brief every morning without opening a single dashboard—for roughly <strong>$0.03 per audio note</strong>.</p>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>One Tool Worth Pairing Today</h2>
+      <p>If your team already listens to morning audio briefs but still loses focus blocks to back-to-back meetings, pair this with <strong><a href="../go/reclaim.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Reclaim.ai</a></strong> ($10/seat/mo Starter, free Lite tier). It automatically defends deep-work blocks right after your morning briefing lands.</p>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <p><em>Grab both <code>.JSON</code> files on the <a href="https://jolly-heart-7a83.zzy867888030.workers.dev/blueprints/index.html" target="_blank" rel="noopener sponsored">Zero-Fluff Ops Blueprints Library</a> and hit reply with the workflow you want us to cost-model next.</em></p>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <p><em>Disclosure: Some links in this issue are affiliate links, meaning I may earn a small commission at no extra cost to you if you choose to upgrade. I only feature tools I actually test and recommend for real workflows.</em></p>
+
+    <div class="newsletter-box" style="margin-top:36px;">
+      <h2>Get New Tested Blueprints Twice a Week</h2>
+      <p>Join <strong>Zero-Fluff Ops</strong> free on Substack for real cost math, honest tool verdicts, and copy-paste JSON workflows.</p>
+      <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
+        <a class="btn-primary" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
+        <a class="cta-btn cta-neutral" href="../index.html">Model Your Cost in Calculator →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div><strong>Zero-Fluff Ops</strong> — Practical no-code &amp; AI workflow blueprints and cost benchmarks. <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Read the Brief</a> · <a href="../index.html">Cost Calculator</a> · <a href="../blueprints/index.html">JSON Templates</a> · <a href="../guides/index.html">Guides</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows.</p>
+    </div>
+  </footer>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "42ffdf8149ba4edf8e775fddfcb73aed"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

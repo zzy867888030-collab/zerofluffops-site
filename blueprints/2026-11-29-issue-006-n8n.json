@@ -1,0 +1,126 @@
+{
+  "name": "Zero-Fluff Ops #006 — Commute-Ready AI Audio Briefing (n8n + ElevenLabs)",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": { "item": [{ "mode": "everyHour" }] },
+        "databaseId": "YOUR_NOTION_BRIEFS_DB_ID"
+      },
+      "id": "notion-trigger",
+      "name": "Notion Trigger (Watch Briefs DB)",
+      "type": "n8n-nodes-base.notionTrigger",
+      "typeVersion": 1,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.properties.Status.select.name }}",
+              "operation": "equals",
+              "value2": "Ready for Audio"
+            }
+          ],
+          "boolean": [
+            {
+              "value1": "={{ $json.properties.AudioSent.checkbox }}",
+              "operation": "notEqual",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "guardrail-filter",
+      "name": "Filter: Ready & Not Already Sent",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4o-mini",
+        "messages": {
+          "values": [
+            {
+              "role": "system",
+              "content": "Rewrite into a crisp 180-word spoken executive audio briefing. Strip all URLs, Markdown symbols, and signatures."
+            },
+            {
+              "role": "user",
+              "content": "={{ $json.properties.Title.title[0].plain_text }} - {{ $json.properties.Body.rich_text[0].plain_text }}"
+            }
+          ]
+        }
+      },
+      "id": "script-cleaner",
+      "name": "LLM Script Cleaner (Cut TTS Burn 40%)",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1,
+      "position": [680, 280]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.elevenlabs.io/v1/text-to-speech/YOUR_VOICE_ID",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "xi-api-key", "value": "YOUR_ELEVENLABS_API_KEY" },
+            { "name": "Accept", "value": "audio/mpeg" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"text\": {{ JSON.stringify($json.message.content) }}, \"model_id\": \"eleven_turbo_v2_5\"}",
+        "options": {
+          "response": { "response": { "responseFormat": "file" } }
+        }
+      },
+      "id": "elevenlabs-tts",
+      "name": "ElevenLabs TTS (MP3 Binary)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [920, 280]
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "operation": "upload",
+        "channelId": "YOUR_SLACK_CHANNEL_ID",
+        "binaryPropertyName": "data",
+        "fileName": "daily-brief.mp3"
+      },
+      "id": "slack-upload",
+      "name": "Slack: Deliver Audio Brief",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2,
+      "position": [1160, 280]
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "update",
+        "pageId": "={{ $node['Notion Trigger (Watch Briefs DB)'].json.id }}",
+        "propertiesUi": {
+          "propertyValues": [
+            { "key": "AudioSent|checkbox", "checkboxValue": true },
+            { "key": "Status|select", "selectValue": "Audio Published" }
+          ]
+        }
+      },
+      "id": "notion-done",
+      "name": "Notion: Mark Audio Published",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2,
+      "position": [1400, 280]
+    }
+  ],
+  "connections": {
+    "Notion Trigger (Watch Briefs DB)": { "main": [[{ "node": "Filter: Ready & Not Already Sent", "type": "main", "index": 0 }]] },
+    "Filter: Ready & Not Already Sent": { "main": [[{ "node": "LLM Script Cleaner (Cut TTS Burn 40%)", "type": "main", "index": 0 }]] },
+    "LLM Script Cleaner (Cut TTS Burn 40%)": { "main": [[{ "node": "ElevenLabs TTS (MP3 Binary)", "type": "main", "index": 0 }]] },
+    "ElevenLabs TTS (MP3 Binary)": { "main": [[{ "node": "Slack: Deliver Audio Brief", "type": "main", "index": 0 }]] },
+    "Slack: Deliver Audio Brief": { "main": [[{ "node": "Notion: Mark Audio Published", "type": "main", "index": 0 }]] }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "name": "Zero-Fluff Ops #006 — Commute-Ready AI Audio Briefing (Make.com + ElevenLabs)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "notion:watchDatabaseItems",
+      "version": 1,
+      "parameters": {
+        "database_id": "YOUR_NOTION_BRIEFS_DB_ID",
+        "limit": 5
+      },
+      "metadata": { "designer": { "x": 0, "y": 0 } }
+    },
+    {
+      "id": 2,
+      "module": "openai-gpt-3:CreateCompletion",
+      "version": 1,
+      "filter": {
+        "name": "Guardrail: Ready for Audio & Not Sent",
+        "conditions": [
+          [
+            { "a": "{{1.properties.Status.select.name}}", "b": "Ready for Audio", "o": "text:equal" },
+            { "a": "{{1.properties.AudioSent.checkbox}}", "b": "false", "o": "boolean:equal" },
+            { "a": "{{length(1.properties.Body.rich_text)}}", "b": "120", "o": "number:greater" }
+          ]
+        ]
+      },
+      "parameters": {
+        "model": "gpt-4o-mini",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Rewrite the input into a crisp 180-word spoken executive audio briefing. Strip all URLs, Markdown symbols, bullet characters, and signatures."
+          },
+          {
+            "role": "user",
+            "content": "{{1.properties.Title.title}} - {{1.properties.Body.rich_text}}"
+          }
+        ]
+      },
+      "metadata": { "designer": { "x": 320, "y": 0 } }
+    },
+    {
+      "id": 3,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "url": "https://api.elevenlabs.io/v1/text-to-speech/YOUR_VOICE_ID",
+        "method": "post",
+        "headers": [
+          { "name": "xi-api-key", "value": "YOUR_ELEVENLABS_API_KEY" },
+          { "name": "Content-Type", "value": "application/json" },
+          { "name": "Accept", "value": "audio/mpeg" }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"text\": \"{{2.choices[].message.content}}\", \"model_id\": \"eleven_turbo_v2_5\"}"
+      },
+      "metadata": { "designer": { "x": 640, "y": 0 } }
+    },
+    {
+      "id": 4,
+      "module": "slack:ActionUploadFile",
+      "version": 1,
+      "parameters": {
+        "channel": "#daily-brief",
+        "filename": "daily-brief.mp3",
+        "data": "{{3.data}}",
+        "initial_comment": "🎧 Today's 90-second audio brief: {{1.properties.Title.title}}"
+      },
+      "metadata": { "designer": { "x": 960, "y": 0 } }
+    },
+    {
+      "id": 5,
+      "module": "notion:updateADatabaseItem",
+      "version": 1,
+      "parameters": {
+        "page_id": "{{1.id}}",
+        "fields": {
+          "AudioSent": true,
+          "Status": "Audio Published"
+        }
+      },
+      "metadata": { "designer": { "x": 1280, "y": 0 } }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "sequential": false
+    }
+  }
+}
