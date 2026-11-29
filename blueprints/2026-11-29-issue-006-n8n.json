@@ -1,126 +1,109 @@
 {
-  "name": "Zero-Fluff Ops #006 — Commute-Ready AI Audio Briefing (n8n + ElevenLabs)",
+  "name": "Zero-Fluff Ops #006 — Scoped MCP Tool Gateway (n8n Native MCP Server Trigger)",
   "nodes": [
     {
       "parameters": {
-        "pollTimes": { "item": [{ "mode": "everyHour" }] },
-        "databaseId": "YOUR_NOTION_BRIEFS_DB_ID"
+        "path": "zerofluff-ops-mcp",
+        "authentication": "bearerAuth"
       },
-      "id": "notion-trigger",
-      "name": "Notion Trigger (Watch Briefs DB)",
-      "type": "n8n-nodes-base.notionTrigger",
+      "id": "mcp-server-trigger",
+      "name": "MCP Server Trigger",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
       "typeVersion": 1,
-      "position": [200, 300]
+      "position": [220, 300]
     },
     {
       "parameters": {
         "conditions": {
-          "string": [
+          "number": [
             {
-              "value1": "={{ $json.properties.Status.select.name }}",
-              "operation": "equals",
-              "value2": "Ready for Audio"
-            }
-          ],
-          "boolean": [
-            {
-              "value1": "={{ $json.properties.AudioSent.checkbox }}",
-              "operation": "notEqual",
-              "value2": true
+              "value1": "={{ ($json.query || $json.title || '').length }}",
+              "operation": "larger",
+              "value2": 3
             }
           ]
         }
       },
-      "id": "guardrail-filter",
-      "name": "Filter: Ready & Not Already Sent",
+      "id": "early-guardrail",
+      "name": "Early Input Guardrail",
       "type": "n8n-nodes-base.if",
       "typeVersion": 1,
-      "position": [440, 300]
+      "position": [460, 300]
     },
     {
       "parameters": {
-        "model": "gpt-4o-mini",
-        "messages": {
-          "values": [
-            {
-              "role": "system",
-              "content": "Rewrite into a crisp 180-word spoken executive audio briefing. Strip all URLs, Markdown symbols, and signatures."
-            },
-            {
-              "role": "user",
-              "content": "={{ $json.properties.Title.title[0].plain_text }} - {{ $json.properties.Body.rich_text[0].plain_text }}"
-            }
+        "dataType": "string",
+        "value1": "={{ $json.action }}",
+        "rules": {
+          "rules": [
+            { "value2": "search_sop", "output": 0 },
+            { "value2": "create_task", "output": 1 }
           ]
         }
       },
-      "id": "script-cleaner",
-      "name": "LLM Script Cleaner (Cut TTS Burn 40%)",
-      "type": "@n8n/n8n-nodes-langchain.openAi",
-      "typeVersion": 1,
-      "position": [680, 280]
-    },
-    {
-      "parameters": {
-        "method": "POST",
-        "url": "https://api.elevenlabs.io/v1/text-to-speech/YOUR_VOICE_ID",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            { "name": "xi-api-key", "value": "YOUR_ELEVENLABS_API_KEY" },
-            { "name": "Accept", "value": "audio/mpeg" }
-          ]
-        },
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={\"text\": {{ JSON.stringify($json.message.content) }}, \"model_id\": \"eleven_turbo_v2_5\"}",
-        "options": {
-          "response": { "response": { "responseFormat": "file" } }
-        }
-      },
-      "id": "elevenlabs-tts",
-      "name": "ElevenLabs TTS (MP3 Binary)",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4,
-      "position": [920, 280]
-    },
-    {
-      "parameters": {
-        "resource": "file",
-        "operation": "upload",
-        "channelId": "YOUR_SLACK_CHANNEL_ID",
-        "binaryPropertyName": "data",
-        "fileName": "daily-brief.mp3"
-      },
-      "id": "slack-upload",
-      "name": "Slack: Deliver Audio Brief",
-      "type": "n8n-nodes-base.slack",
+      "id": "action-switch",
+      "name": "Deterministic Action Switch",
+      "type": "n8n-nodes-base.switch",
       "typeVersion": 2,
-      "position": [1160, 280]
+      "position": [700, 280]
     },
     {
       "parameters": {
         "resource": "databasePage",
-        "operation": "update",
-        "pageId": "={{ $node['Notion Trigger (Watch Briefs DB)'].json.id }}",
-        "propertiesUi": {
-          "propertyValues": [
-            { "key": "AudioSent|checkbox", "checkboxValue": true },
-            { "key": "Status|select", "selectValue": "Audio Published" }
-          ]
-        }
+        "operation": "getAll",
+        "databaseId": "YOUR_NOTION_SOP_DATABASE_ID",
+        "limit": 3
       },
-      "id": "notion-done",
-      "name": "Notion: Mark Audio Published",
+      "id": "notion-sop-search",
+      "name": "Notion SOP Search (Max 3)",
       "type": "n8n-nodes-base.notion",
       "typeVersion": 2,
-      "position": [1400, 280]
+      "position": [960, 180]
+    },
+    {
+      "parameters": {
+        "resource": "task",
+        "operation": "create",
+        "list": "YOUR_CLICKUP_LIST_ID",
+        "name": "={{ $json.title }}"
+      },
+      "id": "clickup-task-create",
+      "name": "ClickUp Task Create",
+      "type": "n8n-nodes-base.clickUp",
+      "typeVersion": 1,
+      "position": [960, 380]
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "create",
+        "databaseId": "YOUR_AUDIT_LOG_DATABASE_ID"
+      },
+      "id": "audit-log",
+      "name": "Append MCP Audit Log",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2,
+      "position": [1220, 280]
     }
   ],
   "connections": {
-    "Notion Trigger (Watch Briefs DB)": { "main": [[{ "node": "Filter: Ready & Not Already Sent", "type": "main", "index": 0 }]] },
-    "Filter: Ready & Not Already Sent": { "main": [[{ "node": "LLM Script Cleaner (Cut TTS Burn 40%)", "type": "main", "index": 0 }]] },
-    "LLM Script Cleaner (Cut TTS Burn 40%)": { "main": [[{ "node": "ElevenLabs TTS (MP3 Binary)", "type": "main", "index": 0 }]] },
-    "ElevenLabs TTS (MP3 Binary)": { "main": [[{ "node": "Slack: Deliver Audio Brief", "type": "main", "index": 0 }]] },
-    "Slack: Deliver Audio Brief": { "main": [[{ "node": "Notion: Mark Audio Published", "type": "main", "index": 0 }]] }
+    "MCP Server Trigger": {
+      "main": [[{ "node": "Early Input Guardrail", "type": "main", "index": 0 }]]
+    },
+    "Early Input Guardrail": {
+      "main": [[{ "node": "Deterministic Action Switch", "type": "main", "index": 0 }], []]
+    },
+    "Deterministic Action Switch": {
+      "main": [
+        [{ "node": "Notion SOP Search (Max 3)", "type": "main", "index": 0 }],
+        [{ "node": "ClickUp Task Create", "type": "main", "index": 0 }]
+      ]
+    },
+    "Notion SOP Search (Max 3)": {
+      "main": [[{ "node": "Append MCP Audit Log", "type": "main", "index": 0 }]]
+    },
+    "ClickUp Task Create": {
+      "main": [[{ "node": "Append MCP Audit Log", "type": "main", "index": 0 }]]
+    }
   }
 }

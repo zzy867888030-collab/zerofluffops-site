@@ -1,97 +1,131 @@
 {
-  "name": "Zero-Fluff Ops #006 — Commute-Ready AI Audio Briefing (Make.com + ElevenLabs)",
+  "name": "Zero-Fluff Ops #006 — Scoped MCP Tool Gateway (Make.com)",
   "flow": [
     {
       "id": 1,
-      "module": "notion:watchDatabaseItems",
+      "module": "gateway:CustomWebHook",
       "version": 1,
-      "parameters": {
-        "database_id": "YOUR_NOTION_BRIEFS_DB_ID",
-        "limit": 5
-      },
-      "metadata": { "designer": { "x": 0, "y": 0 } }
+      "parameters": {},
+      "mapper": {},
+      "metadata": {
+        "designer": { "x": 0, "y": 0 },
+        "notes": "Step 1: Receive authenticated MCP-bridge / HTTP tool call (action, query, token)."
+      }
     },
     {
       "id": 2,
-      "module": "openai-gpt-3:CreateCompletion",
+      "module": "builtin:BasicRouter",
       "version": 1,
-      "filter": {
-        "name": "Guardrail: Ready for Audio & Not Sent",
-        "conditions": [
-          [
-            { "a": "{{1.properties.Status.select.name}}", "b": "Ready for Audio", "o": "text:equal" },
-            { "a": "{{1.properties.AudioSent.checkbox}}", "b": "false", "o": "boolean:equal" },
-            { "a": "{{length(1.properties.Body.rich_text)}}", "b": "120", "o": "number:greater" }
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 3,
+              "module": "notion:searchObjects",
+              "version": 1,
+              "filter": {
+                "name": "Early Input Guardrail & SOP Route",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{1.action}}",
+                      "b": "search_sop",
+                      "o": "text:equal"
+                    },
+                    {
+                      "a": "{{length(1.query)}}",
+                      "b": "3",
+                      "o": "number:greater"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "query": "{{1.query}}",
+                "limit": 3
+              },
+              "metadata": {
+                "designer": { "x": 360, "y": -100 },
+                "notes": "Step 2-4: Guardrail drops <3 char queries ($0), searches Notion, caps to 3 items."
+              }
+            },
+            {
+              "id": 4,
+              "module": "gateway:WebhookRespond",
+              "version": 1,
+              "mapper": {
+                "status": 200,
+                "body": "{\"ok\": true, \"action\": \"search_sop\", \"results\": {{3.results}}}"
+              },
+              "metadata": {
+                "designer": { "x": 680, "y": -100 },
+                "notes": "Return compact JSON payload back to MCP client."
+              }
+            }
           ]
-        ]
-      },
-      "parameters": {
-        "model": "gpt-4o-mini",
-        "messages": [
-          {
-            "role": "system",
-            "content": "Rewrite the input into a crisp 180-word spoken executive audio briefing. Strip all URLs, Markdown symbols, bullet characters, and signatures."
-          },
-          {
-            "role": "user",
-            "content": "{{1.properties.Title.title}} - {{1.properties.Body.rich_text}}"
-          }
-        ]
-      },
-      "metadata": { "designer": { "x": 320, "y": 0 } }
-    },
-    {
-      "id": 3,
-      "module": "http:ActionSendData",
-      "version": 3,
-      "parameters": {
-        "url": "https://api.elevenlabs.io/v1/text-to-speech/YOUR_VOICE_ID",
-        "method": "post",
-        "headers": [
-          { "name": "xi-api-key", "value": "YOUR_ELEVENLABS_API_KEY" },
-          { "name": "Content-Type", "value": "application/json" },
-          { "name": "Accept", "value": "audio/mpeg" }
-        ],
-        "bodyType": "raw",
-        "contentType": "application/json",
-        "data": "{\"text\": \"{{2.choices[].message.content}}\", \"model_id\": \"eleven_turbo_v2_5\"}"
-      },
-      "metadata": { "designer": { "x": 640, "y": 0 } }
-    },
-    {
-      "id": 4,
-      "module": "slack:ActionUploadFile",
-      "version": 1,
-      "parameters": {
-        "channel": "#daily-brief",
-        "filename": "daily-brief.mp3",
-        "data": "{{3.data}}",
-        "initial_comment": "🎧 Today's 90-second audio brief: {{1.properties.Title.title}}"
-      },
-      "metadata": { "designer": { "x": 960, "y": 0 } }
-    },
-    {
-      "id": 5,
-      "module": "notion:updateADatabaseItem",
-      "version": 1,
-      "parameters": {
-        "page_id": "{{1.id}}",
-        "fields": {
-          "AudioSent": true,
-          "Status": "Audio Published"
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "clickup:createTask",
+              "version": 1,
+              "filter": {
+                "name": "Create Task Route",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{1.action}}",
+                      "b": "create_task",
+                      "o": "text:equal"
+                    },
+                    {
+                      "a": "{{length(1.title)}}",
+                      "b": "3",
+                      "o": "number:greater"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "name": "{{1.title}}",
+                "description": "{{1.notes}}"
+              },
+              "metadata": {
+                "designer": { "x": 360, "y": 120 },
+                "notes": "Deterministic ClickUp task creation without burning workspace AI Super Credits."
+              }
+            },
+            {
+              "id": 6,
+              "module": "gateway:WebhookRespond",
+              "version": 1,
+              "mapper": {
+                "status": 200,
+                "body": "{\"ok\": true, \"action\": \"create_task\", \"task_id\": \"{{5.id}}\"}"
+              },
+              "metadata": {
+                "designer": { "x": 680, "y": 120 },
+                "notes": "Step 5: Return task confirmation & audit trace."
+              }
+            }
+          ]
         }
-      },
-      "metadata": { "designer": { "x": 1280, "y": 0 } }
+      ],
+      "metadata": {
+        "designer": { "x": 200, "y": 0 },
+        "notes": "Routers cost 0 credits on Make.com."
+      }
     }
   ],
   "metadata": {
-    "instant": false,
+    "instant": true,
     "version": 1,
     "scenario": {
       "roundtrips": 1,
       "maxErrors": 3,
-      "autoCommit": true,
-      "sequential": false
-    }
+      "autoCommit": true
+    },
+    "author": "Zero-Fluff Ops (zerofluffops.substack.com)"
   }
 }
