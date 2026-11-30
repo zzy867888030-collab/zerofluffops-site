@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zapier MCP (2x Tax) vs. Make vs. n8n MCP Server: 2026 Cost Math | Zero-Fluff Ops</title>
   <meta name="description" content="Zapier MCP charges 2 tasks per tool call—here is the 5,000-call math vs. Make, n8n MCP Server Trigger, and Notion/ClickUp credit caps." />
-  <link rel="canonical" href="https://jolly-heart-7a83.zzy867888030.workers.dev/guides/2026-11-29-issue-006.html" />
+  <link rel="canonical" href="https://zerofluffops.com/guides/2026-11-29-issue-006.html" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
@@ -95,7 +95,7 @@
       <p>In November 2026, <strong><a href="../go/notion.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Notion</a></strong> completed its shift to unified AI credits (<strong>Business at $20/seat/mo annual</strong> includes <strong>1,500 Standard + 500 Select credits/seat/mo</strong>, with extra pools at <strong>$10 per 1,000 credits</strong>). <strong><a href="../go/clickup.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">ClickUp</a></strong> Business (<strong>$17/seat/mo annual</strong>) includes <strong>1,500 AI Super Credits/seat/mo</strong> ($10 per 10,000 top-up credits). Reserve those native workspace credits for in-doc drafting—not repetitive MCP search and ticket-routing calls.</p>
       <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
       <h2>3. Copy-Paste Recipe: 15-Minute Scoped MCP Tool Gateway</h2>
-      <p>Do not expose wide-open admin permissions to an AI assistant. Import our ready-to-use <code>n8n_workflow.json</code> or <code>make_blueprint.json</code> from the <a href="https://jolly-heart-7a83.zzy867888030.workers.dev/guides/2026-11-29-issue-006.html" target="_blank" rel="noopener sponsored">Zero-Fluff Ops Blueprint Guide</a> (or browse the <a href="https://jolly-heart-7a83.zzy867888030.workers.dev/blueprints/index.html" target="_blank" rel="noopener sponsored">Blueprints Library</a>) and follow these 5 steps:</p>
+      <p>Do not expose wide-open admin permissions to an AI assistant. Import our ready-to-use <code>n8n_workflow.json</code> or <code>make_blueprint.json</code> from the <a href="https://zerofluffops.com/guides/2026-11-29-issue-006.html" target="_blank" rel="noopener sponsored">Zero-Fluff Ops Blueprint Guide</a> (or browse the <a href="https://zerofluffops.com/blueprints/index.html" target="_blank" rel="noopener sponsored">Blueprints Library</a>) and follow these 5 steps:</p>
       <ol>
         <li><strong>Create One Scoped Endpoint:</strong> Drop in an <code>MCP Server Trigger</code> in <strong><a href="../go/n8n.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">n8n</a></strong> (or a Custom Webhook in <strong><a href="../go/make.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Make.com</a></strong>) protected by a required <code>Authorization: Bearer</code> header.</li>
         <li><strong>Place an Early Input Guardrail:</strong> Reject empty <code>query</code> strings (&lt;3 characters) or unapproved <code>action</code> names before touching any database node so bad calls cost <strong>$0</strong>.</li>
