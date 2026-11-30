@@ -11,6 +11,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
   <meta name="theme-color" content="#0b0f19" />
   <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does 3,000 monthly runs cost on Zapier vs. Make.com vs. n8n in 2026?", "acceptedAnswer": {"@type": "Answer", "text": "At 3,000 runs/month with 18 effective steps (54,000 operations), Zapier costs approximately $748.50/mo, Make.com runs $96/mo, n8n Cloud costs $54/mo, and 1-click self-hosted n8n on a cloud VPS costs $6/mo—saving up to $8,910/year."}}, {"@type": "Question", "name": "Should I choose Make.com or self-hosted n8n for this stack?", "acceptedAnswer": {"@type": "Answer", "text": "Choose Make.com if you want zero DevOps setup, a clean visual canvas for non-technical teammates, and 1 month of Core (10,000 ops) free. Choose 1-click self-hosted n8n if you run multi-step AI agent loops, MCP servers, or high daily volume where per-step credit billing spikes."}}, {"@type": "Question", "name": "Can I migrate my existing Zapier or Pipedream workflows without downtime?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Export or document your top 3–5 highest-task workflows first, rebuild them with early noise filters in Make.com or n8n, run both in parallel for 48 hours, and only pause legacy Zaps once webhook payloads match 100%. You can also book our $299 48-hour Done-For-You migration."}}]}</script>
 </head>
 <body>
   <header>
@@ -23,13 +24,14 @@
         <a href="../blueprints/index.html">Templates (.JSON)</a>
         <a href="../guides/index.html">Guides</a>
         <a class="hide-mobile" href="../compare/make-vs-zapier.html">Comparisons</a>
+        <a href="../migrate.html" style="color:#6ee7b7;font-weight:700;">Migrate ($299)</a>
         <a class="btn-nav" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Free Newsletter →</a>
       </nav>
     </div>
   </header>
 
   <main class="container article-wrap">
-    <p style="font-size:13px;color:#94a3b8;margin-bottom:12px;"><a href="../index.html">← Back to 2026 Cost Calculator</a> · <a href="../guides/index.html">Download JSON Blueprints</a></p>
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:12px;"><a href="../index.html">← Back to 2026 Cost Calculator</a> · <a href="../guides/index.html">Download JSON Blueprints</a> · <a href="../migrate.html">48h Migration ($299)</a></p>
     <h1>MCP + No-Code Automation in 2026: When to Use n8n, Make.com, or Zapier</h1>
     <p style="color:#94a3b8;font-size:17px;">How Model Context Protocol (MCP) works with n8n, Make.com, and Zapier in 2026—and how to wrap multi-step workflows as safe AI agent tools.</p>
 
@@ -43,10 +45,89 @@
       <a class="cta-btn cta-neutral" href="../index.html?runs=3000&steps=8&ai=1&selfhost=1">Open Pre-Filled Cost Calculator →</a>
     </div>
 
+    <h2>2026 Monthly Cost Matrix (8 Steps + AI Agent Loop)</h2>
+    <p style="color:#94a3b8;font-size:14px;margin-bottom:8px;">Calculated from verified 2026 public annual tiers (Make Core $10.59/10k ops, n8n Cloud Starter $22 / Pro $54, 1-Click n8n VPS $6–$12 flat, Zapier task tiers).</p>
+    <div class="cost-table-wrap">
+      <table class="cost-table">
+        <thead>
+          <tr>
+            <th>Workload Tier</th>
+            <th>Zapier</th>
+            <th>Make.com</th>
+            <th>n8n Cloud</th>
+            <th>1-Click n8n VPS</th>
+            <th>Max Annual Savings</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Starter Volume</strong><br/><span style="font-size:12px;color:#94a3b8;">1,500 runs/mo · 18 eff. steps (27,000 ops)</span></td>
+            <td class="val-high">$448.50/mo</td>
+            <td>$31.77/mo</td>
+            <td>$22/mo</td>
+            <td class="val-win">$6/mo</td>
+            <td class="val-save">Save $5,310/yr</td>
+          </tr>
+          <tr>
+            <td><strong>Target Scenario</strong><br/><span style="font-size:12px;color:#94a3b8;">3,000 runs/mo · 18 eff. steps (54,000 ops)</span></td>
+            <td class="val-high">$748.50/mo</td>
+            <td>$96/mo</td>
+            <td>$54/mo</td>
+            <td class="val-win">$6/mo</td>
+            <td class="val-save">Save $8,910/yr</td>
+          </tr>
+          <tr>
+            <td><strong>High-Scale Ops</strong><br/><span style="font-size:12px;color:#94a3b8;">15,000 runs/mo · 18 eff. steps (270,000 ops)</span></td>
+            <td class="val-high">$1,948.50/mo</td>
+            <td>$432/mo</td>
+            <td>$99/mo</td>
+            <td class="val-win">$6/mo</td>
+            <td class="val-save">Save $23,310/yr</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
       <h2>Why MCP Doesn't Replace Workflow Automation</h2>
       <p>MCP gives LLMs a standardized way to discover and call tools dynamically, but you still don't want an LLM improvising billing updates or CRM deletes. Smart teams wrap deterministic Make.com or n8n workflows behind a single MCP endpoint.</p>
       <h2>Cost & Security Guardrails for MCP Tool Calls</h2>
       <p>Autonomous agents can fire 10+ MCP tool calls in a single chat turn. Route high-frequency MCP tool calls to a 1-click self-hosted n8n instance (~$6/mo flat) so runaway agent loops never trigger surprise per-task overages.</p>
+
+    <div class="dfy-box" id="migrate-service">
+      <div class="dfy-header">
+        <div>
+          <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.4);color:#6ee7b7;">DONE-FOR-YOU 48-HOUR MIGRATION</span>
+          <h2>Don't Want to Debug Webhooks Yourself?</h2>
+        </div>
+        <span class="dfy-price">$299 Flat · 48h Delivery</span>
+      </div>
+      <p>Send us your top 3–5 expensive Zapier, Pipedream, or OpenAI Agent Builder workflows. We rebuild, error-proof, and deliver clean Make.com or 1-click self-hosted n8n <code>.json</code> blueprints in 48 hours—typical teams save <strong>$1,800–$3,500/year</strong>.</p>
+      <ul class="dfy-points">
+        <li><strong>Zero Downtime Handoff:</strong> Side-by-side testing before you cancel Zapier.</li>
+        <li><strong>Built-In Cost Guardrails:</strong> Early noise filters + BYO LLM keys included.</li>
+        <li><strong>100% Ownership:</strong> Full importable JSON + 15-min Loom walkthrough.</li>
+      </ul>
+      <div class="cta-strip" style="margin-bottom:0;">
+        <a class="cta-btn cta-vps" href="mailto:hello@zerofluffops.com?subject=48-Hour%20Workflow%20Migration%20Request%20%28compare-mcp-automation-stack-2026%29&body=Hi%20Zero-Fluff%20Ops%20team%2C%0A%0AI%20want%20to%20cut%20our%20automation%20bill%20with%20the%20%24299%2048-hour%20migration%20sprint%3A%0A-%20Current%20platform%20%28Zapier%20/%20Pipedream%20/%20OpenAI%20/%20Make%29%3A%20%0A-%20Current%20monthly%20bill%20%28%24%29%3A%20%0A-%20Target%20stack%20%28Make.com%20/%201-Click%20Self-Hosted%20n8n%29%3A%20%0A-%20Top%203-5%20workflows%20to%20migrate%3A%20%0A%0APlease%20reply%20with%20next%20steps.">Request $299 Migration (hello@zerofluffops.com) →</a>
+        <a class="cta-btn cta-neutral" href="../migrate.html">See Scope &amp; Agency Pricing →</a>
+      </div>
+    </div>
+
+    <section class="section" style="margin-top:32px;">
+      <h2>Frequently Asked Questions</h2>
+      <details open>
+        <summary>How much does 3,000 monthly runs cost on Zapier vs. Make.com vs. n8n in 2026?</summary>
+        <p>At 3,000 runs/month with 18 effective steps (54,000 operations), Zapier costs approximately $748.50/mo, Make.com runs $96/mo, n8n Cloud costs $54/mo, and 1-click self-hosted n8n on a cloud VPS costs $6/mo—saving up to $8,910/year.</p>
+      </details>
+      <details>
+        <summary>Should I choose Make.com or self-hosted n8n for this stack?</summary>
+        <p>Choose Make.com if you want zero DevOps setup, a clean visual canvas for non-technical teammates, and 1 month of Core (10,000 ops) free. Choose 1-click self-hosted n8n if you run multi-step AI agent loops, MCP servers, or high daily volume where per-step credit billing spikes.</p>
+      </details>
+      <details>
+        <summary>Can I migrate my existing Zapier or Pipedream workflows without downtime?</summary>
+        <p>Yes. Export or document your top 3–5 highest-task workflows first, rebuild them with early noise filters in Make.com or n8n, run both in parallel for 48 hours, and only pause legacy Zaps once webhook payloads match 100%. You can also book our $299 48-hour Done-For-You migration.</p>
+      </details>
+    </section>
 
     <div class="newsletter-box" style="margin-top:36px;">
       <h2>Want Ready-to-Import .JSON Workflows?</h2>
@@ -80,7 +161,7 @@
 
   <footer>
     <div class="container">
-      <div><strong>Zero-Fluff Ops</strong> — Practical no-code &amp; AI workflow blueprints and cost benchmarks. <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Read the Brief</a> · <a href="../index.html">Cost Calculator</a> · <a href="../blueprints/index.html">JSON Templates</a> · <a href="../guides/index.html">Guides</a></div>
+      <div><strong>Zero-Fluff Ops</strong> — Practical no-code &amp; AI workflow blueprints and cost benchmarks. <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Read the Brief</a> · <a href="../index.html">Cost Calculator</a> · <a href="../blueprints/index.html">JSON Templates</a> · <a href="../guides/index.html">Guides</a> · <a href="../migrate.html">48h Migration ($299)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
       <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows.</p>
     </div>
   </footer>
