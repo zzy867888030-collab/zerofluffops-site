@@ -49,7 +49,7 @@
           <li>1-click n8n VPS setup guide (if self-hosting for ~$6/mo)</li>
           <li>48-hour delivery + 15-min Loom walkthrough + 7-day bug fix guarantee</li>
         </ul>
-        <a class="cta-btn cta-vps" style="width:100%;text-align:center;" href="mailto:hello@zerofluffops.com?subject=48-Hour%20Workflow%20Migration%20Request%20%28299-sprint%29&body=Hi%20Zero-Fluff%20Ops%20team%2C%0A%0AI%20want%20to%20cut%20our%20automation%20bill%20with%20the%20%24299%2048-hour%20migration%20sprint%3A%0A-%20Current%20platform%20%28Zapier%20/%20Pipedream%20/%20OpenAI%20/%20Make%29%3A%20%0A-%20Current%20monthly%20bill%20%28%24%29%3A%20%0A-%20Target%20stack%20%28Make.com%20/%201-Click%20Self-Hosted%20n8n%29%3A%20%0A-%20Top%203-5%20workflows%20to%20migrate%3A%20%0A%0APlease%20reply%20with%20next%20steps.">Book $299 Sprint via Email →</a>
+        <button class="cta-btn cta-vps" type="button" style="width:100%;text-align:center;border:0;cursor:pointer;" onclick="selectPlan('299')">Select $299 Migration Sprint →</button>
       </div>
 
       <div class="panel" style="border-color:rgba(56,189,248,0.45);">
@@ -64,17 +64,115 @@
           <li>Error alerting (Slack / email) + retry &amp; rate-limit guardrails</li>
           <li>72-hour delivery + live handoff + 14-day tuning support</li>
         </ul>
-        <a class="cta-btn cta-make" style="width:100%;text-align:center;" href="mailto:hello@zerofluffops.com?subject=48-Hour%20Workflow%20Migration%20Request%20%28599-agency-stack%29&body=Hi%20Zero-Fluff%20Ops%20team%2C%0A%0AI%20want%20to%20cut%20our%20automation%20bill%20with%20the%20%24299%2048-hour%20migration%20sprint%3A%0A-%20Current%20platform%20%28Zapier%20/%20Pipedream%20/%20OpenAI%20/%20Make%29%3A%20%0A-%20Current%20monthly%20bill%20%28%24%29%3A%20%0A-%20Target%20stack%20%28Make.com%20/%201-Click%20Self-Hosted%20n8n%29%3A%20%0A-%20Top%203-5%20workflows%20to%20migrate%3A%20%0A%0APlease%20reply%20with%20next%20steps.">Book $599 Full-Stack Migration →</a>
+        <button class="cta-btn cta-make" type="button" style="width:100%;text-align:center;border:0;cursor:pointer;" onclick="selectPlan('599')">Select $599 Full-Stack Migration →</button>
       </div>
     </div>
 
-    <div class="panel" style="margin-top:24px;text-align:center;">
-      <p style="font-size:14px;color:#cbd5e1;margin-bottom:12px;">Prefer sending from Gmail / Outlook web directly? Email your current stack &amp; monthly bill to:</p>
-      <div style="display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;">
-        <code style="font-size:16px;padding:8px 14px;border-radius:10px;background:#0b0f19;border:1px solid #26334d;color:#6ee7b7;">hello@zerofluffops.com</code>
-        <button class="dl-btn" type="button" id="copyEmailBtn" onclick="navigator.clipboard.writeText('hello@zerofluffops.com').then(function(){document.getElementById('copyEmailBtn').textContent='Copied ✓';})">Copy Email Address</button>
+    <div class="panel" id="request-form" style="margin-top:28px;border-color:rgba(52,211,153,0.45);">
+      <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.4);color:#6ee7b7;">STEP 1 · QUICK MIGRATION BRIEF</span>
+      <h2 style="margin-top:0;margin-bottom:8px;">Send Your Stack Details (Reply Within 6 Hours)</h2>
+      <p style="font-size:14px;color:#94a3b8;margin-bottom:18px;">Fill in 3 quick fields below, then click <strong>Open in Gmail Web</strong> (works in any browser) or <strong>Copy Request</strong> to send to <code>hello@zerofluffops.com</code>.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:14px;">
+        <div>
+          <label for="migPlan" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#e2e8f0;">Selected Package</label>
+          <select id="migPlan" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #26334d;background:#0b0f19;color:#f8fafc;font-size:14px;">
+            <option value="$299 Migration Sprint (Up to 5 workflows, 48h)">$299 Migration Sprint (Up to 5 workflows, 48h)</option>
+            <option value="$599 Agency / Full Stack (Up to 12 workflows, 72h)">$599 Agency / Full Stack (Up to 12 workflows, 72h)</option>
+          </select>
+        </div>
+        <div>
+          <label for="migCurrent" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#e2e8f0;">Current Platform &amp; Monthly Bill</label>
+          <input id="migCurrent" type="text" placeholder="e.g. Zapier Team, ~$280/mo" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #26334d;background:#0b0f19;color:#f8fafc;font-size:14px;" />
+        </div>
+        <div>
+          <label for="migTarget" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#e2e8f0;">Target Stack</label>
+          <select id="migTarget" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #26334d;background:#0b0f19;color:#f8fafc;font-size:14px;">
+            <option value="1-Click Self-Hosted n8n (~$6/mo VPS)">1-Click Self-Hosted n8n (~$6/mo VPS)</option>
+            <option value="Make.com Cloud (Visual Canvas)">Make.com Cloud (Visual Canvas)</option>
+            <option value="Not sure — recommend the cheapest option">Not sure — recommend the cheapest option</option>
+          </select>
+        </div>
       </div>
+
+      <div style="margin-bottom:16px;">
+        <label for="migNotes" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#e2e8f0;">Top Workflows to Migrate (Optional)</label>
+        <textarea id="migNotes" rows="3" placeholder="e.g. 1) Typeform -> HubSpot -> Slack enrichment; 2) AI inbox triage to Notion..." style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #26334d;background:#0b0f19;color:#f8fafc;font-size:14px;font-family:inherit;"></textarea>
+      </div>
+
+      <div class="cta-strip" style="margin-bottom:10px;">
+        <button class="cta-btn cta-vps" type="button" style="border:0;cursor:pointer;" onclick="openGmailComposer()">Open in Gmail Web (Pre-Filled) →</button>
+        <button class="dl-btn" type="button" id="copyBriefBtn" onclick="copyBrief()">Copy Email &amp; Brief to Clipboard</button>
+        <a class="cta-btn cta-neutral" id="mailtoFallback" href="mailto:hello@zerofluffops.com?subject=48-Hour%20Workflow%20Migration%20Request%20%28299-sprint%29&body=Hi%20Zero-Fluff%20Ops%20team%2C%0A%0AI%20want%20to%20cut%20our%20automation%20bill%20with%20the%20%24299%2048-hour%20migration%20sprint%3A%0A-%20Current%20platform%20%28Zapier%20/%20Pipedream%20/%20OpenAI%20/%20Make%29%3A%20%0A-%20Current%20monthly%20bill%20%28%24%29%3A%20%0A-%20Target%20stack%20%28Make.com%20/%201-Click%20Self-Hosted%20n8n%29%3A%20%0A-%20Top%203-5%20workflows%20to%20migrate%3A%20%0A%0APlease%20reply%20with%20next%20steps.">Open Local Mail App</a>
+      </div>
+      <div id="migStatus" style="font-size:13px;color:#6ee7b7;min-height:20px;"></div>
     </div>
+
+    <script>
+      function buildBrief() {
+        var plan = document.getElementById('migPlan').value;
+        var current = document.getElementById('migCurrent').value.trim() || '(not specified yet)';
+        var target = document.getElementById('migTarget').value;
+        var notes = document.getElementById('migNotes').value.trim() || '(will share details in reply)';
+        var subject = 'Workflow Migration Request: ' + plan;
+        var body = 'Hi Zero-Fluff Ops team,\n\n' +
+          'I would like to book: ' + plan + '\n' +
+          '- Current platform & monthly bill: ' + current + '\n' +
+          '- Preferred target stack: ' + target + '\n' +
+          '- Workflows to migrate: ' + notes + '\n\n' +
+          'Please reply with estimated annual savings and next steps.';
+        return { subject: subject, body: body };
+      }
+
+      function syncMailto() {
+        var b = buildBrief();
+        document.getElementById('mailtoFallback').href =
+          'mailto:hello@zerofluffops.com?subject=' + encodeURIComponent(b.subject) + '&body=' + encodeURIComponent(b.body);
+      }
+
+      function openGmailComposer() {
+        var b = buildBrief();
+        syncMailto();
+        var url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent('hello@zerofluffops.com') +
+          '&su=' + encodeURIComponent(b.subject) + '&body=' + encodeURIComponent(b.body);
+        window.open(url, '_blank', 'noopener');
+        document.getElementById('migStatus').textContent = 'Opened Gmail compose window addressed to hello@zerofluffops.com ✓';
+      }
+
+      function copyBrief() {
+        var b = buildBrief();
+        var text = 'To: hello@zerofluffops.com\nSubject: ' + b.subject + '\n\n' + b.body;
+        navigator.clipboard.writeText(text).then(function() {
+          document.getElementById('copyBriefBtn').textContent = 'Copied Brief ✓';
+          document.getElementById('migStatus').textContent = 'Copied! Paste into Gmail, Outlook, or Apple Mail and send to hello@zerofluffops.com.';
+          setTimeout(function() {
+            document.getElementById('copyBriefBtn').textContent = 'Copy Email & Brief to Clipboard';
+          }, 3000);
+        });
+      }
+
+      function selectPlan(planCode) {
+        var sel = document.getElementById('migPlan');
+        sel.selectedIndex = planCode === '599' ? 1 : 0;
+        syncMailto();
+        var form = document.getElementById('request-form');
+        form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        document.getElementById('migCurrent').focus();
+        document.getElementById('migStatus').textContent = 'Selected ' + sel.value + ' — fill your current stack and click Open in Gmail Web.';
+      }
+
+      (function() {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('plan') === '599') {
+          document.getElementById('migPlan').selectedIndex = 1;
+        }
+        ['migPlan', 'migCurrent', 'migTarget', 'migNotes'].forEach(function(id) {
+          document.getElementById(id).addEventListener('input', syncMailto);
+          document.getElementById(id).addEventListener('change', syncMailto);
+        });
+        syncMailto();
+      })();
+    </script>
 
     <section class="section">
       <h2>How the 48-Hour Process Works</h2>
