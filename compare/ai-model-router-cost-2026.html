@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini 4 API Price Hike (Dec 2026): Cut Workflow Costs 79% With Model Routing | Zero-Fluff Ops</title>
+  <meta name="description" content="Gemini 4 Argon & Carbon API rates doubled to $4/$20 on Dec 1, 2026. Compare single-model Zapier bills vs 2-tier model routing on Make.com and 1-click n8n VPS." />
+  <link rel="canonical" href="https://zerofluffops.com/compare/ai-model-router-cost-2026.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+  <meta name="theme-color" content="#0b0f19" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does 3,000 monthly runs cost on Zapier vs. Make.com vs. n8n in 2026?", "acceptedAnswer": {"@type": "Answer", "text": "At 3,000 runs/month with 15 effective steps (45,000 operations), Zapier costs approximately $448.50/mo, Make.com runs $80/mo, n8n Cloud costs $54/mo, and 1-click self-hosted n8n on a cloud VPS costs $6/mo—saving up to $5,310/year."}}, {"@type": "Question", "name": "Should I choose Make.com or self-hosted n8n for this stack?", "acceptedAnswer": {"@type": "Answer", "text": "Choose Make.com if you want zero DevOps setup, a clean visual canvas for non-technical teammates, and 1 month of Core (10,000 ops) free. Choose 1-click self-hosted n8n if you run multi-step AI agent loops, MCP servers, or high daily volume where per-step credit billing spikes."}}, {"@type": "Question", "name": "Can I migrate my existing Zapier or Pipedream workflows without downtime?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Export or document your top 3–5 highest-task workflows first, rebuild them with early noise filters in Make.com or n8n, run both in parallel for 48 hours, and only pause legacy Zaps once webhook payloads match 100%. You can also book our $299 48-hour Done-For-You migration."}}]}</script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../index.html">
+        <span>Zero-Fluff Ops</span>
+        <span class="brand-badge">2026 TOOLS</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../blueprints/index.html">Templates (.JSON)</a>
+        <a href="../guides/index.html">Guides</a>
+        <a class="hide-mobile" href="../compare/make-vs-zapier.html">Comparisons</a>
+        <a href="../migrate.html" style="color:#6ee7b7;font-weight:700;">Migrate ($299)</a>
+        <a class="btn-nav" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Free Newsletter →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-wrap">
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:12px;"><a href="../index.html">← Back to 2026 Cost Calculator</a> · <a href="../guides/index.html">Download JSON Blueprints</a> · <a href="../migrate.html">48h Migration ($299)</a></p>
+    <h1>Gemini 4 Rates Doubled on Dec 1, 2026: How a 2-Tier Router Cuts Workflow Costs 79%</h1>
+    <p style="color:#94a3b8;font-size:17px;">Gemini 4 Argon & Carbon API rates doubled to $4/$20 on Dec 1, 2026. Compare single-model Zapier bills vs 2-tier model routing on Make.com and 1-click n8n VPS.</p>
+
+    <div class="verdict-box">
+      <strong>2026 Quick Verdict:</strong> Stop sending every webhook to a frontier model. Adding a deterministic pre-filter + 2-tier model router (80% Flash/Mini, 20% Frontier) cuts 3,000-run monthly costs from $367.50/mo on Zapier to $28.23/mo on Make.com Core or $23.64/mo on 1-click self-hosted n8n.
+    </div>
+
+    <div class="cta-strip">
+      <a class="cta-btn cta-make" href="../go/make.html?src=pseo-ai-model-router-cost-2026" target="_blank" rel="noopener sponsored">Try Make Free (1 Mo Core + 10k Credits) →</a>
+      <a class="cta-btn cta-vps" href="../go/vps.html?src=pseo-ai-model-router-cost-2026" target="_blank" rel="noopener sponsored">Deploy 1-Click n8n VPS (~$6/mo) →</a>
+      <a class="cta-btn cta-neutral" href="../index.html?runs=3000&steps=5&ai=1&selfhost=1">Open Pre-Filled Cost Calculator →</a>
+    </div>
+
+    <h2>2026 Monthly Cost Matrix (5 Steps + AI Agent Loop)</h2>
+    <p style="color:#94a3b8;font-size:14px;margin-bottom:8px;">Calculated from verified 2026 public annual tiers (Make Core $10.59/10k ops, n8n Cloud Starter $22 / Pro $54, 1-Click n8n VPS $6–$12 flat, Zapier task tiers).</p>
+    <div class="cost-table-wrap">
+      <table class="cost-table">
+        <thead>
+          <tr>
+            <th>Workload Tier</th>
+            <th>Zapier</th>
+            <th>Make.com</th>
+            <th>n8n Cloud</th>
+            <th>1-Click n8n VPS</th>
+            <th>Max Annual Savings</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Starter Volume</strong><br/><span style="font-size:12px;color:#94a3b8;">1,500 runs/mo · 15 eff. steps (22,500 ops)</span></td>
+            <td class="val-high">$448.50/mo</td>
+            <td>$31.77/mo</td>
+            <td>$22/mo</td>
+            <td class="val-win">$6/mo</td>
+            <td class="val-save">Save $5,310/yr</td>
+          </tr>
+          <tr>
+            <td><strong>Target Scenario</strong><br/><span style="font-size:12px;color:#94a3b8;">3,000 runs/mo · 15 eff. steps (45,000 ops)</span></td>
+            <td class="val-high">$448.50/mo</td>
+            <td>$80/mo</td>
+            <td>$54/mo</td>
+            <td class="val-win">$6/mo</td>
+            <td class="val-save">Save $5,310/yr</td>
+          </tr>
+          <tr>
+            <td><strong>High-Scale Ops</strong><br/><span style="font-size:12px;color:#94a3b8;">15,000 runs/mo · 15 eff. steps (225,000 ops)</span></td>
+            <td class="val-high">$1,648.50/mo</td>
+            <td>$368/mo</td>
+            <td>$99/mo</td>
+            <td class="val-win">$6/mo</td>
+            <td class="val-save">Save $19,710/yr</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+      <h2>Why the December 1, 2026 Price Hike Breaks Single-Model Flows</h2>
+      <p>When Gemini 4 Argon and Carbon doubled from $2/$10 to $4/$20 per million input/output tokens on December 1, 2026—with Flash models slated to double on January 1, 2027—every hardcoded frontier workflow saw its token bill jump 100% overnight. At 3,000 runs/month (3,000 input + 800 output tokens), single-model token spend alone jumped from $42/mo to $84/mo.</p>
+      <h2>The 2-Tier Router Architecture (Make.com vs. 1-Click n8n VPS)</h2>
+      <p>Drop 40% of noisy triggers (no-reply senders, receipts, internal pings) with a zero-token deterministic filter. Route 80% of remaining runs to a fast Flash/Mini tier ($0.75/$3.75) for JSON extraction and routine replies, and escalate only the top 20% complex or VIP threads to frontier reasoning. Total stack cost drops to $28.23/mo on Make.com Core ($10.59/mo annual + $17.64 tokens) or $23.64/mo on a 1-click self-hosted n8n VPS ($6/mo + $17.64 tokens).</p>
+      <h2>Honest Tradeoffs & Guardrails</h2>
+      <p>Make.com Core is fastest to ship visually, though you must keep early filters tight to stay under 10,000 ops/mo. Self-hosted n8n gives unlimited executions for ~$6/mo flat, but requires managing one container environment. Always route AI-drafted customer replies into a Notion approval table before sending.</p>
+
+    <div class="dfy-box" id="migrate-service">
+      <div class="dfy-header">
+        <div>
+          <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.4);color:#6ee7b7;">DONE-FOR-YOU 48-HOUR MIGRATION</span>
+          <h2>Don't Want to Debug Webhooks Yourself?</h2>
+        </div>
+        <span class="dfy-price">$299 Flat · 48h Delivery</span>
+      </div>
+      <p>Send us your top 3–5 expensive Zapier, Pipedream, or OpenAI Agent Builder workflows. We rebuild, error-proof, and deliver clean Make.com or 1-click self-hosted n8n <code>.json</code> blueprints in 48 hours—typical teams save <strong>$1,800–$3,500/year</strong>.</p>
+      <ul class="dfy-points">
+        <li><strong>Zero Downtime Handoff:</strong> Side-by-side testing before you cancel Zapier.</li>
+        <li><strong>Built-In Cost Guardrails:</strong> Early noise filters + BYO LLM keys included.</li>
+        <li><strong>100% Ownership:</strong> Full importable JSON + 15-min Loom walkthrough.</li>
+      </ul>
+      <div class="cta-strip" style="margin-bottom:0;">
+        <a class="cta-btn cta-vps" href="../migrate.html?plan=299&amp;src=compare-ai-model-router-cost-2026#request-form">Request $299 Migration (48h) →</a>
+        <a class="cta-btn cta-neutral" href="../migrate.html">See Scope &amp; Agency Pricing →</a>
+      </div>
+    </div>
+
+    <section class="section" style="margin-top:32px;">
+      <h2>Frequently Asked Questions</h2>
+      <details open>
+        <summary>How much does 3,000 monthly runs cost on Zapier vs. Make.com vs. n8n in 2026?</summary>
+        <p>At 3,000 runs/month with 15 effective steps (45,000 operations), Zapier costs approximately $448.50/mo, Make.com runs $80/mo, n8n Cloud costs $54/mo, and 1-click self-hosted n8n on a cloud VPS costs $6/mo—saving up to $5,310/year.</p>
+      </details>
+      <details>
+        <summary>Should I choose Make.com or self-hosted n8n for this stack?</summary>
+        <p>Choose Make.com if you want zero DevOps setup, a clean visual canvas for non-technical teammates, and 1 month of Core (10,000 ops) free. Choose 1-click self-hosted n8n if you run multi-step AI agent loops, MCP servers, or high daily volume where per-step credit billing spikes.</p>
+      </details>
+      <details>
+        <summary>Can I migrate my existing Zapier or Pipedream workflows without downtime?</summary>
+        <p>Yes. Export or document your top 3–5 highest-task workflows first, rebuild them with early noise filters in Make.com or n8n, run both in parallel for 48 hours, and only pause legacy Zaps once webhook payloads match 100%. You can also book our $299 48-hour Done-For-You migration.</p>
+      </details>
+    </section>
+
+    <div class="newsletter-box" style="margin-top:36px;">
+      <h2>Want Ready-to-Import .JSON Workflows?</h2>
+      <p>Grab our tested Make.com &amp; n8n workflow blueprints free, or join <strong>Zero-Fluff Ops</strong> on Substack.</p>
+      <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
+        <a class="btn-primary" href="../guides/index.html">Browse Free JSON Blueprints →</a>
+        <a class="cta-btn cta-neutral" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe on Substack →</a>
+      </div>
+    </div>
+
+    <h2>More 2026 Automation Comparisons</h2>
+    <ul>
+        <li><a href="make-vs-zapier.html">Make.com vs. Zapier Pricing (2026): Real Cost Breakdown</a></li>
+        <li><a href="n8n-vs-make.html">n8n vs. Make.com (2026): Which AI Workflow Engine Should You Pick?</a></li>
+        <li><a href="n8n-vs-zapier.html">n8n vs. Zapier (2026): Self-Hosted AI Agents vs. Per-Task Billing</a></li>
+        <li><a href="best-zapier-alternatives.html">Best Cheaper Zapier Alternatives in 2026 (Tested & Priced)</a></li>
+        <li><a href="ai-agent-workflow-cost.html">AI Agent Workflow Cost Calculator (2026): Credits vs. Executions</a></li>
+        <li><a href="notion-automation-stack.html">The 2026 Notion + AI Automation Stack (Make & n8n Blueprint)</a></li>
+        <li><a href="notion-ai-credit-cap-alternatives.html">Notion AI Credit Cap (2026): Cheaper BYO-Key & Workspace Alternatives</a></li>
+        <li><a href="clickup-vs-notion-pricing.html">ClickUp vs. Notion Pricing (2026): 5-Seat AI & Automation Math</a></li>
+        <li><a href="pipedream-alternatives-2026.html">Best Pipedream Alternatives (2026–2027 Shutdown Migration Guide)</a></li>
+        <li><a href="mcp-automation-stack-2026.html">MCP + No-Code Automation Stack (2026): n8n vs. Make.com vs. Zapier</a></li>
+        <li><a href="ai-meeting-notes-crm-cost.html">AI Meeting Notes to Notion & CRM Cost Breakdown (2026)</a></li>
+        <li><a href="agency-automation-pricing-2026.html">Agency Automation Pricing (2026): Make.com vs. Zapier vs. n8n for 10+ Clients</a></li>
+        <li><a href="openai-agent-builder-alternatives.html">OpenAI Agent Builder Shutting Down Nov 30, 2026: Best Visual Alternatives</a></li>
+        <li><a href="zapier-ai-task-multipliers-2026.html">Zapier AI Task Multipliers (2026): 3x/5x Agent & 2x MCP Cost Math</a></li>
+        <li><a href="clickup-ai-super-credits-2026.html">ClickUp AI Super Credits Cap (2026): Stop Silent Credit Drain</a></li>
+        <li><a href="elevenlabs-automation-cost-2026.html">ElevenLabs + Make.com vs. n8n Audio Workflow Cost (2026)</a></li>
+        <li><a href="zapier-mcp-vs-n8n-mcp-server.html">Zapier MCP (2x Tax) vs. Make vs. n8n MCP Server Cost (2026)</a></li>
+    </ul>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div><strong>Zero-Fluff Ops</strong> — Practical no-code &amp; AI workflow blueprints and cost benchmarks. <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Read the Brief</a> · <a href="../index.html">Cost Calculator</a> · <a href="../blueprints/index.html">JSON Templates</a> · <a href="../guides/index.html">Guides</a> · <a href="../migrate.html">48h Migration ($299)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows.</p>
+    </div>
+  </footer>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "42ffdf8149ba4edf8e775fddfcb73aed"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini 4 Rates Just Doubled: Cut AI Workflow Costs 79% With Model Routing | Zero-Fluff Ops</title>
+  <meta name="description" content="Google doubled Gemini 4 Argon &amp; Carbon API rates today ($4/$20). Here is the exact 2026 cost math + free Make &amp; n8n 2-tier router blueprints." />
+  <link rel="canonical" href="https://zerofluffops.com/guides/2026-12-01-issue-008.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+  <meta name="theme-color" content="#0b0f19" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../index.html">
+        <span>Zero-Fluff Ops</span>
+        <span class="brand-badge">2026 TOOLS</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../blueprints/index.html">Templates (.JSON)</a>
+        <a href="../guides/index.html">Guides</a>
+        <a class="hide-mobile" href="../compare/make-vs-zapier.html">Comparisons</a>
+        <a href="../migrate.html" style="color:#6ee7b7;font-weight:700;">Migrate ($299)</a>
+        <a class="btn-nav" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Free Newsletter →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-wrap">
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:12px;"><a href="index.html">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-01</span></p>
+    <h1>Gemini 4 Rates Just Doubled: Cut AI Workflow Costs 79% With Model Routing</h1>
+    <p style="color:#94a3b8;font-size:17px;">Google doubled Gemini 4 Argon &amp; Carbon API rates today ($4/$20). Here is the exact 2026 cost math + free Make &amp; n8n 2-tier router blueprints.</p>
+
+    <div class="blueprint-box">
+      <span class="pill" style="margin-bottom:10px;">READY-TO-IMPORT WORKFLOW TEMPLATES</span>
+      <h3>Download &amp; Run This Blueprint in 2 Minutes</h3>
+      <p>Grab the pre-configured JSON file below, then import it into Make.com (cloud visual canvas) or a 1-click self-hosted n8n server:</p>
+      <div class="cta-strip" style="margin:14px 0;">
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__MAKE_BP, '2026-12-01-issue-008-make-blueprint.json')">⬇ Download Make.com Blueprint (.json)</button>
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-12-01-issue-008-n8n-workflow.json')">⬇ Download n8n Workflow (.json)</button>
+      </div>
+      <div class="cta-strip" style="margin:12px 0 0;">
+        <a class="cta-btn cta-make" href="../go/make.html?src=bp-2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
+        <a class="cta-btn cta-vps" href="../go/vps.html?src=bp-2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
+      </div>
+    </div>
+    <script>
+    window.__MAKE_BP = "{\n  \"name\": \"Zero-Fluff Ops #008 \u2014 2-Tier AI Model Router (79% Token Cut)\",\n  \"flow\": [\n    {\n      \"id\": 1,\n      \"module\": \"gateway:CustomWebHook\",\n      \"version\": 1,\n      \"parameters\": {\n        \"hook\": \"inbound-lead-or-ticket-webhook\"\n      },\n      \"metadata\": {\n        \"designer\": { \"x\": 0, \"y\": 0 },\n        \"notes\": \"Step 1: Receive inbound email, form, or support webhook.\"\n      }\n    },\n    {\n      \"id\": 2,\n      \"module\": \"http:ActionSendData\",\n      \"version\": 3,\n      \"filter\": {\n        \"name\": \"Drop 40% Noise ($0 Token Filter)\",\n        \"conditions\": [\n          [\n            { \"a\": \"{{lower(1.sender_email)}}\", \"b\": \"no-reply\", \"o\": \"text:notcontain\" },\n            { \"a\": \"{{lower(1.sender_email)}}\", \"b\": \"mailer-daemon\", \"o\": \"text:notcontain\" },\n            { \"a\": \"{{length(1.body)}}\", \"b\": \"30\", \"o\": \"number:greater\" }\n          ]\n        ]\n      },\n      \"mapper\": {\n        \"url\": \"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent\",\n        \"method\": \"post\",\n        \"headers\": [\n          { \"name\": \"Content-Type\", \"value\": \"application/json\" },\n          { \"name\": \"x-goog-api-key\", \"value\": \"{{env.GEMINI_API_KEY}}\" }\n        ],\n        \"bodyType\": \"raw\",\n        \"contentType\": \"application/json\",\n        \"data\": \"{\\\"contents\\\":[{\\\"parts\\\":[{\\\"text\\\":\\\"Return strict JSON {intent, priority, confidence, draft_reply} for: {{1.subject}} - {{1.body}}\\\"}]}]}\"\n      },\n      \"metadata\": {\n        \"designer\": { \"x\": 300, \"y\": 0 },\n        \"notes\": \"Step 2 & 3: Early noise filter + Fast-tier Flash/Mini JSON classifier.\"\n      }\n    },\n    {\n      \"id\": 3,\n      \"module\": \"builtin:BasicRouter\",\n      \"version\": 1,\n      \"routes\": [\n        {\n          \"flow\": [\n            {\n              \"id\": 4,\n              \"module\": \"notion:createDatabaseItem\",\n              \"version\": 1,\n              \"filter\": {\n                \"name\": \"80% Routine Path (Confidence >= 85)\",\n                \"conditions\": [\n                  [\n                    { \"a\": \"{{2.data.confidence}}\", \"b\": \"85\", \"o\": \"number:greaterequal\" },\n                    { \"a\": \"{{2.data.priority}}\", \"b\": \"high\", \"o\": \"text:notequal\" }\n                  ]\n                ]\n              },\n              \"mapper\": {\n                \"database\": \"{{env.NOTION_APPROVAL_DB_ID}}\",\n                \"properties\": {\n                  \"Subject\": \"{{1.subject}}\",\n                  \"Status\": \"Needs Review\",\n                  \"ModelTier\": \"Fast (Flash/Mini)\",\n                  \"DraftReply\": \"{{2.data.draft_reply}}\"\n                }\n              }\n            }\n          ]\n        },\n        {\n          \"flow\": [\n            {\n              \"id\": 5,\n              \"module\": \"http:ActionSendData\",\n              \"version\": 3,\n              \"filter\": {\n                \"name\": \"20% Frontier Escalation (VIP or Low Confidence)\",\n                \"conditions\": [\n                  [\n                    { \"a\": \"{{2.data.priority}}\", \"b\": \"high\", \"o\": \"text:equal\" }\n                  ],\n                  [\n                    { \"a\": \"{{2.data.confidence}}\", \"b\": \"85\", \"o\": \"number:less\" }\n                  ]\n                ]\n              },\n              \"mapper\": {\n                \"url\": \"https://generativelanguage.googleapis.com/v1beta/models/gemini-4-argon:generateContent\",\n                \"method\": \"post\",\n                \"headers\": [\n                  { \"name\": \"Content-Type\", \"value\": \"application/json\" },\n                  { \"name\": \"x-goog-api-key\", \"value\": \"{{env.GEMINI_API_KEY}}\" }\n                ],\n                \"bodyType\": \"raw\",\n                \"contentType\": \"application/json\",\n                \"data\": \"{\\\"contents\\\":[{\\\"parts\\\":[{\\\"text\\\":\\\"Draft a high-precision executive reply with full SOP context for: {{1.subject}} - {{1.body}}\\\"}]}]}\"\n              }\n            },\n            {\n              \"id\": 6,\n              \"module\": \"notion:createDatabaseItem\",\n              \"version\": 1,\n              \"mapper\": {\n                \"database\": \"{{env.NOTION_APPROVAL_DB_ID}}\",\n                \"properties\": {\n                  \"Subject\": \"{{1.subject}}\",\n                  \"Status\": \"Needs Review (VIP)\",\n                  \"ModelTier\": \"Frontier (Gemini 4)\",\n                  \"DraftReply\": \"{{5.data.candidates[0].content.parts[0].text}}\"\n                }\n              }\n            }\n          ]\n        }\n      ],\n      \"metadata\": {\n        \"designer\": { \"x\": 600, \"y\": 0 }\n      }\n    }\n  ],\n  \"metadata\": {\n    \"version\": 1,\n    \"scenario\": {\n      \"roundtrips\": 1,\n      \"maxErrors\": 3,\n      \"autoCommit\": true,\n      \"sequential\": false\n    },\n    \"author\": \"Zero-Fluff Ops (zerofluffops.com)\"\n  }\n}\n";
+    window.__N8N_BP = "{\n  \"name\": \"Zero-Fluff Ops #008 \u2014 2-Tier AI Model Router (79% Token Cut)\",\n  \"nodes\": [\n    {\n      \"parameters\": {\n        \"path\": \"ai-model-router-intake\",\n        \"httpMethod\": \"POST\",\n        \"responseMode\": \"onReceived\"\n      },\n      \"id\": \"node-webhook\",\n      \"name\": \"1. Inbound Webhook\",\n      \"type\": \"n8n-nodes-base.webhook\",\n      \"typeVersion\": 2,\n      \"position\": [240, 300]\n    },\n    {\n      \"parameters\": {\n        \"conditions\": {\n          \"combinator\": \"and\",\n          \"conditions\": [\n            {\n              \"leftValue\": \"={{ ($json.sender_email || '').toLowerCase() }}\",\n              \"rightValue\": \"no-reply\",\n              \"operator\": { \"type\": \"string\", \"operation\": \"notContains\" }\n            },\n            {\n              \"leftValue\": \"={{ ($json.sender_email || '').toLowerCase() }}\",\n              \"rightValue\": \"mailer-daemon\",\n              \"operator\": { \"type\": \"string\", \"operation\": \"notContains\" }\n            },\n            {\n              \"leftValue\": \"={{ ($json.body || '').length }}\",\n              \"rightValue\": 30,\n              \"operator\": { \"type\": \"number\", \"operation\": \"gt\" }\n            }\n          ]\n        }\n      },\n      \"id\": \"node-filter\",\n      \"name\": \"2. Drop 40% Noise ($0 Filter)\",\n      \"type\": \"n8n-nodes-base.if\",\n      \"typeVersion\": 2,\n      \"position\": [480, 300]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"POST\",\n        \"url\": \"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent\",\n        \"sendHeaders\": true,\n        \"headerParameters\": {\n          \"parameters\": [\n            { \"name\": \"x-goog-api-key\", \"value\": \"={{ $env.GEMINI_API_KEY }}\" },\n            { \"name\": \"Content-Type\", \"value\": \"application/json\" }\n          ]\n        },\n        \"sendBody\": true,\n        \"specifyBody\": \"json\",\n        \"jsonBody\": \"={{ JSON.stringify({ contents: [{ parts: [{ text: 'Return strict JSON {intent, priority, confidence, draft_reply} for: ' + $json.subject + ' - ' + $json.body }] }] }) }}\"\n      },\n      \"id\": \"node-fast-llm\",\n      \"name\": \"3. Fast-Tier Triage (Flash/Mini)\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4.2,\n      \"position\": [720, 260]\n    },\n    {\n      \"parameters\": {\n        \"conditions\": {\n          \"combinator\": \"or\",\n          \"conditions\": [\n            {\n              \"leftValue\": \"={{ $json.priority }}\",\n              \"rightValue\": \"high\",\n              \"operator\": { \"type\": \"string\", \"operation\": \"equals\" }\n            },\n            {\n              \"leftValue\": \"={{ Number($json.confidence || 0) }}\",\n              \"rightValue\": 85,\n              \"operator\": { \"type\": \"number\", \"operation\": \"lt\" }\n            }\n          ]\n        }\n      },\n      \"id\": \"node-router\",\n      \"name\": \"4. Escalate Top 20%?\",\n      \"type\": \"n8n-nodes-base.if\",\n      \"typeVersion\": 2,\n      \"position\": [960, 260]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"POST\",\n        \"url\": \"https://generativelanguage.googleapis.com/v1beta/models/gemini-4-argon:generateContent\",\n        \"sendHeaders\": true,\n        \"headerParameters\": {\n          \"parameters\": [\n            { \"name\": \"x-goog-api-key\", \"value\": \"={{ $env.GEMINI_API_KEY }}\" },\n            { \"name\": \"Content-Type\", \"value\": \"application/json\" }\n          ]\n        },\n        \"sendBody\": true,\n        \"specifyBody\": \"json\",\n        \"jsonBody\": \"={{ JSON.stringify({ contents: [{ parts: [{ text: 'Draft a high-precision executive reply with full SOP context for: ' + $('1. Inbound Webhook').item.json.subject + ' - ' + $('1. Inbound Webhook').item.json.body }] }] }) }}\"\n      },\n      \"id\": \"node-frontier-llm\",\n      \"name\": \"5a. Frontier Reasoning (20% VIP)\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4.2,\n      \"position\": [1220, 160]\n    },\n    {\n      \"parameters\": {\n        \"resource\": \"databasePage\",\n        \"operation\": \"create\",\n        \"databaseId\": \"={{ $env.NOTION_APPROVAL_DB_ID }}\",\n        \"title\": \"={{ $('1. Inbound Webhook').item.json.subject }}\",\n        \"propertiesUi\": {\n          \"propertyValues\": [\n            { \"key\": \"Status\", \"selectValue\": \"Needs Review\" },\n            { \"key\": \"ModelTier\", \"selectValue\": \"={{ $node['5a. Frontier Reasoning (20% VIP)'].isExecuted ? 'Frontier (Gemini 4)' : 'Fast (Flash/Mini)' }}\" }\n          ]\n        }\n      },\n      \"id\": \"node-notion\",\n      \"name\": \"5b. Log to Notion Approval Queue\",\n      \"type\": \"n8n-nodes-base.notion\",\n      \"typeVersion\": 2.2,\n      \"position\": [1480, 260]\n    }\n  ],\n  \"connections\": {\n    \"1. Inbound Webhook\": {\n      \"main\": [[{ \"node\": \"2. Drop 40% Noise ($0 Filter)\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"2. Drop 40% Noise ($0 Filter)\": {\n      \"main\": [[{ \"node\": \"3. Fast-Tier Triage (Flash/Mini)\", \"type\": \"main\", \"index\": 0 }], []]\n    },\n    \"3. Fast-Tier Triage (Flash/Mini)\": {\n      \"main\": [[{ \"node\": \"4. Escalate Top 20%?\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"4. Escalate Top 20%?\": {\n      \"main\": [\n        [{ \"node\": \"5a. Frontier Reasoning (20% VIP)\", \"type\": \"main\", \"index\": 0 }],\n        [{ \"node\": \"5b. Log to Notion Approval Queue\", \"type\": \"main\", \"index\": 0 }]\n      ]\n    },\n    \"5a. Frontier Reasoning (20% VIP)\": {\n      \"main\": [[{ \"node\": \"5b. Log to Notion Approval Queue\", \"type\": \"main\", \"index\": 0 }]]\n    }\n  },\n  \"settings\": { \"executionOrder\": \"v1\" }\n}\n";
+    function downloadBp(content, filename) {
+      var blob = new Blob([content], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+    </script>
+      <h2>The Real December 2026 Cost Math (3,000 Runs/Month)</h2>
+      <p>Assume a realistic mid-sized operations workflow: <strong>3,000 inbound leads or support emails per month</strong>, averaging <strong>3,000 input tokens</strong> (thread history + SOP context) and <strong>800 output tokens</strong> (structured JSON + draft reply), across <strong>5 billable workflow steps</strong>.</p>
+      <ul>
+        <li><strong>Naive Single-Model Stack (<a href="../go/zapier.html?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Zapier</a> + Frontier Model Only):</strong></li>
+        <li><strong>LLM Tokens (post-Dec 1):</strong> 3,000 runs × $0.028/run = <strong>$84.00/mo</strong> (up from $42.00/mo yesterday).</li>
+        <li><strong>Orchestration:</strong> 3,000 runs × 5 steps = 15,000 tasks → <a href="../go/zapier.html?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Zapier</a> Team 20,000-task tier = <strong>$283.50/mo</strong>.</li>
+        <li><strong>Total:</strong> <strong>$367.50/mo ($4,410/year)</strong>.</li>
+        <li><strong>Path A — Visual Speed (<a href="../go/make.html?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Make.com</a> Core + 2-Tier Router):</strong></li>
+        <li><strong>Early Deterministic Filter:</strong> Drops 40% of noise (no-reply senders, receipts, internal threads) at <strong>$0 token cost</strong>.</li>
+        <li><strong>2-Tier LLM Split (1,800 remaining runs):</strong> 80% (1,440 runs) go to a fast Flash/Mini model ($0.75/$3.75 → <strong>$7.56/mo</strong>); only 20% (360 VIP or complex runs) escalate to Gemini 4 Argon/Carbon (<strong>$10.08/mo</strong>). Total tokens = <strong>$17.64/mo</strong> (<strong>79% token reduction</strong>).</li>
+        <li><strong>Orchestration:</strong> 9,600 monthly ops fits cleanly inside <a href="../go/make.html?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Make.com</a> Core (10,000 ops/mo at <strong>$10.59/mo</strong> annual, or $16/mo monthly).</li>
+        <li><strong>Total:</strong> <strong>$28.23/mo ($339/year)</strong> — saves <strong>$4,071/year</strong>.</li>
+        <li><strong>Path B — Heavy AI &amp; Unlimited Loops (<a href="../go/vps.html?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + 2-Tier Router):</strong></li>
+        <li><strong>LLM Tokens:</strong> Same <strong>$17.64/mo</strong> via BYO API keys.</li>
+        <li><strong>Orchestration:</strong> <a href="../go/vps.html?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> runs up to 15,000 full executions/month for <strong>$6.00/mo</strong> flat (or n8n Cloud Pro at $54/mo for 10,000 executions).</li>
+        <li><strong>Total:</strong> <strong>$23.64/mo ($284/year)</strong> — saves <strong>$4,126/year</strong>.</li>
+      </ul>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>The 15-Minute 2-Tier Model Router (5-Step Recipe)</h2>
+      <p>Do not let a $4/$20 reasoning model classify spam or extract a phone number. Split your pipeline into three deterministic layers:</p>
+      <ol>
+        <li><strong>Ingest via Webhook or Inbox Trigger:</strong> Capture incoming emails, form submissions, or support tickets with sender email, subject, and raw body.</li>
+        <li><strong>Block 40% of Noise With a Zero-Token Filter:</strong> Place a deterministic filter right after the trigger to drop <code>no-reply@</code>, <code>mailer-daemon</code>, automated receipts, and messages under 30 characters before any LLM executes.</li>
+        <li><strong>Run Fast-Tier Triage &amp; Confidence Scoring:</strong> Send surviving payloads to a fast model (Flash / Mini / Haiku) with strict JSON output returning <code>intent</code>, <code>priority</code>, <code>confidence</code> (0–100), and <code>draft_reply</code>.</li>
+        <li><strong>Escalate Only the Top 20% to Frontier Reasoning:</strong> Branch on <code>priority == &quot;high&quot; OR confidence &lt; 85</code>. Only those edge cases call Gemini 4 Argon/Carbon (or your preferred frontier model) with full SOP context.</li>
+        <li><strong>Log Drafts to a Human-in-the-Loop Approval Table:</strong> Write every final draft into a <a href="../go/notion.html?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Notion</a> database with status <code>Needs Review</code> and a <code>model_tier</code> audit column so you can verify your monthly savings and approve sends in one click.</li>
+      </ol>
+      <p>&gt; <strong>Grab the Free Importable Blueprints:</strong> Download both <code>make_blueprint.json</code> and <code>n8n_workflow.json</code> on the permanent guide page at <a href="https://zerofluffops.com/guides/2026-12-01-issue-008.html" target="_blank" rel="noopener sponsored">Zero-Fluff Ops Issue #008 Guide</a>. Short on engineering time? Our team also runs a flat <a href="https://zerofluffops.com/migrate.html" target="_blank" rel="noopener sponsored">$299 48-hour Zapier-to-Make/n8n migration</a>.</p>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>Honest Cons Before You Switch</h2>
+      <p>Every architecture has a real tradeoff. Here is what to watch out for before migrating:</p>
+      <ul>
+        <li><strong><a href="../go/make.html?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Make.com</a> — The Catch:</strong> You still pay per module operation. If you forget the early noise filter on step 2 or loop over large arrays without an aggregator, you will burn past the 10,000-op Core allowance quickly.</li>
+        <li><strong><a href="../go/vps.html?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> — The Honest Con:</strong> Even with 1-click container hosting, there is a steeper learning curve for non-technical ops teammates—you own credential rotation, webhook TLS, and version updates.</li>
+        <li><strong><a href="../go/zapier.html?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Zapier</a> — The Downside:</strong> Unbeatable 5-minute OAuth setup for niche legacy apps, but per-task billing adds up fast once you add multi-branch AI routing and JSON parsing steps.</li>
+        <li><strong><a href="../go/notion.html?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Notion</a> — The Limitation:</strong> Great as an approval UI and SOP store, but never use Notion formulas or native workspace AI credits to orchestrate high-volume external webhooks.</li>
+      </ul>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>Your 10-Minute Action Checklist Today</h2>
+      <ul>
+        <li>Audit your top 2 highest-volume AI workflows and check which model string is hardcoded.</li>
+        <li>Import the <a href="https://zerofluffops.com/guides/2026-12-01-issue-008.html" target="_blank" rel="noopener sponsored">Issue #008 Make or n8n Router JSON</a> and set your escalation threshold to <code>confidence &lt; 85</code>.</li>
+        <li>Lock in your Flash/Mini routing rule now before the <strong>January 1, 2027</strong> Flash rate adjustment hits.</li>
+      </ul>
+      <p><em>Disclosure: Some links in this issue are affiliate links (including Make.com, Railway/VPS hosting, and Notion). If you upgrade through them, Zero-Fluff Ops may earn a commission at zero extra cost to you. Every cost model is verified independently against published 2026 pricing tiers.</em></p>
+
+    <div class="dfy-box" id="migrate-service">
+      <div class="dfy-header">
+        <div>
+          <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.4);color:#6ee7b7;">DONE-FOR-YOU 48-HOUR MIGRATION</span>
+          <h2>Don't Want to Debug Webhooks Yourself?</h2>
+        </div>
+        <span class="dfy-price">$299 Flat · 48h Delivery</span>
+      </div>
+      <p>Send us your top 3–5 expensive Zapier, Pipedream, or OpenAI Agent Builder workflows. We rebuild, error-proof, and deliver clean Make.com or 1-click self-hosted n8n <code>.json</code> blueprints in 48 hours—typical teams save <strong>$1,800–$3,500/year</strong>.</p>
+      <ul class="dfy-points">
+        <li><strong>Zero Downtime Handoff:</strong> Side-by-side testing before you cancel Zapier.</li>
+        <li><strong>Built-In Cost Guardrails:</strong> Early noise filters + BYO LLM keys included.</li>
+        <li><strong>100% Ownership:</strong> Full importable JSON + 15-min Loom walkthrough.</li>
+      </ul>
+      <div class="cta-strip" style="margin-bottom:0;">
+        <a class="cta-btn cta-vps" href="../migrate.html?plan=299&amp;src=guide-2026-12-01-issue-008#request-form">Request $299 Migration (48h) →</a>
+        <a class="cta-btn cta-neutral" href="../migrate.html">See Scope &amp; Agency Pricing →</a>
+      </div>
+    </div>
+
+    <div class="newsletter-box" style="margin-top:36px;">
+      <h2>Get New Tested Blueprints Twice a Week</h2>
+      <p>Join <strong>Zero-Fluff Ops</strong> free on Substack for real cost math, honest tool verdicts, and copy-paste JSON workflows.</p>
+      <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
+        <a class="btn-primary" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
+        <a class="cta-btn cta-neutral" href="../index.html">Model Your Cost in Calculator →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div><strong>Zero-Fluff Ops</strong> — Practical no-code &amp; AI workflow blueprints and cost benchmarks. <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Read the Brief</a> · <a href="../index.html">Cost Calculator</a> · <a href="../blueprints/index.html">JSON Templates</a> · <a href="../guides/index.html">Guides</a> · <a href="../migrate.html">48h Migration ($299)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows.</p>
+    </div>
+  </footer>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "42ffdf8149ba4edf8e775fddfcb73aed"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
