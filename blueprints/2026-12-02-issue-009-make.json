@@ -1,0 +1,123 @@
+{
+  "name": "Zero-Fluff Ops #009 — BYO-Key B2B Lead Enrichment Waterfall (86% Savings vs Clay)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": { "hook": "b2b-lead-enrichment-intake" },
+      "metadata": {
+        "designer": { "x": 0, "y": 0 },
+        "notes": "Step 1: Receive inbound signup or outbound batch lead {email, full_name, company_domain}."
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "filter": {
+        "name": "Drop Personal Emails ($0 Filter)",
+        "conditions": [
+          [
+            { "a": "{{lower(1.email)}}", "b": "@gmail.com", "o": "text:notcontain" },
+            { "a": "{{lower(1.email)}}", "b": "@yahoo.com", "o": "text:notcontain" },
+            { "a": "{{lower(1.email)}}", "b": "@outlook.com", "o": "text:notcontain" },
+            { "a": "{{lower(1.email)}}", "b": "@icloud.com", "o": "text:notcontain" }
+          ]
+        ]
+      },
+      "mapper": {
+        "url": "https://api.apollo.io/v1/people/match",
+        "method": "post",
+        "headers": [
+          { "name": "Content-Type", "value": "application/json" },
+          { "name": "X-Api-Key", "value": "{{env.ENRICHMENT_API_KEY}}" }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"email\":\"{{1.email}}\",\"domain\":\"{{1.company_domain}}\"}"
+      },
+      "metadata": {
+        "designer": { "x": 300, "y": 0 },
+        "notes": "Step 2 & 3: Filter personal emails, then call primary BYO enrichment API."
+      }
+    },
+    {
+      "id": 3,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "mapper": {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+        "method": "post",
+        "headers": [
+          { "name": "Content-Type", "value": "application/json" },
+          { "name": "x-goog-api-key", "value": "{{env.GEMINI_API_KEY}}" }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"contents\":[{\"parts\":[{\"text\":\"Score B2B ICP fit and return strict JSON {icp_score, tier, personalization_hook} for: {{2.data}}\"}]}]}"
+      },
+      "metadata": {
+        "designer": { "x": 600, "y": 0 },
+        "notes": "Step 4: Fast Flash/Mini ICP scorer (~$0.003/lead)."
+      }
+    },
+    {
+      "id": 4,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "notion:createDatabaseItem",
+              "version": 1,
+              "mapper": {
+                "database": "{{env.NOTION_LEADS_DB_ID}}",
+                "properties": {
+                  "Email": "{{1.email}}",
+                  "Domain": "{{1.company_domain}}",
+                  "ICPScore": "{{3.data.icp_score}}",
+                  "Tier": "{{3.data.tier}}",
+                  "Hook": "{{3.data.personalization_hook}}"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 6,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "filter": {
+                "name": "Tier-A Qualified Leads (Score >= 8)",
+                "conditions": [
+                  [
+                    { "a": "{{3.data.icp_score}}", "b": "8", "o": "number:greaterequal" }
+                  ]
+                ]
+              },
+              "mapper": {
+                "url": "{{env.CRM_OR_SLACK_WEBHOOK_URL}}",
+                "method": "post",
+                "headers": [{ "name": "Content-Type", "value": "application/json" }],
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\"text\":\"Hot Tier-A Lead ({{3.data.icp_score}}/10): {{1.email}} — {{3.data.personalization_hook}}\"}"
+              }
+            }
+          ]
+        }
+      ],
+      "metadata": { "designer": { "x": 900, "y": 0 } }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": { "roundtrips": 1, "maxErrors": 3, "autoCommit": true, "sequential": false },
+    "author": "Zero-Fluff Ops (zerofluffops.com)"
+  }
+}

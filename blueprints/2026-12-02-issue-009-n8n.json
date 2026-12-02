@@ -1,0 +1,144 @@
+{
+  "name": "Zero-Fluff Ops #009 — BYO-Key B2B Lead Enrichment Waterfall (87% Savings vs Clay)",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "lead-enrichment-waterfall",
+        "httpMethod": "POST",
+        "responseMode": "onReceived"
+      },
+      "id": "node-webhook",
+      "name": "1. Lead Intake Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ ($json.email || '').toLowerCase() }}",
+              "rightValue": "@gmail.com",
+              "operator": { "type": "string", "operation": "notContains" }
+            },
+            {
+              "leftValue": "={{ ($json.email || '').toLowerCase() }}",
+              "rightValue": "@yahoo.com",
+              "operator": { "type": "string", "operation": "notContains" }
+            },
+            {
+              "leftValue": "={{ ($json.email || '').toLowerCase() }}",
+              "rightValue": "@outlook.com",
+              "operator": { "type": "string", "operation": "notContains" }
+            }
+          ]
+        }
+      },
+      "id": "node-filter",
+      "name": "2. Drop Personal Emails ($0)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apollo.io/v1/people/match",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-Api-Key", "value": "={{ $env.ENRICHMENT_API_KEY }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ email: $json.email, domain: $json.company_domain }) }}"
+      },
+      "id": "node-enrich-primary",
+      "name": "3. Primary Enrichment API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [700, 260]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "x-goog-api-key", "value": "={{ $env.GEMINI_API_KEY }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ contents: [{ parts: [{ text: 'Score B2B ICP fit and return strict JSON {icp_score, tier, personalization_hook} for: ' + JSON.stringify($json) }] }] }) }}"
+      },
+      "id": "node-icp-score",
+      "name": "4. Fast AI ICP Scorer ($0.003)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [940, 260]
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "create",
+        "databaseId": "={{ $env.NOTION_LEADS_DB_ID }}",
+        "title": "={{ $('1. Lead Intake Webhook').item.json.email }}",
+        "propertiesUi": {
+          "propertyValues": [
+            { "key": "Tier", "selectValue": "={{ $json.tier || 'B' }}" },
+            { "key": "Status", "selectValue": "Enriched" }
+          ]
+        }
+      },
+      "id": "node-notion",
+      "name": "5a. Log to Notion Lead Hub",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [1180, 180]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ Number($json.icp_score || 0) }}",
+              "rightValue": 8,
+              "operator": { "type": "number", "operation": "gte" }
+            }
+          ]
+        }
+      },
+      "id": "node-tier-a",
+      "name": "5b. Tier-A CRM/Slack Gate",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1180, 360]
+    }
+  ],
+  "connections": {
+    "1. Lead Intake Webhook": {
+      "main": [[{ "node": "2. Drop Personal Emails ($0)", "type": "main", "index": 0 }]]
+    },
+    "2. Drop Personal Emails ($0)": {
+      "main": [[{ "node": "3. Primary Enrichment API", "type": "main", "index": 0 }], []]
+    },
+    "3. Primary Enrichment API": {
+      "main": [[{ "node": "4. Fast AI ICP Scorer ($0.003)", "type": "main", "index": 0 }]]
+    },
+    "4. Fast AI ICP Scorer ($0.003)": {
+      "main": [[
+        { "node": "5a. Log to Notion Lead Hub", "type": "main", "index": 0 },
+        { "node": "5b. Tier-A CRM/Slack Gate", "type": "main", "index": 0 }
+      ]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

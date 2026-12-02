@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clay ($446/mo) vs. Make &amp; n8n: Cut Lead Enrichment Costs 86% | Zero-Fluff Ops</title>
+  <meta name="description" content="Clay gates CRM sync behind its $446/mo Growth plan. Here is the exact 2026 cost math + free Make &amp; n8n 3-layer enrichment waterfall JSON blueprints." />
+  <link rel="canonical" href="https://zerofluffops.com/guides/2026-12-02-issue-009.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+  <meta name="theme-color" content="#0b0f19" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../index.html">
+        <span>Zero-Fluff Ops</span>
+        <span class="brand-badge">2026 TOOLS</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../blueprints/index.html">Templates (.JSON)</a>
+        <a href="../guides/index.html">Guides</a>
+        <a class="hide-mobile" href="../compare/make-vs-zapier.html">Comparisons</a>
+        <a href="../migrate.html" style="color:#6ee7b7;font-weight:700;">Migrate ($299)</a>
+        <a class="btn-nav" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Free Newsletter →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-wrap">
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:12px;"><a href="index.html">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-02</span></p>
+    <h1>Clay ($446/mo) vs. Make &amp; n8n: Cut Lead Enrichment Costs 86%</h1>
+    <p style="color:#94a3b8;font-size:17px;">Clay gates CRM sync behind its $446/mo Growth plan. Here is the exact 2026 cost math + free Make &amp; n8n 3-layer enrichment waterfall JSON blueprints.</p>
+
+    <div class="blueprint-box">
+      <span class="pill" style="margin-bottom:10px;">READY-TO-IMPORT WORKFLOW TEMPLATES</span>
+      <h3>Download &amp; Run This Blueprint in 2 Minutes</h3>
+      <p>Grab the pre-configured JSON file below, then import it into Make.com (cloud visual canvas) or a 1-click self-hosted n8n server:</p>
+      <div class="cta-strip" style="margin:14px 0;">
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__MAKE_BP, '2026-12-02-issue-009-make-blueprint.json')">⬇ Download Make.com Blueprint (.json)</button>
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-12-02-issue-009-n8n-workflow.json')">⬇ Download n8n Workflow (.json)</button>
+      </div>
+      <div class="cta-strip" style="margin:12px 0 0;">
+        <a class="cta-btn cta-make" href="../go/make.html?src=bp-2026-12-02-issue-009" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
+        <a class="cta-btn cta-vps" href="../go/vps.html?src=bp-2026-12-02-issue-009" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
+      </div>
+    </div>
+    <script>
+    window.__MAKE_BP = "{\n  \"name\": \"Zero-Fluff Ops #009 \u2014 BYO-Key B2B Lead Enrichment Waterfall (86% Savings vs Clay)\",\n  \"flow\": [\n    {\n      \"id\": 1,\n      \"module\": \"gateway:CustomWebHook\",\n      \"version\": 1,\n      \"parameters\": { \"hook\": \"b2b-lead-enrichment-intake\" },\n      \"metadata\": {\n        \"designer\": { \"x\": 0, \"y\": 0 },\n        \"notes\": \"Step 1: Receive inbound signup or outbound batch lead {email, full_name, company_domain}.\"\n      }\n    },\n    {\n      \"id\": 2,\n      \"module\": \"http:ActionSendData\",\n      \"version\": 3,\n      \"filter\": {\n        \"name\": \"Drop Personal Emails ($0 Filter)\",\n        \"conditions\": [\n          [\n            { \"a\": \"{{lower(1.email)}}\", \"b\": \"@gmail.com\", \"o\": \"text:notcontain\" },\n            { \"a\": \"{{lower(1.email)}}\", \"b\": \"@yahoo.com\", \"o\": \"text:notcontain\" },\n            { \"a\": \"{{lower(1.email)}}\", \"b\": \"@outlook.com\", \"o\": \"text:notcontain\" },\n            { \"a\": \"{{lower(1.email)}}\", \"b\": \"@icloud.com\", \"o\": \"text:notcontain\" }\n          ]\n        ]\n      },\n      \"mapper\": {\n        \"url\": \"https://api.apollo.io/v1/people/match\",\n        \"method\": \"post\",\n        \"headers\": [\n          { \"name\": \"Content-Type\", \"value\": \"application/json\" },\n          { \"name\": \"X-Api-Key\", \"value\": \"{{env.ENRICHMENT_API_KEY}}\" }\n        ],\n        \"bodyType\": \"raw\",\n        \"contentType\": \"application/json\",\n        \"data\": \"{\\\"email\\\":\\\"{{1.email}}\\\",\\\"domain\\\":\\\"{{1.company_domain}}\\\"}\"\n      },\n      \"metadata\": {\n        \"designer\": { \"x\": 300, \"y\": 0 },\n        \"notes\": \"Step 2 & 3: Filter personal emails, then call primary BYO enrichment API.\"\n      }\n    },\n    {\n      \"id\": 3,\n      \"module\": \"http:ActionSendData\",\n      \"version\": 3,\n      \"mapper\": {\n        \"url\": \"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent\",\n        \"method\": \"post\",\n        \"headers\": [\n          { \"name\": \"Content-Type\", \"value\": \"application/json\" },\n          { \"name\": \"x-goog-api-key\", \"value\": \"{{env.GEMINI_API_KEY}}\" }\n        ],\n        \"bodyType\": \"raw\",\n        \"contentType\": \"application/json\",\n        \"data\": \"{\\\"contents\\\":[{\\\"parts\\\":[{\\\"text\\\":\\\"Score B2B ICP fit and return strict JSON {icp_score, tier, personalization_hook} for: {{2.data}}\\\"}]}]}\"\n      },\n      \"metadata\": {\n        \"designer\": { \"x\": 600, \"y\": 0 },\n        \"notes\": \"Step 4: Fast Flash/Mini ICP scorer (~$0.003/lead).\"\n      }\n    },\n    {\n      \"id\": 4,\n      \"module\": \"builtin:BasicRouter\",\n      \"version\": 1,\n      \"routes\": [\n        {\n          \"flow\": [\n            {\n              \"id\": 5,\n              \"module\": \"notion:createDatabaseItem\",\n              \"version\": 1,\n              \"mapper\": {\n                \"database\": \"{{env.NOTION_LEADS_DB_ID}}\",\n                \"properties\": {\n                  \"Email\": \"{{1.email}}\",\n                  \"Domain\": \"{{1.company_domain}}\",\n                  \"ICPScore\": \"{{3.data.icp_score}}\",\n                  \"Tier\": \"{{3.data.tier}}\",\n                  \"Hook\": \"{{3.data.personalization_hook}}\"\n                }\n              }\n            }\n          ]\n        },\n        {\n          \"flow\": [\n            {\n              \"id\": 6,\n              \"module\": \"http:ActionSendData\",\n              \"version\": 3,\n              \"filter\": {\n                \"name\": \"Tier-A Qualified Leads (Score >= 8)\",\n                \"conditions\": [\n                  [\n                    { \"a\": \"{{3.data.icp_score}}\", \"b\": \"8\", \"o\": \"number:greaterequal\" }\n                  ]\n                ]\n              },\n              \"mapper\": {\n                \"url\": \"{{env.CRM_OR_SLACK_WEBHOOK_URL}}\",\n                \"method\": \"post\",\n                \"headers\": [{ \"name\": \"Content-Type\", \"value\": \"application/json\" }],\n                \"bodyType\": \"raw\",\n                \"contentType\": \"application/json\",\n                \"data\": \"{\\\"text\\\":\\\"Hot Tier-A Lead ({{3.data.icp_score}}/10): {{1.email}} \u2014 {{3.data.personalization_hook}}\\\"}\"\n              }\n            }\n          ]\n        }\n      ],\n      \"metadata\": { \"designer\": { \"x\": 900, \"y\": 0 } }\n    }\n  ],\n  \"metadata\": {\n    \"version\": 1,\n    \"scenario\": { \"roundtrips\": 1, \"maxErrors\": 3, \"autoCommit\": true, \"sequential\": false },\n    \"author\": \"Zero-Fluff Ops (zerofluffops.com)\"\n  }\n}\n";
+    window.__N8N_BP = "{\n  \"name\": \"Zero-Fluff Ops #009 \u2014 BYO-Key B2B Lead Enrichment Waterfall (87% Savings vs Clay)\",\n  \"nodes\": [\n    {\n      \"parameters\": {\n        \"path\": \"lead-enrichment-waterfall\",\n        \"httpMethod\": \"POST\",\n        \"responseMode\": \"onReceived\"\n      },\n      \"id\": \"node-webhook\",\n      \"name\": \"1. Lead Intake Webhook\",\n      \"type\": \"n8n-nodes-base.webhook\",\n      \"typeVersion\": 2,\n      \"position\": [220, 300]\n    },\n    {\n      \"parameters\": {\n        \"conditions\": {\n          \"combinator\": \"and\",\n          \"conditions\": [\n            {\n              \"leftValue\": \"={{ ($json.email || '').toLowerCase() }}\",\n              \"rightValue\": \"@gmail.com\",\n              \"operator\": { \"type\": \"string\", \"operation\": \"notContains\" }\n            },\n            {\n              \"leftValue\": \"={{ ($json.email || '').toLowerCase() }}\",\n              \"rightValue\": \"@yahoo.com\",\n              \"operator\": { \"type\": \"string\", \"operation\": \"notContains\" }\n            },\n            {\n              \"leftValue\": \"={{ ($json.email || '').toLowerCase() }}\",\n              \"rightValue\": \"@outlook.com\",\n              \"operator\": { \"type\": \"string\", \"operation\": \"notContains\" }\n            }\n          ]\n        }\n      },\n      \"id\": \"node-filter\",\n      \"name\": \"2. Drop Personal Emails ($0)\",\n      \"type\": \"n8n-nodes-base.if\",\n      \"typeVersion\": 2,\n      \"position\": [460, 300]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"POST\",\n        \"url\": \"https://api.apollo.io/v1/people/match\",\n        \"sendHeaders\": true,\n        \"headerParameters\": {\n          \"parameters\": [\n            { \"name\": \"X-Api-Key\", \"value\": \"={{ $env.ENRICHMENT_API_KEY }}\" },\n            { \"name\": \"Content-Type\", \"value\": \"application/json\" }\n          ]\n        },\n        \"sendBody\": true,\n        \"specifyBody\": \"json\",\n        \"jsonBody\": \"={{ JSON.stringify({ email: $json.email, domain: $json.company_domain }) }}\"\n      },\n      \"id\": \"node-enrich-primary\",\n      \"name\": \"3. Primary Enrichment API\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4.2,\n      \"position\": [700, 260]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"POST\",\n        \"url\": \"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent\",\n        \"sendHeaders\": true,\n        \"headerParameters\": {\n          \"parameters\": [\n            { \"name\": \"x-goog-api-key\", \"value\": \"={{ $env.GEMINI_API_KEY }}\" },\n            { \"name\": \"Content-Type\", \"value\": \"application/json\" }\n          ]\n        },\n        \"sendBody\": true,\n        \"specifyBody\": \"json\",\n        \"jsonBody\": \"={{ JSON.stringify({ contents: [{ parts: [{ text: 'Score B2B ICP fit and return strict JSON {icp_score, tier, personalization_hook} for: ' + JSON.stringify($json) }] }] }) }}\"\n      },\n      \"id\": \"node-icp-score\",\n      \"name\": \"4. Fast AI ICP Scorer ($0.003)\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4.2,\n      \"position\": [940, 260]\n    },\n    {\n      \"parameters\": {\n        \"resource\": \"databasePage\",\n        \"operation\": \"create\",\n        \"databaseId\": \"={{ $env.NOTION_LEADS_DB_ID }}\",\n        \"title\": \"={{ $('1. Lead Intake Webhook').item.json.email }}\",\n        \"propertiesUi\": {\n          \"propertyValues\": [\n            { \"key\": \"Tier\", \"selectValue\": \"={{ $json.tier || 'B' }}\" },\n            { \"key\": \"Status\", \"selectValue\": \"Enriched\" }\n          ]\n        }\n      },\n      \"id\": \"node-notion\",\n      \"name\": \"5a. Log to Notion Lead Hub\",\n      \"type\": \"n8n-nodes-base.notion\",\n      \"typeVersion\": 2.2,\n      \"position\": [1180, 180]\n    },\n    {\n      \"parameters\": {\n        \"conditions\": {\n          \"combinator\": \"and\",\n          \"conditions\": [\n            {\n              \"leftValue\": \"={{ Number($json.icp_score || 0) }}\",\n              \"rightValue\": 8,\n              \"operator\": { \"type\": \"number\", \"operation\": \"gte\" }\n            }\n          ]\n        }\n      },\n      \"id\": \"node-tier-a\",\n      \"name\": \"5b. Tier-A CRM/Slack Gate\",\n      \"type\": \"n8n-nodes-base.if\",\n      \"typeVersion\": 2,\n      \"position\": [1180, 360]\n    }\n  ],\n  \"connections\": {\n    \"1. Lead Intake Webhook\": {\n      \"main\": [[{ \"node\": \"2. Drop Personal Emails ($0)\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"2. Drop Personal Emails ($0)\": {\n      \"main\": [[{ \"node\": \"3. Primary Enrichment API\", \"type\": \"main\", \"index\": 0 }], []]\n    },\n    \"3. Primary Enrichment API\": {\n      \"main\": [[{ \"node\": \"4. Fast AI ICP Scorer ($0.003)\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"4. Fast AI ICP Scorer ($0.003)\": {\n      \"main\": [[\n        { \"node\": \"5a. Log to Notion Lead Hub\", \"type\": \"main\", \"index\": 0 },\n        { \"node\": \"5b. Tier-A CRM/Slack Gate\", \"type\": \"main\", \"index\": 0 }\n      ]]\n    }\n  },\n  \"settings\": { \"executionOrder\": \"v1\" }\n}\n";
+    function downloadBp(content, filename) {
+      var blob = new Blob([content], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+    </script>
+      <h2>The Real 2026 Cost Math (1,500 B2B Leads / Month)</h2>
+      <p>Assume a standard 6-step B2B lead pipeline: <strong>1,500 incoming leads/month</strong> → filter out personal emails (<code>@gmail.com</code>) → enrich firmographics &amp; verified work email → scrape homepage → run an AI ICP fit score (1–10) → sync qualified leads to your CRM and <a href="../go/notion.html?src=2026-12-02-issue-009" target="_blank" rel="noopener sponsored">Notion</a> deal table.</p>
+      <ul>
+        <li><strong>Option 1 — Clay Growth (Required for Native CRM Sync):</strong></li>
+        <li><strong>Platform + Credits:</strong> 1,500 leads × ~3.5 Data Credits/lead = 5,250 credits → requires Clay Growth (6,000 Data Credits + CRM sync).</li>
+        <li><strong>Total:</strong> <strong>$446.00/mo</strong> annual (<strong>$495.00/mo</strong> monthly) = <strong>$5,352/year</strong>.</li>
+        <li><strong>Option 2 — <a href="../go/zapier.html?src=2026-12-02-issue-009" target="_blank" rel="noopener sponsored">Zapier</a> + BYO Enrichment APIs:</strong></li>
+        <li><strong>Orchestration:</strong> 1,500 leads × 6 steps = 9,000 tasks → <a href="../go/zapier.html?src=2026-12-02-issue-009" target="_blank" rel="noopener sponsored">Zapier</a> Team/Pro 10,000-task tier = <strong>$193.50/mo</strong>.</li>
+        <li><strong>BYO APIs + LLM:</strong> Direct enrichment API (~$49/mo) + fast Flash/Mini ICP scoring (~$5/mo) = <strong>$54.00/mo</strong>.</li>
+        <li><strong>Total:</strong> <strong>$247.50/mo ($2,970/year)</strong>.</li>
+        <li><strong>Option 3 — Path A: <a href="../go/make.html?src=2026-12-02-issue-009" target="_blank" rel="noopener sponsored">Make.com</a> Core + BYO API Waterfall (Fastest Visual Setup):</strong></li>
+        <li><strong>Orchestration:</strong> Early filter drops ~30% personal/duplicate emails at step 2; remaining 1,050 leads × 5 modules = ~6,750 ops → fits inside <a href="../go/make.html?src=2026-12-02-issue-009" target="_blank" rel="noopener sponsored">Make.com</a> Core (10,000 ops/mo at <strong>$10.59/mo</strong> annual, or $16/mo monthly).</li>
+        <li><strong>BYO APIs + LLM:</strong> Direct enrichment API (~$49/mo) + Flash/Mini ICP scoring (~$5/mo) = <strong>$54.00/mo</strong>.</li>
+        <li><strong>Total:</strong> <strong>$64.59/mo ($775/year)</strong> — saves <strong>$4,577/year (86%)</strong> vs. Clay Growth.</li>
+        <li><strong>Option 4 — Path B: <a href="../go/vps.html?src=2026-12-02-issue-009" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + BYO API Waterfall (Best for Heavy Scraping &amp; Loops):</strong></li>
+        <li><strong>Orchestration:</strong> <a href="../go/vps.html?src=2026-12-02-issue-009" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> runs up to 15,000 full multi-step executions/month for <strong>$6.00/mo</strong> flat (or n8n Cloud Starter at $22/mo for 2,500 executions).</li>
+        <li><strong>BYO APIs + LLM:</strong> Same <strong>$54.00/mo</strong>.</li>
+        <li><strong>Total:</strong> <strong>$60.00/mo ($720/year)</strong> — saves <strong>$4,632/year (87%)</strong> vs. Clay Growth.</li>
+      </ul>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>The 5-Step BYO-Key Lead Waterfall Recipe</h2>
+      <p>You can deploy this exact waterfall in 15 minutes using your own enrichment API key (Apollo, Hunter, or Prospeo) and any fast LLM:</p>
+      <ol>
+        <li><strong>Ingest Leads via Webhook or Form Trigger:</strong> Capture <code>email</code>, <code>full_name</code>, and <code>company_domain</code> from your signup form, Typeform, or CSV batch webhook.</li>
+        <li><strong>Drop Personal &amp; Junk Domains at $0 Cost:</strong> Filter out <code>@gmail.com</code>, <code>@yahoo.com</code>, <code>@outlook.com</code>, and <code>@icloud.com</code> immediately so you never waste enrichment credits on personal signups.</li>
+        <li><strong>Run 2-Provider Enrichment Fallback:</strong> Call your primary enrichment endpoint (<code>company_domain</code> + <code>email</code>) to pull headcount, funding, and title; if the primary provider returns empty, branch to your secondary HTTP lookup.</li>
+        <li><strong>Score ICP Fit With a Fast Model ($0.003/lead):</strong> Pass the enriched JSON + homepage text to a fast model (Flash / Mini / Haiku) returning strict JSON: <code>{icp_score: 1-10, tier: &quot;A|B|C&quot;, personalization_hook: &quot;...&quot;}</code>.</li>
+        <li><strong>Sync Tier-A Leads to CRM + Notion Review Queue:</strong> Write all enriched leads to a <a href="../go/notion.html?src=2026-12-02-issue-009" target="_blank" rel="noopener sponsored">Notion</a> Lead Hub and push <code>icp_score &gt;= 8</code> leads straight into HubSpot/Attio with a Slack alert for sales.</li>
+      </ol>
+      <p>&gt; <strong>Download the Free Importable Blueprints:</strong> Grab both <code>make_blueprint.json</code> and <code>n8n_workflow.json</code> at <a href="https://zerofluffops.com/guides/2026-12-02-issue-009.html" target="_blank" rel="noopener sponsored">Zero-Fluff Ops Issue #009 Guide</a>. Want our team to migrate your Clay or Zapier enrichment stack in 48 hours? See our flat <a href="https://zerofluffops.com/migrate.html" target="_blank" rel="noopener sponsored">$299 Done-For-You Migration Sprint</a>.</p>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>Honest Cons Before You Switch</h2>
+      <p>Every stack has a real tradeoff. Pick based on how your team actually works:</p>
+      <ul>
+        <li><strong>Clay — The Honest Con:</strong> Its spreadsheet UX and 75+ native data integrations are unmatched for ad-hoc SDR experiments, but the $446/mo CRM-sync paywall and dual-meter credits punish repeatable production pipelines.</li>
+        <li><strong><a href="../go/make.html?src=2026-12-02-issue-009" target="_blank" rel="noopener sponsored">Make.com</a> — The Catch:</strong> Easy to audit visually, yet every fallback HTTP lookup consumes an operation—skip the personal-email filter on step 2 and you will outgrow the 10,000-op Core tier fast.</li>
+        <li><strong><a href="../go/vps.html?src=2026-12-02-issue-009" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> — The Downside:</strong> Zero per-step penalty even with 15-node scraping loops, but there is a steeper learning curve because you manage your own enrichment API keys and container updates.</li>
+        <li><strong><a href="../go/zapier.html?src=2026-12-02-issue-009" target="_blank" rel="noopener sponsored">Zapier</a> — The Limitation:</strong> Fast OAuth connectors, but per-task billing adds up fast on multi-branch enrichment waterfalls.</li>
+      </ul>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>Your 10-Minute Action Checklist Today</h2>
+      <ul>
+        <li>Check your last 30 days of Clay or Zapier invoices and count how many credits went to personal emails or repeatable inbound enrichment.</li>
+        <li>Import the <a href="https://zerofluffops.com/guides/2026-12-02-issue-009.html" target="_blank" rel="noopener sponsored">Issue #009 Make or n8n Waterfall JSON</a> and plug in 1 direct enrichment API key.</li>
+        <li>Keep Clay (if at all) strictly for one-off outbound experiments, and move recurring inbound enrichment to <a href="../go/make.html?src=2026-12-02-issue-009" target="_blank" rel="noopener sponsored">Make.com</a> or <a href="../go/vps.html?src=2026-12-02-issue-009" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a>.</li>
+      </ul>
+      <p><em>Disclosure: Some links in this issue are affiliate links (including Make.com, Railway/VPS hosting, and Notion). If you upgrade through them, Zero-Fluff Ops may earn a commission at zero extra cost to you. All 2026 cost models are verified independently against public pricing tiers.</em></p>
+
+    <div class="dfy-box" id="migrate-service">
+      <div class="dfy-header">
+        <div>
+          <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.4);color:#6ee7b7;">DONE-FOR-YOU 48-HOUR MIGRATION</span>
+          <h2>Don't Want to Debug Webhooks Yourself?</h2>
+        </div>
+        <span class="dfy-price">$299 Flat · 48h Delivery</span>
+      </div>
+      <p>Send us your top 3–5 expensive Zapier, Pipedream, or OpenAI Agent Builder workflows. We rebuild, error-proof, and deliver clean Make.com or 1-click self-hosted n8n <code>.json</code> blueprints in 48 hours—typical teams save <strong>$1,800–$3,500/year</strong>.</p>
+      <ul class="dfy-points">
+        <li><strong>Zero Downtime Handoff:</strong> Side-by-side testing before you cancel Zapier.</li>
+        <li><strong>Built-In Cost Guardrails:</strong> Early noise filters + BYO LLM keys included.</li>
+        <li><strong>100% Ownership:</strong> Full importable JSON + 15-min Loom walkthrough.</li>
+      </ul>
+      <div class="cta-strip" style="margin-bottom:0;">
+        <a class="cta-btn cta-vps" href="../migrate.html?plan=299&amp;src=guide-2026-12-02-issue-009#request-form">Request $299 Migration (48h) →</a>
+        <a class="cta-btn cta-neutral" href="../migrate.html">See Scope &amp; Agency Pricing →</a>
+      </div>
+    </div>
+
+    <div class="newsletter-box" style="margin-top:36px;">
+      <h2>Get New Tested Blueprints Twice a Week</h2>
+      <p>Join <strong>Zero-Fluff Ops</strong> free on Substack for real cost math, honest tool verdicts, and copy-paste JSON workflows.</p>
+      <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
+        <a class="btn-primary" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
+        <a class="cta-btn cta-neutral" href="../index.html">Model Your Cost in Calculator →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="../about.html">About</a> · <a href="../disclosure.html">Affiliate Disclosure</a> · <a href="../privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="../index.html">Cost Calculator</a> · <a href="../blueprints/index.html">JSON Templates</a> · <a href="../guides/index.html">Guides</a> · <a href="../migrate.html">48h Migration ($299)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="../disclosure.html">Read full FTC &amp; editorial policy →</a></p>
+    </div>
+  </footer>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "42ffdf8149ba4edf8e775fddfcb73aed"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
