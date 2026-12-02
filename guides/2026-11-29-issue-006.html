@@ -39,8 +39,8 @@
       <h3>Download &amp; Run This Blueprint in 2 Minutes</h3>
       <p>Grab the pre-configured JSON file below, then import it into Make.com (cloud visual canvas) or a 1-click self-hosted n8n server:</p>
       <div class="cta-strip" style="margin:14px 0;">
-        <button class="dl-btn" type="button" onclick="downloadBp(window.__MAKE_BP, '2026-11-29-issue-006-make-blueprint.json')">⬇ Download Make.com Blueprint (.json)</button>
-        <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-11-29-issue-006-n8n-workflow.json')">⬇ Download n8n Workflow (.json)</button>
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__MAKE_BP, '2026-11-29-issue-006-make-blueprint.json', 'make')">⬇ Download Make.com Blueprint (.json)</button>
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-11-29-issue-006-n8n-workflow.json', 'n8n')">⬇ Download n8n Workflow (.json)</button>
       </div>
       <div class="cta-strip" style="margin:12px 0 0;">
         <a class="cta-btn cta-make" href="../go/make.html?src=bp-2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
@@ -50,7 +50,7 @@
     <script>
     window.__MAKE_BP = "{\n  \"name\": \"Zero-Fluff Ops #006 \u2014 Scoped MCP Tool Gateway (Make.com)\",\n  \"flow\": [\n    {\n      \"id\": 1,\n      \"module\": \"gateway:CustomWebHook\",\n      \"version\": 1,\n      \"parameters\": {},\n      \"mapper\": {},\n      \"metadata\": {\n        \"designer\": { \"x\": 0, \"y\": 0 },\n        \"notes\": \"Step 1: Receive authenticated MCP-bridge / HTTP tool call (action, query, token).\"\n      }\n    },\n    {\n      \"id\": 2,\n      \"module\": \"builtin:BasicRouter\",\n      \"version\": 1,\n      \"routes\": [\n        {\n          \"flow\": [\n            {\n              \"id\": 3,\n              \"module\": \"notion:searchObjects\",\n              \"version\": 1,\n              \"filter\": {\n                \"name\": \"Early Input Guardrail & SOP Route\",\n                \"conditions\": [\n                  [\n                    {\n                      \"a\": \"{{1.action}}\",\n                      \"b\": \"search_sop\",\n                      \"o\": \"text:equal\"\n                    },\n                    {\n                      \"a\": \"{{length(1.query)}}\",\n                      \"b\": \"3\",\n                      \"o\": \"number:greater\"\n                    }\n                  ]\n                ]\n              },\n              \"mapper\": {\n                \"query\": \"{{1.query}}\",\n                \"limit\": 3\n              },\n              \"metadata\": {\n                \"designer\": { \"x\": 360, \"y\": -100 },\n                \"notes\": \"Step 2-4: Guardrail drops <3 char queries ($0), searches Notion, caps to 3 items.\"\n              }\n            },\n            {\n              \"id\": 4,\n              \"module\": \"gateway:WebhookRespond\",\n              \"version\": 1,\n              \"mapper\": {\n                \"status\": 200,\n                \"body\": \"{\\\"ok\\\": true, \\\"action\\\": \\\"search_sop\\\", \\\"results\\\": {{3.results}}}\"\n              },\n              \"metadata\": {\n                \"designer\": { \"x\": 680, \"y\": -100 },\n                \"notes\": \"Return compact JSON payload back to MCP client.\"\n              }\n            }\n          ]\n        },\n        {\n          \"flow\": [\n            {\n              \"id\": 5,\n              \"module\": \"clickup:createTask\",\n              \"version\": 1,\n              \"filter\": {\n                \"name\": \"Create Task Route\",\n                \"conditions\": [\n                  [\n                    {\n                      \"a\": \"{{1.action}}\",\n                      \"b\": \"create_task\",\n                      \"o\": \"text:equal\"\n                    },\n                    {\n                      \"a\": \"{{length(1.title)}}\",\n                      \"b\": \"3\",\n                      \"o\": \"number:greater\"\n                    }\n                  ]\n                ]\n              },\n              \"mapper\": {\n                \"name\": \"{{1.title}}\",\n                \"description\": \"{{1.notes}}\"\n              },\n              \"metadata\": {\n                \"designer\": { \"x\": 360, \"y\": 120 },\n                \"notes\": \"Deterministic ClickUp task creation without burning workspace AI Super Credits.\"\n              }\n            },\n            {\n              \"id\": 6,\n              \"module\": \"gateway:WebhookRespond\",\n              \"version\": 1,\n              \"mapper\": {\n                \"status\": 200,\n                \"body\": \"{\\\"ok\\\": true, \\\"action\\\": \\\"create_task\\\", \\\"task_id\\\": \\\"{{5.id}}\\\"}\"\n              },\n              \"metadata\": {\n                \"designer\": { \"x\": 680, \"y\": 120 },\n                \"notes\": \"Step 5: Return task confirmation & audit trace.\"\n              }\n            }\n          ]\n        }\n      ],\n      \"metadata\": {\n        \"designer\": { \"x\": 200, \"y\": 0 },\n        \"notes\": \"Routers cost 0 credits on Make.com.\"\n      }\n    }\n  ],\n  \"metadata\": {\n    \"instant\": true,\n    \"version\": 1,\n    \"scenario\": {\n      \"roundtrips\": 1,\n      \"maxErrors\": 3,\n      \"autoCommit\": true\n    },\n    \"author\": \"Zero-Fluff Ops (zerofluffops.substack.com)\"\n  }\n}\n";
     window.__N8N_BP = "{\n  \"name\": \"Zero-Fluff Ops #006 \u2014 Scoped MCP Tool Gateway (n8n Native MCP Server Trigger)\",\n  \"nodes\": [\n    {\n      \"parameters\": {\n        \"path\": \"zerofluff-ops-mcp\",\n        \"authentication\": \"bearerAuth\"\n      },\n      \"id\": \"mcp-server-trigger\",\n      \"name\": \"MCP Server Trigger\",\n      \"type\": \"@n8n/n8n-nodes-langchain.mcpTrigger\",\n      \"typeVersion\": 1,\n      \"position\": [220, 300]\n    },\n    {\n      \"parameters\": {\n        \"conditions\": {\n          \"number\": [\n            {\n              \"value1\": \"={{ ($json.query || $json.title || '').length }}\",\n              \"operation\": \"larger\",\n              \"value2\": 3\n            }\n          ]\n        }\n      },\n      \"id\": \"early-guardrail\",\n      \"name\": \"Early Input Guardrail\",\n      \"type\": \"n8n-nodes-base.if\",\n      \"typeVersion\": 1,\n      \"position\": [460, 300]\n    },\n    {\n      \"parameters\": {\n        \"dataType\": \"string\",\n        \"value1\": \"={{ $json.action }}\",\n        \"rules\": {\n          \"rules\": [\n            { \"value2\": \"search_sop\", \"output\": 0 },\n            { \"value2\": \"create_task\", \"output\": 1 }\n          ]\n        }\n      },\n      \"id\": \"action-switch\",\n      \"name\": \"Deterministic Action Switch\",\n      \"type\": \"n8n-nodes-base.switch\",\n      \"typeVersion\": 2,\n      \"position\": [700, 280]\n    },\n    {\n      \"parameters\": {\n        \"resource\": \"databasePage\",\n        \"operation\": \"getAll\",\n        \"databaseId\": \"YOUR_NOTION_SOP_DATABASE_ID\",\n        \"limit\": 3\n      },\n      \"id\": \"notion-sop-search\",\n      \"name\": \"Notion SOP Search (Max 3)\",\n      \"type\": \"n8n-nodes-base.notion\",\n      \"typeVersion\": 2,\n      \"position\": [960, 180]\n    },\n    {\n      \"parameters\": {\n        \"resource\": \"task\",\n        \"operation\": \"create\",\n        \"list\": \"YOUR_CLICKUP_LIST_ID\",\n        \"name\": \"={{ $json.title }}\"\n      },\n      \"id\": \"clickup-task-create\",\n      \"name\": \"ClickUp Task Create\",\n      \"type\": \"n8n-nodes-base.clickUp\",\n      \"typeVersion\": 1,\n      \"position\": [960, 380]\n    },\n    {\n      \"parameters\": {\n        \"resource\": \"databasePage\",\n        \"operation\": \"create\",\n        \"databaseId\": \"YOUR_AUDIT_LOG_DATABASE_ID\"\n      },\n      \"id\": \"audit-log\",\n      \"name\": \"Append MCP Audit Log\",\n      \"type\": \"n8n-nodes-base.notion\",\n      \"typeVersion\": 2,\n      \"position\": [1220, 280]\n    }\n  ],\n  \"connections\": {\n    \"MCP Server Trigger\": {\n      \"main\": [[{ \"node\": \"Early Input Guardrail\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"Early Input Guardrail\": {\n      \"main\": [[{ \"node\": \"Deterministic Action Switch\", \"type\": \"main\", \"index\": 0 }], []]\n    },\n    \"Deterministic Action Switch\": {\n      \"main\": [\n        [{ \"node\": \"Notion SOP Search (Max 3)\", \"type\": \"main\", \"index\": 0 }],\n        [{ \"node\": \"ClickUp Task Create\", \"type\": \"main\", \"index\": 0 }]\n      ]\n    },\n    \"Notion SOP Search (Max 3)\": {\n      \"main\": [[{ \"node\": \"Append MCP Audit Log\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"ClickUp Task Create\": {\n      \"main\": [[{ \"node\": \"Append MCP Audit Log\", \"type\": \"main\", \"index\": 0 }]]\n    }\n  }\n}\n";
-    function downloadBp(content, filename) {
+    function downloadBp(content, filename, platform) {
       var blob = new Blob([content], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -58,6 +58,9 @@
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
+      if (typeof showPostDlModal === "function") {
+        showPostDlModal(platform || "make", filename);
+      }
     }
     </script>
       <p>Every major AI client—Claude Desktop, Cursor, ChatGPT, and even Adobe Creative Cloud after Adobe MAX—now speaks <strong>MCP (Model Context Protocol)</strong>. Instead of building brittle one-off integrations, you plug an MCP endpoint into your AI assistant and let it search docs, update tickets, and post to Slack on demand.</p>
@@ -146,6 +149,57 @@
       <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="../disclosure.html">Read full FTC &amp; editorial policy →</a></p>
     </div>
   </footer>
+  <div id="postDlModal" role="dialog" aria-modal="true" aria-labelledby="postDlTitle" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(6,10,19,0.82);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px;" onclick="if(event.target===this)closePostDlModal()">
+    <div class="panel" style="max-width:540px;width:100%;position:relative;border-color:rgba(52,211,153,0.55);box-shadow:0 24px 60px rgba(0,0,0,0.65);">
+      <button type="button" aria-label="Close" onclick="closePostDlModal()" style="position:absolute;top:14px;right:14px;background:transparent;border:1px solid #26334d;color:#94a3b8;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:16px;">✕</button>
+      <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.15);border-color:rgba(52,211,153,0.45);color:#6ee7b7;">✅ .JSON DOWNLOADED · NEXT STEPS</span>
+      <h2 id="postDlTitle" style="margin:0 0 6px;font-size:22px;">Blueprint Saved! Import &amp; Run in 2 Minutes</h2>
+      <p style="font-size:13.5px;color:#94a3b8;margin:0 0 16px;"><code id="postDlFilename" style="color:#e2e8f0;">workflow.json</code> is in your Downloads folder. Pick your runtime below:</p>
+
+      <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;margin-bottom:14px;">
+        <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.04em;">Step 1 · Launch Runtime (Partner Perks Included)</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a id="postDlMakeBtn" class="cta-btn cta-make" style="text-align:center;" href="../go/make.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
+          <a id="postDlVpsBtn" class="cta-btn cta-vps" style="text-align:center;" href="../go/vps.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
+        </div>
+      </div>
+
+      <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;margin-bottom:12px;">
+        <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">Step 2 · Get 2 New Cost-Verified Blueprints Every Week</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn-primary" style="flex:1;text-align:center;min-width:200px;" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
+          <a class="cta-btn cta-neutral" style="text-align:center;" href="../github/index.html" target="_blank" rel="noopener">★ Star on GitHub</a>
+        </div>
+      </div>
+
+      <p style="font-size:12.5px;color:#94a3b8;margin:0;text-align:center;">Don't want to wire webhooks yourself? <a href="../migrate.html?src=post-dl-modal" style="color:#6ee7b7;font-weight:700;">Book our $299 48h Zero-Password Migration →</a></p>
+    </div>
+  </div>
+  <script>
+    function showPostDlModal(platform, filename) {
+      var modal = document.getElementById('postDlModal');
+      if (!modal) return;
+      var fnEl = document.getElementById('postDlFilename');
+      if (fnEl && filename) fnEl.textContent = filename;
+      var makeBtn = document.getElementById('postDlMakeBtn');
+      var vpsBtn = document.getElementById('postDlVpsBtn');
+      if (makeBtn && vpsBtn && makeBtn.parentNode) {
+        if (platform === 'n8n') {
+          makeBtn.parentNode.insertBefore(vpsBtn, makeBtn);
+        } else {
+          makeBtn.parentNode.insertBefore(makeBtn, vpsBtn);
+        }
+      }
+      modal.style.display = 'flex';
+    }
+    function closePostDlModal() {
+      var modal = document.getElementById('postDlModal');
+      if (modal) modal.style.display = 'none';
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closePostDlModal();
+    });
+  </script>
   <!-- Cloudflare Web Analytics -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "42ffdf8149ba4edf8e775fddfcb73aed"}'></script>
   <!-- End Cloudflare Web Analytics -->

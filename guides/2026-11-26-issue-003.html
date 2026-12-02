@@ -39,8 +39,8 @@
       <h3>Download &amp; Run This Blueprint in 2 Minutes</h3>
       <p>Grab the pre-configured JSON file below, then import it into Make.com (cloud visual canvas) or a 1-click self-hosted n8n server:</p>
       <div class="cta-strip" style="margin:14px 0;">
-        <button class="dl-btn" type="button" onclick="downloadBp(window.__MAKE_BP, '2026-11-26-issue-003-make-blueprint.json')">⬇ Download Make.com Blueprint (.json)</button>
-        <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-11-26-issue-003-n8n-workflow.json')">⬇ Download n8n Workflow (.json)</button>
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__MAKE_BP, '2026-11-26-issue-003-make-blueprint.json', 'make')">⬇ Download Make.com Blueprint (.json)</button>
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-11-26-issue-003-n8n-workflow.json', 'n8n')">⬇ Download n8n Workflow (.json)</button>
       </div>
       <div class="cta-strip" style="margin:12px 0 0;">
         <a class="cta-btn cta-make" href="../go/make.html?src=bp-2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
@@ -50,7 +50,7 @@
     <script>
     window.__MAKE_BP = "{\n  \"name\": \"Zero-Fluff Ops #003 \u2014 Credit-Saver Webhook Guardrail & Notion Approval Queue (Make.com)\",\n  \"flow\": [\n    {\n      \"id\": 1,\n      \"module\": \"gateway:CustomWebHook\",\n      \"version\": 1,\n      \"parameters\": {\n        \"hook\": \"YOUR_MAKE_WEBHOOK_ID\"\n      },\n      \"metadata\": {\n        \"designer\": { \"x\": 0, \"y\": 0 },\n        \"notes\": \"Replaces 1-minute polling triggers to cut idle operations by 80%+\"\n      }\n    },\n    {\n      \"id\": 2,\n      \"module\": \"openai-gpt-3:CreateCompletion\",\n      \"version\": 1,\n      \"filter\": {\n        \"name\": \"Zero-Cost Early Noise Filter\",\n        \"conditions\": [\n          [\n            { \"a\": \"{{1.sender_email}}\", \"b\": \"no-reply\", \"o\": \"text:notcontain:ci\" },\n            { \"a\": \"{{1.is_test}}\", \"b\": \"true\", \"o\": \"text:notequal:ci\" },\n            { \"a\": \"{{length(1.body)}}\", \"b\": \"25\", \"o\": \"number:greater\" }\n          ]\n        ]\n      },\n      \"parameters\": {\n        \"model\": \"gpt-4o-mini\",\n        \"response_format\": \"json_object\",\n        \"messages\": [\n          {\n            \"role\": \"system\",\n            \"content\": \"Return JSON: {\\\"priority\\\": \\\"High|Normal|Low\\\", \\\"summary\\\": \\\"1-line summary\\\", \\\"draft_response\\\": \\\"Concise reply\\\"}\"\n          },\n          {\n            \"role\": \"user\",\n            \"content\": \"{{1.subject}}\\n\\n{{1.body}}\"\n          }\n        ]\n      },\n      \"metadata\": { \"designer\": { \"x\": 320, \"y\": 0 } }\n    },\n    {\n      \"id\": 3,\n      \"module\": \"notion:createADatabaseItem\",\n      \"version\": 1,\n      \"parameters\": {\n        \"database_id\": \"YOUR_NOTION_APPROVAL_QUEUE_DB_ID\",\n        \"fields\": {\n          \"Title\": \"{{1.subject}}\",\n          \"Status\": \"Needs Review\",\n          \"Priority\": \"{{2.choices[].message.content.priority}}\",\n          \"Draft\": \"{{2.choices[].message.content.draft_response}}\"\n        }\n      },\n      \"metadata\": { \"designer\": { \"x\": 640, \"y\": 0 } }\n    }\n  ],\n  \"metadata\": {\n    \"instant\": true,\n    \"version\": 1,\n    \"scenario\": {\n      \"roundtrips\": 1,\n      \"maxErrors\": 3,\n      \"autoCommit\": true,\n      \"sequential\": false\n    }\n  }\n}\n";
     window.__N8N_BP = "{\n  \"name\": \"Zero-Fluff Ops #003 \u2014 Credit-Saver Webhook Guardrail & Notion Approval Queue (n8n)\",\n  \"nodes\": [\n    {\n      \"parameters\": {\n        \"httpMethod\": \"POST\",\n        \"path\": \"credit-saver-ingest\",\n        \"responseMode\": \"onReceived\"\n      },\n      \"id\": \"webhook-ingest\",\n      \"name\": \"Webhook: Instant Trigger (No Polling)\",\n      \"type\": \"n8n-nodes-base.webhook\",\n      \"typeVersion\": 2,\n      \"position\": [220, 300]\n    },\n    {\n      \"parameters\": {\n        \"conditions\": {\n          \"string\": [\n            {\n              \"value1\": \"={{ $json.body.sender_email }}\",\n              \"operation\": \"notContains\",\n              \"value2\": \"no-reply\"\n            }\n          ],\n          \"number\": [\n            {\n              \"value1\": \"={{ ($json.body.body || '').length }}\",\n              \"operation\": \"larger\",\n              \"value2\": 25\n            }\n          ]\n        }\n      },\n      \"id\": \"early-filter\",\n      \"name\": \"Filter: Drop Noise Before LLM\",\n      \"type\": \"n8n-nodes-base.if\",\n      \"typeVersion\": 1,\n      \"position\": [460, 300]\n    },\n    {\n      \"parameters\": {\n        \"model\": \"gpt-4o-mini\",\n        \"options\": { \"responseFormat\": \"json_object\" },\n        \"messages\": {\n          \"values\": [\n            {\n              \"role\": \"system\",\n              \"content\": \"Return JSON: {\\\"priority\\\": \\\"High|Normal|Low\\\", \\\"summary\\\": \\\"1-line summary\\\", \\\"draft_response\\\": \\\"Concise reply\\\"}\"\n            },\n            {\n              \"role\": \"user\",\n              \"content\": \"={{ $json.body.subject }}\\n\\n{{ $json.body.body }}\"\n            }\n          ]\n        }\n      },\n      \"id\": \"cheap-triage-llm\",\n      \"name\": \"Fast Model Triage & Draft\",\n      \"type\": \"@n8n/n8n-nodes-langchain.openAi\",\n      \"typeVersion\": 1,\n      \"position\": [700, 280]\n    },\n    {\n      \"parameters\": {\n        \"resource\": \"databasePage\",\n        \"operation\": \"create\",\n        \"databaseId\": \"YOUR_NOTION_APPROVAL_QUEUE_DB_ID\",\n        \"title\": \"={{ $node['Webhook: Instant Trigger (No Polling)'].json.body.subject }}\",\n        \"propertiesUi\": {\n          \"propertyValues\": [\n            { \"key\": \"Status|select\", \"selectValue\": \"Needs Review\" },\n            { \"key\": \"Priority|select\", \"selectValue\": \"={{ JSON.parse($json.message.content).priority }}\" },\n            { \"key\": \"Draft|rich_text\", \"textContent\": \"={{ JSON.parse($json.message.content).draft_response }}\" }\n          ]\n        }\n      },\n      \"id\": \"notion-approval\",\n      \"name\": \"Notion: Needs Review Approval Queue\",\n      \"type\": \"n8n-nodes-base.notion\",\n      \"typeVersion\": 2,\n      \"position\": [940, 280]\n    }\n  ],\n  \"connections\": {\n    \"Webhook: Instant Trigger (No Polling)\": { \"main\": [[{ \"node\": \"Filter: Drop Noise Before LLM\", \"type\": \"main\", \"index\": 0 }]] },\n    \"Filter: Drop Noise Before LLM\": { \"main\": [[{ \"node\": \"Fast Model Triage & Draft\", \"type\": \"main\", \"index\": 0 }]] },\n    \"Fast Model Triage & Draft\": { \"main\": [[{ \"node\": \"Notion: Needs Review Approval Queue\", \"type\": \"main\", \"index\": 0 }]] }\n  }\n}\n";
-    function downloadBp(content, filename) {
+    function downloadBp(content, filename, platform) {
       var blob = new Blob([content], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -58,6 +58,9 @@
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
+      if (typeof showPostDlModal === "function") {
+        showPostDlModal(platform || "make", filename);
+      }
     }
     </script>
       <p>Last week, I audited a solo founder&#x27;s automation stack that was costing <strong>$283/month</strong> on Zapier for four fairly simple workflows.</p>
@@ -151,6 +154,57 @@
       <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="../disclosure.html">Read full FTC &amp; editorial policy →</a></p>
     </div>
   </footer>
+  <div id="postDlModal" role="dialog" aria-modal="true" aria-labelledby="postDlTitle" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(6,10,19,0.82);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px;" onclick="if(event.target===this)closePostDlModal()">
+    <div class="panel" style="max-width:540px;width:100%;position:relative;border-color:rgba(52,211,153,0.55);box-shadow:0 24px 60px rgba(0,0,0,0.65);">
+      <button type="button" aria-label="Close" onclick="closePostDlModal()" style="position:absolute;top:14px;right:14px;background:transparent;border:1px solid #26334d;color:#94a3b8;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:16px;">✕</button>
+      <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.15);border-color:rgba(52,211,153,0.45);color:#6ee7b7;">✅ .JSON DOWNLOADED · NEXT STEPS</span>
+      <h2 id="postDlTitle" style="margin:0 0 6px;font-size:22px;">Blueprint Saved! Import &amp; Run in 2 Minutes</h2>
+      <p style="font-size:13.5px;color:#94a3b8;margin:0 0 16px;"><code id="postDlFilename" style="color:#e2e8f0;">workflow.json</code> is in your Downloads folder. Pick your runtime below:</p>
+
+      <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;margin-bottom:14px;">
+        <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.04em;">Step 1 · Launch Runtime (Partner Perks Included)</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a id="postDlMakeBtn" class="cta-btn cta-make" style="text-align:center;" href="../go/make.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
+          <a id="postDlVpsBtn" class="cta-btn cta-vps" style="text-align:center;" href="../go/vps.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
+        </div>
+      </div>
+
+      <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;margin-bottom:12px;">
+        <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">Step 2 · Get 2 New Cost-Verified Blueprints Every Week</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn-primary" style="flex:1;text-align:center;min-width:200px;" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
+          <a class="cta-btn cta-neutral" style="text-align:center;" href="../github/index.html" target="_blank" rel="noopener">★ Star on GitHub</a>
+        </div>
+      </div>
+
+      <p style="font-size:12.5px;color:#94a3b8;margin:0;text-align:center;">Don't want to wire webhooks yourself? <a href="../migrate.html?src=post-dl-modal" style="color:#6ee7b7;font-weight:700;">Book our $299 48h Zero-Password Migration →</a></p>
+    </div>
+  </div>
+  <script>
+    function showPostDlModal(platform, filename) {
+      var modal = document.getElementById('postDlModal');
+      if (!modal) return;
+      var fnEl = document.getElementById('postDlFilename');
+      if (fnEl && filename) fnEl.textContent = filename;
+      var makeBtn = document.getElementById('postDlMakeBtn');
+      var vpsBtn = document.getElementById('postDlVpsBtn');
+      if (makeBtn && vpsBtn && makeBtn.parentNode) {
+        if (platform === 'n8n') {
+          makeBtn.parentNode.insertBefore(vpsBtn, makeBtn);
+        } else {
+          makeBtn.parentNode.insertBefore(makeBtn, vpsBtn);
+        }
+      }
+      modal.style.display = 'flex';
+    }
+    function closePostDlModal() {
+      var modal = document.getElementById('postDlModal');
+      if (modal) modal.style.display = 'none';
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closePostDlModal();
+    });
+  </script>
   <!-- Cloudflare Web Analytics -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "42ffdf8149ba4edf8e775fddfcb73aed"}'></script>
   <!-- End Cloudflare Web Analytics -->

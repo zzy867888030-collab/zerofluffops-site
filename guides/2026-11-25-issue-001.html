@@ -39,8 +39,8 @@
       <h3>Download &amp; Run This Blueprint in 2 Minutes</h3>
       <p>Grab the pre-configured JSON file below, then import it into Make.com (cloud visual canvas) or a 1-click self-hosted n8n server:</p>
       <div class="cta-strip" style="margin:14px 0;">
-        <button class="dl-btn" type="button" onclick="downloadBp(window.__MAKE_BP, '2026-11-25-issue-001-make-blueprint.json')">⬇ Download Make.com Blueprint (.json)</button>
-        <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-11-25-issue-001-n8n-workflow.json')">⬇ Download n8n Workflow (.json)</button>
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__MAKE_BP, '2026-11-25-issue-001-make-blueprint.json', 'make')">⬇ Download Make.com Blueprint (.json)</button>
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-11-25-issue-001-n8n-workflow.json', 'n8n')">⬇ Download n8n Workflow (.json)</button>
       </div>
       <div class="cta-strip" style="margin:12px 0 0;">
         <a class="cta-btn cta-make" href="../go/make.html?src=bp-2026-11-25-issue-001" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
@@ -50,7 +50,7 @@
     <script>
     window.__MAKE_BP = "{\n  \"name\": \"Zero-Fluff Ops #001 \u2014 Zero-Panic AI Inbox & Lead Triage (Make + Notion)\",\n  \"flow\": [\n    {\n      \"id\": 1,\n      \"module\": \"google-email:watchEmails\",\n      \"version\": 1,\n      \"mapper\": { \"folder\": \"INBOX\", \"criteria\": \"UNSEEN\" },\n      \"metadata\": { \"designer\": { \"x\": 0, \"y\": 0 } }\n    },\n    {\n      \"id\": 2,\n      \"module\": \"openai-gpt-3:CreateCompletion\",\n      \"version\": 1,\n      \"filter\": {\n        \"name\": \"Drop No-Reply & Receipts (Save Credits)\",\n        \"conditions\": [\n          [\n            { \"a\": \"{{lower(1.from.address)}}\", \"b\": \"no-reply\", \"o\": \"text:notcontain\" },\n            { \"a\": \"{{lower(1.subject)}}\", \"b\": \"receipt\", \"o\": \"text:notcontain\" }\n          ]\n        ]\n      },\n      \"mapper\": {\n        \"model\": \"gpt-4o-mini\",\n        \"response_format\": \"json_object\",\n        \"messages\": [\n          {\n            \"role\": \"system\",\n            \"content\": \"Classify inbound email into strict JSON: {category: 'Sales Lead'|'Support'|'Partnership'|'Ignore', urgency: 'High'|'Medium'|'Low', draft_reply: 'concise 3-sentence reply'}.\"\n          },\n          { \"role\": \"user\", \"content\": \"Subject: {{1.subject}}\\n\\n{{1.text}}\" }\n        ]\n      },\n      \"metadata\": { \"designer\": { \"x\": 320, \"y\": 0 } }\n    },\n    {\n      \"id\": 3,\n      \"module\": \"notion:createDatabaseItem\",\n      \"version\": 1,\n      \"filter\": {\n        \"name\": \"Skip Ignored Emails\",\n        \"conditions\": [[{ \"a\": \"{{2.result.category}}\", \"b\": \"Ignore\", \"o\": \"text:notequal\" }]]\n      },\n      \"mapper\": {\n        \"databaseId\": \"YOUR_NOTION_TRIAGE_DB_ID\",\n        \"Subject\": \"{{1.subject}}\",\n        \"Category\": \"{{2.result.category}}\",\n        \"Urgency\": \"{{2.result.urgency}}\",\n        \"Draft Reply\": \"{{2.result.draft_reply}}\",\n        \"Status\": \"Needs Review\"\n      },\n      \"metadata\": { \"designer\": { \"x\": 640, \"y\": 0 } }\n    }\n  ],\n  \"metadata\": { \"version\": 1, \"author\": \"Zero-Fluff Ops (zerofluffops.substack.com)\" }\n}\n";
     window.__N8N_BP = "{\n  \"name\": \"Zero-Fluff Ops #001 \u2014 Zero-Panic Inbox & Lead Triage (n8n)\",\n  \"nodes\": [\n    {\n      \"parameters\": {\n        \"pollTimes\": { \"item\": [{ \"mode\": \"everyMinute\" }] },\n        \"simple\": true\n      },\n      \"id\": \"gmail-trigger\",\n      \"name\": \"Gmail Trigger (New Inbound Email)\",\n      \"type\": \"n8n-nodes-base.gmailTrigger\",\n      \"typeVersion\": 1,\n      \"position\": [220, 300]\n    },\n    {\n      \"parameters\": {\n        \"conditions\": {\n          \"string\": [\n            {\n              \"value1\": \"={{ $json.from }}\",\n              \"operation\": \"notContains\",\n              \"value2\": \"no-reply\"\n            },\n            {\n              \"value1\": \"={{ $json.from }}\",\n              \"operation\": \"notContains\",\n              \"value2\": \"noreply\"\n            },\n            {\n              \"value1\": \"={{ $json.subject }}\",\n              \"operation\": \"notContains\",\n              \"value2\": \"Receipt\"\n            }\n          ]\n        }\n      },\n      \"id\": \"noise-filter\",\n      \"name\": \"Filter: Drop Newsletters & No-Reply (Save Credits)\",\n      \"type\": \"n8n-nodes-base.if\",\n      \"typeVersion\": 1,\n      \"position\": [460, 300]\n    },\n    {\n      \"parameters\": {\n        \"model\": \"gpt-4o-mini\",\n        \"options\": { \"responseFormat\": \"json_object\" },\n        \"messages\": {\n          \"values\": [\n            {\n              \"role\": \"system\",\n              \"content\": \"Classify inbound email into strict JSON: {\\\"category\\\": \\\"Sales Lead|Support|Partnership|Ignore\\\", \\\"urgency\\\": \\\"High|Medium|Low\\\", \\\"draft_reply\\\": \\\"Concise 3-sentence reply\\\"}\"\n            },\n            {\n              \"role\": \"user\",\n              \"content\": \"=Subject: {{ $json.subject }}\\nFrom: {{ $json.from }}\\nBody: {{ $json.snippet }}\"\n            }\n          ]\n        }\n      },\n      \"id\": \"ai-classifier\",\n      \"name\": \"AI Classifier & Draft Reply\",\n      \"type\": \"@n8n/n8n-nodes-langchain.openAi\",\n      \"typeVersion\": 1,\n      \"position\": [700, 280]\n    },\n    {\n      \"parameters\": {\n        \"resource\": \"databasePage\",\n        \"operation\": \"create\",\n        \"databaseId\": \"YOUR_NOTION_INBOX_TRIAGE_DB_ID\",\n        \"title\": \"={{ $node['Gmail Trigger (New Inbound Email)'].json.subject }}\",\n        \"propertiesUi\": {\n          \"propertyValues\": [\n            { \"key\": \"Category|select\", \"selectValue\": \"={{ JSON.parse($json.message.content).category }}\" },\n            { \"key\": \"Urgency|select\", \"selectValue\": \"={{ JSON.parse($json.message.content).urgency }}\" },\n            { \"key\": \"Status|select\", \"selectValue\": \"Needs Review\" },\n            { \"key\": \"Draft Reply|rich_text\", \"textContent\": \"={{ JSON.parse($json.message.content).draft_reply }}\" }\n          ]\n        }\n      },\n      \"id\": \"notion-log\",\n      \"name\": \"Notion: Log to Inbox Triage Queue\",\n      \"type\": \"n8n-nodes-base.notion\",\n      \"typeVersion\": 2,\n      \"position\": [940, 280]\n    },\n    {\n      \"parameters\": {\n        \"conditions\": {\n          \"string\": [\n            {\n              \"value1\": \"={{ JSON.parse($node['AI Classifier & Draft Reply'].json.message.content).urgency }}\",\n              \"operation\": \"equals\",\n              \"value2\": \"High\"\n            }\n          ]\n        }\n      },\n      \"id\": \"urgency-check\",\n      \"name\": \"Filter: High Urgency Only\",\n      \"type\": \"n8n-nodes-base.if\",\n      \"typeVersion\": 1,\n      \"position\": [1180, 280]\n    },\n    {\n      \"parameters\": {\n        \"channel\": \"#urgent-leads\",\n        \"text\": \"=\ud83d\udd25 High-Urgency Inbound: {{ $node['Gmail Trigger (New Inbound Email)'].json.subject }} \u2014 Draft ready in Notion.\"\n      },\n      \"id\": \"slack-alert\",\n      \"name\": \"Slack: High-Urgency Ping\",\n      \"type\": \"n8n-nodes-base.slack\",\n      \"typeVersion\": 2,\n      \"position\": [1420, 260]\n    }\n  ],\n  \"connections\": {\n    \"Gmail Trigger (New Inbound Email)\": { \"main\": [[{ \"node\": \"Filter: Drop Newsletters & No-Reply (Save Credits)\", \"type\": \"main\", \"index\": 0 }]] },\n    \"Filter: Drop Newsletters & No-Reply (Save Credits)\": { \"main\": [[{ \"node\": \"AI Classifier & Draft Reply\", \"type\": \"main\", \"index\": 0 }]] },\n    \"AI Classifier & Draft Reply\": { \"main\": [[{ \"node\": \"Notion: Log to Inbox Triage Queue\", \"type\": \"main\", \"index\": 0 }]] },\n    \"Notion: Log to Inbox Triage Queue\": { \"main\": [[{ \"node\": \"Filter: High Urgency Only\", \"type\": \"main\", \"index\": 0 }]] },\n    \"Filter: High Urgency Only\": { \"main\": [[{ \"node\": \"Slack: High-Urgency Ping\", \"type\": \"main\", \"index\": 0 }]] }\n  }\n}\n";
-    function downloadBp(content, filename) {
+    function downloadBp(content, filename, platform) {
       var blob = new Blob([content], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -58,6 +58,9 @@
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
+      if (typeof showPostDlModal === "function") {
+        showPostDlModal(platform || "make", filename);
+      }
     }
     </script>
       <p>If you built automations two years ago, your mental model was simple: <strong>Trigger → Action → Done.</strong></p>
@@ -155,6 +158,57 @@
       <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="../disclosure.html">Read full FTC &amp; editorial policy →</a></p>
     </div>
   </footer>
+  <div id="postDlModal" role="dialog" aria-modal="true" aria-labelledby="postDlTitle" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(6,10,19,0.82);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px;" onclick="if(event.target===this)closePostDlModal()">
+    <div class="panel" style="max-width:540px;width:100%;position:relative;border-color:rgba(52,211,153,0.55);box-shadow:0 24px 60px rgba(0,0,0,0.65);">
+      <button type="button" aria-label="Close" onclick="closePostDlModal()" style="position:absolute;top:14px;right:14px;background:transparent;border:1px solid #26334d;color:#94a3b8;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:16px;">✕</button>
+      <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.15);border-color:rgba(52,211,153,0.45);color:#6ee7b7;">✅ .JSON DOWNLOADED · NEXT STEPS</span>
+      <h2 id="postDlTitle" style="margin:0 0 6px;font-size:22px;">Blueprint Saved! Import &amp; Run in 2 Minutes</h2>
+      <p style="font-size:13.5px;color:#94a3b8;margin:0 0 16px;"><code id="postDlFilename" style="color:#e2e8f0;">workflow.json</code> is in your Downloads folder. Pick your runtime below:</p>
+
+      <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;margin-bottom:14px;">
+        <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.04em;">Step 1 · Launch Runtime (Partner Perks Included)</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a id="postDlMakeBtn" class="cta-btn cta-make" style="text-align:center;" href="../go/make.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
+          <a id="postDlVpsBtn" class="cta-btn cta-vps" style="text-align:center;" href="../go/vps.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
+        </div>
+      </div>
+
+      <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;margin-bottom:12px;">
+        <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">Step 2 · Get 2 New Cost-Verified Blueprints Every Week</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn-primary" style="flex:1;text-align:center;min-width:200px;" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
+          <a class="cta-btn cta-neutral" style="text-align:center;" href="../github/index.html" target="_blank" rel="noopener">★ Star on GitHub</a>
+        </div>
+      </div>
+
+      <p style="font-size:12.5px;color:#94a3b8;margin:0;text-align:center;">Don't want to wire webhooks yourself? <a href="../migrate.html?src=post-dl-modal" style="color:#6ee7b7;font-weight:700;">Book our $299 48h Zero-Password Migration →</a></p>
+    </div>
+  </div>
+  <script>
+    function showPostDlModal(platform, filename) {
+      var modal = document.getElementById('postDlModal');
+      if (!modal) return;
+      var fnEl = document.getElementById('postDlFilename');
+      if (fnEl && filename) fnEl.textContent = filename;
+      var makeBtn = document.getElementById('postDlMakeBtn');
+      var vpsBtn = document.getElementById('postDlVpsBtn');
+      if (makeBtn && vpsBtn && makeBtn.parentNode) {
+        if (platform === 'n8n') {
+          makeBtn.parentNode.insertBefore(vpsBtn, makeBtn);
+        } else {
+          makeBtn.parentNode.insertBefore(makeBtn, vpsBtn);
+        }
+      }
+      modal.style.display = 'flex';
+    }
+    function closePostDlModal() {
+      var modal = document.getElementById('postDlModal');
+      if (modal) modal.style.display = 'none';
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closePostDlModal();
+    });
+  </script>
   <!-- Cloudflare Web Analytics -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "42ffdf8149ba4edf8e775fddfcb73aed"}'></script>
   <!-- End Cloudflare Web Analytics -->
