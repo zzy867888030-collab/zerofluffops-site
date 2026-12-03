@@ -1,0 +1,152 @@
+{
+  "name": "Zero-Fluff Ops #010 — L1 AI Support Triage & Confidence Gate (98% Savings vs Intercom Fin)",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "support-ticket-triage",
+        "httpMethod": "POST",
+        "responseMode": "onReceived"
+      },
+      "id": "node-webhook",
+      "name": "1. Helpdesk Ticket Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ ($json.customer_email || '').toLowerCase() }}",
+              "rightValue": "no-reply",
+              "operator": { "type": "string", "operation": "notContains" }
+            },
+            {
+              "leftValue": "={{ ($json.customer_email || '').toLowerCase() }}",
+              "rightValue": "mailer-daemon",
+              "operator": { "type": "string", "operation": "notContains" }
+            },
+            {
+              "leftValue": "={{ ($json.subject || '').toLowerCase() }}",
+              "rightValue": "out of office",
+              "operator": { "type": "string", "operation": "notContains" }
+            }
+          ]
+        }
+      },
+      "id": "node-filter",
+      "name": "2. Drop Auto-Replies ($0)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "databaseId": "={{ $env.NOTION_FAQ_DB_ID }}",
+        "limit": 5
+      },
+      "id": "node-notion-faq",
+      "name": "3. Fetch Live Notion FAQs",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [700, 260]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "x-goog-api-key", "value": "={{ $env.GEMINI_API_KEY }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ contents: [{ parts: [{ text: 'Using ONLY this FAQ context: ' + JSON.stringify($json) + ' — return strict JSON {category, confidence, cited_doc, reply_text} for ticket: ' + $('1. Helpdesk Ticket Webhook').item.json.subject + ' - ' + $('1. Helpdesk Ticket Webhook').item.json.body }] }] }) }}"
+      },
+      "id": "node-llm-reply",
+      "name": "4. BYO LLM Reply + Confidence",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [940, 260]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ Number($json.confidence || 0) }}",
+              "rightValue": 85,
+              "operator": { "type": "number", "operation": "gte" }
+            }
+          ]
+        }
+      },
+      "id": "node-gate",
+      "name": "5. Confidence >= 85?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1180, 260]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.HELPDESK_REPLY_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ ticket_id: $('1. Helpdesk Ticket Webhook').item.json.ticket_id, reply: $json.reply_text }) }}"
+      },
+      "id": "node-auto-reply",
+      "name": "6a. Send/Draft L1 Reply",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1440, 180]
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "create",
+        "databaseId": "={{ $env.NOTION_ESCALATION_DB_ID }}",
+        "title": "={{ $('1. Helpdesk Ticket Webhook').item.json.ticket_id }}",
+        "propertiesUi": {
+          "propertyValues": [
+            { "key": "Status", "selectValue": "Needs Human Review" }
+          ]
+        }
+      },
+      "id": "node-escalate",
+      "name": "6b. Escalate to Notion Queue",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [1440, 360]
+    }
+  ],
+  "connections": {
+    "1. Helpdesk Ticket Webhook": {
+      "main": [[{ "node": "2. Drop Auto-Replies ($0)", "type": "main", "index": 0 }]]
+    },
+    "2. Drop Auto-Replies ($0)": {
+      "main": [[{ "node": "3. Fetch Live Notion FAQs", "type": "main", "index": 0 }], []]
+    },
+    "3. Fetch Live Notion FAQs": {
+      "main": [[{ "node": "4. BYO LLM Reply + Confidence", "type": "main", "index": 0 }]]
+    },
+    "4. BYO LLM Reply + Confidence": {
+      "main": [[{ "node": "5. Confidence >= 85?", "type": "main", "index": 0 }]]
+    },
+    "5. Confidence >= 85?": {
+      "main": [
+        [{ "node": "6a. Send/Draft L1 Reply", "type": "main", "index": 0 }],
+        [{ "node": "6b. Escalate to Notion Queue", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

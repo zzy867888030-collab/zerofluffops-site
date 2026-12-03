@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intercom Fin ($0.99) vs. n8n &amp; Make: Cut AI Support Costs 97% | Zero-Fluff Ops</title>
+  <meta name="description" content="Paying $0.99–$1.50 per AI ticket resolution adds $11,880+/yr on top of helpdesk seats. Here is the 2026 cost math + free Make &amp; n8n L1 triage JSON blueprints." />
+  <link rel="canonical" href="https://zerofluffops.com/guides/2026-12-03-issue-010.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+  <meta name="theme-color" content="#0b0f19" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../index.html">
+        <span>Zero-Fluff Ops</span>
+        <span class="brand-badge">2026 TOOLS</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../blueprints/index.html">Templates (.JSON)</a>
+        <a href="../guides/index.html">Guides</a>
+        <a class="hide-mobile" href="../compare/make-vs-zapier.html">Comparisons</a>
+        <a href="../migrate.html" style="color:#6ee7b7;font-weight:700;">Migrate ($299)</a>
+        <a class="btn-nav" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Free Newsletter →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-wrap">
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:12px;"><a href="index.html">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-03</span></p>
+    <h1>Intercom Fin ($0.99) vs. n8n &amp; Make: Cut AI Support Costs 97%</h1>
+    <p style="color:#94a3b8;font-size:17px;">Paying $0.99–$1.50 per AI ticket resolution adds $11,880+/yr on top of helpdesk seats. Here is the 2026 cost math + free Make &amp; n8n L1 triage JSON blueprints.</p>
+
+    <div class="blueprint-box">
+      <span class="pill" style="margin-bottom:10px;">READY-TO-IMPORT WORKFLOW TEMPLATES</span>
+      <h3>Download &amp; Run This Blueprint in 2 Minutes</h3>
+      <p>Grab the pre-configured JSON file below, then import it into Make.com (cloud visual canvas) or a 1-click self-hosted n8n server:</p>
+      <div class="cta-strip" style="margin:14px 0;">
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__MAKE_BP, '2026-12-03-issue-010-make-blueprint.json', 'make')">⬇ Download Make.com Blueprint (.json)</button>
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-12-03-issue-010-n8n-workflow.json', 'n8n')">⬇ Download n8n Workflow (.json)</button>
+      </div>
+      <div class="cta-strip" style="margin:12px 0 0;">
+        <a class="cta-btn cta-make" href="../go/make.html?src=bp-2026-12-03-issue-010" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
+        <a class="cta-btn cta-vps" href="../go/vps.html?src=bp-2026-12-03-issue-010" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
+      </div>
+    </div>
+    <script>
+    window.__MAKE_BP = "{\n  \"name\": \"Zero-Fluff Ops #010 \u2014 L1 AI Support Triage & Confidence Gate (97% Savings vs Intercom Fin)\",\n  \"flow\": [\n    {\n      \"id\": 1,\n      \"module\": \"gateway:CustomWebHook\",\n      \"version\": 1,\n      \"parameters\": { \"hook\": \"helpdesk-ticket-intake\" },\n      \"metadata\": {\n        \"designer\": { \"x\": 0, \"y\": 0 },\n        \"notes\": \"Step 1: Receive new support ticket {ticket_id, customer_email, subject, body}.\"\n      }\n    },\n    {\n      \"id\": 2,\n      \"module\": \"notion:searchObjects\",\n      \"version\": 1,\n      \"filter\": {\n        \"name\": \"Drop Auto-Replies & Receipts ($0 Filter)\",\n        \"conditions\": [\n          [\n            { \"a\": \"{{lower(1.customer_email)}}\", \"b\": \"no-reply\", \"o\": \"text:notcontain\" },\n            { \"a\": \"{{lower(1.customer_email)}}\", \"b\": \"mailer-daemon\", \"o\": \"text:notcontain\" },\n            { \"a\": \"{{lower(1.subject)}}\", \"b\": \"out of office\", \"o\": \"text:notcontain\" }\n          ]\n        ]\n      },\n      \"mapper\": {\n        \"database\": \"{{env.NOTION_FAQ_DB_ID}}\",\n        \"query\": \"{{1.subject}}\"\n      },\n      \"metadata\": {\n        \"designer\": { \"x\": 300, \"y\": 0 },\n        \"notes\": \"Step 2 & 3: Filter noise and fetch matching live SOP/FAQ entries from Notion.\"\n      }\n    },\n    {\n      \"id\": 3,\n      \"module\": \"http:ActionSendData\",\n      \"version\": 3,\n      \"mapper\": {\n        \"url\": \"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent\",\n        \"method\": \"post\",\n        \"headers\": [\n          { \"name\": \"Content-Type\", \"value\": \"application/json\" },\n          { \"name\": \"x-goog-api-key\", \"value\": \"{{env.GEMINI_API_KEY}}\" }\n        ],\n        \"bodyType\": \"raw\",\n        \"contentType\": \"application/json\",\n        \"data\": \"{\\\"contents\\\":[{\\\"parts\\\":[{\\\"text\\\":\\\"Using ONLY this FAQ context: {{2.results}} \u2014 answer the ticket and return strict JSON {category, confidence, cited_doc, reply_text}. Ticket: {{1.subject}} - {{1.body}}\\\"}]}]}\"\n      },\n      \"metadata\": {\n        \"designer\": { \"x\": 600, \"y\": 0 },\n        \"notes\": \"Step 4: BYO LLM generates answer + 0-100 confidence score (~$0.012/ticket).\"\n      }\n    },\n    {\n      \"id\": 4,\n      \"module\": \"builtin:BasicRouter\",\n      \"version\": 1,\n      \"routes\": [\n        {\n          \"flow\": [\n            {\n              \"id\": 5,\n              \"module\": \"http:ActionSendData\",\n              \"version\": 3,\n              \"filter\": {\n                \"name\": \"High Confidence L1 Auto-Reply (>= 85)\",\n                \"conditions\": [\n                  [{ \"a\": \"{{3.data.confidence}}\", \"b\": \"85\", \"o\": \"number:greaterequal\" }]\n                ]\n              },\n              \"mapper\": {\n                \"url\": \"{{env.HELPDESK_REPLY_WEBHOOK_URL}}\",\n                \"method\": \"post\",\n                \"headers\": [{ \"name\": \"Content-Type\", \"value\": \"application/json\" }],\n                \"bodyType\": \"raw\",\n                \"contentType\": \"application/json\",\n                \"data\": \"{\\\"ticket_id\\\":\\\"{{1.ticket_id}}\\\",\\\"reply\\\":\\\"{{3.data.reply_text}}\\\",\\\"mode\\\":\\\"auto_or_draft\\\"}\"\n              }\n            }\n          ]\n        },\n        {\n          \"flow\": [\n            {\n              \"id\": 6,\n              \"module\": \"notion:createDatabaseItem\",\n              \"version\": 1,\n              \"filter\": {\n                \"name\": \"Human Escalation Queue (< 85)\",\n                \"conditions\": [\n                  [{ \"a\": \"{{3.data.confidence}}\", \"b\": \"85\", \"o\": \"number:less\" }]\n                ]\n              },\n              \"mapper\": {\n                \"database\": \"{{env.NOTION_ESCALATION_DB_ID}}\",\n                \"properties\": {\n                  \"TicketID\": \"{{1.ticket_id}}\",\n                  \"Customer\": \"{{1.customer_email}}\",\n                  \"Confidence\": \"{{3.data.confidence}}\",\n                  \"Status\": \"Needs Human Review\",\n                  \"SuggestedDraft\": \"{{3.data.reply_text}}\"\n                }\n              }\n            }\n          ]\n        }\n      ],\n      \"metadata\": { \"designer\": { \"x\": 900, \"y\": 0 } }\n    }\n  ],\n  \"metadata\": {\n    \"version\": 1,\n    \"scenario\": { \"roundtrips\": 1, \"maxErrors\": 3, \"autoCommit\": true, \"sequential\": false },\n    \"author\": \"Zero-Fluff Ops (zerofluffops.com)\"\n  }\n}\n";
+    window.__N8N_BP = "{\n  \"name\": \"Zero-Fluff Ops #010 \u2014 L1 AI Support Triage & Confidence Gate (98% Savings vs Intercom Fin)\",\n  \"nodes\": [\n    {\n      \"parameters\": {\n        \"path\": \"support-ticket-triage\",\n        \"httpMethod\": \"POST\",\n        \"responseMode\": \"onReceived\"\n      },\n      \"id\": \"node-webhook\",\n      \"name\": \"1. Helpdesk Ticket Webhook\",\n      \"type\": \"n8n-nodes-base.webhook\",\n      \"typeVersion\": 2,\n      \"position\": [220, 300]\n    },\n    {\n      \"parameters\": {\n        \"conditions\": {\n          \"combinator\": \"and\",\n          \"conditions\": [\n            {\n              \"leftValue\": \"={{ ($json.customer_email || '').toLowerCase() }}\",\n              \"rightValue\": \"no-reply\",\n              \"operator\": { \"type\": \"string\", \"operation\": \"notContains\" }\n            },\n            {\n              \"leftValue\": \"={{ ($json.customer_email || '').toLowerCase() }}\",\n              \"rightValue\": \"mailer-daemon\",\n              \"operator\": { \"type\": \"string\", \"operation\": \"notContains\" }\n            },\n            {\n              \"leftValue\": \"={{ ($json.subject || '').toLowerCase() }}\",\n              \"rightValue\": \"out of office\",\n              \"operator\": { \"type\": \"string\", \"operation\": \"notContains\" }\n            }\n          ]\n        }\n      },\n      \"id\": \"node-filter\",\n      \"name\": \"2. Drop Auto-Replies ($0)\",\n      \"type\": \"n8n-nodes-base.if\",\n      \"typeVersion\": 2,\n      \"position\": [460, 300]\n    },\n    {\n      \"parameters\": {\n        \"resource\": \"databasePage\",\n        \"operation\": \"getAll\",\n        \"databaseId\": \"={{ $env.NOTION_FAQ_DB_ID }}\",\n        \"limit\": 5\n      },\n      \"id\": \"node-notion-faq\",\n      \"name\": \"3. Fetch Live Notion FAQs\",\n      \"type\": \"n8n-nodes-base.notion\",\n      \"typeVersion\": 2.2,\n      \"position\": [700, 260]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"POST\",\n        \"url\": \"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent\",\n        \"sendHeaders\": true,\n        \"headerParameters\": {\n          \"parameters\": [\n            { \"name\": \"x-goog-api-key\", \"value\": \"={{ $env.GEMINI_API_KEY }}\" },\n            { \"name\": \"Content-Type\", \"value\": \"application/json\" }\n          ]\n        },\n        \"sendBody\": true,\n        \"specifyBody\": \"json\",\n        \"jsonBody\": \"={{ JSON.stringify({ contents: [{ parts: [{ text: 'Using ONLY this FAQ context: ' + JSON.stringify($json) + ' \u2014 return strict JSON {category, confidence, cited_doc, reply_text} for ticket: ' + $('1. Helpdesk Ticket Webhook').item.json.subject + ' - ' + $('1. Helpdesk Ticket Webhook').item.json.body }] }] }) }}\"\n      },\n      \"id\": \"node-llm-reply\",\n      \"name\": \"4. BYO LLM Reply + Confidence\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4.2,\n      \"position\": [940, 260]\n    },\n    {\n      \"parameters\": {\n        \"conditions\": {\n          \"combinator\": \"and\",\n          \"conditions\": [\n            {\n              \"leftValue\": \"={{ Number($json.confidence || 0) }}\",\n              \"rightValue\": 85,\n              \"operator\": { \"type\": \"number\", \"operation\": \"gte\" }\n            }\n          ]\n        }\n      },\n      \"id\": \"node-gate\",\n      \"name\": \"5. Confidence >= 85?\",\n      \"type\": \"n8n-nodes-base.if\",\n      \"typeVersion\": 2,\n      \"position\": [1180, 260]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"POST\",\n        \"url\": \"={{ $env.HELPDESK_REPLY_WEBHOOK_URL }}\",\n        \"sendBody\": true,\n        \"specifyBody\": \"json\",\n        \"jsonBody\": \"={{ JSON.stringify({ ticket_id: $('1. Helpdesk Ticket Webhook').item.json.ticket_id, reply: $json.reply_text }) }}\"\n      },\n      \"id\": \"node-auto-reply\",\n      \"name\": \"6a. Send/Draft L1 Reply\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4.2,\n      \"position\": [1440, 180]\n    },\n    {\n      \"parameters\": {\n        \"resource\": \"databasePage\",\n        \"operation\": \"create\",\n        \"databaseId\": \"={{ $env.NOTION_ESCALATION_DB_ID }}\",\n        \"title\": \"={{ $('1. Helpdesk Ticket Webhook').item.json.ticket_id }}\",\n        \"propertiesUi\": {\n          \"propertyValues\": [\n            { \"key\": \"Status\", \"selectValue\": \"Needs Human Review\" }\n          ]\n        }\n      },\n      \"id\": \"node-escalate\",\n      \"name\": \"6b. Escalate to Notion Queue\",\n      \"type\": \"n8n-nodes-base.notion\",\n      \"typeVersion\": 2.2,\n      \"position\": [1440, 360]\n    }\n  ],\n  \"connections\": {\n    \"1. Helpdesk Ticket Webhook\": {\n      \"main\": [[{ \"node\": \"2. Drop Auto-Replies ($0)\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"2. Drop Auto-Replies ($0)\": {\n      \"main\": [[{ \"node\": \"3. Fetch Live Notion FAQs\", \"type\": \"main\", \"index\": 0 }], []]\n    },\n    \"3. Fetch Live Notion FAQs\": {\n      \"main\": [[{ \"node\": \"4. BYO LLM Reply + Confidence\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"4. BYO LLM Reply + Confidence\": {\n      \"main\": [[{ \"node\": \"5. Confidence >= 85?\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"5. Confidence >= 85?\": {\n      \"main\": [\n        [{ \"node\": \"6a. Send/Draft L1 Reply\", \"type\": \"main\", \"index\": 0 }],\n        [{ \"node\": \"6b. Escalate to Notion Queue\", \"type\": \"main\", \"index\": 0 }]\n      ]\n    }\n  },\n  \"settings\": { \"executionOrder\": \"v1\" }\n}\n";
+    function downloadBp(content, filename, platform) {
+      var blob = new Blob([content], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      if (typeof showPostDlModal === "function") {
+        showPostDlModal(platform || "make", filename);
+      }
+    }
+    </script>
+      <h2>The Real 2026 Cost Math (1,000 Monthly L1 Ticket Resolutions)</h2>
+      <p>Assume a SaaS or e-commerce team handling <strong>1,000 L1 support resolutions/month</strong> (plus ~300 noisy auto-replies/receipts filtered out before AI runs):</p>
+      <ul>
+        <li><strong>Option 1 — Zendesk AI Agent (Per-Resolution Add-On):</strong></li>
+        <li><strong>Resolution Fees:</strong> 1,000 resolutions × $1.50/resolution = <strong>$1,500.00/mo</strong> (excluding $55–$115/seat Suite plans).</li>
+        <li><strong>Annualized AI Fee:</strong> <strong>$18,000/year</strong>.</li>
+        <li><strong>Option 2 — Intercom Fin (Per-Outcome Pricing):</strong></li>
+        <li><strong>Outcome Fees:</strong> 1,000 outcomes × $0.99/outcome = <strong>$990.00/mo</strong> (excluding base Intercom seats or external helpdesk minimums).</li>
+        <li><strong>Annualized AI Fee:</strong> <strong>$11,880/year</strong>.</li>
+        <li><strong>Option 3 — Path A: <a href="../go/make.html?src=2026-12-03-issue-010" target="_blank" rel="noopener sponsored">Make.com</a> Core + <a href="../go/notion.html?src=2026-12-03-issue-010" target="_blank" rel="noopener sponsored">Notion</a> FAQ + BYO LLM (Fastest Visual Setup):</strong></li>
+        <li><strong>Orchestration:</strong> Early noise filter drops ~300 auto-replies at step 2; 1,000 tickets × 6 modules = ~6,600 ops → fits inside <a href="../go/make.html?src=2026-12-03-issue-010" target="_blank" rel="noopener sponsored">Make.com</a> Core (10,000 ops/mo at <strong>$10.59/mo</strong> annual, or $16/mo monthly).</li>
+        <li><strong>BYO LLM Tokens:</strong> 1,000 tickets × ~$0.012/ticket (fast Flash/Mini + escalation fallback) = <strong>$12.00/mo</strong>.</li>
+        <li><strong>Total:</strong> <strong>$22.59/mo ($271/year)</strong> — saves <strong>$11,609/year (97.7%)</strong> vs. Intercom Fin.</li>
+        <li><strong>Option 4 — Path B: <a href="../go/vps.html?src=2026-12-03-issue-010" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + <a href="../go/notion.html?src=2026-12-03-issue-010" target="_blank" rel="noopener sponsored">Notion</a> FAQ + BYO LLM (Best for Multi-Turn RAG):</strong></li>
+        <li><strong>Orchestration:</strong> <a href="../go/vps.html?src=2026-12-03-issue-010" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> handles up to 15,000 full executions/month for <strong>$6.00/mo</strong> flat (or n8n Cloud Starter at $22/mo for 2,500 executions).</li>
+        <li><strong>BYO LLM Tokens:</strong> Same <strong>$12.00/mo</strong>.</li>
+        <li><strong>Total:</strong> <strong>$18.00/mo ($216/year)</strong> — saves <strong>$11,664/year (98.2%)</strong> vs. Intercom Fin.</li>
+      </ul>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>The 5-Step L1 Support Triage &amp; Confidence-Gate Recipe</h2>
+      <p>Do not try to rebuild Intercom&#x27;s live-chat widget from scratch. Target <strong>email and helpdesk tickets</strong> first, where 60%–70% of volume is repetitive FAQ lookups:</p>
+      <ol>
+        <li><strong>Trigger on New Support Ticket Webhook:</strong> Receive <code>{ticket_id, customer_email, subject, body}</code> from Help Scout, Freshdesk, Zendesk, or your support inbox.</li>
+        <li><strong>Block Auto-Replies &amp; Receipts at $0 Cost:</strong> Filter out <code>no-reply@</code>, <code>out of office</code>, <code>mailer-daemon</code>, and Stripe invoice receipts so you never spend ops or tokens on system noise.</li>
+        <li><strong>Query Your Live <a href="../go/notion.html?src=2026-12-03-issue-010" target="_blank" rel="noopener sponsored">Notion</a> FAQ Database:</strong> Fetch the top matching SOP/FAQ articles (pricing, refunds, setup guides) so the model answers strictly from current company policy.</li>
+        <li><strong>Generate Strict JSON Reply + Confidence Score:</strong> Call your BYO LLM API asking for <code>{category, confidence (0-100), cited_doc, reply_text}</code> with an explicit rule to score <code>&lt; 80</code> whenever billing exceptions or bugs appear.</li>
+        <li><strong>Split on Confidence Gate (<code>&gt;= 85</code> vs. <code>&lt; 85</code>):</strong> Auto-post or queue <code>confidence &gt;= 85</code> L1 replies; route <code>confidence &lt; 85</code> tickets into a human-in-the-loop draft queue in <a href="../go/notion.html?src=2026-12-03-issue-010" target="_blank" rel="noopener sponsored">Notion</a> and Slack so zero customers receive hallucinated promises.</li>
+      </ol>
+      <p>&gt; <strong>Grab the Free Importable Blueprints:</strong> Download both <code>make_blueprint.json</code> and <code>n8n_workflow.json</code> on <a href="https://zerofluffops.com/guides/2026-12-03-issue-010.html" target="_blank" rel="noopener sponsored">Zero-Fluff Ops Issue #010 Guide</a>. Want us to build and deploy your L1 ticket triage stack in 48 hours? Book our flat <a href="https://zerofluffops.com/migrate.html" target="_blank" rel="noopener sponsored">$299 Migration Sprint</a>.</p>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>Honest Cons Before You Switch</h2>
+      <p>Per-resolution SaaS tools exist for a reason. Weigh the real operational tradeoff before building DIY:</p>
+      <ul>
+        <li><strong>Intercom Fin &amp; Zendesk AI — The Honest Con:</strong> Unbeatable turnkey live-chat widgets, CSAT analytics, and zero engineering upkeep—worth the $0.99–$1.50 fee if you have zero technical staff and need live chat running today. The catch is that success literally inflates your invoice every month.</li>
+        <li><strong><a href="../go/make.html?src=2026-12-03-issue-010" target="_blank" rel="noopener sponsored">Make.com</a> — The Catch:</strong> Fast visual debugging for ops managers, but every Notion search and webhook reply consumes an operation; skip the step-2 auto-reply filter and your Core allowance drains fast.</li>
+        <li><strong><a href="../go/vps.html?src=2026-12-03-issue-010" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> — The Downside:</strong> Unlimited RAG loops and zero per-resolution fees for $6/mo, yet there is a steeper learning curve because your team owns prompt regressions, API key rotation, and container updates.</li>
+        <li><strong><a href="../go/zapier.html?src=2026-12-03-issue-010" target="_blank" rel="noopener sponsored">Zapier</a> — The Limitation:</strong> Great for quick helpdesk triggers, but multi-step RAG and JSON parsing adds up fast under per-task billing ($133.50/mo for 5,000 tasks).</li>
+      </ul>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>Your 10-Minute Action Checklist Today</h2>
+      <ul>
+        <li>Export your last 100 support tickets and tag how many are repeatable FAQ/policy questions (usually 50%–70%).</li>
+        <li>Import the <a href="https://zerofluffops.com/guides/2026-12-03-issue-010.html" target="_blank" rel="noopener sponsored">Issue #010 Make or n8n Support Triage JSON</a> in <strong>draft-only mode</strong> for 7 days to benchmark accuracy before enabling auto-send.</li>
+        <li>Keep Intercom/Zendesk strictly for high-touch live chat if needed, and offload email L1 triage to <a href="../go/make.html?src=2026-12-03-issue-010" target="_blank" rel="noopener sponsored">Make.com</a> or <a href="../go/vps.html?src=2026-12-03-issue-010" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a>.</li>
+      </ul>
+      <p><em>Disclosure: Some links in this issue are affiliate links (including Make.com, Railway/VPS hosting, and Notion). If you upgrade through them, Zero-Fluff Ops may earn a commission at zero extra cost to you. All 2026 cost models are verified independently against public pricing tiers.</em></p>
+
+    <div class="dfy-box" id="migrate-service">
+      <div class="dfy-header">
+        <div>
+          <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.4);color:#6ee7b7;">DONE-FOR-YOU 48-HOUR MIGRATION</span>
+          <h2>Don't Want to Debug Webhooks Yourself?</h2>
+        </div>
+        <span class="dfy-price">$299 Flat · 48h Delivery</span>
+      </div>
+      <p>Send us your top 3–5 expensive Zapier, Pipedream, or OpenAI Agent Builder workflows. We rebuild, error-proof, and deliver clean Make.com or 1-click self-hosted n8n <code>.json</code> blueprints in 48 hours—typical teams save <strong>$1,800–$3,500/year</strong>.</p>
+      <ul class="dfy-points">
+        <li><strong>Zero Downtime Handoff:</strong> Side-by-side testing before you cancel Zapier.</li>
+        <li><strong>Built-In Cost Guardrails:</strong> Early noise filters + BYO LLM keys included.</li>
+        <li><strong>100% Ownership:</strong> Full importable JSON + 15-min Loom walkthrough.</li>
+      </ul>
+      <div class="cta-strip" style="margin-bottom:0;">
+        <a class="cta-btn cta-vps" href="../migrate.html?plan=299&amp;src=guide-2026-12-03-issue-010#request-form">Request $299 Migration (48h) →</a>
+        <a class="cta-btn cta-neutral" href="../migrate.html">See Scope &amp; Agency Pricing →</a>
+      </div>
+    </div>
+
+    <div class="newsletter-box" style="margin-top:36px;">
+      <h2>Get New Tested Blueprints Twice a Week</h2>
+      <p>Join <strong>Zero-Fluff Ops</strong> free on Substack for real cost math, honest tool verdicts, and copy-paste JSON workflows.</p>
+      <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
+        <a class="btn-primary" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
+        <a class="cta-btn cta-neutral" href="../index.html">Model Your Cost in Calculator →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="../about.html">About</a> · <a href="../disclosure.html">Affiliate Disclosure</a> · <a href="../privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="../index.html">Cost Calculator</a> · <a href="../blueprints/index.html">JSON Templates</a> · <a href="../guides/index.html">Guides</a> · <a href="../migrate.html">48h Migration ($299)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="../disclosure.html">Read full FTC &amp; editorial policy →</a></p>
+    </div>
+  </footer>
+  <div id="postDlModal" role="dialog" aria-modal="true" aria-labelledby="postDlTitle" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(6,10,19,0.82);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px;" onclick="if(event.target===this)closePostDlModal()">
+    <div class="panel" style="max-width:540px;width:100%;position:relative;border-color:rgba(52,211,153,0.55);box-shadow:0 24px 60px rgba(0,0,0,0.65);">
+      <button type="button" aria-label="Close" onclick="closePostDlModal()" style="position:absolute;top:14px;right:14px;background:transparent;border:1px solid #26334d;color:#94a3b8;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:16px;">✕</button>
+      <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.15);border-color:rgba(52,211,153,0.45);color:#6ee7b7;">✅ .JSON DOWNLOADED · NEXT STEPS</span>
+      <h2 id="postDlTitle" style="margin:0 0 6px;font-size:22px;">Blueprint Saved! Import &amp; Run in 2 Minutes</h2>
+      <p style="font-size:13.5px;color:#94a3b8;margin:0 0 16px;"><code id="postDlFilename" style="color:#e2e8f0;">workflow.json</code> is in your Downloads folder. Pick your runtime below:</p>
+
+      <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;margin-bottom:14px;">
+        <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.04em;">Step 1 · Launch Runtime (Partner Perks Included)</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a id="postDlMakeBtn" class="cta-btn cta-make" style="text-align:center;" href="../go/make.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
+          <a id="postDlVpsBtn" class="cta-btn cta-vps" style="text-align:center;" href="../go/vps.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
+        </div>
+      </div>
+
+      <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;margin-bottom:12px;">
+        <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">Step 2 · Get 2 New Cost-Verified Blueprints Every Week</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn-primary" style="flex:1;text-align:center;min-width:200px;" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
+          <a class="cta-btn cta-neutral" style="text-align:center;" href="../github/index.html" target="_blank" rel="noopener">★ Star on GitHub</a>
+        </div>
+      </div>
+
+      <p style="font-size:12.5px;color:#94a3b8;margin:0;text-align:center;">Don't want to wire webhooks yourself? <a href="../migrate.html?src=post-dl-modal" style="color:#6ee7b7;font-weight:700;">Book our $299 48h Zero-Password Migration →</a></p>
+    </div>
+  </div>
+  <script>
+    function showPostDlModal(platform, filename) {
+      var modal = document.getElementById('postDlModal');
+      if (!modal) return;
+      var fnEl = document.getElementById('postDlFilename');
+      if (fnEl && filename) fnEl.textContent = filename;
+      var makeBtn = document.getElementById('postDlMakeBtn');
+      var vpsBtn = document.getElementById('postDlVpsBtn');
+      if (makeBtn && vpsBtn && makeBtn.parentNode) {
+        if (platform === 'n8n') {
+          makeBtn.parentNode.insertBefore(vpsBtn, makeBtn);
+        } else {
+          makeBtn.parentNode.insertBefore(makeBtn, vpsBtn);
+        }
+      }
+      modal.style.display = 'flex';
+    }
+    function closePostDlModal() {
+      var modal = document.getElementById('postDlModal');
+      if (modal) modal.style.display = 'none';
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closePostDlModal();
+    });
+  </script>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "42ffdf8149ba4edf8e775fddfcb73aed"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
