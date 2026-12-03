@@ -11,7 +11,7 @@
       "name": "1. Inbound Webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
-      "position": [240, 300]
+      "position": [200, 300]
     },
     {
       "parameters": {
@@ -40,7 +40,7 @@
       "name": "2. Drop 40% Noise ($0 Filter)",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
-      "position": [480, 300]
+      "position": [440, 300]
     },
     {
       "parameters": {
@@ -55,13 +55,23 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ contents: [{ parts: [{ text: 'Return strict JSON {intent, priority, confidence, draft_reply} for: ' + $json.subject + ' - ' + $json.body }] }] }) }}"
+        "jsonBody": "={{ JSON.stringify({ generationConfig: { responseMimeType: 'application/json' }, contents: [{ parts: [{ text: 'Return strict JSON {intent, priority, confidence, draft_reply} for: ' + $json.subject + ' - ' + $json.body }] }] }) }}"
       },
       "id": "node-fast-llm",
-      "name": "3. Fast-Tier Triage (Flash/Mini)",
+      "name": "3a. Fast-Tier Triage (Flash/Mini)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [720, 260]
+      "position": [680, 260]
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.candidates?.[0]?.content?.parts?.[0]?.text || '{}';\nconst cleaned = raw.replace(/^```json\\s*/i, '').replace(/```\\s*$/, '').trim();\nlet parsed = {};\ntry { parsed = JSON.parse(cleaned); } catch (e) { parsed = { intent: 'unknown', priority: 'high', confidence: 0, draft_reply: raw }; }\nreturn [{ json: parsed }];"
+      },
+      "id": "node-parse-json",
+      "name": "3b. Parse Triage JSON",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [920, 260]
     },
     {
       "parameters": {
@@ -85,7 +95,7 @@
       "name": "4. Escalate Top 20%?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
-      "position": [960, 260]
+      "position": [1160, 260]
     },
     {
       "parameters": {
@@ -106,7 +116,7 @@
       "name": "5a. Frontier Reasoning (20% VIP)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [1220, 160]
+      "position": [1400, 160]
     },
     {
       "parameters": {
@@ -117,7 +127,7 @@
         "propertiesUi": {
           "propertyValues": [
             { "key": "Status", "selectValue": "Needs Review" },
-            { "key": "ModelTier", "selectValue": "={{ $node['5a. Frontier Reasoning (20% VIP)'].isExecuted ? 'Frontier (Gemini 4)' : 'Fast (Flash/Mini)' }}" }
+            { "key": "ModelTier", "selectValue": "={{ $json.candidates ? 'Frontier (Gemini 4)' : 'Fast (Flash/Mini)' }}" }
           ]
         }
       },
@@ -125,7 +135,7 @@
       "name": "5b. Log to Notion Approval Queue",
       "type": "n8n-nodes-base.notion",
       "typeVersion": 2.2,
-      "position": [1480, 260]
+      "position": [1660, 260]
     }
   ],
   "connections": {
@@ -133,9 +143,12 @@
       "main": [[{ "node": "2. Drop 40% Noise ($0 Filter)", "type": "main", "index": 0 }]]
     },
     "2. Drop 40% Noise ($0 Filter)": {
-      "main": [[{ "node": "3. Fast-Tier Triage (Flash/Mini)", "type": "main", "index": 0 }], []]
+      "main": [[{ "node": "3a. Fast-Tier Triage (Flash/Mini)", "type": "main", "index": 0 }], []]
     },
-    "3. Fast-Tier Triage (Flash/Mini)": {
+    "3a. Fast-Tier Triage (Flash/Mini)": {
+      "main": [[{ "node": "3b. Parse Triage JSON", "type": "main", "index": 0 }]]
+    },
+    "3b. Parse Triage JSON": {
       "main": [[{ "node": "4. Escalate Top 20%?", "type": "main", "index": 0 }]]
     },
     "4. Escalate Top 20%?": {

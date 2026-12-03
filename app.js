@@ -21,51 +21,58 @@
   let activePreset = "inbox";
 
   const PRICING = window.PRICING_2026 || {
-    make: { free_ops: 1000, core_ops_per_pack: 10000, core_annual_usd: 10.59, core_monthly_usd: 16.0, pro_annual_usd_per_10k: 16.0 },
-    n8n_cloud: { starter_executions: 2500, starter_annual_usd: 22.0, pro_executions: 10000, pro_annual_usd: 54.0, extra_10k_usd: 45.0 },
+    make: { free_ops: 1000, core_ops_per_pack: 10000, core_annual_usd: 12.0, core_monthly_usd: 16.0, pro_annual_usd_per_10k: 21.0, pro_monthly_usd_per_10k: 29.0 },
+    n8n_cloud: { starter_executions: 2500, starter_annual_usd: 22.0, starter_monthly_usd: 26.0, pro_executions: 10000, pro_annual_usd: 54.0, pro_monthly_usd: 64.0, extra_10k_usd: 45.0 },
     n8n_selfhost: { small_vps_max_runs: 15000, small_vps_usd: 6.0, medium_vps_usd: 12.0 },
     zapier: {
       free_tasks: 100,
       tiers: [
-        { max_tasks: 750, price: 29.99, label: "Professional (750 tasks/mo)" },
-        { max_tasks: 2000, price: 73.5, label: "Professional (2,000 tasks/mo)" },
-        { max_tasks: 5000, price: 133.5, label: "Professional (5,000 tasks/mo)" },
-        { max_tasks: 10000, price: 193.5, label: "Team/Pro (10,000 tasks/mo)" },
-        { max_tasks: 20000, price: 283.5, label: "Team (20,000 tasks/mo)" },
-        { max_tasks: 50000, price: 448.5, label: "Team (50,000 tasks/mo)" }
+        { max_tasks: 750, price: 19.99, annual: 19.99, monthly: 29.99, label: "Professional (750 tasks/mo)" },
+        { max_tasks: 2000, price: 49.0, annual: 49.0, monthly: 73.5, label: "Professional (2,000 tasks/mo)" },
+        { max_tasks: 5000, price: 89.0, annual: 89.0, monthly: 133.5, label: "Professional (5,000 tasks/mo)" },
+        { max_tasks: 10000, price: 129.0, annual: 129.0, monthly: 193.5, label: "Team/Pro (10,000 tasks/mo)" },
+        { max_tasks: 20000, price: 189.0, annual: 189.0, monthly: 283.5, label: "Team (20,000 tasks/mo)" },
+        { max_tasks: 50000, price: 299.0, annual: 299.0, monthly: 448.5, label: "Team (50,000 tasks/mo)" }
       ],
-      extra_50k_usd: 300.0
+      extra_50k_usd: 250.0,
+      extra_50k_monthly_usd: 300.0
     }
   };
 
-  function calcMake(totalOps) {
+  function calcMake(totalOps, isMonthly) {
     const m = PRICING.make;
+    const cycleLabel = isMonthly ? "monthly" : "annual";
+    const coreUnit = isMonthly ? m.core_monthly_usd : m.core_annual_usd;
+    const proUnit = isMonthly ? (m.pro_monthly_usd_per_10k || 29.0) : m.pro_annual_usd_per_10k;
     if (totalOps <= m.free_ops) {
       return { price: 0, plan: `Free Plan (up to ${m.free_ops.toLocaleString()} ops/mo)`, note: "Great for testing" };
     }
     const packs = Math.ceil(totalOps / m.core_ops_per_pack);
     if (packs === 1) {
-      return { price: m.core_annual_usd, plan: `Core Plan (${m.core_ops_per_pack.toLocaleString()} ops/mo, annual)`, note: `$${m.core_monthly_usd}/mo monthly · 1 mo free via partner link` };
+      return { price: coreUnit, plan: `Core Plan (${m.core_ops_per_pack.toLocaleString()} ops/mo, ${cycleLabel})`, note: isMonthly ? `$${m.core_annual_usd}/mo billed annually · 1 mo free via partner link` : `$${m.core_monthly_usd}/mo billed monthly · 1 mo free via partner link` };
     }
     if (packs <= 4) {
-      return { price: +(packs * m.core_annual_usd).toFixed(2), plan: `Core Tier (${(packs * m.core_ops_per_pack).toLocaleString()} ops/mo)`, note: "Visual canvas + BYO AI keys" };
+      return { price: +(packs * coreUnit).toFixed(2), plan: `Core Tier (${(packs * m.core_ops_per_pack).toLocaleString()} ops/mo, ${cycleLabel})`, note: "Visual canvas + BYO AI keys" };
     }
-    const price = +(packs * m.pro_annual_usd_per_10k).toFixed(2);
-    return { price, plan: `Pro/Teams Tier (${(packs * m.core_ops_per_pack).toLocaleString()} ops/mo)`, note: "Filter early to save credits" };
+    const price = +(packs * proUnit).toFixed(2);
+    return { price, plan: `Pro/Teams Tier (${(packs * m.core_ops_per_pack).toLocaleString()} ops/mo, ${cycleLabel})`, note: "Filter early to save credits" };
   }
 
-  function calcN8nCloud(runs) {
+  function calcN8nCloud(runs, isMonthly) {
     const n = PRICING.n8n_cloud;
+    const cycleLabel = isMonthly ? "monthly" : "annual";
+    const starterPrice = isMonthly ? (n.starter_monthly_usd || 26.0) : n.starter_annual_usd;
+    const proPrice = isMonthly ? (n.pro_monthly_usd || 64.0) : n.pro_annual_usd;
     if (runs <= n.starter_executions) {
-      return { price: n.starter_annual_usd, plan: `Starter Cloud (${n.starter_executions.toLocaleString()} executions/mo)`, note: "Flat per execution — steps are free!" };
+      return { price: starterPrice, plan: `Starter Cloud (${n.starter_executions.toLocaleString()} executions/mo, ${cycleLabel})`, note: "Flat per execution — steps are free!" };
     }
     if (runs <= n.pro_executions) {
-      return { price: n.pro_annual_usd, plan: `Pro Cloud (${n.pro_executions.toLocaleString()} executions/mo)`, note: "Unlimited steps per workflow run" };
+      return { price: proPrice, plan: `Pro Cloud (${n.pro_executions.toLocaleString()} executions/mo, ${cycleLabel})`, note: "Unlimited steps per workflow run" };
     }
     const extraBlocks = Math.ceil((runs - n.pro_executions) / 10000);
     return {
-      price: n.pro_annual_usd + extraBlocks * n.extra_10k_usd,
-      plan: `Scaled Cloud (${runs.toLocaleString()} executions/mo)`,
+      price: proPrice + extraBlocks * n.extra_10k_usd,
+      plan: `Scaled Cloud (${runs.toLocaleString()} executions/mo, ${cycleLabel})`,
       note: "Consider 1-click VPS hosting at this volume"
     };
   }
@@ -80,22 +87,26 @@
     };
   }
 
-  function calcZapier(runs, steps) {
+  function calcZapier(runs, steps, isMonthly) {
     const z = PRICING.zapier;
+    const cycleLabel = isMonthly ? "monthly" : "annual";
     const tasks = runs * Math.max(1, steps - 1);
     if (tasks <= z.free_tasks) {
       return { price: 0, plan: `Free Plan (${z.free_tasks} tasks/mo, 2-step limit)`, note: "Multi-step requires paid plan" };
     }
     for (const tier of z.tiers) {
       if (tasks <= tier.max_tasks) {
-        return { price: tier.price, plan: tier.label, note: `${tasks.toLocaleString()} billable tasks/mo` };
+        const tierPrice = isMonthly ? (tier.monthly ?? tier.price) : (tier.annual ?? tier.price);
+        return { price: tierPrice, plan: `${tier.label} · ${cycleLabel}`, note: `${tasks.toLocaleString()} billable tasks/mo` };
       }
     }
     const top = z.tiers[z.tiers.length - 1];
+    const topPrice = isMonthly ? (top.monthly ?? top.price) : (top.annual ?? top.price);
+    const extraUnit = isMonthly ? (z.extra_50k_monthly_usd || z.extra_50k_usd) : z.extra_50k_usd;
     const extra = Math.ceil((tasks - top.max_tasks) / 50000);
     return {
-      price: +(top.price + extra * z.extra_50k_usd).toFixed(2),
-      plan: `High-Volume Tier (${tasks.toLocaleString()} tasks/mo)`,
+      price: +(topPrice + extra * extraUnit).toFixed(2),
+      plan: `High-Volume Tier (${tasks.toLocaleString()} tasks/mo, ${cycleLabel})`,
       note: "Per-task pricing scales sharply"
     };
   }
@@ -104,6 +115,7 @@
   const stepsInput = document.getElementById("steps");
   const aiLoopInput = document.getElementById("aiLoop");
   const selfHostInput = document.getElementById("selfHost");
+  const billingMonthlyInput = document.getElementById("billingMonthly");
 
   if (!runsInput) return;
 
@@ -117,6 +129,7 @@
     const baseSteps = parseInt(stepsInput.value, 10);
     const aiLoop = aiLoopInput.checked;
     const showSelfHost = selfHostInput.checked;
+    const isMonthly = billingMonthlyInput ? billingMonthlyInput.checked : false;
 
     const effectiveSteps = aiLoop ? baseSteps + 10 : baseSteps;
     const totalOps = runs * effectiveSteps;
@@ -125,12 +138,13 @@
     document.getElementById("stepsVal").textContent = `${baseSteps} steps`;
     document.getElementById("effectiveSummary").innerHTML =
       `Monthly load: <strong>${runs.toLocaleString()} runs</strong> × <strong>${effectiveSteps} effective steps</strong> = <strong>${totalOps.toLocaleString()} operations/mo</strong>` +
-      (aiLoop ? " (includes +10 AI agent loop steps/run)" : "");
+      (aiLoop ? " (includes +10 AI agent loop steps/run)" : "") +
+      ` · Comparing <strong>${isMonthly ? "Monthly" : "Annual"}</strong> rates apples-to-apples`;
 
-    const makeRes = calcMake(totalOps);
-    const n8nCloudRes = calcN8nCloud(runs);
+    const makeRes = calcMake(totalOps, isMonthly);
+    const n8nCloudRes = calcN8nCloud(runs, isMonthly);
     const n8nSelfRes = calcN8nSelfHost(runs);
-    const zapierRes = calcZapier(runs, effectiveSteps);
+    const zapierRes = calcZapier(runs, effectiveSteps, isMonthly);
 
     const items = [
       {
@@ -246,7 +260,7 @@
     });
   });
 
-  [runsInput, stepsInput, aiLoopInput, selfHostInput].forEach((el) => {
+  [runsInput, stepsInput, aiLoopInput, selfHostInput, billingMonthlyInput].filter(Boolean).forEach((el) => {
     el.addEventListener("input", () => {
       activePreset = "custom";
       render();
@@ -262,6 +276,7 @@
   if (params.get("steps")) stepsInput.value = params.get("steps");
   if (params.get("ai") === "1") aiLoopInput.checked = true;
   if (params.get("selfhost") === "1") selfHostInput.checked = true;
+  if (billingMonthlyInput && params.get("billing") === "monthly") billingMonthlyInput.checked = true;
 
   const shareBtn = document.getElementById("shareCalcBtn");
   if (shareBtn) {
@@ -270,7 +285,8 @@
         runs: runsInput.value,
         steps: stepsInput.value,
         ai: aiLoopInput.checked ? "1" : "0",
-        selfhost: selfHostInput.checked ? "1" : "0"
+        selfhost: selfHostInput.checked ? "1" : "0",
+        billing: billingMonthlyInput && billingMonthlyInput.checked ? "monthly" : "annual"
       });
       const url = `${window.location.origin}${window.location.pathname}?${q.toString()}`;
       navigator.clipboard?.writeText(url);

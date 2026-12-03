@@ -11,7 +11,7 @@
       "name": "1. Lead Intake Webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
-      "position": [220, 300]
+      "position": [200, 300]
     },
     {
       "parameters": {
@@ -40,7 +40,7 @@
       "name": "2. Drop Personal Emails ($0)",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
-      "position": [460, 300]
+      "position": [440, 300]
     },
     {
       "parameters": {
@@ -61,7 +61,7 @@
       "name": "3. Primary Enrichment API",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [700, 260]
+      "position": [680, 260]
     },
     {
       "parameters": {
@@ -76,13 +76,23 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ contents: [{ parts: [{ text: 'Score B2B ICP fit and return strict JSON {icp_score, tier, personalization_hook} for: ' + JSON.stringify($json) }] }] }) }}"
+        "jsonBody": "={{ JSON.stringify({ generationConfig: { responseMimeType: 'application/json' }, contents: [{ parts: [{ text: 'Score B2B ICP fit and return strict JSON {icp_score, tier, personalization_hook} for: ' + JSON.stringify($json) }] }] }) }}"
       },
       "id": "node-icp-score",
-      "name": "4. Fast AI ICP Scorer ($0.003)",
+      "name": "4a. Fast AI ICP Scorer ($0.003)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [940, 260]
+      "position": [920, 260]
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.candidates?.[0]?.content?.parts?.[0]?.text || '{}';\nconst cleaned = raw.replace(/^```json\\s*/i, '').replace(/```\\s*$/, '').trim();\nlet parsed = {};\ntry { parsed = JSON.parse(cleaned); } catch (e) { parsed = { icp_score: 0, tier: 'C', personalization_hook: '' }; }\nreturn [{ json: parsed }];"
+      },
+      "id": "node-parse-icp",
+      "name": "4b. Parse ICP JSON",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1160, 260]
     },
     {
       "parameters": {
@@ -101,7 +111,7 @@
       "name": "5a. Log to Notion Lead Hub",
       "type": "n8n-nodes-base.notion",
       "typeVersion": 2.2,
-      "position": [1180, 180]
+      "position": [1400, 180]
     },
     {
       "parameters": {
@@ -120,7 +130,7 @@
       "name": "5b. Tier-A CRM/Slack Gate",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
-      "position": [1180, 360]
+      "position": [1400, 360]
     }
   ],
   "connections": {
@@ -131,9 +141,12 @@
       "main": [[{ "node": "3. Primary Enrichment API", "type": "main", "index": 0 }], []]
     },
     "3. Primary Enrichment API": {
-      "main": [[{ "node": "4. Fast AI ICP Scorer ($0.003)", "type": "main", "index": 0 }]]
+      "main": [[{ "node": "4a. Fast AI ICP Scorer ($0.003)", "type": "main", "index": 0 }]]
     },
-    "4. Fast AI ICP Scorer ($0.003)": {
+    "4a. Fast AI ICP Scorer ($0.003)": {
+      "main": [[{ "node": "4b. Parse ICP JSON", "type": "main", "index": 0 }]]
+    },
+    "4b. Parse ICP JSON": {
       "main": [[
         { "node": "5a. Log to Notion Lead Hub", "type": "main", "index": 0 },
         { "node": "5b. Tier-A CRM/Slack Gate", "type": "main", "index": 0 }

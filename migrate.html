@@ -45,19 +45,34 @@
     </div>
 
     <div class="pseo-grid" style="margin-top:16px;">
+      <div class="panel" style="border-color:rgba(251,191,36,0.45);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span style="font-weight:800;font-size:18px;color:#fcd34d;">Stack FinOps Audit</span>
+          <span class="dfy-price" style="background:rgba(251,191,36,0.14);border-color:rgba(251,191,36,0.45);color:#fde68a;">$49 Flat</span>
+        </div>
+        <p style="font-size:14px;color:#94a3b8;margin-bottom:14px;">Low-risk first step before committing to a full migration. <strong>100% credited</strong> if you upgrade to a Migration Sprint within 14 days.</p>
+        <ul style="margin:0 0 18px 18px;color:#e2e8f0;font-size:14px;">
+          <li>Line-by-line audit of your Zapier, Clay, or Pipedream invoice &amp; task burn</li>
+          <li>Exact 2026 savings model (Make Core vs. 1-click n8n VPS)</li>
+          <li>Recorded 10-minute architecture &amp; migration Loom walkthrough</li>
+          <li>Delivered in 24 hours — zero passwords or account access required</li>
+        </ul>
+        <button class="cta-btn cta-neutral" type="button" style="width:100%;text-align:center;border:1px solid rgba(251,191,36,0.5);color:#fde68a;cursor:pointer;" onclick="selectPlan('49')">Start With $49 Stack Audit →</button>
+      </div>
+
       <div class="panel" style="border-color:rgba(52,211,153,0.5);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
           <span style="font-weight:800;font-size:18px;color:#6ee7b7;">Migration Sprint</span>
-          <span class="dfy-price">$299 Flat</span>
+          <span class="dfy-price">$399 Flat</span>
         </div>
-        <p style="font-size:14px;color:#94a3b8;margin-bottom:14px;">Best for solo founders &amp; lean ops teams migrating their top 3–5 bill-spiking workflows (typical agency rate: $350–$500).</p>
+        <p style="font-size:14px;color:#94a3b8;margin-bottom:14px;">Best for solo founders &amp; lean ops teams migrating their top 3–5 bill-spiking workflows (zero downtime, zero passwords).</p>
         <ul style="margin:0 0 18px 18px;color:#e2e8f0;font-size:14px;">
-          <li>Rebuild up to <strong>5 workflows</strong> into importable Make.com or n8n <code>.json</code></li>
+          <li>Rebuild up to <strong>5 workflows</strong> into tested Make.com or n8n <code>.json</code></li>
           <li>Early noise filters + BYO OpenAI / Claude / Gemini API keys</li>
           <li>3-step import checklist + 1-click ~$6/mo n8n VPS guide</li>
           <li>48-hour delivery + Parallel-Run verification checklist + 14-day bug fix guarantee</li>
         </ul>
-        <button class="cta-btn cta-vps" type="button" style="width:100%;text-align:center;border:0;cursor:pointer;" onclick="selectPlan('299')">Select $299 Migration Sprint →</button>
+        <button class="cta-btn cta-vps" type="button" style="width:100%;text-align:center;border:0;cursor:pointer;" onclick="selectPlan('399')">Select $399 Migration Sprint →</button>
       </div>
 
       <div class="panel" style="border-color:rgba(56,189,248,0.45);">
@@ -85,7 +100,8 @@
         <div>
           <label for="migPlan" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#e2e8f0;">Selected Package</label>
           <select id="migPlan" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #26334d;background:#0b0f19;color:#f8fafc;font-size:14px;">
-            <option value="$299 Migration Sprint (Up to 5 workflows, 48h)">$299 Migration Sprint (Up to 5 workflows, 48h)</option>
+            <option value="$49 Stack FinOps Audit (24h, 100% credited to Migration)">$49 Stack FinOps Audit (24h, 100% credited)</option>
+            <option value="$399 Migration Sprint (Up to 5 workflows, 48h)" selected>$399 Migration Sprint (Up to 5 workflows, 48h)</option>
             <option value="$899 Growth / Agency Stack (Up to 15 workflows, 72h)">$899 Growth / Agency Stack (Up to 15 workflows, 72h)</option>
           </select>
         </div>
@@ -161,7 +177,7 @@
 
       function selectPlan(planCode) {
         var sel = document.getElementById('migPlan');
-        sel.selectedIndex = (planCode === '899' || planCode === '599') ? 1 : 0;
+        sel.selectedIndex = (planCode === '49') ? 0 : (planCode === '899' || planCode === '599') ? 2 : 1;
         syncMailto();
         var form = document.getElementById('request-form');
         form.scrollIntoView({ behavior: 'smooth', block: 'center' });
