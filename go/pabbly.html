@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Redirecting to Pabbly Connect | Zero-Fluff Ops</title>
+  <meta http-equiv="refresh" content="1;url=https://www.pabbly.com/connect/" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body style="display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:24px;">
+  <div class="panel" style="max-width:460px;">
+    <div class="pill">ZERO-FLUFF OPS PARTNER GATEWAY</div>
+    <h1 style="font-size:24px;margin-bottom:10px;">Opening Pabbly Connect...</h1>
+    <p style="color:#94a3b8;font-size:14px;margin-bottom:18px;">If your browser does not redirect automatically within a second, click below:</p>
+    <a class="cta-btn cta-make" id="directLink" href="https://www.pabbly.com/connect/" rel="nofollow noopener sponsored">Continue to Pabbly Connect →</a>
+  </div>
+  <!-- Cloudflare Web Analytics (loaded with redirect-safe delay so /go/* clicks are recorded) -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "42ffdf8149ba4edf8e775fddfcb73aed"}' onload="window.__cfBeaconLoaded=true"></script>
+  <script>
+    (function () {
+      var dest = "https://www.pabbly.com/connect/";
+      var redirected = false;
+      function go() {
+        if (redirected) return;
+        redirected = true;
+        window.location.replace(dest);
+      }
+      // Give Cloudflare beacon enough time to fire pageview before leaving, max 750ms
+      setTimeout(function () {
+        if (window.__cfBeaconLoaded) {
+          setTimeout(go, 180);
+        } else {
+          setTimeout(go, 450);
+        }
+      }, 300);
+    })();
+  </script>
+</body>
+</html>

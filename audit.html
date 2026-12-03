@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 Automation Bill &amp; JSON Migration Audit Tool (Free, Client-Side) | Zero-Fluff Ops</title>
+  <meta name="description" content="Free 100% browser-local FinOps diagnostic tool: audit your Zapier, Clay, Pipedream, or Intercom AI bill and inspect exported workflow JSON for hidden step/credit taxes." />
+  <link rel="canonical" href="https://zerofluffops.com/audit.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#0b0f19" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .audit-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 22px; margin-top: 22px; align-items: start; }
+    @media (max-width: 900px) { .audit-grid { grid-template-columns: 1fr; } }
+    .audit-label { display: block; font-size: 13px; font-weight: 700; color: #e2e8f0; margin-bottom: 6px; }
+    .audit-input, .audit-select, .audit-textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #26334d;
+      background: #0b0f19; color: #f8fafc; font-size: 14px; font-family: inherit;
+    }
+    .audit-textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.5; }
+    .audit-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    @media (max-width: 600px) { .audit-row { grid-template-columns: 1fr; } }
+    .audit-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+    @media (max-width: 600px) { .audit-kpi-grid { grid-template-columns: 1fr; } }
+    .audit-kpi { background: #0b0f19; border: 1px solid #26334d; border-radius: 12px; padding: 14px; }
+    .audit-kpi small { display: block; font-size: 11.5px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.04em; }
+    .audit-kpi strong { display: block; font-size: 22px; margin-top: 4px; color: #f8fafc; }
+    .audit-flag { padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; font-size: 13.5px; line-height: 1.5; border: 1px solid #26334d; background: rgba(15,23,42,0.7); }
+    .audit-flag.warn { border-color: rgba(248,113,113,0.45); background: rgba(239,68,68,0.08); color: #fecaca; }
+    .audit-flag.ok { border-color: rgba(52,211,153,0.45); background: rgba(16,185,129,0.08); color: #a7f3d0; }
+    .audit-flag.info { border-color: rgba(56,189,248,0.45); background: rgba(56,189,248,0.08); color: #bae6fd; }
+    </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span>Zero-Fluff Ops</span>
+        <span class="brand-badge">2026 TOOLS</span>
+      </a>
+      <nav class="nav-links">
+        <a href="audit.html" style="color:#38bdf8;font-weight:700;">Bill Audit</a>
+        <a href="blueprints/index.html">Templates (.JSON)</a>
+        <a href="guides/index.html">Guides</a>
+        <a class="hide-mobile" href="compare/make-vs-zapier.html">Comparisons</a>
+        <a href="migrate.html" style="color:#6ee7b7;font-weight:700;">Migrate ($49+)</a>
+        <a class="btn-nav" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Free Newsletter →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom:56px;">
+    <section class="hero" style="padding-bottom:8px;">
+      <span class="pill" style="background:rgba(56,189,248,0.14);border-color:rgba(56,189,248,0.4);color:#7dd3fc;">100% CLIENT-SIDE · ZERO DATA UPLOADED · 2026 FINOPS DIAGNOSTIC</span>
+      <h1>Automation Bill &amp; JSON<br/>Migration Diagnostic Tool</h1>
+      <p>Model your hidden per-task, MCP 2x, or credit-cap tax—or paste an exported Make / n8n / Zapier <code>.json</code> file directly in your browser to get an instant savings &amp; migration complexity report.</p>
+    </section>
+
+    <div class="audit-grid">
+      <div class="panel">
+        <h2 style="margin-top:0;font-size:18px;margin-bottom:14px;">1. Current Stack &amp; Bill Inputs</h2>
+        <div class="audit-row">
+          <div>
+            <label class="audit-label" for="audPlatform">Current Platform</label>
+            <select id="audPlatform" class="audit-select">
+              <option value="zapier">Zapier (Per-Task + AI/MCP Multipliers)</option>
+              <option value="clay">Clay (Actions + Data Credits + CRM Paywall)</option>
+              <option value="pipedream">Pipedream Workflows (Sunsetting Mar 2027)</option>
+              <option value="openai">OpenAI Agent Builder (Sunset Nov 30, 2026)</option>
+              <option value="support">Intercom Fin / Zendesk AI ($0.99–$1.50/res)</option>
+              <option value="make">Make.com (Overpaying on Unfiltered Ops)</option>
+            </select>
+          </div>
+          <div>
+            <label class="audit-label" for="audBill">Current Monthly Bill (USD)</label>
+            <input id="audBill" class="audit-input" type="number" min="0" step="10" value="283" />
+          </div>
+        </div>
+
+        <div class="audit-row">
+          <div>
+            <label class="audit-label" for="audRuns">Monthly Workflow Runs</label>
+            <input id="audRuns" class="audit-input" type="number" min="100" step="100" value="3000" />
+          </div>
+          <div>
+            <label class="audit-label" for="audFlows">Active Workflows to Migrate</label>
+            <input id="audFlows" class="audit-input" type="number" min="1" max="100" value="5" />
+          </div>
+        </div>
+
+        <label class="toggle-row" style="margin-bottom:8px;">
+          <div>
+            <span>Uses AI Agent / MCP / Enrichment Steps?</span>
+            <small>Flags 2x–5x task multipliers &amp; single-model token waste</small>
+          </div>
+          <input type="checkbox" id="audAi" checked />
+        </label>
+
+        <label class="toggle-row" style="margin-bottom:16px;">
+          <div>
+            <span>No Early Noise Filter on Triggers?</span>
+            <small>Estimates ~35% wasted spend on no-reply/receipt/gmail triggers</small>
+          </div>
+          <input type="checkbox" id="audNoise" checked />
+        </label>
+
+        <div style="border-top:1px solid #1e293b;padding-top:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <label class="audit-label" for="audJson" style="margin:0;">2. Optional: Paste Workflow JSON (Local Inspection)</label>
+            <button type="button" class="preset-btn" style="padding:4px 10px;font-size:12px;" onclick="loadSampleJson()">Load Sample JSON</button>
+          </div>
+          <textarea id="audJson" class="audit-textarea" rows="6" placeholder="Paste any exported Make.com, n8n, or Zapier JSON here (runs 100% locally in your browser—never sent to a server)..."></textarea>
+          <div id="jsonStatus" style="font-size:12.5px;color:#94a3b8;margin-top:6px;">No JSON pasted yet — showing bill-based FinOps diagnostic.</div>
+        </div>
+      </div>
+
+      <div class="panel" style="border-color:rgba(52,211,153,0.45);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="pill" style="background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.4);color:#6ee7b7;">INSTANT FINOPS VERDICT</span>
+          <span id="audComplexity" style="font-size:12.5px;font-weight:700;color:#fde68a;">Complexity: Medium (48h Sprint)</span>
+        </div>
+
+        <h2 id="audHeadline" style="margin:12px 0 6px;font-size:22px;color:#f8fafc;">Calculating your annual savings...</h2>
+        <p id="audSub" style="font-size:13.5px;color:#cbd5e1;margin:0 0 12px;"></p>
+
+        <div class="audit-kpi-grid">
+          <div class="audit-kpi">
+            <small>Current / Year</small>
+            <strong id="kpiCurrent" style="color:#fca5a5;">$0</strong>
+          </div>
+          <div class="audit-kpi">
+            <small>Make Core / Yr</small>
+            <strong id="kpiMake" style="color:#d8b4fe;">$0</strong>
+          </div>
+          <div class="audit-kpi">
+            <small>1-Click n8n / Yr</small>
+            <strong id="kpiN8n" style="color:#6ee7b7;">$0</strong>
+          </div>
+        </div>
+
+        <div id="audFindings" style="margin:14px 0;"></div>
+
+        <div class="cta-strip" style="margin-top:16px;margin-bottom:10px;">
+          <a class="cta-btn cta-vps" href="migrate.html">Book $49 Stack Audit (100% Credited) →</a>
+          <a class="cta-btn cta-make" href="go/make.html?src=audit-tool" target="_blank" rel="noopener sponsored">Try Make Free (10k Ops) →</a>
+          <a class="cta-btn cta-neutral" href="go/vps.html?src=audit-tool" target="_blank" rel="noopener sponsored">Deploy 1-Click n8n VPS →</a>
+        </div>
+        <button type="button" class="share-btn" id="copyAuditBtn" onclick="copyAuditMarkdown()">Copy Full Diagnostic Report (Markdown)</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="about.html">About</a> · <a href="disclosure.html">Affiliate Disclosure</a> · <a href="privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="index.html">Cost Calculator</a> · <a href="blueprints/index.html">JSON Templates</a> · <a href="guides/index.html">Guides</a> · <a href="migrate.html">48h Migration ($299)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="disclosure.html">Read full FTC &amp; editorial policy →</a></p>
+    </div>
+  </footer>
+  <script>
+    window.PRICING_2026 = {"updated_at": "2026-12-03", "currency": "USD", "notes": "Single source of truth for Zero-Fluff Ops 2026 cost calculator, pSEO comparison tables, and editorial articles. Supports apples-to-apples Annual vs. Monthly billing comparisons.", "make": {"free_ops": 1000, "core_ops_per_pack": 10000, "core_annual_usd": 12.0, "core_monthly_usd": 16.0, "pro_annual_usd_per_10k": 21.0, "pro_monthly_usd_per_10k": 29.0}, "n8n_cloud": {"starter_executions": 2500, "starter_annual_usd": 22.0, "starter_monthly_usd": 26.0, "pro_executions": 10000, "pro_annual_usd": 54.0, "pro_monthly_usd": 64.0, "extra_10k_usd": 45.0}, "n8n_selfhost": {"small_vps_max_runs": 15000, "small_vps_usd": 6.0, "medium_vps_usd": 12.0}, "zapier": {"free_tasks": 100, "tiers": [{"max_tasks": 750, "price": 19.99, "annual": 19.99, "monthly": 29.99, "label": "Professional (750 tasks/mo)"}, {"max_tasks": 2000, "price": 49.0, "annual": 49.0, "monthly": 73.5, "label": "Professional (2,000 tasks/mo)"}, {"max_tasks": 5000, "price": 89.0, "annual": 89.0, "monthly": 133.5, "label": "Professional (5,000 tasks/mo)"}, {"max_tasks": 10000, "price": 129.0, "annual": 129.0, "monthly": 193.5, "label": "Team/Pro (10,000 tasks/mo)"}, {"max_tasks": 20000, "price": 189.0, "annual": 189.0, "monthly": 283.5, "label": "Team (20,000 tasks/mo)"}, {"max_tasks": 50000, "price": 299.0, "annual": 299.0, "monthly": 448.5, "label": "Team (50,000 tasks/mo)"}], "extra_50k_usd": 250.0, "extra_50k_monthly_usd": 300.0, "mcp_multiplier": 2}, "workspaces": {"notion_business_seat_annual_usd": 20, "notion_business_standard_credits": 1500, "notion_business_select_credits": 500, "clickup_core_seat_annual_usd": 9, "clickup_business_seat_annual_usd": 17, "clickup_business_super_credits": 1500}};
+    (function() {
+      const P = window.PRICING_2026;
+      const elPlatform = document.getElementById('audPlatform');
+      const elBill = document.getElementById('audBill');
+      const elRuns = document.getElementById('audRuns');
+      const elFlows = document.getElementById('audFlows');
+      const elAi = document.getElementById('audAi');
+      const elNoise = document.getElementById('audNoise');
+      const elJson = document.getElementById('audJson');
+      const elJsonStatus = document.getElementById('jsonStatus');
+
+      let lastReportMd = "";
+
+      function inspectJson(raw) {
+        const trimmed = (raw || '').trim();
+        if (!trimmed) {
+          elJsonStatus.textContent = 'No JSON pasted yet — showing bill-based FinOps diagnostic.';
+          elJsonStatus.style.color = '#94a3b8';
+          return null;
+        }
+        try {
+          const obj = JSON.parse(trimmed);
+          const str = JSON.stringify(obj);
+          const isMake = Array.isArray(obj.flow);
+          const isN8n = Array.isArray(obj.nodes);
+          const platform = isMake ? 'Make.com Blueprint' : isN8n ? 'n8n Workflow' : 'Zapier / Generic JSON';
+          const count = isMake ? obj.flow.length : isN8n ? obj.nodes.length : Object.keys(obj).length;
+          const hasFilter = /filter|if|notcontain|notContains/i.test(str);
+          const hasLlm = /openai|anthropic|gemini|generateContent|chat\/completions|langchain/i.test(str);
+          const hasBadEnv = /\{\{env\./.test(str);
+          const missingParse = /generateContent/i.test(str) && isN8n && !/n8n-nodes-base\.code|n8n-nodes-base\.set/i.test(str);
+          elJsonStatus.textContent = 'Parsed locally: ' + platform + ' (' + count + ' top-level modules/nodes) ✓';
+          elJsonStatus.style.color = '#6ee7b7';
+          return { platform, count, hasFilter, hasLlm, hasBadEnv, missingParse };
+        } catch (e) {
+          elJsonStatus.textContent = 'Invalid JSON syntax: ' + e.message;
+          elJsonStatus.style.color = '#fca5a5';
+          return null;
+        }
+      }
+
+      function runAudit() {
+        const plat = elPlatform.value;
+        const bill = Math.max(0, Number(elBill.value) || 0);
+        const runs = Math.max(100, Number(elRuns.value) || 1000);
+        const flows = Math.max(1, Number(elFlows.value) || 1);
+        const useAi = elAi.checked;
+        const noFilter = elNoise.checked;
+        const j = inspectJson(elJson.value);
+
+        const effectiveRuns = noFilter ? Math.round(runs * 0.65) : runs;
+        const avgSteps = j ? Math.max(4, j.count) : (useAi ? 7 : 5);
+        const makeOps = effectiveRuns * avgSteps;
+        const makePacks = Math.max(1, Math.ceil(makeOps / P.make.core_ops_per_pack));
+        const makeMonthly = makePacks <= 4 ? +(makePacks * P.make.core_annual_usd).toFixed(2) : +(makePacks * P.make.pro_annual_usd_per_10k).toFixed(2);
+        const n8nVpsMonthly = runs <= P.n8n_selfhost.small_vps_max_runs ? P.n8n_selfhost.small_vps_usd : P.n8n_selfhost.medium_vps_usd;
+        const byoApiMonthly = (plat === 'clay' ? 49 : 0) + (useAi ? Math.max(5, Math.round(effectiveRuns * 0.008)) : 0);
+
+        const curYr = Math.round(bill * 12);
+        const makeTotalMo = +(makeMonthly + byoApiMonthly).toFixed(2);
+        const n8nTotalMo = +(n8nVpsMonthly + byoApiMonthly).toFixed(2);
+        const makeYr = Math.round(makeTotalMo * 12);
+        const n8nYr = Math.round(n8nTotalMo * 12);
+        const bestYr = Math.min(makeYr, n8nYr);
+        const saveYr = Math.max(0, curYr - bestYr);
+        const savePct = curYr > 0 ? Math.round((saveYr / curYr) * 100) : 0;
+        const sprintCost = flows <= 5 ? 399 : 899;
+        const paybackDays = saveYr > 0 ? Math.max(7, Math.round((sprintCost / saveYr) * 365)) : 0;
+
+        document.getElementById('kpiCurrent').textContent = '$' + curYr.toLocaleString();
+        document.getElementById('kpiMake').textContent = '$' + makeYr.toLocaleString();
+        document.getElementById('kpiN8n').textContent = '$' + n8nYr.toLocaleString();
+
+        const comp = flows <= 5 ? 'Low–Medium (48h $399 Sprint)' : flows <= 15 ? 'Medium–High (72h $899 Stack)' : 'Enterprise Custom';
+        document.getElementById('audComplexity').textContent = 'Scope: ' + comp;
+        document.getElementById('audHeadline').textContent =
+          saveYr > 0 ? ('Estimated Savings: $' + saveYr.toLocaleString() + '/year (' + savePct + '% cut)') : 'Your current stack is already lean!';
+        document.getElementById('audSub').textContent =
+          saveYr > 0
+            ? ('Target stack: $' + n8nTotalMo + '/mo on 1-click n8n VPS or $' + makeTotalMo + '/mo on Make Core (incl. ~$' + byoApiMonthly + '/mo BYO APIs). A $' + sprintCost + ' migration pays back in ~' + paybackDays + ' days.')
+            : 'Consider adding early noise filters or BYO model routing as volume grows.';
+
+        const flags = [];
+        if (plat === 'pipedream' || plat === 'openai') {
+          flags.push({ cls: 'warn', text: 'URGENT SUNSET RISK: Hard platform shutdown deadline requires exporting logic & rebuilding OAuth/webhooks before cutover.' });
+        }
+        if (plat === 'zapier' && useAi) {
+          flags.push({ cls: 'warn', text: 'HIDDEN AI/MCP MULTIPLIER: Zapier AI steps (3x–5x) and Zapier MCP (2x tasks/call) inflate task bills rapidly compared to flat per-execution n8n.' });
+        }
+        if (plat === 'clay') {
+          flags.push({ cls: 'warn', text: 'CRM-SYNC PAYWALL DETECTED: Clay Growth ($446/mo) gates CRM sync; a BYO enrichment API + n8n/Make waterfall removes dual-meter credit markups.' });
+        }
+        if (noFilter) {
+          flags.push({ cls: 'info', text: 'QUICK WIN (~35% NOISE DROP): Adding a zero-token early filter (drop no-reply@, receipts, personal emails) cuts ops & LLM spend immediately.' });
+        }
+        if (j) {
+          if (j.hasBadEnv) flags.push({ cls: 'warn', text: 'JSON BUG DETECTED: Found invalid Make syntax "{env.*}" — replace with Scenario Inputs or Connection variables before import.' });
+          if (j.missingParse) flags.push({ cls: 'warn', text: 'JSON BUG DETECTED: n8n calls Gemini REST without a Code/Set JSON parser node — downstream IF/Notion fields will be undefined.' });
+          if (!j.hasFilter) flags.push({ cls: 'info', text: 'JSON AUDIT: No early noise filter detected in pasted blueprint (' + j.platform + ', ' + j.count + ' nodes).' });
+          else flags.push({ cls: 'ok', text: 'JSON AUDIT: Early filter detected in ' + j.platform + ' (' + j.count + ' nodes) ✓' });
+        }
+        if (flags.length === 0) {
+          flags.push({ cls: 'ok', text: 'Clean baseline — use our $49 FinOps Audit if you want a line-by-line review of your live invoices.' });
+        }
+
+        document.getElementById('audFindings').innerHTML = flags
+          .map(function(f) { return '<div class="audit-flag ' + f.cls + '">' + f.text + '</div>'; })
+          .join('');
+
+        lastReportMd = [
+          '### Zero-Fluff Ops — 2026 Automation FinOps Audit',
+          '- Current Platform: ' + elPlatform.options[elPlatform.selectedIndex].text,
+          '- Current Spend: $' + bill + '/mo ($' + curYr.toLocaleString() + '/yr) | ' + runs.toLocaleString() + ' runs/mo | ' + flows + ' workflows',
+          '- Projected Make Core + BYO APIs: $' + makeTotalMo + '/mo ($' + makeYr.toLocaleString() + '/yr)',
+          '- Projected 1-Click n8n VPS + BYO APIs: $' + n8nTotalMo + '/mo ($' + n8nYr.toLocaleString() + '/yr)',
+          '- Estimated Annual Savings: $' + saveYr.toLocaleString() + '/yr (' + savePct + '%) | Payback: ~' + paybackDays + ' days',
+          '',
+          'Findings:',
+          ...flags.map(function(f) { return '- ' + f.text; }),
+          '',
+          'Generated locally at https://zerofluffops.com/audit.html'
+        ].join('\n');
+      }
+
+      window.loadSampleJson = function() {
+        elJson.value = JSON.stringify({
+          name: "Legacy Unfiltered AI Lead Triage",
+          nodes: [
+            { name: "Webhook", type: "n8n-nodes-base.webhook" },
+            { name: "Gemini REST", type: "n8n-nodes-base.httpRequest", parameters: { url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-argon:generateContent" } },
+            { name: "HubSpot Update", type: "n8n-nodes-base.hubspot" }
+          ]
+        }, null, 2);
+        runAudit();
+      };
+
+      window.copyAuditMarkdown = function() {
+        navigator.clipboard?.writeText(lastReportMd);
+        const btn = document.getElementById('copyAuditBtn');
+        btn.textContent = 'Copied Markdown Report ✓';
+        setTimeout(function() { btn.textContent = 'Copy Full Diagnostic Report (Markdown)'; }, 2200);
+      };
+
+      [elPlatform, elBill, elRuns, elFlows, elAi, elNoise, elJson].forEach(function(el) {
+        el.addEventListener('input', runAudit);
+        el.addEventListener('change', runAudit);
+      });
+      runAudit();
+    })();
+  </script>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "42ffdf8149ba4edf8e775fddfcb73aed"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
