@@ -1,37 +1,45 @@
 {
-  "name": "Zero-Fluff Ops #010 — L1 AI Support Triage & Confidence Gate (97% Savings vs Intercom Fin)",
+  "name": "Zero-Fluff Ops #010 — Zapier Next Gen Zap Migration Blueprint (95% Cost Cut on Make)",
   "flow": [
     {
       "id": 1,
       "module": "gateway:CustomWebHook",
       "version": 1,
-      "parameters": { "hook": "helpdesk-ticket-intake" },
+      "parameters": {
+        "hook": "nextgen-zap-migration-intake"
+      },
       "metadata": {
         "designer": { "x": 0, "y": 0 },
-        "notes": "Step 1: Receive new support ticket {ticket_id, customer_email, subject, body}."
+        "notes": "Step 1: Receive incoming webhook payload {event_id, email, payload, is_test}."
       }
     },
     {
       "id": 2,
-      "module": "notion:searchObjects",
-      "version": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
       "filter": {
-        "name": "Drop Auto-Replies & Receipts ($0 Filter)",
+        "name": "Early Noise & Test Filter (Saves ~20% Ops)",
         "conditions": [
           [
-            { "a": "{{lower(1.customer_email)}}", "b": "no-reply", "o": "text:notcontain" },
-            { "a": "{{lower(1.customer_email)}}", "b": "mailer-daemon", "o": "text:notcontain" },
-            { "a": "{{lower(1.subject)}}", "b": "out of office", "o": "text:notcontain" }
+            { "a": "{{1.is_test}}", "b": "true", "o": "text:notequal" },
+            { "a": "{{1.event_id}}", "b": "", "o": "exist" }
           ]
         ]
       },
       "mapper": {
-        "database": "{{env.NOTION_FAQ_DB_ID}}",
-        "query": "{{1.subject}}"
+        "url": "{{env.EXTERNAL_ENRICH_URL}}",
+        "method": "post",
+        "headers": [
+          { "name": "Content-Type", "value": "application/json" },
+          { "name": "Authorization", "value": "Bearer {{env.EXTERNAL_API_KEY}}" }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"event_id\":\"{{1.event_id}}\",\"email\":\"{{lower(trim(1.email))}}\"}"
       },
       "metadata": {
         "designer": { "x": 300, "y": 0 },
-        "notes": "Step 2 & 3: Filter noise and fetch matching live SOP/FAQ entries from Notion."
+        "notes": "Step 2 & 3: Drop test/empty events, then replace Zapier Next Gen external fetch() call."
       }
     },
     {
@@ -47,11 +55,11 @@
         ],
         "bodyType": "raw",
         "contentType": "application/json",
-        "data": "{\"contents\":[{\"parts\":[{\"text\":\"Using ONLY this FAQ context: {{2.results}} — answer the ticket and return strict JSON {category, confidence, cited_doc, reply_text}. Ticket: {{1.subject}} - {{1.body}}\"}]}]}"
+        "data": "{\"contents\":[{\"parts\":[{\"text\":\"Classify priority (P1|P2|P3) and return strict JSON {priority, summary} for: {{2.data}}\"}]}]}"
       },
       "metadata": {
         "designer": { "x": 600, "y": 0 },
-        "notes": "Step 4: BYO LLM generates answer + 0-100 confidence score (~$0.012/ticket)."
+        "notes": "Step 4: Fast BYO-key AI classification without Zapier AI task multipliers."
       }
     },
     {
@@ -63,21 +71,16 @@
           "flow": [
             {
               "id": 5,
-              "module": "http:ActionSendData",
-              "version": 3,
-              "filter": {
-                "name": "High Confidence L1 Auto-Reply (>= 85)",
-                "conditions": [
-                  [{ "a": "{{3.data.confidence}}", "b": "85", "o": "number:greaterequal" }]
-                ]
-              },
+              "module": "notion:createDatabaseItem",
+              "version": 1,
               "mapper": {
-                "url": "{{env.HELPDESK_REPLY_WEBHOOK_URL}}",
-                "method": "post",
-                "headers": [{ "name": "Content-Type", "value": "application/json" }],
-                "bodyType": "raw",
-                "contentType": "application/json",
-                "data": "{\"ticket_id\":\"{{1.ticket_id}}\",\"reply\":\"{{3.data.reply_text}}\",\"mode\":\"auto_or_draft\"}"
+                "database": "{{env.NOTION_OPS_DB_ID}}",
+                "properties": {
+                  "EventID": "{{1.event_id}}",
+                  "Email": "{{lower(trim(1.email))}}",
+                  "Priority": "{{3.data.priority}}",
+                  "Summary": "{{3.data.summary}}"
+                }
               }
             }
           ]
@@ -86,23 +89,23 @@
           "flow": [
             {
               "id": 6,
-              "module": "notion:createDatabaseItem",
-              "version": 1,
+              "module": "http:ActionSendData",
+              "version": 3,
               "filter": {
-                "name": "Human Escalation Queue (< 85)",
+                "name": "P1 Escalation Gate",
                 "conditions": [
-                  [{ "a": "{{3.data.confidence}}", "b": "85", "o": "number:less" }]
+                  [
+                    { "a": "{{3.data.priority}}", "b": "P1", "o": "text:equal" }
+                  ]
                 ]
               },
               "mapper": {
-                "database": "{{env.NOTION_ESCALATION_DB_ID}}",
-                "properties": {
-                  "TicketID": "{{1.ticket_id}}",
-                  "Customer": "{{1.customer_email}}",
-                  "Confidence": "{{3.data.confidence}}",
-                  "Status": "Needs Human Review",
-                  "SuggestedDraft": "{{3.data.reply_text}}"
-                }
+                "url": "{{env.CRM_OR_SLACK_WEBHOOK_URL}}",
+                "method": "post",
+                "headers": [{ "name": "Content-Type", "value": "application/json" }],
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\"text\":\"P1 Event ({{1.event_id}}): {{3.data.summary}}\"}"
               }
             }
           ]
