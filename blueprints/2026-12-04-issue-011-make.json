@@ -1,0 +1,173 @@
+{
+  "name": "Zero-Fluff Ops #011 — Dec 10 Make AI Credit Shield (Firecrawl + BYO-Key LLM -> Notion)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": "REPLACE_WITH_MAKE_WEBHOOK_ID",
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Receives { target_url, query, requester } payload for automated web research"
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "filter": {
+        "name": "Early Noise & Free-Domain Filter (Saves ~20% Ops)",
+        "conditions": [
+          [
+            {
+              "a": "{{1.target_url}}",
+              "b": "",
+              "o": "exist"
+            },
+            {
+              "a": "{{lower(1.target_url)}}",
+              "b": "gmail.com",
+              "o": "text:notcontain"
+            },
+            {
+              "a": "{{lower(1.target_url)}}",
+              "b": "example.com",
+              "o": "text:notcontain"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "url": "https://api.firecrawl.dev/v1/scrape",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer REPLACE_WITH_FIRECRAWL_API_KEY"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"url\":\"{{1.target_url}}\",\"formats\":[\"markdown\"],\"onlyMainContent\":true}",
+        "parseResponse": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 320,
+          "y": 0
+        },
+        "notes": "1 flat Make op + 1 Firecrawl credit; returns stripped LLM-ready Markdown instead of metered Make AI Web Search"
+      }
+    },
+    {
+      "id": 3,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "filter": {
+        "name": "Only Summarize When Scrape Succeeded",
+        "conditions": [
+          [
+            {
+              "a": "{{2.statusCode}}",
+              "b": "200",
+              "o": "number:equal"
+            },
+            {
+              "a": "{{2.data.data.markdown}}",
+              "b": "",
+              "o": "exist"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer REPLACE_WITH_OPENAI_API_KEY"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"model\":\"gpt-4o-mini\",\"response_format\":{\"type\":\"json_object\"},\"messages\":[{\"role\":\"system\",\"content\":\"Return JSON with keys: company_summary, pricing_model, key_changes (array of max 3 strings), action_priority (high|medium|low).\"},{\"role\":\"user\",\"content\":\"Query: {{1.query}}\\n\\nMarkdown (truncated): {{substring(2.data.data.markdown; 0; 4000)}}\"}]}",
+        "parseResponse": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 640,
+          "y": 0
+        },
+        "notes": "1 flat Make op + direct BYO-key LLM tokens (~$0.001/run); zero Make AI Provider markup"
+      }
+    },
+    {
+      "id": 4,
+      "module": "notion:createDatabaseItem",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": "REPLACE_WITH_NOTION_CONNECTION_ID"
+      },
+      "mapper": {
+        "database": "REPLACE_WITH_NOTION_RESEARCH_DB_ID",
+        "properties": {
+          "Name": "{{1.target_url}}",
+          "Query": "{{1.query}}",
+          "Summary": "{{get(parseJSON(3.data.choices[1].message.content); \"company_summary\")}}",
+          "Pricing": "{{get(parseJSON(3.data.choices[1].message.content); \"pricing_model\")}}",
+          "Priority": "{{get(parseJSON(3.data.choices[1].message.content); \"action_priority\")}}"
+        }
+      },
+      "metadata": {
+        "designer": {
+          "x": 960,
+          "y": 0
+        },
+        "notes": "Writes structured brief into Notion database; total scenario cost = 4 flat Make ops/run"
+      }
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "source": "https://zerofluffops.com/guides/2026-12-04-issue-011.html"
+  }
+}

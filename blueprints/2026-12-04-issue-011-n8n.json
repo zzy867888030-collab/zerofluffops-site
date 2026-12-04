@@ -1,0 +1,237 @@
+{
+  "name": "Zero-Fluff Ops #011 — Self-Hosted n8n + Firecrawl + BYO-Key LLM Research Pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "web-research-shield",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "node-webhook-trigger",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false
+          },
+          "conditions": [
+            {
+              "id": "cond-url-exists",
+              "leftValue": "={{ $json.body.target_url }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            },
+            {
+              "id": "cond-not-gmail",
+              "leftValue": "={{ $json.body.target_url }}",
+              "rightValue": "gmail.com",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "node-noise-filter",
+      "name": "Filter Invalid & Noise URLs",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.firecrawl.dev/v1/scrape",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.FIRECRAWL_API_KEY }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ url: $json.body.target_url, formats: ['markdown'], onlyMainContent: true }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "node-firecrawl-scrape",
+      "name": "Firecrawl Scrape (Clean Markdown)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 260]
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json;\nconst md = (raw.data && raw.data.markdown) ? raw.data.markdown : '';\nconst trimmed = md.slice(0, 4000);\nconst req = $('Webhook Trigger').first().json.body;\nreturn [{ json: { target_url: req.target_url, query: req.query || 'Summarize key offering and pricing', markdown: trimmed } }];"
+      },
+      "id": "node-truncate-markdown",
+      "name": "Truncate Markdown (Cap Tokens)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [900, 260]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.OPENAI_API_KEY }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-4o-mini', response_format: { type: 'json_object' }, messages: [{ role: 'system', content: 'Return JSON with keys: company_summary, pricing_model, key_changes (array of max 3 strings), action_priority (high|medium|low).' }, { role: 'user', content: 'Query: ' + $json.query + '\\n\\nMarkdown:\\n' + $json.markdown }] }) }}",
+        "options": {}
+      },
+      "id": "node-llm-summarize",
+      "name": "BYO-Key LLM Summary",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1120, 260]
+    },
+    {
+      "parameters": {
+        "jsCode": "const content = $input.first().json.choices[0].message.content;\nconst parsed = JSON.parse(content);\nconst meta = $('Truncate Markdown (Cap Tokens)').first().json;\nreturn [{ json: { target_url: meta.target_url, query: meta.query, ...parsed } }];"
+      },
+      "id": "node-parse-json",
+      "name": "Parse Structured Output",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1340, 260]
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "databaseId": "REPLACE_WITH_NOTION_RESEARCH_DB_ID",
+        "title": "={{ $json.target_url }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Query|rich_text",
+              "textContent": "={{ $json.query }}"
+            },
+            {
+              "key": "Summary|rich_text",
+              "textContent": "={{ $json.company_summary }}"
+            },
+            {
+              "key": "Pricing|rich_text",
+              "textContent": "={{ $json.pricing_model }}"
+            },
+            {
+              "key": "Priority|select",
+              "selectValue": "={{ $json.action_priority }}"
+            }
+          ]
+        }
+      },
+      "id": "node-notion-upsert",
+      "name": "Write Brief to Notion",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [1560, 260]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Filter Invalid & Noise URLs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Invalid & Noise URLs": {
+      "main": [
+        [
+          {
+            "node": "Firecrawl Scrape (Clean Markdown)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Firecrawl Scrape (Clean Markdown)": {
+      "main": [
+        [
+          {
+            "node": "Truncate Markdown (Cap Tokens)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Truncate Markdown (Cap Tokens)": {
+      "main": [
+        [
+          {
+            "node": "BYO-Key LLM Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "BYO-Key LLM Summary": {
+      "main": [
+        [
+          {
+            "node": "Parse Structured Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Structured Output": {
+      "main": [
+        [
+          {
+            "node": "Write Brief to Notion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "source": "https://zerofluffops.com/guides/2026-12-04-issue-011.html"
+  }
+}

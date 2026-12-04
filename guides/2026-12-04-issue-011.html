@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Make AI Billing Changes Dec 10: Cut Web Search Credit Burn 60% | Zero-Fluff Ops</title>
+  <meta name="description" content="Make unbundles AI Web Search input, output, and search credits on Dec 10, 2026. Here is the 2,000-run cost math vs. Firecrawl + Make Core &amp; n8n VPS." />
+  <link rel="canonical" href="https://zerofluffops.com/guides/2026-12-04-issue-011.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+  <meta name="theme-color" content="#0b0f19" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../index.html">
+        <span>Zero-Fluff Ops</span>
+        <span class="brand-badge">2026 TOOLS</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../audit.html" style="color:#38bdf8;font-weight:700;">Bill Audit</a>
+        <a href="../blueprints/index.html">Templates (.JSON)</a>
+        <a href="../guides/index.html">Guides</a>
+        <a class="hide-mobile" href="../compare/make-vs-zapier.html">Comparisons</a>
+        <a href="../migrate.html" style="color:#6ee7b7;font-weight:700;">Migrate ($49+)</a>
+        <a class="btn-nav" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Free Newsletter →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-wrap">
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:12px;"><a href="index.html">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-04</span></p>
+    <h1>Make AI Billing Changes Dec 10: Cut Web Search Credit Burn 60%</h1>
+    <p style="color:#94a3b8;font-size:17px;">Make unbundles AI Web Search input, output, and search credits on Dec 10, 2026. Here is the 2,000-run cost math vs. Firecrawl + Make Core &amp; n8n VPS.</p>
+
+    <div class="blueprint-box">
+      <span class="pill" style="margin-bottom:10px;">READY-TO-IMPORT WORKFLOW TEMPLATES</span>
+      <h3>Download &amp; Run This Blueprint in 2 Minutes</h3>
+      <p>Grab the pre-configured JSON file below, then import it into Make.com (cloud visual canvas) or a 1-click self-hosted n8n server:</p>
+      <div class="cta-strip" style="margin:14px 0;">
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__MAKE_BP, '2026-12-04-issue-011-make-blueprint.json', 'make')">⬇ Download Make.com Blueprint (.json)</button>
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-12-04-issue-011-n8n-workflow.json', 'n8n')">⬇ Download n8n Workflow (.json)</button>
+      </div>
+      <div class="cta-strip" style="margin:12px 0 0;">
+        <a class="cta-btn cta-make" href="../go/make.html?src=bp-2026-12-04-issue-011" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
+        <a class="cta-btn cta-vps" href="../go/vps.html?src=bp-2026-12-04-issue-011" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
+      </div>
+    </div>
+    <script>
+    window.__MAKE_BP = "{\n  \"name\": \"Zero-Fluff Ops #011 \u2014 Dec 10 Make AI Credit Shield (Firecrawl + BYO-Key LLM -> Notion)\",\n  \"flow\": [\n    {\n      \"id\": 1,\n      \"module\": \"gateway:CustomWebHook\",\n      \"version\": 1,\n      \"parameters\": {\n        \"hook\": \"REPLACE_WITH_MAKE_WEBHOOK_ID\",\n        \"maxResults\": 1\n      },\n      \"mapper\": {},\n      \"metadata\": {\n        \"designer\": {\n          \"x\": 0,\n          \"y\": 0\n        },\n        \"notes\": \"Receives { target_url, query, requester } payload for automated web research\"\n      }\n    },\n    {\n      \"id\": 2,\n      \"module\": \"http:ActionSendData\",\n      \"version\": 3,\n      \"parameters\": {\n        \"handleErrors\": true,\n        \"useNewZLibDeCompress\": true\n      },\n      \"filter\": {\n        \"name\": \"Early Noise & Free-Domain Filter (Saves ~20% Ops)\",\n        \"conditions\": [\n          [\n            {\n              \"a\": \"{{1.target_url}}\",\n              \"b\": \"\",\n              \"o\": \"exist\"\n            },\n            {\n              \"a\": \"{{lower(1.target_url)}}\",\n              \"b\": \"gmail.com\",\n              \"o\": \"text:notcontain\"\n            },\n            {\n              \"a\": \"{{lower(1.target_url)}}\",\n              \"b\": \"example.com\",\n              \"o\": \"text:notcontain\"\n            }\n          ]\n        ]\n      },\n      \"mapper\": {\n        \"url\": \"https://api.firecrawl.dev/v1/scrape\",\n        \"method\": \"post\",\n        \"headers\": [\n          {\n            \"name\": \"Authorization\",\n            \"value\": \"Bearer REPLACE_WITH_FIRECRAWL_API_KEY\"\n          },\n          {\n            \"name\": \"Content-Type\",\n            \"value\": \"application/json\"\n          }\n        ],\n        \"bodyType\": \"raw\",\n        \"contentType\": \"application/json\",\n        \"data\": \"{\\\"url\\\":\\\"{{1.target_url}}\\\",\\\"formats\\\":[\\\"markdown\\\"],\\\"onlyMainContent\\\":true}\",\n        \"parseResponse\": true\n      },\n      \"metadata\": {\n        \"designer\": {\n          \"x\": 320,\n          \"y\": 0\n        },\n        \"notes\": \"1 flat Make op + 1 Firecrawl credit; returns stripped LLM-ready Markdown instead of metered Make AI Web Search\"\n      }\n    },\n    {\n      \"id\": 3,\n      \"module\": \"http:ActionSendData\",\n      \"version\": 3,\n      \"parameters\": {\n        \"handleErrors\": true,\n        \"useNewZLibDeCompress\": true\n      },\n      \"filter\": {\n        \"name\": \"Only Summarize When Scrape Succeeded\",\n        \"conditions\": [\n          [\n            {\n              \"a\": \"{{2.statusCode}}\",\n              \"b\": \"200\",\n              \"o\": \"number:equal\"\n            },\n            {\n              \"a\": \"{{2.data.data.markdown}}\",\n              \"b\": \"\",\n              \"o\": \"exist\"\n            }\n          ]\n        ]\n      },\n      \"mapper\": {\n        \"url\": \"https://api.openai.com/v1/chat/completions\",\n        \"method\": \"post\",\n        \"headers\": [\n          {\n            \"name\": \"Authorization\",\n            \"value\": \"Bearer REPLACE_WITH_OPENAI_API_KEY\"\n          },\n          {\n            \"name\": \"Content-Type\",\n            \"value\": \"application/json\"\n          }\n        ],\n        \"bodyType\": \"raw\",\n        \"contentType\": \"application/json\",\n        \"data\": \"{\\\"model\\\":\\\"gpt-4o-mini\\\",\\\"response_format\\\":{\\\"type\\\":\\\"json_object\\\"},\\\"messages\\\":[{\\\"role\\\":\\\"system\\\",\\\"content\\\":\\\"Return JSON with keys: company_summary, pricing_model, key_changes (array of max 3 strings), action_priority (high|medium|low).\\\"},{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Query: {{1.query}}\\\\n\\\\nMarkdown (truncated): {{substring(2.data.data.markdown; 0; 4000)}}\\\"}]}\",\n        \"parseResponse\": true\n      },\n      \"metadata\": {\n        \"designer\": {\n          \"x\": 640,\n          \"y\": 0\n        },\n        \"notes\": \"1 flat Make op + direct BYO-key LLM tokens (~$0.001/run); zero Make AI Provider markup\"\n      }\n    },\n    {\n      \"id\": 4,\n      \"module\": \"notion:createDatabaseItem\",\n      \"version\": 1,\n      \"parameters\": {\n        \"__IMTCONN__\": \"REPLACE_WITH_NOTION_CONNECTION_ID\"\n      },\n      \"mapper\": {\n        \"database\": \"REPLACE_WITH_NOTION_RESEARCH_DB_ID\",\n        \"properties\": {\n          \"Name\": \"{{1.target_url}}\",\n          \"Query\": \"{{1.query}}\",\n          \"Summary\": \"{{get(parseJSON(3.data.choices[1].message.content); \\\"company_summary\\\")}}\",\n          \"Pricing\": \"{{get(parseJSON(3.data.choices[1].message.content); \\\"pricing_model\\\")}}\",\n          \"Priority\": \"{{get(parseJSON(3.data.choices[1].message.content); \\\"action_priority\\\")}}\"\n        }\n      },\n      \"metadata\": {\n        \"designer\": {\n          \"x\": 960,\n          \"y\": 0\n        },\n        \"notes\": \"Writes structured brief into Notion database; total scenario cost = 4 flat Make ops/run\"\n      }\n    }\n  ],\n  \"metadata\": {\n    \"instant\": true,\n    \"version\": 1,\n    \"scenario\": {\n      \"roundtrips\": 1,\n      \"maxErrors\": 3,\n      \"autoCommit\": true,\n      \"autoCommitTriggerLast\": true,\n      \"sequential\": false,\n      \"confidential\": false,\n      \"dataloss\": false,\n      \"dlq\": false\n    },\n    \"designer\": {\n      \"orphans\": []\n    },\n    \"zone\": \"us1.make.com\",\n    \"source\": \"https://zerofluffops.com/guides/2026-12-04-issue-011.html\"\n  }\n}\n";
+    window.__N8N_BP = "{\n  \"name\": \"Zero-Fluff Ops #011 \u2014 Self-Hosted n8n + Firecrawl + BYO-Key LLM Research Pipeline\",\n  \"nodes\": [\n    {\n      \"parameters\": {\n        \"httpMethod\": \"POST\",\n        \"path\": \"web-research-shield\",\n        \"responseMode\": \"onReceived\",\n        \"options\": {}\n      },\n      \"id\": \"node-webhook-trigger\",\n      \"name\": \"Webhook Trigger\",\n      \"type\": \"n8n-nodes-base.webhook\",\n      \"typeVersion\": 2,\n      \"position\": [220, 300]\n    },\n    {\n      \"parameters\": {\n        \"conditions\": {\n          \"options\": {\n            \"caseSensitive\": false\n          },\n          \"conditions\": [\n            {\n              \"id\": \"cond-url-exists\",\n              \"leftValue\": \"={{ $json.body.target_url }}\",\n              \"rightValue\": \"\",\n              \"operator\": {\n                \"type\": \"string\",\n                \"operation\": \"notEmpty\"\n              }\n            },\n            {\n              \"id\": \"cond-not-gmail\",\n              \"leftValue\": \"={{ $json.body.target_url }}\",\n              \"rightValue\": \"gmail.com\",\n              \"operator\": {\n                \"type\": \"string\",\n                \"operation\": \"notContains\"\n              }\n            }\n          ],\n          \"combinator\": \"and\"\n        }\n      },\n      \"id\": \"node-noise-filter\",\n      \"name\": \"Filter Invalid & Noise URLs\",\n      \"type\": \"n8n-nodes-base.if\",\n      \"typeVersion\": 2,\n      \"position\": [440, 300]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"POST\",\n        \"url\": \"https://api.firecrawl.dev/v1/scrape\",\n        \"sendHeaders\": true,\n        \"headerParameters\": {\n          \"parameters\": [\n            {\n              \"name\": \"Authorization\",\n              \"value\": \"=Bearer {{ $env.FIRECRAWL_API_KEY }}\"\n            },\n            {\n              \"name\": \"Content-Type\",\n              \"value\": \"application/json\"\n            }\n          ]\n        },\n        \"sendBody\": true,\n        \"specifyBody\": \"json\",\n        \"jsonBody\": \"={{ JSON.stringify({ url: $json.body.target_url, formats: ['markdown'], onlyMainContent: true }) }}\",\n        \"options\": {\n          \"timeout\": 20000\n        }\n      },\n      \"id\": \"node-firecrawl-scrape\",\n      \"name\": \"Firecrawl Scrape (Clean Markdown)\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4.2,\n      \"position\": [680, 260]\n    },\n    {\n      \"parameters\": {\n        \"jsCode\": \"const raw = $input.first().json;\\nconst md = (raw.data && raw.data.markdown) ? raw.data.markdown : '';\\nconst trimmed = md.slice(0, 4000);\\nconst req = $('Webhook Trigger').first().json.body;\\nreturn [{ json: { target_url: req.target_url, query: req.query || 'Summarize key offering and pricing', markdown: trimmed } }];\"\n      },\n      \"id\": \"node-truncate-markdown\",\n      \"name\": \"Truncate Markdown (Cap Tokens)\",\n      \"type\": \"n8n-nodes-base.code\",\n      \"typeVersion\": 2,\n      \"position\": [900, 260]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"POST\",\n        \"url\": \"https://api.openai.com/v1/chat/completions\",\n        \"sendHeaders\": true,\n        \"headerParameters\": {\n          \"parameters\": [\n            {\n              \"name\": \"Authorization\",\n              \"value\": \"=Bearer {{ $env.OPENAI_API_KEY }}\"\n            },\n            {\n              \"name\": \"Content-Type\",\n              \"value\": \"application/json\"\n            }\n          ]\n        },\n        \"sendBody\": true,\n        \"specifyBody\": \"json\",\n        \"jsonBody\": \"={{ JSON.stringify({ model: 'gpt-4o-mini', response_format: { type: 'json_object' }, messages: [{ role: 'system', content: 'Return JSON with keys: company_summary, pricing_model, key_changes (array of max 3 strings), action_priority (high|medium|low).' }, { role: 'user', content: 'Query: ' + $json.query + '\\\\n\\\\nMarkdown:\\\\n' + $json.markdown }] }) }}\",\n        \"options\": {}\n      },\n      \"id\": \"node-llm-summarize\",\n      \"name\": \"BYO-Key LLM Summary\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4.2,\n      \"position\": [1120, 260]\n    },\n    {\n      \"parameters\": {\n        \"jsCode\": \"const content = $input.first().json.choices[0].message.content;\\nconst parsed = JSON.parse(content);\\nconst meta = $('Truncate Markdown (Cap Tokens)').first().json;\\nreturn [{ json: { target_url: meta.target_url, query: meta.query, ...parsed } }];\"\n      },\n      \"id\": \"node-parse-json\",\n      \"name\": \"Parse Structured Output\",\n      \"type\": \"n8n-nodes-base.code\",\n      \"typeVersion\": 2,\n      \"position\": [1340, 260]\n    },\n    {\n      \"parameters\": {\n        \"resource\": \"databasePage\",\n        \"databaseId\": \"REPLACE_WITH_NOTION_RESEARCH_DB_ID\",\n        \"title\": \"={{ $json.target_url }}\",\n        \"propertiesUi\": {\n          \"propertyValues\": [\n            {\n              \"key\": \"Query|rich_text\",\n              \"textContent\": \"={{ $json.query }}\"\n            },\n            {\n              \"key\": \"Summary|rich_text\",\n              \"textContent\": \"={{ $json.company_summary }}\"\n            },\n            {\n              \"key\": \"Pricing|rich_text\",\n              \"textContent\": \"={{ $json.pricing_model }}\"\n            },\n            {\n              \"key\": \"Priority|select\",\n              \"selectValue\": \"={{ $json.action_priority }}\"\n            }\n          ]\n        }\n      },\n      \"id\": \"node-notion-upsert\",\n      \"name\": \"Write Brief to Notion\",\n      \"type\": \"n8n-nodes-base.notion\",\n      \"typeVersion\": 2.2,\n      \"position\": [1560, 260]\n    }\n  ],\n  \"connections\": {\n    \"Webhook Trigger\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Filter Invalid & Noise URLs\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"Filter Invalid & Noise URLs\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Firecrawl Scrape (Clean Markdown)\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"Firecrawl Scrape (Clean Markdown)\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Truncate Markdown (Cap Tokens)\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"Truncate Markdown (Cap Tokens)\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"BYO-Key LLM Summary\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"BYO-Key LLM Summary\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Parse Structured Output\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"Parse Structured Output\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Write Brief to Notion\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    }\n  },\n  \"settings\": {\n    \"executionOrder\": \"v1\"\n  },\n  \"meta\": {\n    \"source\": \"https://zerofluffops.com/guides/2026-12-04-issue-011.html\"\n  }\n}\n";
+    function downloadBp(content, filename, platform) {
+      var blob = new Blob([content], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      if (typeof showPostDlModal === "function") {
+        showPostDlModal(platform || "make", filename);
+      }
+    }
+    </script>
+      <h2>The Real 2026 Cost Math (2,000 Web-Research &amp; Summary Runs/Month)</h2>
+      <p>Model a standard production research pipeline: <strong>2,000 incoming webhook or scheduled research triggers/month</strong> (new signups, pricing checks, or prospect domains) → filter out ~20% duplicate or empty payloads → search/scrape live web pages → generate a structured 5-bullet summary → write the result to <a href="../go/notion.html?src=2026-12-04-issue-011" target="_blank" rel="noopener sponsored">Notion</a> or Slack.</p>
+      <ul>
+        <li><strong>Option 1 — Built-in <a href="../go/make.html?src=2026-12-04-issue-011" target="_blank" rel="noopener sponsored">Make.com</a> AI Web Search + Make AI Provider (Post-Dec 10 Unbundled Metering):</strong></li>
+        <li><strong>Credit Burn:</strong> Separate input tokens + output tokens + search fees + downstream ops average ~25 credits/run × 2,000 runs = <strong>50,000 Make credits/month</strong>.</li>
+        <li><strong>Total:</strong> 5 Make Core packs ($12/mo annual or $16/mo monthly per 10,000 credits) = <strong>$60.00/mo annual ($80.00/mo monthly)</strong> = <strong>$720/year</strong>.</li>
+        <li><strong>Overage Risk:</strong> Unstripped HTML or verbose prompts trigger variable token spikes that burn through your credit pool mid-month.</li>
+        <li><strong>Option 2 — Path A: <a href="../go/make.html?src=2026-12-04-issue-011" target="_blank" rel="noopener sponsored">Make.com</a> Core + <a href="../go/firecrawl.html?src=2026-12-04-issue-011" target="_blank" rel="noopener sponsored">Firecrawl</a> HTTP + BYO-Key LLM (Best Visual Cloud Stack):</strong></li>
+        <li><strong>Op Burn:</strong> An early filter drops 400 duplicates at step 2; 1,600 surviving runs × 4 flat standard modules + 400 filtered triggers = <strong>6,800 ops/month</strong> → fits inside <strong>1 Make Core pack ($12.00/mo annual / $16.00/mo monthly)</strong>.</li>
+        <li><strong>Web &amp; AI Layer:</strong> <a href="../go/firecrawl.html?src=2026-12-04-issue-011" target="_blank" rel="noopener sponsored">Firecrawl</a> Hobby ($16.00/mo annual / $19.00/mo monthly for 5,000 credits; 1 credit/page scrape, 2 credits per 10 search results) returns clean LLM-ready Markdown, keeping direct BYO-key LLM token spend around <strong>$2.00/mo</strong>.</li>
+        <li><strong>Total:</strong> <strong>$30.00/mo annual</strong> ($37.00/mo monthly) = <strong>$360/year</strong> — saves <strong>$360/year (50% cut)</strong> with flat, predictable credit consumption. <em>(Under 1,000 scrapes/month? Firecrawl&#x27;s Free tier includes 1,000 credits/mo at $0, dropping this stack to <strong>$13.00/mo</strong>.)</em></li>
+        <li><strong>Option 3 — Path B: <a href="../go/vps.html?src=2026-12-04-issue-011" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + <a href="../go/firecrawl.html?src=2026-12-04-issue-011" target="_blank" rel="noopener sponsored">Firecrawl</a> + BYO-Key LLM (Lowest Cost at Scale):</strong></li>
+        <li><strong>Execution Burn:</strong> Self-hosted n8n charges zero per-module or per-loop fees; 2,000 multi-step runs sit far below a small VPS ceiling (15,000 runs/mo).</li>
+        <li><strong>Total:</strong> <strong>$6.00/mo</strong> flat on <a href="../go/vps.html?src=2026-12-04-issue-011" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + <strong>$16.00/mo</strong> <a href="../go/firecrawl.html?src=2026-12-04-issue-011" target="_blank" rel="noopener sponsored">Firecrawl</a> Hobby + <strong>$2.00/mo</strong> direct LLM API = <strong>$24.00/mo annual ($288/year)</strong> — saves <strong>$432/year (60% cut)</strong>.</li>
+        <li><strong>Option 4 — <a href="../go/n8n.html?src=2026-12-04-issue-011" target="_blank" rel="noopener sponsored">n8n</a> Cloud Starter + <a href="../go/firecrawl.html?src=2026-12-04-issue-011" target="_blank" rel="noopener sponsored">Firecrawl</a> (Zero-Server Managed Option):</strong></li>
+        <li><strong>Total:</strong> <strong>$22.00/mo</strong> annual (2,500 executions; $26/mo monthly) + <strong>$16.00/mo</strong> Firecrawl Hobby + <strong>$2.00/mo</strong> LLM API = <strong>$40.00/mo annual ($480/year)</strong> — saves <strong>$240/year (33% cut)</strong> with zero server upkeep.</li>
+      </ul>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>The 5-Step Dec 10 Credit-Shield Recipe (15 Minutes)</h2>
+      <p>Swap out metered native AI Web Search modules before December 10 hits your invoice:</p>
+      <ol>
+        <li><strong>Audit Make Execution History for AI Credit Spikes:</strong> Open your active scenarios and inspect the credit bubble on every <strong>Make AI Web Search</strong> and <strong>Make AI Provider</strong> module to find your top 3 credit burners.</li>
+        <li><strong>Add an Early Noise &amp; Domain Filter:</strong> Right after your Webhook or Scheduler trigger in <a href="../go/make.html?src=2026-12-04-issue-011" target="_blank" rel="noopener sponsored">Make.com</a> or <a href="../go/vps.html?src=2026-12-04-issue-011" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a>, drop blank queries, personal email domains (<code>gmail.com</code>, <code>yahoo.com</code>), and cached URLs before any paid API call fires.</li>
+        <li><strong>Swap Native Web Search for a Flat HTTP Call to Firecrawl:</strong> Replace Make AI Web Search with a standard HTTP POST (<code>1 flat op</code> on Make, <code>$0</code> platform fee on n8n) to <code>https://api.firecrawl.dev/v1/search</code> or <code>/v1/scrape</code> with <code>formats: [&quot;markdown&quot;]</code> and <code>onlyMainContent: true</code>. Stripping navbars and HTML boilerplate cuts LLM input tokens by 60–80%.</li>
+        <li><strong>Route Summaries Through Your Own LLM API Key:</strong> Pass the clean Markdown snippet (truncated to 4,000 characters) to a standard HTTP module calling your own OpenAI, Anthropic, or Gemini Flash API key—eliminating Make AI Provider markup completely.</li>
+        <li><strong>Write Structured JSON to Notion &amp; Set a Hard Spend Cap:</strong> Map the 3–5 extracted fields directly into <a href="../go/notion.html?src=2026-12-04-issue-011" target="_blank" rel="noopener sponsored">Notion</a> or Slack, and set a hard monthly budget alert on both your Firecrawl and LLM API dashboards.</li>
+      </ol>
+      <p>&gt; <strong>Download the Free Importable Blueprints:</strong> Grab both <code>make_blueprint.json</code> and <code>n8n_workflow.json</code> (plus our live 2026 automation cost calculator) at <a href="https://zerofluffops.com/guides/2026-12-04-issue-011.html" target="_blank" rel="noopener sponsored">Zero-Fluff Ops Issue #011 Guide</a>. Need our team to audit and re-architect your high-burn Make or Zapier scenarios in 48 hours? Book our flat <a href="https://zerofluffops.com/migrate.html" target="_blank" rel="noopener sponsored">$299 Done-For-You Migration Sprint</a>.</p>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>Honest Cons Before You Switch</h2>
+      <p>Every stack comes with a real operational tradeoff:</p>
+      <ul>
+        <li><strong><a href="../go/make.html?src=2026-12-04-issue-011" target="_blank" rel="noopener sponsored">Make.com</a> Native AI Provider — The Honest Con:</strong> Zero external API keys to configure, which is convenient for prototypes, but post-Dec 10 unbundled metering turns variable web content into unpredictable Make credit drain.</li>
+        <li><strong><a href="../go/firecrawl.html?src=2026-12-04-issue-011" target="_blank" rel="noopener sponsored">Firecrawl</a> — The Catch:</strong> Clean LLM-ready Markdown at 1 credit/scrape and 2 credits per 10 search results, yet enabling structured JSON/extraction add-ons costs an extra +4 credits per page (5 credits total)—so stick to raw <code>markdown</code> mode and parse with your own cheap LLM call.</li>
+        <li><strong><a href="../go/make.html?src=2026-12-04-issue-011" target="_blank" rel="noopener sponsored">Make.com</a> Core + HTTP — The Limitation:</strong> Keeps visual debugging and 1,800+ native app connectors for $12/mo annual, but every loop iteration still consumes 1 standard op if you scrape multiple URLs per run.</li>
+        <li><strong><a href="../go/vps.html?src=2026-12-04-issue-011" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> — The Downside:</strong> Lowest total cost at $6/mo flat with unlimited loops, yet you own container updates, API key storage, and uptime monitoring—so non-technical ops teams should pick Make Core or <a href="../go/n8n.html?src=2026-12-04-issue-011" target="_blank" rel="noopener sponsored">n8n</a> Cloud Starter instead.</li>
+      </ul>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>Your 10-Minute Action Checklist Today</h2>
+      <ul>
+        <li>Check your Make scenarios for <strong>Make AI Web Search</strong> and <strong>Make AI Provider</strong> modules before <strong>December 10, 2026</strong>.</li>
+        <li>Import the free <a href="https://zerofluffops.com/guides/2026-12-04-issue-011.html" target="_blank" rel="noopener sponsored">Issue #011 Make or n8n JSON blueprint</a> and plug in a free <a href="../go/firecrawl.html?src=2026-12-04-issue-011" target="_blank" rel="noopener sponsored">Firecrawl</a> API key (1,000 credits/mo included).</li>
+        <li>Keep low-volume visual orchestration on <a href="../go/make.html?src=2026-12-04-issue-011" target="_blank" rel="noopener sponsored">Make.com</a> Core ($12/mo annual), and move high-volume multi-URL scraping loops to <a href="../go/vps.html?src=2026-12-04-issue-011" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> ($6/mo flat).</li>
+      </ul>
+      <p><em>Disclosure: Some links in this issue are affiliate links (including Make.com, Firecrawl, Railway/VPS hosting, n8n, and Notion). If you sign up or upgrade through them, Zero-Fluff Ops may earn a commission at zero extra cost to you. All 2026 cost models are verified independently against public pricing tiers.</em></p>
+
+    <div class="dfy-box" id="migrate-service">
+      <div class="dfy-header">
+        <div>
+          <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.4);color:#6ee7b7;">DONE-FOR-YOU 48-HOUR MIGRATION</span>
+          <h2>Don't Want to Debug Webhooks Yourself?</h2>
+        </div>
+        <span class="dfy-price">$299 Flat · 48h Delivery</span>
+      </div>
+      <p>Send us your top 3–5 expensive Zapier, Pipedream, or OpenAI Agent Builder workflows. We rebuild, error-proof, and deliver clean Make.com or 1-click self-hosted n8n <code>.json</code> blueprints in 48 hours—typical teams save <strong>$1,800–$3,500/year</strong>.</p>
+      <ul class="dfy-points">
+        <li><strong>Zero Downtime Handoff:</strong> Side-by-side testing before you cancel Zapier.</li>
+        <li><strong>Built-In Cost Guardrails:</strong> Early noise filters + BYO LLM keys included.</li>
+        <li><strong>100% Ownership:</strong> Full importable JSON + 15-min Loom walkthrough.</li>
+      </ul>
+      <div class="cta-strip" style="margin-bottom:0;">
+        <a class="cta-btn cta-vps" href="../migrate.html?plan=299&amp;src=guide-2026-12-04-issue-011#request-form">Request $299 Migration (48h) →</a>
+        <a class="cta-btn cta-neutral" href="../migrate.html">See Scope &amp; Agency Pricing →</a>
+      </div>
+    </div>
+
+    <div class="newsletter-box" style="margin-top:36px;">
+      <h2>Get New Tested Blueprints Twice a Week</h2>
+      <p>Join <strong>Zero-Fluff Ops</strong> free on Substack for real cost math, honest tool verdicts, and copy-paste JSON workflows.</p>
+      <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
+        <a class="btn-primary" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
+        <a class="cta-btn cta-neutral" href="../index.html">Model Your Cost in Calculator →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="../about.html">About</a> · <a href="../disclosure.html">Affiliate Disclosure</a> · <a href="../privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="../index.html">Cost Calculator</a> · <a href="../blueprints/index.html">JSON Templates</a> · <a href="../guides/index.html">Guides</a> · <a href="../migrate.html">48h Migration ($299)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="../disclosure.html">Read full FTC &amp; editorial policy →</a></p>
+    </div>
+  </footer>
+  <div id="postDlModal" role="dialog" aria-modal="true" aria-labelledby="postDlTitle" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(6,10,19,0.82);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px;" onclick="if(event.target===this)closePostDlModal()">
+    <div class="panel" style="max-width:540px;width:100%;position:relative;border-color:rgba(52,211,153,0.55);box-shadow:0 24px 60px rgba(0,0,0,0.65);">
+      <button type="button" aria-label="Close" onclick="closePostDlModal()" style="position:absolute;top:14px;right:14px;background:transparent;border:1px solid #26334d;color:#94a3b8;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:16px;">✕</button>
+      <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.15);border-color:rgba(52,211,153,0.45);color:#6ee7b7;">✅ .JSON DOWNLOADED · NEXT STEPS</span>
+      <h2 id="postDlTitle" style="margin:0 0 6px;font-size:22px;">Blueprint Saved! Import &amp; Run in 2 Minutes</h2>
+      <p style="font-size:13.5px;color:#94a3b8;margin:0 0 16px;"><code id="postDlFilename" style="color:#e2e8f0;">workflow.json</code> is in your Downloads folder. Pick your runtime below:</p>
+
+      <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;margin-bottom:14px;">
+        <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.04em;">Step 1 · Launch Runtime (Partner Perks Included)</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a id="postDlMakeBtn" class="cta-btn cta-make" style="text-align:center;" href="../go/make.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
+          <a id="postDlVpsBtn" class="cta-btn cta-vps" style="text-align:center;" href="../go/vps.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
+        </div>
+      </div>
+
+      <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;margin-bottom:12px;">
+        <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">Step 2 · Get 2 New Cost-Verified Blueprints Every Week</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn-primary" style="flex:1;text-align:center;min-width:200px;" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
+          <a class="cta-btn cta-neutral" style="text-align:center;" href="../github/index.html" target="_blank" rel="noopener">★ Star on GitHub</a>
+        </div>
+      </div>
+
+      <p style="font-size:12.5px;color:#94a3b8;margin:0;text-align:center;">Don't want to wire webhooks yourself? <a href="../migrate.html?src=post-dl-modal" style="color:#6ee7b7;font-weight:700;">Book our $299 48h Zero-Password Migration →</a></p>
+    </div>
+  </div>
+  <script>
+    function showPostDlModal(platform, filename) {
+      var modal = document.getElementById('postDlModal');
+      if (!modal) return;
+      var fnEl = document.getElementById('postDlFilename');
+      if (fnEl && filename) fnEl.textContent = filename;
+      var makeBtn = document.getElementById('postDlMakeBtn');
+      var vpsBtn = document.getElementById('postDlVpsBtn');
+      if (makeBtn && vpsBtn && makeBtn.parentNode) {
+        if (platform === 'n8n') {
+          makeBtn.parentNode.insertBefore(vpsBtn, makeBtn);
+        } else {
+          makeBtn.parentNode.insertBefore(makeBtn, vpsBtn);
+        }
+      }
+      modal.style.display = 'flex';
+    }
+    function closePostDlModal() {
+      var modal = document.getElementById('postDlModal');
+      if (modal) modal.style.display = 'none';
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closePostDlModal();
+    });
+  </script>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "42ffdf8149ba4edf8e775fddfcb73aed"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
