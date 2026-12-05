@@ -15,10 +15,18 @@
     <p style="color:#94a3b8;font-size:14px;margin-bottom:18px;">If your browser does not redirect automatically within a second, click below:</p>
     <a class="cta-btn cta-make" id="directLink" href="https://uptimerobot.com/?red=zerofl" rel="nofollow noopener sponsored">Continue to UptimeRobot →</a>
   </div>
-  <!-- Cloudflare Web Analytics (loaded with redirect-safe delay so /go/* clicks are recorded) -->
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "42ffdf8149ba4edf8e775fddfcb73aed"}' onload="window.__cfBeaconLoaded=true"></script>
+  <!-- Cloudflare Web Analytics (production domain only, loaded with redirect-safe delay so /go/* clicks are recorded) -->
   <script>
     (function () {
+      var h = window.location.hostname;
+      if (h === 'zerofluffops.com' || h === 'www.zerofluffops.com') {
+        var s = document.createElement('script');
+        s.defer = true;
+        s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        s.setAttribute('data-cf-beacon', '{"token": "42ffdf8149ba4edf8e775fddfcb73aed"}');
+        s.onload = function () { window.__cfBeaconLoaded = true; };
+        document.body.appendChild(s);
+      }
       var dest = "https://uptimerobot.com/?red=zerofl";
       var redirected = false;
       function go() {

@@ -54,13 +54,13 @@
       <div class="trust-grid">
         <div class="trust-stat"><strong>22+ Cost Benchmarks</strong><span>Side-by-side 2026 pricing matrices &amp; interactive calculator presets.</span></div>
         <div class="trust-stat"><strong>Open .JSON Blueprints</strong><span>Production-ready Make.com &amp; n8n templates with early noise filters.</span></div>
-        <div class="trust-stat"><strong>48h Migration Studio</strong><span>Fixed-fee ($299) Zapier-to-Make/n8n workflow rewrites for B2B teams.</span></div>
+        <div class="trust-stat"><strong>48h Migration Studio</strong><span>Fixed-fee ($49 Audit / $399 Sprint) Zapier-to-Make/n8n workflow rewrites + $149/mo managed VPS ops.</span></div>
       </div>
       <h2>Our Audience &amp; Distribution Channels</h2>
       <ul>
         <li><strong>B2B Decision Makers:</strong> RevOps managers, agency owners, and technical AI builders running 1,500 to 50,000+ monthly workflow executions.</li>
         <li><strong>Organic SEO &amp; Interactive Tools:</strong> Permanent comparison guides and our live <a href="index.html">2026 Automation Cost Calculator</a> at <code>zerofluffops.com</code>.</li>
-        <li><strong>Twice-Weekly Operator Brief:</strong> Deep-dive pricing alerts, migration recipes, and downloadable workflows published on <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Substack</a>.</li>
+        <li><strong>Weekly FinOps Operator Brief:</strong> Deep-dive pricing alerts, migration recipes, and downloadable workflows published every Tuesday on <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Substack</a>.</li>
       </ul>
       <h2>Editorial &amp; Benchmarking Standards</h2>
       <ul>
@@ -76,12 +76,27 @@
   </main>
   <footer>
     <div class="container">
-      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="about.html">About</a> · <a href="disclosure.html">Affiliate Disclosure</a> · <a href="privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="index.html">Cost Calculator</a> · <a href="blueprints/index.html">JSON Templates</a> · <a href="guides/index.html">Guides</a> · <a href="migrate.html">48h Migration ($299)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="about.html">About</a> · <a href="disclosure.html">Affiliate Disclosure</a> · <a href="privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="index.html">Cost Calculator</a> · <a href="blueprints/index.html">JSON Templates</a> · <a href="guides/index.html">Guides</a> · <a href="migrate.html">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
       <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="disclosure.html">Read full FTC &amp; editorial policy →</a></p>
     </div>
   </footer>
-  <!-- Cloudflare Web Analytics -->
-  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "42ffdf8149ba4edf8e775fddfcb73aed"}'></script>
+  <!-- Production Host Guard + Cloudflare Web Analytics (excludes workers.dev & localhost) -->
+  <script>
+    (function () {
+      var h = window.location.hostname;
+      if (h.endsWith('.workers.dev')) {
+        window.location.replace('https://zerofluffops.com' + window.location.pathname + window.location.search + window.location.hash);
+        return;
+      }
+      if (h === 'zerofluffops.com' || h === 'www.zerofluffops.com') {
+        var s = document.createElement('script');
+        s.defer = true;
+        s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        s.setAttribute('data-cf-beacon', '{"token": "42ffdf8149ba4edf8e775fddfcb73aed"}');
+        document.body.appendChild(s);
+      }
+    })();
+  </script>
   <!-- End Cloudflare Web Analytics -->
 </body>
 </html>
