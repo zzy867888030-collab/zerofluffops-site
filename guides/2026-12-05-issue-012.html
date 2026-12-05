@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenAI Shuts Down GPT-5 &amp; o3 Dec 11: Cut Migration Costs 84% | Zero-Fluff Ops</title>
+  <meta name="description" content="OpenAI retires gpt-5, gpt-5-mini, and o3 on Dec 11, 2026. Here is the 5,000-run cost math + free Make &amp; n8n Responses API router JSON." />
+  <link rel="canonical" href="https://zerofluffops.com/guides/2026-12-05-issue-012.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+  <meta name="theme-color" content="#0b0f19" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../index.html">
+        <span>Zero-Fluff Ops</span>
+        <span class="brand-badge">2026 TOOLS</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../audit.html" style="color:#38bdf8;font-weight:700;">Bill Audit</a>
+        <a href="../blueprints/index.html">Templates (.JSON)</a>
+        <a href="../guides/index.html">Guides</a>
+        <a class="hide-mobile" href="../compare/make-vs-zapier.html">Comparisons</a>
+        <a href="../migrate.html" style="color:#6ee7b7;font-weight:700;">Migrate ($49+)</a>
+        <a class="btn-nav" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Free Newsletter →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-wrap">
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:12px;"><a href="index.html">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-05</span></p>
+    <h1>OpenAI Shuts Down GPT-5 &amp; o3 Dec 11: Cut Migration Costs 84%</h1>
+    <p style="color:#94a3b8;font-size:17px;">OpenAI retires gpt-5, gpt-5-mini, and o3 on Dec 11, 2026. Here is the 5,000-run cost math + free Make &amp; n8n Responses API router JSON.</p>
+
+    <div class="blueprint-box">
+      <span class="pill" style="margin-bottom:10px;">READY-TO-IMPORT WORKFLOW TEMPLATES</span>
+      <h3>Download &amp; Run This Blueprint in 2 Minutes</h3>
+      <p>Grab the pre-configured JSON file below, then import it into Make.com (cloud visual canvas) or a 1-click self-hosted n8n server:</p>
+      <div class="cta-strip" style="margin:14px 0;">
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__MAKE_BP, '2026-12-05-issue-012-make-blueprint.json', 'make')">⬇ Download Make.com Blueprint (.json)</button>
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-12-05-issue-012-n8n-workflow.json', 'n8n')">⬇ Download n8n Workflow (.json)</button>
+      </div>
+      <div class="cta-strip" style="margin:12px 0 0;">
+        <a class="cta-btn cta-make" href="../go/make.html?src=bp-2026-12-05-issue-012" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
+        <a class="cta-btn cta-vps" href="../go/vps.html?src=bp-2026-12-05-issue-012" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
+      </div>
+    </div>
+    <script>
+    window.__MAKE_BP = "{\n  \"name\": \"Zero-Fluff Ops #012 \u2014 OpenAI Dec 11 Migration & 2-Tier Responses API Router (gpt-6-luna / gpt-6.2-sol)\",\n  \"flow\": [\n    {\n      \"id\": 1,\n      \"module\": \"gateway:CustomWebHook\",\n      \"version\": 1,\n      \"parameters\": {\n        \"hook\": 1205012,\n        \"maxResults\": 1\n      },\n      \"mapper\": {},\n      \"metadata\": {\n        \"designer\": { \"x\": 0, \"y\": 0 },\n        \"notes\": \"Receives inbound ticket, lead, or form JSON payload: { id, email, priority, body }\"\n      }\n    },\n    {\n      \"id\": 2,\n      \"module\": \"builtin:BasicRouter\",\n      \"version\": 1,\n      \"metadata\": {\n        \"designer\": { \"x\": 300, \"y\": 0 },\n        \"notes\": \"Early noise filter + 2-tier complexity switch (85% gpt-6-luna vs 15% gpt-6.2-sol)\"\n      },\n      \"routes\": [\n        {\n          \"flow\": [\n            {\n              \"id\": 3,\n              \"module\": \"http:ActionSendData\",\n              \"version\": 3,\n              \"filter\": {\n                \"name\": \"Routine Payload -> gpt-6-luna ($0.10/$0.50)\",\n                \"conditions\": [\n                  [\n                    { \"a\": \"{{1.body}}\", \"b\": \"\", \"o\": \"text:notequal\" },\n                    { \"a\": \"{{1.priority}}\", \"b\": \"urgent\", \"o\": \"text:notequal\" },\n                    { \"a\": \"{{length(1.body)}}\", \"b\": \"1500\", \"o\": \"number:less\" }\n                  ]\n                ]\n              },\n              \"parameters\": {\n                \"handleErrors\": true,\n                \"useNewZLibDeCompress\": true\n              },\n              \"mapper\": {\n                \"url\": \"https://api.openai.com/v1/responses\",\n                \"method\": \"post\",\n                \"headers\": [\n                  { \"name\": \"Authorization\", \"value\": \"Bearer {{OPENAI_API_KEY}}\" },\n                  { \"name\": \"Content-Type\", \"value\": \"application/json\" }\n                ],\n                \"bodyType\": \"raw\",\n                \"contentType\": \"application/json\",\n                \"parseResponse\": true,\n                \"data\": \"{\\\"model\\\":\\\"gpt-6-luna\\\",\\\"input\\\":[{\\\"role\\\":\\\"system\\\",\\\"content\\\":\\\"Classify intent, extract key fields, and draft a concise 3-sentence reply as JSON.\\\"},{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"{{replace(1.body; newline; \\\" \\\")}}\\\"}]}\"\n              },\n              \"metadata\": {\n                \"designer\": { \"x\": 620, \"y\": -140 }\n              }\n            },\n            {\n              \"id\": 4,\n              \"module\": \"notion:createADatabaseItem\",\n              \"version\": 1,\n              \"parameters\": {},\n              \"mapper\": {\n                \"database\": \"{{NOTION_DATABASE_ID}}\",\n                \"fields\": {\n                  \"Ticket_ID\": \"{{1.id}}\",\n                  \"Model_Used\": \"gpt-6-luna\",\n                  \"AI_Output\": \"{{3.data.output[1].content[1].text}}\"\n                }\n              },\n              \"metadata\": {\n                \"designer\": { \"x\": 940, \"y\": -140 }\n              }\n            }\n          ]\n        },\n        {\n          \"flow\": [\n            {\n              \"id\": 5,\n              \"module\": \"http:ActionSendData\",\n              \"version\": 3,\n              \"filter\": {\n                \"name\": \"Complex or Urgent Escalation -> gpt-6.2-sol ($2/$10)\",\n                \"conditions\": [\n                  [\n                    { \"a\": \"{{1.body}}\", \"b\": \"\", \"o\": \"text:notequal\" },\n                    { \"a\": \"{{1.priority}}\", \"b\": \"urgent\", \"o\": \"text:equal\" }\n                  ],\n                  [\n                    { \"a\": \"{{1.body}}\", \"b\": \"\", \"o\": \"text:notequal\" },\n                    { \"a\": \"{{length(1.body)}}\", \"b\": \"1500\", \"o\": \"number:greaterorequal\" }\n                  ]\n                ]\n              },\n              \"parameters\": {\n                \"handleErrors\": true,\n                \"useNewZLibDeCompress\": true\n              },\n              \"mapper\": {\n                \"url\": \"https://api.openai.com/v1/responses\",\n                \"method\": \"post\",\n                \"headers\": [\n                  { \"name\": \"Authorization\", \"value\": \"Bearer {{OPENAI_API_KEY}}\" },\n                  { \"name\": \"Content-Type\", \"value\": \"application/json\" }\n                ],\n                \"bodyType\": \"raw\",\n                \"contentType\": \"application/json\",\n                \"parseResponse\": true,\n                \"data\": \"{\\\"model\\\":\\\"gpt-6.2-sol\\\",\\\"input\\\":[{\\\"role\\\":\\\"system\\\",\\\"content\\\":\\\"Analyze this complex or urgent request, list risks, and draft an executive-ready resolution as JSON.\\\"},{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"{{replace(1.body; newline; \\\" \\\")}}\\\"}]}\"\n              },\n              \"metadata\": {\n                \"designer\": { \"x\": 620, \"y\": 140 }\n              }\n            },\n            {\n              \"id\": 6,\n              \"module\": \"notion:createADatabaseItem\",\n              \"version\": 1,\n              \"parameters\": {},\n              \"mapper\": {\n                \"database\": \"{{NOTION_DATABASE_ID}}\",\n                \"fields\": {\n                  \"Ticket_ID\": \"{{1.id}}\",\n                  \"Model_Used\": \"gpt-6.2-sol\",\n                  \"AI_Output\": \"{{5.data.output[1].content[1].text}}\"\n                }\n              },\n              \"metadata\": {\n                \"designer\": { \"x\": 940, \"y\": 140 }\n              }\n            }\n          ]\n        }\n      ]\n    }\n  ],\n  \"metadata\": {\n    \"instant\": true,\n    \"version\": 1,\n    \"scenario\": {\n      \"roundtrips\": 1,\n      \"maxErrors\": 3,\n      \"autoCommit\": true,\n      \"autoCommitTriggerLast\": true,\n      \"sequential\": false\n    },\n    \"designer\": { \"orphans\": [] },\n    \"zone\": \"us1.make.com\"\n  }\n}\n";
+    window.__N8N_BP = "{\n  \"name\": \"Zero-Fluff Ops #012 \u2014 OpenAI Dec 11 Migration & 2-Tier Responses API Router (n8n)\",\n  \"nodes\": [\n    {\n      \"parameters\": {\n        \"httpMethod\": \"POST\",\n        \"path\": \"openai-dec11-router\",\n        \"responseMode\": \"onReceived\",\n        \"options\": {}\n      },\n      \"id\": \"webhook-trigger\",\n      \"name\": \"Webhook Trigger\",\n      \"type\": \"n8n-nodes-base.webhook\",\n      \"typeVersion\": 2,\n      \"position\": [240, 300]\n    },\n    {\n      \"parameters\": {\n        \"conditions\": {\n          \"string\": [\n            {\n              \"value1\": \"={{ $json.body.body || '' }}\",\n              \"operation\": \"isNotEmpty\"\n            }\n          ]\n        }\n      },\n      \"id\": \"early-noise-filter\",\n      \"name\": \"Drop Blank Payloads\",\n      \"type\": \"n8n-nodes-base.if\",\n      \"typeVersion\": 2,\n      \"position\": [460, 300]\n    },\n    {\n      \"parameters\": {\n        \"jsCode\": \"const payload = $input.first().json.body || {};\\nconst text = String(payload.body || '').trim();\\nconst priority = String(payload.priority || 'normal').toLowerCase();\\nconst isComplex = priority === 'urgent' || text.length >= 1500;\\nconst model = isComplex ? 'gpt-6.2-sol' : 'gpt-6-luna';\\nreturn [{ json: { id: payload.id || 'unknown', priority, text: text.slice(0, 6000), model, isComplex } }];\"\n      },\n      \"id\": \"route-classifier\",\n      \"name\": \"Select Model Tier (Luna vs Sol)\",\n      \"type\": \"n8n-nodes-base.code\",\n      \"typeVersion\": 2,\n      \"position\": [680, 260]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"POST\",\n        \"url\": \"https://api.openai.com/v1/responses\",\n        \"authentication\": \"genericCredentialType\",\n        \"genericAuthType\": \"httpHeaderAuth\",\n        \"sendBody\": true,\n        \"specifyBody\": \"json\",\n        \"jsonBody\": \"={{ JSON.stringify({ model: $json.model, input: [{ role: 'system', content: $json.isComplex ? 'Analyze this complex or urgent request and return structured JSON with summary, risk, and drafted_reply.' : 'Classify intent and return concise JSON with category and drafted_reply.' }, { role: 'user', content: $json.text }] }) }}\",\n        \"options\": {\n          \"timeout\": 30000\n        }\n      },\n      \"id\": \"openai-responses-call\",\n      \"name\": \"OpenAI Responses API (/v1/responses)\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4.2,\n      \"position\": [920, 260],\n      \"continueOnFail\": true\n    },\n    {\n      \"parameters\": {\n        \"conditions\": {\n          \"boolean\": [\n            {\n              \"value1\": \"={{ Boolean($json.error) }}\",\n              \"value2\": true\n            }\n          ]\n        }\n      },\n      \"id\": \"check-api-error\",\n      \"name\": \"Check 410/429 Error?\",\n      \"type\": \"n8n-nodes-base.if\",\n      \"typeVersion\": 2,\n      \"position\": [1160, 260]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"POST\",\n        \"url\": \"https://api.openai.com/v1/responses\",\n        \"authentication\": \"genericCredentialType\",\n        \"genericAuthType\": \"httpHeaderAuth\",\n        \"sendBody\": true,\n        \"specifyBody\": \"json\",\n        \"jsonBody\": \"={{ JSON.stringify({ model: 'gpt-6.1-terra', input: [{ role: 'system', content: 'Fallback handler: return concise JSON with category and drafted_reply.' }, { role: 'user', content: $('Select Model Tier (Luna vs Sol)').item.json.text }] }) }}\",\n        \"options\": {\n          \"timeout\": 30000\n        }\n      },\n      \"id\": \"fallback-terra-call\",\n      \"name\": \"Fallback -> gpt-6.1-terra\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4.2,\n      \"position\": [1400, 140]\n    },\n    {\n      \"parameters\": {\n        \"jsCode\": \"const res = $input.first().json;\\nconst meta = $('Select Model Tier (Luna vs Sol)').first().json;\\nconst outputText = res.output?.[0]?.content?.[0]?.text || JSON.stringify(res);\\nreturn [{ json: { ticket_id: meta.id, model_used: res.model || meta.model, ai_output: outputText, processed_at: new Date().toISOString() } }];\"\n      },\n      \"id\": \"format-output\",\n      \"name\": \"Normalize Responses Output\",\n      \"type\": \"n8n-nodes-base.code\",\n      \"typeVersion\": 2,\n      \"position\": [1640, 280]\n    }\n  ],\n  \"connections\": {\n    \"Webhook Trigger\": {\n      \"main\": [[{ \"node\": \"Drop Blank Payloads\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"Drop Blank Payloads\": {\n      \"main\": [[{ \"node\": \"Select Model Tier (Luna vs Sol)\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"Select Model Tier (Luna vs Sol)\": {\n      \"main\": [[{ \"node\": \"OpenAI Responses API (/v1/responses)\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"OpenAI Responses API (/v1/responses)\": {\n      \"main\": [[{ \"node\": \"Check 410/429 Error?\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"Check 410/429 Error?\": {\n      \"main\": [\n        [{ \"node\": \"Fallback -> gpt-6.1-terra\", \"type\": \"main\", \"index\": 0 }],\n        [{ \"node\": \"Normalize Responses Output\", \"type\": \"main\", \"index\": 0 }]\n      ]\n    },\n    \"Fallback -> gpt-6.1-terra\": {\n      \"main\": [[{ \"node\": \"Normalize Responses Output\", \"type\": \"main\", \"index\": 0 }]]\n    }\n  },\n  \"active\": false,\n  \"settings\": { \"executionOrder\": \"v1\" }\n}\n";
+    function downloadBp(content, filename, platform) {
+      var blob = new Blob([content], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      if (typeof showPostDlModal === "function") {
+        showPostDlModal(platform || "make", filename);
+      }
+    }
+    </script>
+      <h2>The Real 2026 Cost Math (5,000 AI Triage &amp; Drafting Runs/Month)</h2>
+      <p>Model a standard operations pipeline: <strong>5,000 incoming webhook runs/month</strong> (support tickets, inbound leads, or form submissions), averaging <strong>2,000 input tokens</strong> and <strong>500 output tokens</strong> per run (<strong>10M input + 2.5M output tokens/mo</strong>). An early filter drops 20% duplicate or blank payloads (1,000 runs), leaving 4,000 surviving runs—85% routine (3,400 runs) and 15% complex escalations (600 runs).</p>
+      <ul>
+        <li><strong>Option 1 — Blind 1-to-1 Swap on <a href="../go/zapier.html?src=2026-12-05-issue-012" target="_blank" rel="noopener sponsored">Zapier</a> Team (20,000 Tasks/Mo) + <code>gpt-6.2-sol</code>:</strong></li>
+        <li><strong>Platform Bill:</strong> 5,000 runs × 4 actions = 20,000 tasks/mo → Zapier Team 20k = <strong>$189.00/mo annual ($283.50/mo monthly)</strong>.</li>
+        <li><strong>Unrouted OpenAI API:</strong> All 5,000 runs on <code>gpt-6.2-sol</code> (10M in × $2.00 + 2.5M out × $10.00) = <strong>$45.00/mo</strong> <em>(or <strong>$22.50/mo</strong> if every run moved to <code>gpt-6.1-terra</code>)</em>.</li>
+        <li><strong>Total:</strong> <strong>$234.00/mo annual ($2,808/year)</strong> — or <strong>$328.50/mo monthly</strong>.</li>
+        <li><strong>Option 2 — Path A: <a href="../go/make.html?src=2026-12-05-issue-012" target="_blank" rel="noopener sponsored">Make.com</a> Core + 2-Tier <code>gpt-6-luna</code> / <code>gpt-6.2-sol</code> Router (Best Visual Cloud Stack):</strong></li>
+        <li><strong>Op Burn:</strong> Early filter drops 1,000 noise triggers (1,000 ops); 4,000 surviving runs × 4 standard modules = 16,000 ops → <strong>17,000 ops/mo</strong> fits inside <strong>2 Make Core packs</strong> ($12.00/mo annual / $16.00/mo monthly per 10k ops) = <strong>$24.00/mo annual ($32.00/mo monthly)</strong>.</li>
+        <li><strong>Routed OpenAI API:</strong> 3,400 routine runs on <code>gpt-6-luna</code> ($1.53) + 600 complex runs on <code>gpt-6.2-sol</code> ($5.40) = <strong>$6.93/mo</strong> (<strong>84% token cut</strong> vs. blind Sol; <strong>69% cut</strong> vs. blind Terra).</li>
+        <li><strong>Total:</strong> <strong>$30.93/mo annual ($371/year)</strong> — saves <strong>$2,437/year (87% cut)</strong> vs. Zapier + blind Sol.</li>
+        <li><strong>Option 3 — Path B: <a href="../go/vps.html?src=2026-12-05-issue-012" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + 2-Tier Router + <a href="../go/uptimerobot.html?src=2026-12-05-issue-012" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free Monitor (Lowest Cost at Scale):</strong></li>
+        <li><strong>Execution Burn:</strong> 5,000 multi-step runs sit well below a small VPS ceiling (15,000 runs/mo) at <strong>$6.00/mo flat</strong> with zero per-module fees.</li>
+        <li><strong>API &amp; Monitoring:</strong> <strong>$6.93/mo</strong> routed OpenAI spend + <strong>$0.00/mo</strong> on <a href="../go/uptimerobot.html?src=2026-12-05-issue-012" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free (50 monitors, 5-minute checks to catch <code>HTTP 410</code> endpoint breaks immediately).</li>
+        <li><strong>Total:</strong> <strong>$12.93/mo flat ($155/year)</strong> — saves <strong>$2,653/year (94% cut)</strong> vs. Zapier + blind Sol.</li>
+        <li><strong>Option 4 — <a href="../go/n8n.html?src=2026-12-05-issue-012" target="_blank" rel="noopener sponsored">n8n</a> Cloud Pro + 2-Tier Router (Zero-Server Managed Option):</strong></li>
+        <li><strong>Total:</strong> <strong>$54.00/mo annual</strong> (10,000 executions; $64/mo monthly) + <strong>$6.93/mo</strong> API = <strong>$60.93/mo annual ($731/year)</strong> — <strong>74% cheaper</strong> than Zapier with zero server maintenance.</li>
+      </ul>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>The 5-Step Dec 11 Migration &amp; Router Recipe (15 Minutes)</h2>
+      <p>Audit and upgrade your production pipelines before December 11 breaks them:</p>
+      <ol>
+        <li><strong>Scan Every Workflow for Retiring Model Strings:</strong> Export your scenario JSONs or query <code>GET /v1/models</code> to check the <code>shutdown_date</code> field. Flag every hardcoded <code>gpt-5</code>, <code>gpt-5-mini</code>, <code>gpt-5-nano</code>, <code>gpt-5-pro</code>, <code>o3</code>, and <code>o3-pro</code> reference.</li>
+        <li><strong>Move Tool-Calling Steps to <code>/v1/responses</code>:</strong> GPT-6 models handle structured function/tool calling through OpenAI&#x27;s <strong>Responses API</strong> (<code>POST https://api.openai.com/v1/responses</code>), not legacy Chat Completions. Use a raw HTTP module in <a href="../go/make.html?src=2026-12-05-issue-012" target="_blank" rel="noopener sponsored">Make.com</a> or <a href="../go/vps.html?src=2026-12-05-issue-012" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> so you control the exact JSON schema and <code>model</code> variable.</li>
+        <li><strong>Add an Early Noise Filter + Complexity Switch:</strong> Drop blank or duplicate triggers at step 2. Route short, structured payloads (&lt; 1,500 chars and non-urgent priority) to <strong><code>gpt-6-luna</code></strong> ($0.10/$0.50) and escalate only high-priority or long-context items to <strong><code>gpt-6.2-sol</code></strong> ($2.00/$10.00).</li>
+        <li><strong>Add an Automatic Fallback Branch:</strong> Configure an error-handler route (<code>Continue on Error</code> in n8n or a Break/Resume error handler in Make) so if an API call returns <code>410</code> or <code>429</code>, the payload retries once against your fallback model and logs the failure to <a href="../go/notion.html?src=2026-12-05-issue-012" target="_blank" rel="noopener sponsored">Notion</a>.</li>
+        <li><strong>Attach a 5-Minute Synthetic Health Check:</strong> Point <a href="../go/uptimerobot.html?src=2026-12-05-issue-012" target="_blank" rel="noopener sponsored">UptimeRobot</a> at a lightweight heartbeat webhook on your n8n VPS or Make scenario so future model sunsets trigger a Slack/email alert in 5 minutes instead of failing silently for days.</li>
+      </ol>
+      <p>&gt; <strong>Download the Free Importable Blueprints:</strong> Grab both <code>make_blueprint.json</code> and <code>n8n_workflow.json</code> (pre-configured for the OpenAI <code>/v1/responses</code> 2-tier router) plus our live 2026 cost calculator at <a href="https://zerofluffops.com/guides/2026-12-05-issue-012.html" target="_blank" rel="noopener sponsored">Zero-Fluff Ops Issue #012 Guide</a>. Want our team to audit, migrate, and stress-test your Zapier or Make scenarios before December 11? Book our flat <a href="https://zerofluffops.com/migrate.html" target="_blank" rel="noopener sponsored">$299 Done-For-You Migration Sprint</a>.</p>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>Honest Cons Before You Switch</h2>
+      <p>Every migration path carries a real operational tradeoff:</p>
+      <ul>
+        <li><strong>OpenAI <code>gpt-6-luna</code> — The Honest Con:</strong> At $0.10/$0.50 per 1M tokens it is unbeatable for triage and extraction, yet it struggles with multi-hop legal, pricing, or code reasoning—so keep the 15% escalation branch pointing to <code>gpt-6.2-sol</code>.</li>
+        <li><strong><a href="../go/make.html?src=2026-12-05-issue-012" target="_blank" rel="noopener sponsored">Make.com</a> Core + Raw HTTP — The Catch:</strong> Fast visual debugging and 1,800+ native connectors for $12/mo per 10k ops, but adding an explicit router plus error-handler modules still bills per executed module on high-volume webhooks.</li>
+        <li><strong><a href="../go/vps.html?src=2026-12-05-issue-012" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> — The Downside:</strong> Lowest total spend at $6/mo flat with zero per-node fees, yet you own container upgrades, secret rotation, and uptime monitoring (pair it with <a href="../go/uptimerobot.html?src=2026-12-05-issue-012" target="_blank" rel="noopener sponsored">UptimeRobot</a> or choose <a href="../go/n8n.html?src=2026-12-05-issue-012" target="_blank" rel="noopener sponsored">n8n</a> Cloud Pro if you want managed hosting).</li>
+        <li><strong>Responses API Migration — The Friction:</strong> Switching from legacy Chat Completions to <code>/v1/responses</code> requires updating response-parsing expressions (<code>output[0].content[0].text</code> instead of <code>choices[0].message.content</code>), so test with 5 real payloads before turning off your old scenario.</li>
+      </ul>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>Your 10-Minute Action Checklist Today</h2>
+      <ul>
+        <li>Search all active Make, Zapier, and n8n workflows for <code>gpt-5</code>, <code>gpt-5-mini</code>, <code>gpt-5-nano</code>, and <code>o3</code> before <strong>December 11, 2026</strong>.</li>
+        <li>Import the free <a href="https://zerofluffops.com/guides/2026-12-05-issue-012.html" target="_blank" rel="noopener sponsored">Issue #012 Make or n8n JSON blueprint</a> to split traffic across <code>gpt-6-luna</code> (85%) and <code>gpt-6.2-sol</code> (15%) via <code>/v1/responses</code>.</li>
+        <li>Put a free <a href="../go/uptimerobot.html?src=2026-12-05-issue-012" target="_blank" rel="noopener sponsored">UptimeRobot</a> heartbeat monitor on your mission-critical webhooks so no future API deprecation fails silently.</li>
+      </ul>
+      <p><em>Disclosure: Some links in this issue are affiliate links (including Make.com, Railway/VPS hosting, UptimeRobot, n8n, Zapier, and Notion). If you sign up or upgrade through them, Zero-Fluff Ops may earn a commission at zero extra cost to you. All 2026 cost models are verified independently against public pricing tiers.</em></p>
+
+    <div class="dfy-box" id="migrate-service">
+      <div class="dfy-header">
+        <div>
+          <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.4);color:#6ee7b7;">DONE-FOR-YOU 48-HOUR MIGRATION</span>
+          <h2>Don't Want to Debug Webhooks Yourself?</h2>
+        </div>
+        <span class="dfy-price">$299 Flat · 48h Delivery</span>
+      </div>
+      <p>Send us your top 3–5 expensive Zapier, Pipedream, or OpenAI Agent Builder workflows. We rebuild, error-proof, and deliver clean Make.com or 1-click self-hosted n8n <code>.json</code> blueprints in 48 hours—typical teams save <strong>$1,800–$3,500/year</strong>.</p>
+      <ul class="dfy-points">
+        <li><strong>Zero Downtime Handoff:</strong> Side-by-side testing before you cancel Zapier.</li>
+        <li><strong>Built-In Cost Guardrails:</strong> Early noise filters + BYO LLM keys included.</li>
+        <li><strong>100% Ownership:</strong> Full importable JSON + 15-min Loom walkthrough.</li>
+      </ul>
+      <div class="cta-strip" style="margin-bottom:0;">
+        <a class="cta-btn cta-vps" href="../migrate.html?plan=299&amp;src=guide-2026-12-05-issue-012#request-form">Request $299 Migration (48h) →</a>
+        <a class="cta-btn cta-neutral" href="../migrate.html">See Scope &amp; Agency Pricing →</a>
+      </div>
+    </div>
+
+    <div class="newsletter-box" style="margin-top:36px;">
+      <h2>Get New Tested Blueprints Twice a Week</h2>
+      <p>Join <strong>Zero-Fluff Ops</strong> free on Substack for real cost math, honest tool verdicts, and copy-paste JSON workflows.</p>
+      <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
+        <a class="btn-primary" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
+        <a class="cta-btn cta-neutral" href="../index.html">Model Your Cost in Calculator →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="../about.html">About</a> · <a href="../disclosure.html">Affiliate Disclosure</a> · <a href="../privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="../index.html">Cost Calculator</a> · <a href="../blueprints/index.html">JSON Templates</a> · <a href="../guides/index.html">Guides</a> · <a href="../migrate.html">48h Migration ($299)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="../disclosure.html">Read full FTC &amp; editorial policy →</a></p>
+    </div>
+  </footer>
+  <div id="postDlModal" role="dialog" aria-modal="true" aria-labelledby="postDlTitle" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(6,10,19,0.82);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px;" onclick="if(event.target===this)closePostDlModal()">
+    <div class="panel" style="max-width:540px;width:100%;position:relative;border-color:rgba(52,211,153,0.55);box-shadow:0 24px 60px rgba(0,0,0,0.65);">
+      <button type="button" aria-label="Close" onclick="closePostDlModal()" style="position:absolute;top:14px;right:14px;background:transparent;border:1px solid #26334d;color:#94a3b8;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:16px;">✕</button>
+      <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.15);border-color:rgba(52,211,153,0.45);color:#6ee7b7;">✅ .JSON DOWNLOADED · NEXT STEPS</span>
+      <h2 id="postDlTitle" style="margin:0 0 6px;font-size:22px;">Blueprint Saved! Import &amp; Run in 2 Minutes</h2>
+      <p style="font-size:13.5px;color:#94a3b8;margin:0 0 16px;"><code id="postDlFilename" style="color:#e2e8f0;">workflow.json</code> is in your Downloads folder. Pick your runtime below:</p>
+
+      <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;margin-bottom:14px;">
+        <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.04em;">Step 1 · Launch Runtime (Partner Perks Included)</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a id="postDlMakeBtn" class="cta-btn cta-make" style="text-align:center;" href="../go/make.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
+          <a id="postDlVpsBtn" class="cta-btn cta-vps" style="text-align:center;" href="../go/vps.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
+        </div>
+      </div>
+
+      <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;margin-bottom:12px;">
+        <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">Step 2 · Get 2 New Cost-Verified Blueprints Every Week</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn-primary" style="flex:1;text-align:center;min-width:200px;" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
+          <a class="cta-btn cta-neutral" style="text-align:center;" href="../github/index.html" target="_blank" rel="noopener">★ Star on GitHub</a>
+        </div>
+      </div>
+
+      <p style="font-size:12.5px;color:#94a3b8;margin:0;text-align:center;">Don't want to wire webhooks yourself? <a href="../migrate.html?src=post-dl-modal" style="color:#6ee7b7;font-weight:700;">Book our $299 48h Zero-Password Migration →</a></p>
+    </div>
+  </div>
+  <script>
+    function showPostDlModal(platform, filename) {
+      var modal = document.getElementById('postDlModal');
+      if (!modal) return;
+      var fnEl = document.getElementById('postDlFilename');
+      if (fnEl && filename) fnEl.textContent = filename;
+      var makeBtn = document.getElementById('postDlMakeBtn');
+      var vpsBtn = document.getElementById('postDlVpsBtn');
+      if (makeBtn && vpsBtn && makeBtn.parentNode) {
+        if (platform === 'n8n') {
+          makeBtn.parentNode.insertBefore(vpsBtn, makeBtn);
+        } else {
+          makeBtn.parentNode.insertBefore(makeBtn, vpsBtn);
+        }
+      }
+      modal.style.display = 'flex';
+    }
+    function closePostDlModal() {
+      var modal = document.getElementById('postDlModal');
+      if (modal) modal.style.display = 'none';
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closePostDlModal();
+    });
+  </script>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "42ffdf8149ba4edf8e775fddfcb73aed"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

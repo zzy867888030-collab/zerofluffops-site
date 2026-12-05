@@ -1,0 +1,136 @@
+{
+  "name": "Zero-Fluff Ops #012 — OpenAI Dec 11 Migration & 2-Tier Responses API Router (n8n)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "openai-dec11-router",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.body.body || '' }}",
+              "operation": "isNotEmpty"
+            }
+          ]
+        }
+      },
+      "id": "early-noise-filter",
+      "name": "Drop Blank Payloads",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const payload = $input.first().json.body || {};\nconst text = String(payload.body || '').trim();\nconst priority = String(payload.priority || 'normal').toLowerCase();\nconst isComplex = priority === 'urgent' || text.length >= 1500;\nconst model = isComplex ? 'gpt-6.2-sol' : 'gpt-6-luna';\nreturn [{ json: { id: payload.id || 'unknown', priority, text: text.slice(0, 6000), model, isComplex } }];"
+      },
+      "id": "route-classifier",
+      "name": "Select Model Tier (Luna vs Sol)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 260]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/responses",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $json.model, input: [{ role: 'system', content: $json.isComplex ? 'Analyze this complex or urgent request and return structured JSON with summary, risk, and drafted_reply.' : 'Classify intent and return concise JSON with category and drafted_reply.' }, { role: 'user', content: $json.text }] }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "openai-responses-call",
+      "name": "OpenAI Responses API (/v1/responses)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [920, 260],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ Boolean($json.error) }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "check-api-error",
+      "name": "Check 410/429 Error?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1160, 260]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/responses",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-6.1-terra', input: [{ role: 'system', content: 'Fallback handler: return concise JSON with category and drafted_reply.' }, { role: 'user', content: $('Select Model Tier (Luna vs Sol)').item.json.text }] }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "fallback-terra-call",
+      "name": "Fallback -> gpt-6.1-terra",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1400, 140]
+    },
+    {
+      "parameters": {
+        "jsCode": "const res = $input.first().json;\nconst meta = $('Select Model Tier (Luna vs Sol)').first().json;\nconst outputText = res.output?.[0]?.content?.[0]?.text || JSON.stringify(res);\nreturn [{ json: { ticket_id: meta.id, model_used: res.model || meta.model, ai_output: outputText, processed_at: new Date().toISOString() } }];"
+      },
+      "id": "format-output",
+      "name": "Normalize Responses Output",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1640, 280]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [[{ "node": "Drop Blank Payloads", "type": "main", "index": 0 }]]
+    },
+    "Drop Blank Payloads": {
+      "main": [[{ "node": "Select Model Tier (Luna vs Sol)", "type": "main", "index": 0 }]]
+    },
+    "Select Model Tier (Luna vs Sol)": {
+      "main": [[{ "node": "OpenAI Responses API (/v1/responses)", "type": "main", "index": 0 }]]
+    },
+    "OpenAI Responses API (/v1/responses)": {
+      "main": [[{ "node": "Check 410/429 Error?", "type": "main", "index": 0 }]]
+    },
+    "Check 410/429 Error?": {
+      "main": [
+        [{ "node": "Fallback -> gpt-6.1-terra", "type": "main", "index": 0 }],
+        [{ "node": "Normalize Responses Output", "type": "main", "index": 0 }]
+      ]
+    },
+    "Fallback -> gpt-6.1-terra": {
+      "main": [[{ "node": "Normalize Responses Output", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

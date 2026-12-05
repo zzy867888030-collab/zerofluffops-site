@@ -1,0 +1,156 @@
+{
+  "name": "Zero-Fluff Ops #012 — OpenAI Dec 11 Migration & 2-Tier Responses API Router (gpt-6-luna / gpt-6.2-sol)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": 1205012,
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": { "x": 0, "y": 0 },
+        "notes": "Receives inbound ticket, lead, or form JSON payload: { id, email, priority, body }"
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "metadata": {
+        "designer": { "x": 300, "y": 0 },
+        "notes": "Early noise filter + 2-tier complexity switch (85% gpt-6-luna vs 15% gpt-6.2-sol)"
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 3,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "filter": {
+                "name": "Routine Payload -> gpt-6-luna ($0.10/$0.50)",
+                "conditions": [
+                  [
+                    { "a": "{{1.body}}", "b": "", "o": "text:notequal" },
+                    { "a": "{{1.priority}}", "b": "urgent", "o": "text:notequal" },
+                    { "a": "{{length(1.body)}}", "b": "1500", "o": "number:less" }
+                  ]
+                ]
+              },
+              "parameters": {
+                "handleErrors": true,
+                "useNewZLibDeCompress": true
+              },
+              "mapper": {
+                "url": "https://api.openai.com/v1/responses",
+                "method": "post",
+                "headers": [
+                  { "name": "Authorization", "value": "Bearer {{OPENAI_API_KEY}}" },
+                  { "name": "Content-Type", "value": "application/json" }
+                ],
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "parseResponse": true,
+                "data": "{\"model\":\"gpt-6-luna\",\"input\":[{\"role\":\"system\",\"content\":\"Classify intent, extract key fields, and draft a concise 3-sentence reply as JSON.\"},{\"role\":\"user\",\"content\":\"{{replace(1.body; newline; \" \")}}\"}]}"
+              },
+              "metadata": {
+                "designer": { "x": 620, "y": -140 }
+              }
+            },
+            {
+              "id": 4,
+              "module": "notion:createADatabaseItem",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "database": "{{NOTION_DATABASE_ID}}",
+                "fields": {
+                  "Ticket_ID": "{{1.id}}",
+                  "Model_Used": "gpt-6-luna",
+                  "AI_Output": "{{3.data.output[1].content[1].text}}"
+                }
+              },
+              "metadata": {
+                "designer": { "x": 940, "y": -140 }
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "filter": {
+                "name": "Complex or Urgent Escalation -> gpt-6.2-sol ($2/$10)",
+                "conditions": [
+                  [
+                    { "a": "{{1.body}}", "b": "", "o": "text:notequal" },
+                    { "a": "{{1.priority}}", "b": "urgent", "o": "text:equal" }
+                  ],
+                  [
+                    { "a": "{{1.body}}", "b": "", "o": "text:notequal" },
+                    { "a": "{{length(1.body)}}", "b": "1500", "o": "number:greaterorequal" }
+                  ]
+                ]
+              },
+              "parameters": {
+                "handleErrors": true,
+                "useNewZLibDeCompress": true
+              },
+              "mapper": {
+                "url": "https://api.openai.com/v1/responses",
+                "method": "post",
+                "headers": [
+                  { "name": "Authorization", "value": "Bearer {{OPENAI_API_KEY}}" },
+                  { "name": "Content-Type", "value": "application/json" }
+                ],
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "parseResponse": true,
+                "data": "{\"model\":\"gpt-6.2-sol\",\"input\":[{\"role\":\"system\",\"content\":\"Analyze this complex or urgent request, list risks, and draft an executive-ready resolution as JSON.\"},{\"role\":\"user\",\"content\":\"{{replace(1.body; newline; \" \")}}\"}]}"
+              },
+              "metadata": {
+                "designer": { "x": 620, "y": 140 }
+              }
+            },
+            {
+              "id": 6,
+              "module": "notion:createADatabaseItem",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "database": "{{NOTION_DATABASE_ID}}",
+                "fields": {
+                  "Ticket_ID": "{{1.id}}",
+                  "Model_Used": "gpt-6.2-sol",
+                  "AI_Output": "{{5.data.output[1].content[1].text}}"
+                }
+              },
+              "metadata": {
+                "designer": { "x": 940, "y": 140 }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false
+    },
+    "designer": { "orphans": [] },
+    "zone": "us1.make.com"
+  }
+}
