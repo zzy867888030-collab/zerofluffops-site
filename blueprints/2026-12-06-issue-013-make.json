@@ -1,0 +1,180 @@
+{
+  "name": "Zero-Fluff Ops #013 — Confidence-Gated AI Support Triage (Intercom Fin Alternative)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": "support_ticket_inbound_webhook",
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": { "x": 0, "y": 0 },
+        "notes": "Receives inbound support ticket payload: {ticket_id, customer_email, subject, body, plan_tier}"
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "filter": {
+        "name": "Early Noise & Auto-Reply Filter",
+        "conditions": [
+          [
+            {
+              "a": "{{lower(1.customer_email)}}",
+              "b": "noreply",
+              "o": "text:notcontain"
+            },
+            {
+              "a": "{{lower(1.subject)}}",
+              "b": "out of office",
+              "o": "text:notcontain"
+            },
+            {
+              "a": "{{length(1.body)}}",
+              "b": "10",
+              "o": "number:greater"
+            }
+          ]
+        ]
+      },
+      "parameters": {},
+      "mapper": {
+        "url": "https://api.firecrawl.dev/v1/search",
+        "method": "post",
+        "headers": [
+          { "name": "Authorization", "value": "Bearer YOUR_FIRECRAWL_API_KEY" },
+          { "name": "Content-Type", "value": "application/json" }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"query\": \"site:docs.yourdomain.com {{1.subject}}\", \"limit\": 3, \"scrapeOptions\": {\"formats\": [\"markdown\"]}}",
+        "parseResponse": true
+      },
+      "metadata": {
+        "designer": { "x": 300, "y": 0 },
+        "notes": "Retrieves top 3 clean Markdown help-center docs via Firecrawl."
+      }
+    },
+    {
+      "id": 3,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {},
+      "mapper": {
+        "url": "https://api.openai.com/v1/responses",
+        "method": "post",
+        "headers": [
+          { "name": "Authorization", "value": "Bearer YOUR_OPENAI_API_KEY" },
+          { "name": "Content-Type", "value": "application/json" }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"model\": \"{{if(1.plan_tier = 'enterprise' | contains(lower(1.body); 'refund') | contains(lower(1.body); 'chargeback'); 'gpt-6.2-sol'; 'gpt-6-luna')}}\", \"input\": \"You are a strict support agent. Answer ONLY using the provided docs. Return valid JSON with keys: answer (string), confidence (integer 0-100), needs_human (boolean).\\n\\nDOCS:\\n{{2.data.data[1].markdown}}\\n\\nTICKET:\\nSubject: {{1.subject}}\\nBody: {{1.body}}\"}",
+        "parseResponse": true
+      },
+      "metadata": {
+        "designer": { "x": 600, "y": 0 },
+        "notes": "2-tier model router: 85% gpt-6-luna ($0.10/$0.50), 15% gpt-6.2-sol ($2/$10) for enterprise/refund tickets."
+      }
+    },
+    {
+      "id": 4,
+      "module": "json:ParseJSON",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "json": "{{3.data.output[1].content[1].text}}"
+      },
+      "metadata": {
+        "designer": { "x": 900, "y": 0 }
+      }
+    },
+    {
+      "id": 5,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "mapper": null,
+      "metadata": {
+        "designer": { "x": 1200, "y": 0 }
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 6,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "filter": {
+                "name": "Confidence >= 85% Auto-Reply Gate",
+                "conditions": [
+                  [
+                    { "a": "{{4.confidence}}", "b": "85", "o": "number:greaterorequal" },
+                    { "a": "{{4.needs_human}}", "b": "false", "o": "boolean:equal" }
+                  ]
+                ]
+              },
+              "mapper": {
+                "url": "https://your-helpdesk.example/webhooks/auto-reply",
+                "method": "post",
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\"ticket_id\": \"{{1.ticket_id}}\", \"status\": \"auto_resolved\", \"reply\": \"{{4.answer}}\", \"confidence\": {{4.confidence}}}"
+              },
+              "metadata": {
+                "designer": { "x": 1500, "y": -140 }
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 7,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "filter": {
+                "name": "Escalate Low-Confidence Draft to Human Queue",
+                "conditions": [
+                  [
+                    { "a": "{{4.confidence}}", "b": "85", "o": "number:less" }
+                  ],
+                  [
+                    { "a": "{{4.needs_human}}", "b": "true", "o": "boolean:equal" }
+                  ]
+                ]
+              },
+              "mapper": {
+                "url": "https://your-helpdesk.example/webhooks/human-escalation",
+                "method": "post",
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\"ticket_id\": \"{{1.ticket_id}}\", \"customer_email\": \"{{1.customer_email}}\", \"status\": \"human_review\", \"draft_reply\": \"{{4.answer}}\", \"confidence\": {{4.confidence}}}"
+              },
+              "metadata": {
+                "designer": { "x": 1500, "y": 140 }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "sequential": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "source": "https://zerofluffops.com/guides/2026-12-06-issue-013.html"
+  }
+}

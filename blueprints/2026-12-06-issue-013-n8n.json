@@ -1,0 +1,195 @@
+{
+  "name": "Zero-Fluff Ops #013 — BYO-Key AI Support Triage (Intercom Fin Alternative)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "support-triage-v1",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "node-webhook-in",
+      "name": "Inbound Ticket Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": false },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.body.customer_email || '' }}",
+              "rightValue": "noreply",
+              "operator": { "type": "string", "operation": "notContains" }
+            },
+            {
+              "leftValue": "={{ $json.body.subject || '' }}",
+              "rightValue": "out of office",
+              "operator": { "type": "string", "operation": "notContains" }
+            },
+            {
+              "leftValue": "={{ ($json.body.body || '').length }}",
+              "rightValue": 10,
+              "operator": { "type": "number", "operation": "gt" }
+            }
+          ]
+        }
+      },
+      "id": "node-noise-filter",
+      "name": "Early Noise & OOO Filter",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.firecrawl.dev/v1/search",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $env.FIRECRAWL_API_KEY }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ query: 'site:docs.yourdomain.com ' + ($json.body.subject || ''), limit: 3, scrapeOptions: { formats: ['markdown'] } }) }}"
+      },
+      "id": "node-firecrawl-docs",
+      "name": "Firecrawl Docs Context Lookup",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 300],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const ticket = $('Inbound Ticket Webhook').item.json.body;\nconst docs = ($json.data || []).map(d => d.markdown || '').join('\\n---\\n').slice(0, 6000);\nconst text = ((ticket.subject || '') + ' ' + (ticket.body || '')).toLowerCase();\nconst isComplex = ticket.plan_tier === 'enterprise' || /refund|chargeback|invoice|legal|outage|cancel/.test(text);\nreturn [{ json: { ...ticket, docs_context: docs, selected_model: isComplex ? 'gpt-6.2-sol' : 'gpt-6-luna' } }];"
+      },
+      "id": "node-complexity-router",
+      "name": "Select Model Tier (85% Luna / 15% Sol)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [920, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/responses",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $env.OPENAI_API_KEY }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $json.selected_model, input: 'Answer ONLY using the provided docs. Return raw JSON: {\"answer\":\"...\",\"confidence\":0-100,\"needs_human\":false}.\\n\\nDOCS:\\n' + $json.docs_context + '\\n\\nTICKET:\\n' + $json.subject + '\\n' + $json.body }) }}"
+      },
+      "id": "node-openai-responses",
+      "name": "OpenAI Responses API Triage",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1160, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $json.output?.[0]?.content?.[0]?.text || '{}';\nlet parsed = { answer: '', confidence: 0, needs_human: true };\ntry { parsed = JSON.parse(raw.replace(/```json|```/g, '').trim()); } catch (e) {}\nconst prev = $('Select Model Tier (85% Luna / 15% Sol)').item.json;\nreturn [{ json: { ticket_id: prev.ticket_id, customer_email: prev.customer_email, model: prev.selected_model, ...parsed } }];"
+      },
+      "id": "node-parse-json",
+      "name": "Parse Confidence JSON",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1400, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.confidence }}",
+              "rightValue": 85,
+              "operator": { "type": "number", "operation": "gte" }
+            },
+            {
+              "leftValue": "={{ $json.needs_human }}",
+              "rightValue": false,
+              "operator": { "type": "boolean", "operation": "equals" }
+            }
+          ]
+        }
+      },
+      "id": "node-confidence-gate",
+      "name": "Confidence >= 85% Gate",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1640, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.HELPDESK_REPLY_WEBHOOK }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ ticket_id: $json.ticket_id, status: 'auto_resolved', reply: $json.answer, confidence: $json.confidence, model: $json.model }) }}"
+      },
+      "id": "node-auto-reply",
+      "name": "Send Auto-Reply",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1900, 180]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.HUMAN_ESCALATION_WEBHOOK }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ ticket_id: $json.ticket_id, customer_email: $json.customer_email, status: 'human_review', draft_reply: $json.answer, confidence: $json.confidence, model: $json.model }) }}"
+      },
+      "id": "node-human-escalate",
+      "name": "Route Draft to Human Agent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1900, 420]
+    }
+  ],
+  "connections": {
+    "Inbound Ticket Webhook": {
+      "main": [[{ "node": "Early Noise & OOO Filter", "type": "main", "index": 0 }]]
+    },
+    "Early Noise & OOO Filter": {
+      "main": [[{ "node": "Firecrawl Docs Context Lookup", "type": "main", "index": 0 }]]
+    },
+    "Firecrawl Docs Context Lookup": {
+      "main": [[{ "node": "Select Model Tier (85% Luna / 15% Sol)", "type": "main", "index": 0 }]]
+    },
+    "Select Model Tier (85% Luna / 15% Sol)": {
+      "main": [[{ "node": "OpenAI Responses API Triage", "type": "main", "index": 0 }]]
+    },
+    "OpenAI Responses API Triage": {
+      "main": [[{ "node": "Parse Confidence JSON", "type": "main", "index": 0 }]]
+    },
+    "Parse Confidence JSON": {
+      "main": [[{ "node": "Confidence >= 85% Gate", "type": "main", "index": 0 }]]
+    },
+    "Confidence >= 85% Gate": {
+      "main": [
+        [{ "node": "Send Auto-Reply", "type": "main", "index": 0 }],
+        [{ "node": "Route Draft to Human Agent", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "source": "https://zerofluffops.com/guides/2026-12-06-issue-013.html"
+  }
+}
