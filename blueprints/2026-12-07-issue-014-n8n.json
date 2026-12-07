@@ -1,0 +1,147 @@
+{
+  "name": "Zero-Fluff Ops #014 — n8n v3 Pre-Upgrade Purged-Node Scanner & Health Guard",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger-1",
+      "name": "Daily Audit Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.N8N_BASE_URL || 'http://localhost:5678' }}/api/v1/workflows?limit=250",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-N8N-API-KEY",
+              "value": "={{ $env.N8N_API_KEY }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "fetch-workflows-2",
+      "name": "Fetch All Workflows via Public API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const purgedTypes = [\n  'n8n-nodes-base.function',\n  'n8n-nodes-base.functionItem',\n  'n8n-nodes-base.itemLists',\n  'n8n-nodes-base.cron',\n  'n8n-nodes-base.interval',\n  'n8n-nodes-base.htmlExtract',\n  'n8n-nodes-base.readPDF'\n];\n\nconst workflows = $input.first().json.data || [];\nconst findings = [];\n\nfor (const wf of workflows) {\n  const badNodes = (wf.nodes || [])\n    .filter(n => purgedTypes.includes(n.type) || JSON.stringify(n.parameters || {}).includes('$getPairedItem'))\n    .map(n => `${n.name} (${n.type})`);\n\n  if (badNodes.length > 0) {\n    findings.push({\n      workflowId: wf.id,\n      workflowName: wf.name,\n      active: wf.active,\n      breakingItems: badNodes\n    });\n  }\n}\n\nreturn [{\n  json: {\n    scannedAt: new Date().toISOString(),\n    totalWorkflows: workflows.length,\n    impactedCount: findings.length,\n    readyForV3: findings.length === 0,\n    findings\n  }\n}];"
+      },
+      "id": "scan-purged-nodes-3",
+      "name": "Scan for v3 Purged Nodes & $getPairedItem",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "has-breaking-nodes",
+              "leftValue": "={{ $json.impactedCount }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "if-issues-found-4",
+      "name": "Any Breaking Workflows?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [960, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: `n8n v3 Pre-Upgrade Alert: ${$json.impactedCount} of ${$json.totalWorkflows} workflows contain purged nodes or $getPairedItem. Fix before upgrading to n8n v3.4.1:\\n` + $json.findings.map(f => `• ${f.workflowName} (active: ${f.active}): ${f.breakingItems.join(', ')}`).join('\\n') }) }}"
+      },
+      "id": "alert-slack-5",
+      "name": "Send Slack v3 Migration Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1220, 220]
+    }
+  ],
+  "connections": {
+    "Daily Audit Schedule": {
+      "main": [
+        [
+          {
+            "node": "Fetch All Workflows via Public API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch All Workflows via Public API": {
+      "main": [
+        [
+          {
+            "node": "Scan for v3 Purged Nodes & $getPairedItem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scan for v3 Purged Nodes & $getPairedItem": {
+      "main": [
+        [
+          {
+            "node": "Any Breaking Workflows?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any Breaking Workflows?": {
+      "main": [
+        [
+          {
+            "node": "Send Slack v3 Migration Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

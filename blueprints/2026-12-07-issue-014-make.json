@@ -1,0 +1,108 @@
+{
+  "name": "Zero-Fluff Ops #014 — n8n v3 Heartbeat Monitor & Webhook Failover Queue",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {},
+      "mapper": {
+        "url": "https://your-n8n-instance.example.com/healthz",
+        "method": "get",
+        "timeout": 5,
+        "parseResponse": true,
+        "handleErrors": true
+      },
+      "metadata": {
+        "designer": { "x": 0, "y": 0 },
+        "notes": "Ping self-hosted n8n v3 Docker container every 5 minutes (or trigger via webhook failover)"
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "mapper": null,
+      "metadata": {
+        "designer": { "x": 300, "y": 0 },
+        "notes": "Early filter: exit silently when HTTP 200 OK to conserve Make operations; route only on failure"
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 3,
+              "module": "slack:CreateMessage",
+              "version": 1,
+              "filter": {
+                "name": "Only Alert on Non-200 or Timeout",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{1.statusCode}}",
+                      "b": "200",
+                      "o": "number:notequal"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "channel": "#ops-alerts",
+                "text": "ALERT: n8n v3 container health check failed! HTTP Status: {{1.statusCode}} at {{now}}. Check Docker logs and UptimeRobot immediately."
+              },
+              "metadata": {
+                "designer": { "x": 600, "y": -120 }
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "notion:createDatabaseItem",
+              "version": 1,
+              "filter": {
+                "name": "Log Downtime Incident to Notion Failover Queue",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{1.statusCode}}",
+                      "b": "200",
+                      "o": "number:notequal"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "database": "YOUR_NOTION_INCIDENT_DB_ID",
+                "properties": {
+                  "Name": "n8n v3 Health Check Failure ({{1.statusCode}})",
+                  "Status": "Needs Replay",
+                  "Timestamp": "{{now}}",
+                  "Details": "{{1.data}}"
+                }
+              },
+              "metadata": {
+                "designer": { "x": 600, "y": 120 }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false
+    },
+    "designer": { "orphans": [] },
+    "zone": "us1.make.com"
+  }
+}

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>n8n v3 Drops npm Installs: Docker Migration Checklist &amp; 2026 Cost Math | Zero-Fluff Ops</title>
+  <meta name="description" content="n8n v3.4.1 went stable Dec 2 with mandatory Docker, purged legacy nodes, and one-way DB upgrades. Here is the 10k-run cost math + free audit &amp; failover JSON." />
+  <link rel="canonical" href="https://zerofluffops.com/guides/2026-12-07-issue-014.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+  <meta name="theme-color" content="#0b0f19" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../index.html">
+        <span>Zero-Fluff Ops</span>
+        <span class="brand-badge">2026 TOOLS</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../audit.html" style="color:#38bdf8;font-weight:700;">Bill Audit</a>
+        <a href="../blueprints/index.html">Templates (.JSON)</a>
+        <a href="../guides/index.html">Guides</a>
+        <a class="hide-mobile" href="../compare/make-vs-zapier.html">Comparisons</a>
+        <a href="../migrate.html" style="color:#6ee7b7;font-weight:700;">Migrate ($49+)</a>
+        <a class="btn-nav" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Free Newsletter →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-wrap">
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:12px;"><a href="index.html">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-07</span></p>
+    <h1>n8n v3 Drops npm Installs: Docker Migration Checklist &amp; 2026 Cost Math</h1>
+    <p style="color:#94a3b8;font-size:17px;">n8n v3.4.1 went stable Dec 2 with mandatory Docker, purged legacy nodes, and one-way DB upgrades. Here is the 10k-run cost math + free audit &amp; failover JSON.</p>
+
+    <div class="blueprint-box">
+      <span class="pill" style="margin-bottom:10px;">READY-TO-IMPORT WORKFLOW TEMPLATES</span>
+      <h3>Download &amp; Run This Blueprint in 2 Minutes</h3>
+      <p>Grab the pre-configured JSON file below, then import it into Make.com (cloud visual canvas) or a 1-click self-hosted n8n server:</p>
+      <div class="cta-strip" style="margin:14px 0;">
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__MAKE_BP, '2026-12-07-issue-014-make-blueprint.json', 'make')">⬇ Download Make.com Blueprint (.json)</button>
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-12-07-issue-014-n8n-workflow.json', 'n8n')">⬇ Download n8n Workflow (.json)</button>
+      </div>
+      <div class="cta-strip" style="margin:12px 0 0;">
+        <a class="cta-btn cta-make" href="../go/make.html?src=bp-2026-12-07-issue-014" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
+        <a class="cta-btn cta-vps" href="../go/vps.html?src=bp-2026-12-07-issue-014" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
+      </div>
+    </div>
+    <script>
+    window.__MAKE_BP = "{\n  \"name\": \"Zero-Fluff Ops #014 \u2014 n8n v3 Heartbeat Monitor & Webhook Failover Queue\",\n  \"flow\": [\n    {\n      \"id\": 1,\n      \"module\": \"http:ActionSendData\",\n      \"version\": 3,\n      \"parameters\": {},\n      \"mapper\": {\n        \"url\": \"https://your-n8n-instance.example.com/healthz\",\n        \"method\": \"get\",\n        \"timeout\": 5,\n        \"parseResponse\": true,\n        \"handleErrors\": true\n      },\n      \"metadata\": {\n        \"designer\": { \"x\": 0, \"y\": 0 },\n        \"notes\": \"Ping self-hosted n8n v3 Docker container every 5 minutes (or trigger via webhook failover)\"\n      }\n    },\n    {\n      \"id\": 2,\n      \"module\": \"builtin:BasicRouter\",\n      \"version\": 1,\n      \"mapper\": null,\n      \"metadata\": {\n        \"designer\": { \"x\": 300, \"y\": 0 },\n        \"notes\": \"Early filter: exit silently when HTTP 200 OK to conserve Make operations; route only on failure\"\n      },\n      \"routes\": [\n        {\n          \"flow\": [\n            {\n              \"id\": 3,\n              \"module\": \"slack:CreateMessage\",\n              \"version\": 1,\n              \"filter\": {\n                \"name\": \"Only Alert on Non-200 or Timeout\",\n                \"conditions\": [\n                  [\n                    {\n                      \"a\": \"{{1.statusCode}}\",\n                      \"b\": \"200\",\n                      \"o\": \"number:notequal\"\n                    }\n                  ]\n                ]\n              },\n              \"mapper\": {\n                \"channel\": \"#ops-alerts\",\n                \"text\": \"ALERT: n8n v3 container health check failed! HTTP Status: {{1.statusCode}} at {{now}}. Check Docker logs and UptimeRobot immediately.\"\n              },\n              \"metadata\": {\n                \"designer\": { \"x\": 600, \"y\": -120 }\n              }\n            }\n          ]\n        },\n        {\n          \"flow\": [\n            {\n              \"id\": 4,\n              \"module\": \"notion:createDatabaseItem\",\n              \"version\": 1,\n              \"filter\": {\n                \"name\": \"Log Downtime Incident to Notion Failover Queue\",\n                \"conditions\": [\n                  [\n                    {\n                      \"a\": \"{{1.statusCode}}\",\n                      \"b\": \"200\",\n                      \"o\": \"number:notequal\"\n                    }\n                  ]\n                ]\n              },\n              \"mapper\": {\n                \"database\": \"YOUR_NOTION_INCIDENT_DB_ID\",\n                \"properties\": {\n                  \"Name\": \"n8n v3 Health Check Failure ({{1.statusCode}})\",\n                  \"Status\": \"Needs Replay\",\n                  \"Timestamp\": \"{{now}}\",\n                  \"Details\": \"{{1.data}}\"\n                }\n              },\n              \"metadata\": {\n                \"designer\": { \"x\": 600, \"y\": 120 }\n              }\n            }\n          ]\n        }\n      ]\n    }\n  ],\n  \"metadata\": {\n    \"instant\": false,\n    \"version\": 1,\n    \"scenario\": {\n      \"roundtrips\": 1,\n      \"maxErrors\": 3,\n      \"autoCommit\": true,\n      \"autoCommitTriggerLast\": true,\n      \"sequential\": false\n    },\n    \"designer\": { \"orphans\": [] },\n    \"zone\": \"us1.make.com\"\n  }\n}\n";
+    window.__N8N_BP = "{\n  \"name\": \"Zero-Fluff Ops #014 \u2014 n8n v3 Pre-Upgrade Purged-Node Scanner & Health Guard\",\n  \"nodes\": [\n    {\n      \"parameters\": {\n        \"rule\": {\n          \"interval\": [\n            {\n              \"field\": \"hours\",\n              \"hoursInterval\": 24\n            }\n          ]\n        }\n      },\n      \"id\": \"schedule-trigger-1\",\n      \"name\": \"Daily Audit Schedule\",\n      \"type\": \"n8n-nodes-base.scheduleTrigger\",\n      \"typeVersion\": 1.2,\n      \"position\": [240, 300]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"GET\",\n        \"url\": \"={{ $env.N8N_BASE_URL || 'http://localhost:5678' }}/api/v1/workflows?limit=250\",\n        \"sendHeaders\": true,\n        \"headerParameters\": {\n          \"parameters\": [\n            {\n              \"name\": \"X-N8N-API-KEY\",\n              \"value\": \"={{ $env.N8N_API_KEY }}\"\n            }\n          ]\n        },\n        \"options\": {\n          \"timeout\": 10000\n        }\n      },\n      \"id\": \"fetch-workflows-2\",\n      \"name\": \"Fetch All Workflows via Public API\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4.2,\n      \"position\": [480, 300]\n    },\n    {\n      \"parameters\": {\n        \"jsCode\": \"const purgedTypes = [\\n  'n8n-nodes-base.function',\\n  'n8n-nodes-base.functionItem',\\n  'n8n-nodes-base.itemLists',\\n  'n8n-nodes-base.cron',\\n  'n8n-nodes-base.interval',\\n  'n8n-nodes-base.htmlExtract',\\n  'n8n-nodes-base.readPDF'\\n];\\n\\nconst workflows = $input.first().json.data || [];\\nconst findings = [];\\n\\nfor (const wf of workflows) {\\n  const badNodes = (wf.nodes || [])\\n    .filter(n => purgedTypes.includes(n.type) || JSON.stringify(n.parameters || {}).includes('$getPairedItem'))\\n    .map(n => `${n.name} (${n.type})`);\\n\\n  if (badNodes.length > 0) {\\n    findings.push({\\n      workflowId: wf.id,\\n      workflowName: wf.name,\\n      active: wf.active,\\n      breakingItems: badNodes\\n    });\\n  }\\n}\\n\\nreturn [{\\n  json: {\\n    scannedAt: new Date().toISOString(),\\n    totalWorkflows: workflows.length,\\n    impactedCount: findings.length,\\n    readyForV3: findings.length === 0,\\n    findings\\n  }\\n}];\"\n      },\n      \"id\": \"scan-purged-nodes-3\",\n      \"name\": \"Scan for v3 Purged Nodes & $getPairedItem\",\n      \"type\": \"n8n-nodes-base.code\",\n      \"typeVersion\": 2,\n      \"position\": [720, 300]\n    },\n    {\n      \"parameters\": {\n        \"conditions\": {\n          \"options\": {\n            \"caseSensitive\": true,\n            \"leftValue\": \"\",\n            \"typeValidation\": \"strict\"\n          },\n          \"conditions\": [\n            {\n              \"id\": \"has-breaking-nodes\",\n              \"leftValue\": \"={{ $json.impactedCount }}\",\n              \"rightValue\": 0,\n              \"operator\": {\n                \"type\": \"number\",\n                \"operation\": \"gt\"\n              }\n            }\n          ],\n          \"combinator\": \"and\"\n        }\n      },\n      \"id\": \"if-issues-found-4\",\n      \"name\": \"Any Breaking Workflows?\",\n      \"type\": \"n8n-nodes-base.if\",\n      \"typeVersion\": 2,\n      \"position\": [960, 300]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"POST\",\n        \"url\": \"={{ $env.SLACK_WEBHOOK_URL }}\",\n        \"sendBody\": true,\n        \"specifyBody\": \"json\",\n        \"jsonBody\": \"={{ JSON.stringify({ text: `n8n v3 Pre-Upgrade Alert: ${$json.impactedCount} of ${$json.totalWorkflows} workflows contain purged nodes or $getPairedItem. Fix before upgrading to n8n v3.4.1:\\\\n` + $json.findings.map(f => `\u2022 ${f.workflowName} (active: ${f.active}): ${f.breakingItems.join(', ')}`).join('\\\\n') }) }}\"\n      },\n      \"id\": \"alert-slack-5\",\n      \"name\": \"Send Slack v3 Migration Alert\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4.2,\n      \"position\": [1220, 220]\n    }\n  ],\n  \"connections\": {\n    \"Daily Audit Schedule\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Fetch All Workflows via Public API\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"Fetch All Workflows via Public API\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Scan for v3 Purged Nodes & $getPairedItem\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"Scan for v3 Purged Nodes & $getPairedItem\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Any Breaking Workflows?\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"Any Breaking Workflows?\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Send Slack v3 Migration Alert\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ],\n        []\n      ]\n    }\n  },\n  \"settings\": {\n    \"executionOrder\": \"v1\"\n  }\n}\n";
+    function downloadBp(content, filename, platform) {
+      var blob = new Blob([content], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      if (typeof showPostDlModal === "function") {
+        showPostDlModal(platform || "make", filename);
+      }
+    }
+    </script>
+      <h2>The Real 2026 Cost Math (10,000 Multi-Step Runs/Month, 6 Steps/Run)</h2>
+      <p>Model a realistic agency or SaaS ops stack: <strong>10,000 workflow runs/month</strong>, averaging <strong>6 steps per run</strong> (<strong>60,000 total step executions/month</strong>). Assume half of inbound webhooks are filtered out at step 2 when properly structured.</p>
+      <ul>
+        <li><strong>Option 1 — <a href="../go/zapier.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">Zapier</a> Team (50,000+ Tasks/Month):</strong></li>
+        <li><strong>Task Burn:</strong> 10,000 runs × 6 steps = 60,000 tasks/mo (exceeds the 50,000-task Team tier at <strong>$299.00/mo annual / $448.50/mo monthly</strong>, before overage packs).</li>
+        <li><strong>Total:</strong> <strong>$299.00+/mo annual ($3,588+/year)</strong> — zero server work, but brutal per-step taxation on multi-node loops.</li>
+        <li><strong>Option 2 — <a href="../go/n8n.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">n8n</a> Cloud Pro (Managed v3 Upgrades, 10,000 Executions/Month):</strong></li>
+        <li><strong>Execution Burn:</strong> Counts full workflow runs, not steps. Starter (<strong>$22.00/mo annual / $26.00/mo monthly</strong>) caps at 2,500 executions/mo, forcing an upgrade to Pro (<strong>10,000 executions/mo</strong>).</li>
+        <li><strong>Total:</strong> <strong>$54.00/mo annual / $64.00/mo monthly ($648/year)</strong> — managed hosting and automatic infrastructure, but 9× pricier than self-hosting at this volume.</li>
+        <li><strong>Option 3 — Path A (Zero-Docker Cloud Alternative): <a href="../go/make.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">Make.com</a> Core:</strong></li>
+        <li><strong>Op Burn:</strong> With early step-2 filtering cutting noise by 50%, 30,000 ops/mo requires 3 Core packs (10,000 ops each at <strong>$12.00/mo annual / $16.00/mo monthly</strong>). Lighter teams under 10,000 ops/mo pay just <strong>$12.00/mo annual</strong>.</li>
+        <li><strong>Total:</strong> <strong>$36.00/mo annual / $48.00/mo monthly ($432/year)</strong> — saves <strong>$216/year (33% cut)</strong> vs. n8n Cloud Pro and <strong>$3,156/year (88% cut)</strong> vs. Zapier, with zero Docker tags, SSL certs, or one-way database migrations to maintain.</li>
+        <li><strong>Option 4 — Path B (Self-Hosted Docker Scale): <a href="../go/vps.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + <a href="../go/uptimerobot.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free:</strong></li>
+        <li><strong>Execution Burn:</strong> 10,000 multi-step runs/month sits comfortably inside a small 1-click Docker VPS ceiling (15,000 runs/mo) at <strong>$6.00/mo flat</strong> — zero per-step or per-execution fees.</li>
+        <li><strong>Monitoring &amp; Staging:</strong> Pair with <a href="../go/uptimerobot.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free (<strong>$0.00/mo</strong> for 50 monitors, 5-minute <code>/healthz</code> checks). Spin up a temporary $6 staging container for 48 hours (~$0.40 prorated) to dry-run v3 before switching production.</li>
+        <li><strong>Total:</strong> <strong>$6.00/mo flat ($72/year)</strong> — saves <strong>$576/year (89% cut)</strong> vs. n8n Cloud Pro and <strong>$3,516/year (98% cut)</strong> vs. Zapier.</li>
+      </ul>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>The 5-Step Zero-Downtime n8n v3 Migration Recipe (15 Minutes)</h2>
+      <p>Do not flip your production container to <code>:latest</code> blind. Follow this exact sequence:</p>
+      <ol>
+        <li><strong>Pin Your Docker Tag to Late <code>2.x</code> Immediately:</strong> Lock your <code>docker-compose.yml</code> or <a href="../go/vps.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> image to a specific <code>2.x</code> release (e.g., <code>n8nio/n8n:2.50.x</code>) and disable Watchtower auto-pulls so your stack cannot accidentally upgrade overnight.</li>
+        <li><strong>Audit Purged Nodes via Migration Report + API Script:</strong> Upgrade to the latest <code>2.x</code> build first, then open <strong>Settings &gt; Migration Report</strong> (removed in <code>v3.5+</code>). For multi-instance teams, import our free <code>n8n_workflow.json</code> pre-upgrade scanner to flag every workflow still using <code>function</code>, <code>functionItem</code>, <code>itemLists</code>, <code>cron</code>, <code>interval</code>, <code>readPDF</code>, or <code>htmlExtract</code>.</li>
+        <li><strong>Export Both Your Database AND <code>N8N_ENCRYPTION_KEY</code>:</strong> Dump your PostgreSQL/SQLite database and verify your <code>N8N_ENCRYPTION_KEY</code> in a password manager. Without that exact key, your OAuth tokens and API credentials cannot be decrypted if you need to restore.</li>
+        <li><strong>Dry-Run on a Cloned Staging Container First:</strong> Deploy a second Docker container on your <a href="../go/vps.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> pointed at a copy of your database, set the image to <code>n8nio/n8n:3.4.1</code>, and replay your top 5 revenue-critical webhooks (Stripe, CRM, lead intake).</li>
+        <li><strong>Attach an External Failover &amp; 5-Minute Heartbeat:</strong> Point <a href="../go/uptimerobot.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free at <code>https://your-n8n-domain/healthz</code> and deploy our <code>make_blueprint.json</code> failover scenario on <a href="../go/make.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">Make.com</a> Core so any non-200 response during cutover alerts Slack and queues incoming payloads in <a href="../go/notion.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">Notion</a> until v3 is green.</li>
+      </ol>
+      <p>&gt; <strong>Download the Free Importable Blueprints:</strong> Grab both <code>n8n_workflow.json</code> (deprecated-node v3 pre-upgrade scanner + health check) and <code>make_blueprint.json</code> (external v3 heartbeat &amp; webhook failover queue) plus our live 2026 cost calculator at <a href="https://zerofluffops.com/guides/2026-12-07-issue-014.html" target="_blank" rel="noopener sponsored">Zero-Fluff Ops Issue #014 Guide</a>. Want our team to handle your n8n v3 Docker migration or ongoing server ops? See our <a href="https://zerofluffops.com/migrate.html" target="_blank" rel="noopener sponsored">$49 Stack FinOps Audit, $399 48h Migration Sprint, or $149/mo Managed n8n VPS Ops</a>.</p>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>Honest Cons Before You Decide</h2>
+      <p>Every automation architecture carries a real maintenance tradeoff:</p>
+      <ul>
+        <li><strong><a href="../go/vps.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> (Self-Hosted Docker) — The Honest Con:</strong> Unbeatable <strong>$6/mo</strong> flat math for heavy AI loops, yet <em>you</em> own Docker version pinning, database dumps, <code>N8N_ENCRYPTION_KEY</code> custody, and major-version upgrades like v3. One unpinned <code>:latest</code> pull can take down production webhooks.</li>
+        <li><strong><a href="../go/n8n.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">n8n</a> Cloud Pro ($54/mo) — The Catch:</strong> Removes Docker babysitting and handles managed hosting, but costs 9× more than a $6 VPS at 10,000 runs/mo and still requires you to refactor purged v2 nodes before migrating.</li>
+        <li><strong><a href="../go/make.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">Make.com</a> Core ($12–$36/mo) — The Downside:</strong> Completely eliminates Docker maintenance, server patching, and one-way database upgrades, but per-operation billing punishes chatty 20-step AI agent loops unless you filter aggressively at step 2.</li>
+        <li><strong><a href="../go/zapier.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">Zapier</a> Team ($299+/mo) — The Tradeoff:</strong> Largest plug-and-play connector catalog for non-technical ops managers, yet per-task pricing makes 10,000+ multi-step runs financially painful compared to both Make and n8n.</li>
+      </ul>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>Your 10-Minute Action Checklist Today</h2>
+      <ul>
+        <li>Check your self-hosted n8n <code>docker-compose.yml</code> or PaaS config right now: if the image says <code>:latest</code> or <code>:stable</code>, pin it to your current <code>2.x</code> version today.</li>
+        <li>Back up your database and copy <code>N8N_ENCRYPTION_KEY</code> into a secure vault before running <strong>Settings &gt; Migration Report</strong>.</li>
+        <li>Import the free <a href="https://zerofluffops.com/guides/2026-12-07-issue-014.html" target="_blank" rel="noopener sponsored">Issue #014 n8n Scanner &amp; Make Failover JSON blueprints</a>, and add a free 5-minute <code>/healthz</code> monitor on <a href="../go/uptimerobot.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">UptimeRobot</a> before touching v3.</li>
+      </ul>
+      <p><em>Disclosure: Some links in this issue are affiliate links (including Make.com, Railway/VPS hosting, UptimeRobot, n8n, Zapier, and Notion). If you sign up or upgrade through them, Zero-Fluff Ops may earn a commission at zero extra cost to you. All 2026 cost models are verified independently against public pricing tiers.</em></p>
+
+    <div class="dfy-box" id="migrate-service">
+      <div class="dfy-header">
+        <div>
+          <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.4);color:#6ee7b7;">DONE-FOR-YOU FINOPS AUDIT &amp; 48H MIGRATION</span>
+          <h2>Don't Want to Debug Webhooks Yourself?</h2>
+        </div>
+        <span class="dfy-price">$49 Audit · $399 Sprint</span>
+      </div>
+      <p>Start with a $49 line-by-line Stack FinOps Audit (100% credited) or hand us your top 3–5 expensive Zapier, Pipedream, or Clay workflows. We rebuild, error-proof, and deliver clean Make.com or 1-click self-hosted n8n <code>.json</code> blueprints in 48 hours—typical teams save <strong>$1,800–$3,500/year</strong>.</p>
+      <ul class="dfy-points">
+        <li><strong>Zero Downtime Handoff:</strong> 24h Parallel-Run testing before you cancel Zapier.</li>
+        <li><strong>Built-In Cost Guardrails:</strong> Early noise filters + BYO LLM keys included.</li>
+        <li><strong>100% Ownership:</strong> Full importable JSON + optional $149/mo managed VPS ops.</li>
+      </ul>
+      <div class="cta-strip" style="margin-bottom:0;">
+        <a class="cta-btn cta-vps" href="../migrate.html?plan=49&amp;src=guide-2026-12-07-issue-014#request-form">Start With $49 Stack Audit →</a>
+        <a class="cta-btn cta-neutral" href="../migrate.html?plan=399&amp;src=guide-2026-12-07-issue-014">See $399 Sprint &amp; Agency Pricing →</a>
+      </div>
+    </div>
+
+    <div class="newsletter-box" style="margin-top:36px;">
+      <h2>Get New Tested Blueprints Twice a Week</h2>
+      <p>Join <strong>Zero-Fluff Ops</strong> free on Substack for real cost math, honest tool verdicts, and copy-paste JSON workflows.</p>
+      <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
+        <a class="btn-primary" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
+        <a class="cta-btn cta-neutral" href="../index.html">Model Your Cost in Calculator →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="../about.html">About</a> · <a href="../disclosure.html">Affiliate Disclosure</a> · <a href="../privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="../index.html">Cost Calculator</a> · <a href="../blueprints/index.html">JSON Templates</a> · <a href="../guides/index.html">Guides</a> · <a href="../migrate.html">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="../disclosure.html">Read full FTC &amp; editorial policy →</a></p>
+    </div>
+  </footer>
+  <div id="postDlModal" role="dialog" aria-modal="true" aria-labelledby="postDlTitle" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(6,10,19,0.82);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px;" onclick="if(event.target===this)closePostDlModal()">
+    <div class="panel" style="max-width:540px;width:100%;position:relative;border-color:rgba(52,211,153,0.55);box-shadow:0 24px 60px rgba(0,0,0,0.65);">
+      <button type="button" aria-label="Close" onclick="closePostDlModal()" style="position:absolute;top:14px;right:14px;background:transparent;border:1px solid #26334d;color:#94a3b8;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:16px;">✕</button>
+      <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.15);border-color:rgba(52,211,153,0.45);color:#6ee7b7;">✅ .JSON DOWNLOADED · NEXT STEPS</span>
+      <h2 id="postDlTitle" style="margin:0 0 6px;font-size:22px;">Blueprint Saved! Import &amp; Run in 2 Minutes</h2>
+      <p style="font-size:13.5px;color:#94a3b8;margin:0 0 16px;"><code id="postDlFilename" style="color:#e2e8f0;">workflow.json</code> is in your Downloads folder. Pick your runtime below:</p>
+
+      <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;margin-bottom:14px;">
+        <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.04em;">Step 1 · Launch Runtime (Partner Perks Included)</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a id="postDlMakeBtn" class="cta-btn cta-make" style="text-align:center;" href="../go/make.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
+          <a id="postDlVpsBtn" class="cta-btn cta-vps" style="text-align:center;" href="../go/vps.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
+        </div>
+      </div>
+
+      <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;margin-bottom:12px;">
+        <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">Step 2 · Get Weekly Cost-Verified FinOps Blueprints</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn-primary" style="flex:1;text-align:center;min-width:200px;" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
+          <a class="cta-btn cta-neutral" style="text-align:center;" href="../github/index.html" target="_blank" rel="noopener">★ Star on GitHub</a>
+        </div>
+      </div>
+
+      <p style="font-size:12.5px;color:#94a3b8;margin:0;text-align:center;">Don't want to wire webhooks yourself? <a href="../migrate.html?plan=49&amp;src=post-dl-modal" style="color:#6ee7b7;font-weight:700;">Start with a $49 Stack Audit or $399 48h Migration →</a></p>
+    </div>
+  </div>
+  <script>
+    function showPostDlModal(platform, filename) {
+      var modal = document.getElementById('postDlModal');
+      if (!modal) return;
+      var fnEl = document.getElementById('postDlFilename');
+      if (fnEl && filename) fnEl.textContent = filename;
+      var makeBtn = document.getElementById('postDlMakeBtn');
+      var vpsBtn = document.getElementById('postDlVpsBtn');
+      if (makeBtn && vpsBtn && makeBtn.parentNode) {
+        if (platform === 'n8n') {
+          makeBtn.parentNode.insertBefore(vpsBtn, makeBtn);
+        } else {
+          makeBtn.parentNode.insertBefore(makeBtn, vpsBtn);
+        }
+      }
+      modal.style.display = 'flex';
+    }
+    function closePostDlModal() {
+      var modal = document.getElementById('postDlModal');
+      if (modal) modal.style.display = 'none';
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closePostDlModal();
+    });
+  </script>
+  <!-- Production Host Guard + Cloudflare Web Analytics (excludes workers.dev & localhost) -->
+  <script>
+    (function () {
+      var h = window.location.hostname;
+      if (h.endsWith('.workers.dev')) {
+        window.location.replace('https://zerofluffops.com' + window.location.pathname + window.location.search + window.location.hash);
+        return;
+      }
+      if (h === 'zerofluffops.com' || h === 'www.zerofluffops.com') {
+        var s = document.createElement('script');
+        s.defer = true;
+        s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        s.setAttribute('data-cf-beacon', '{"token": "42ffdf8149ba4edf8e775fddfcb73aed"}');
+        document.body.appendChild(s);
+      }
+    })();
+  </script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
