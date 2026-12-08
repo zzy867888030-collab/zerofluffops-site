@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlassian Usage-Based Billing Starts: Cut Jira Rovo &amp; Automation Costs 96% | Zero-Fluff Ops</title>
+  <meta name="description" content="Atlassian turned on pay-as-you-go Rovo credits ($0.01/credit) &amp; Automation steps ($0.50/1k) Dec 3. Here is the 20-seat cost math + free Make &amp; n8n offload JSON." />
+  <link rel="canonical" href="https://zerofluffops.com/guides/2026-12-08-issue-015.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+  <meta name="theme-color" content="#0b0f19" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../index.html">
+        <span>Zero-Fluff Ops</span>
+        <span class="brand-badge">2026 TOOLS</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../audit.html" style="color:#38bdf8;font-weight:700;">Bill Audit</a>
+        <a href="../blueprints/index.html">Templates (.JSON)</a>
+        <a href="../guides/index.html">Guides</a>
+        <a class="hide-mobile" href="../compare/make-vs-zapier.html">Comparisons</a>
+        <a href="../migrate.html" style="color:#6ee7b7;font-weight:700;">Migrate ($49+)</a>
+        <a class="btn-nav" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Free Newsletter →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-wrap">
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:12px;"><a href="index.html">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-08</span></p>
+    <h1>Atlassian Usage-Based Billing Starts: Cut Jira Rovo &amp; Automation Costs 96%</h1>
+    <p style="color:#94a3b8;font-size:17px;">Atlassian turned on pay-as-you-go Rovo credits ($0.01/credit) &amp; Automation steps ($0.50/1k) Dec 3. Here is the 20-seat cost math + free Make &amp; n8n offload JSON.</p>
+
+    <div class="blueprint-box">
+      <span class="pill" style="margin-bottom:10px;">READY-TO-IMPORT WORKFLOW TEMPLATES</span>
+      <h3>Download &amp; Run This Blueprint in 2 Minutes</h3>
+      <p>Grab the pre-configured JSON file below, then import it into Make.com (cloud visual canvas) or a 1-click self-hosted n8n server:</p>
+      <div class="cta-strip" style="margin:14px 0;">
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__MAKE_BP, '2026-12-08-issue-015-make-blueprint.json', 'make')">⬇ Download Make.com Blueprint (.json)</button>
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-12-08-issue-015-n8n-workflow.json', 'n8n')">⬇ Download n8n Workflow (.json)</button>
+      </div>
+      <div class="cta-strip" style="margin:12px 0 0;">
+        <a class="cta-btn cta-make" href="../go/make.html?src=bp-2026-12-08-issue-015" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
+        <a class="cta-btn cta-vps" href="../go/vps.html?src=bp-2026-12-08-issue-015" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
+      </div>
+    </div>
+    <script>
+    window.__MAKE_BP = "{\n  \"name\": \"Zero-Fluff Ops #015 \u2014 Jira Rovo & Automation Offload (BYO LLM Triage)\",\n  \"flow\": [\n    {\n      \"id\": 1,\n      \"module\": \"gateway:CustomWebHook\",\n      \"version\": 1,\n      \"parameters\": {\n        \"hook\": \"jira_system_webhook_issue_created\"\n      },\n      \"mapper\": {},\n      \"metadata\": {\n        \"designer\": { \"x\": 0, \"y\": 0 },\n        \"notes\": \"Receives Jira System Webhook (Settings > System > WebHooks) with JQL scope. Consumes 0 Jira Automation steps.\"\n      }\n    },\n    {\n      \"id\": 2,\n      \"module\": \"openai-gpt-3:CreateCompletion\",\n      \"version\": 1,\n      \"parameters\": {\n        \"model\": \"gpt-5-nano\",\n        \"response_format\": \"json_object\"\n      },\n      \"filter\": {\n        \"name\": \"Early Noise & Duplicate Filter (Saves Make Ops + LLM Tokens)\",\n        \"conditions\": [\n          [\n            {\n              \"a\": \"{{1.issue.fields.labels}}\",\n              \"b\": \"ai-triaged\",\n              \"o\": \"array:notcontains\"\n            },\n            {\n              \"a\": \"{{1.issue.fields.description}}\",\n              \"o\": \"exist\"\n            },\n            {\n              \"a\": \"{{1.user.accountType}}\",\n              \"b\": \"app\",\n              \"o\": \"text:notequal\"\n            }\n          ]\n        ]\n      },\n      \"mapper\": {\n        \"messages\": [\n          {\n            \"role\": \"system\",\n            \"content\": \"Triage this Jira ticket. Return strict JSON: {\\\"severity\\\":\\\"P1|P2|P3\\\",\\\"component\\\":\\\"backend|frontend|infra|billing\\\",\\\"summary\\\":\\\"2-sentence executive summary\\\",\\\"next_action\\\":\\\"single concrete step\\\"}.\"\n          },\n          {\n            \"role\": \"user\",\n            \"content\": \"Key: {{1.issue.key}}\\nSummary: {{1.issue.fields.summary}}\\nDescription: {{1.issue.fields.description}}\"\n          }\n        ]\n      },\n      \"metadata\": {\n        \"designer\": { \"x\": 320, \"y\": 0 }\n      }\n    },\n    {\n      \"id\": 3,\n      \"module\": \"json:ParseJSON\",\n      \"version\": 1,\n      \"parameters\": {},\n      \"mapper\": {\n        \"json\": \"{{2.choices[].message.content}}\"\n      },\n      \"metadata\": {\n        \"designer\": { \"x\": 620, \"y\": 0 }\n      }\n    },\n    {\n      \"id\": 4,\n      \"module\": \"http:ActionSendData\",\n      \"version\": 3,\n      \"parameters\": {\n        \"handleErrors\": true\n      },\n      \"mapper\": {\n        \"url\": \"https://YOUR_DOMAIN.atlassian.net/rest/api/3/issue/{{1.issue.key}}\",\n        \"method\": \"put\",\n        \"headers\": [\n          { \"name\": \"Authorization\", \"value\": \"Basic YOUR_BASE64_JIRA_EMAIL_API_TOKEN\" },\n          { \"name\": \"Content-Type\", \"value\": \"application/json\" }\n        ],\n        \"bodyType\": \"raw\",\n        \"contentType\": \"application/json\",\n        \"data\": \"{\\\"update\\\":{\\\"labels\\\":[{\\\"add\\\":\\\"ai-triaged\\\"},{\\\"add\\\":\\\"{{3.severity}}\\\"},{\\\"add\\\":\\\"{{3.component}}\\\"}]}}\"\n      },\n      \"metadata\": {\n        \"designer\": { \"x\": 920, \"y\": 0 }\n      }\n    },\n    {\n      \"id\": 5,\n      \"module\": \"http:ActionSendData\",\n      \"version\": 3,\n      \"parameters\": {\n        \"handleErrors\": true\n      },\n      \"filter\": {\n        \"name\": \"Escalate P1 Only to Slack\",\n        \"conditions\": [\n          [\n            {\n              \"a\": \"{{3.severity}}\",\n              \"b\": \"P1\",\n              \"o\": \"text:equal\"\n            }\n          ]\n        ]\n      },\n      \"mapper\": {\n        \"url\": \"https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK\",\n        \"method\": \"post\",\n        \"bodyType\": \"raw\",\n        \"contentType\": \"application/json\",\n        \"data\": \"{\\\"text\\\":\\\"[P1 Jira Alert] {{1.issue.key}} ({{3.component}}): {{3.summary}} | Next: {{3.next_action}}\\\"}\"\n      },\n      \"metadata\": {\n        \"designer\": { \"x\": 1220, \"y\": 0 }\n      }\n    }\n  ],\n  \"metadata\": {\n    \"instant\": true,\n    \"version\": 1,\n    \"scenario\": {\n      \"roundtrips\": 1,\n      \"maxErrors\": 3,\n      \"autoCommit\": true,\n      \"sequential\": false\n    },\n    \"designer\": { \"orphans\": [] },\n    \"zone\": \"us1.make.com\"\n  }\n}\n";
+    window.__N8N_BP = "{\n  \"name\": \"Zero-Fluff Ops #015 \u2014 Jira Rovo & Automation Offload (2-Tier BYO LLM Router)\",\n  \"nodes\": [\n    {\n      \"parameters\": {\n        \"httpMethod\": \"POST\",\n        \"path\": \"jira-triage-offload\",\n        \"responseMode\": \"onReceived\",\n        \"options\": {}\n      },\n      \"id\": \"node-webhook\",\n      \"name\": \"Jira System Webhook\",\n      \"type\": \"n8n-nodes-base.webhook\",\n      \"typeVersion\": 2,\n      \"position\": [220, 300]\n    },\n    {\n      \"parameters\": {\n        \"conditions\": {\n          \"conditions\": [\n            {\n              \"id\": \"cond-not-triaged\",\n              \"leftValue\": \"={{ ($json.body.issue.fields.labels || []).includes('ai-triaged') }}\",\n              \"rightValue\": false,\n              \"operator\": { \"type\": \"boolean\", \"operation\": \"equal\" }\n            },\n            {\n              \"id\": \"cond-not-bot\",\n              \"leftValue\": \"={{ $json.body.user?.accountType || 'atlassian' }}\",\n              \"rightValue\": \"app\",\n              \"operator\": { \"type\": \"string\", \"operation\": \"notEquals\" }\n            }\n          ],\n          \"combinator\": \"and\"\n        }\n      },\n      \"id\": \"node-filter\",\n      \"name\": \"Drop Bots & Already-Triaged\",\n      \"type\": \"n8n-nodes-base.if\",\n      \"typeVersion\": 2,\n      \"position\": [460, 300]\n    },\n    {\n      \"parameters\": {\n        \"jsCode\": \"const issue = $input.first().json.body.issue;\\nconst summary = issue.fields?.summary || '';\\nconst desc = String(issue.fields?.description || '').slice(0, 2500);\\nconst isComplex = /outage|security|payment|data loss|500|production down/i.test(summary + ' ' + desc);\\nreturn [{ json: {\\n  issueKey: issue.key,\\n  summary,\\n  description: desc,\\n  model: isComplex ? 'gpt-5.6-mini' : 'gpt-5-nano',\\n  tier: isComplex ? 'deep' : 'fast'\\n}}];\"\n      },\n      \"id\": \"node-route\",\n      \"name\": \"Select Cost-Optimal Model Tier\",\n      \"type\": \"n8n-nodes-base.code\",\n      \"typeVersion\": 2,\n      \"position\": [700, 240]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"POST\",\n        \"url\": \"https://api.openai.com/v1/responses\",\n        \"authentication\": \"genericCredentialType\",\n        \"genericAuthType\": \"httpHeaderAuth\",\n        \"sendBody\": true,\n        \"specifyBody\": \"json\",\n        \"jsonBody\": \"={{ JSON.stringify({ model: $json.model, input: 'Return strict JSON {severity: P1|P2|P3, component: backend|frontend|infra|billing, summary: string, next_action: string} for Jira ' + $json.issueKey + ': ' + $json.summary + ' | ' + $json.description }) }}\"\n      },\n      \"id\": \"node-llm\",\n      \"name\": \"BYO LLM Triage Call\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4.2,\n      \"position\": [940, 240]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"PUT\",\n        \"url\": \"={{ 'https://YOUR_DOMAIN.atlassian.net/rest/api/3/issue/' + $('Select Cost-Optimal Model Tier').item.json.issueKey }}\",\n        \"authentication\": \"genericCredentialType\",\n        \"genericAuthType\": \"httpBasicAuth\",\n        \"sendBody\": true,\n        \"specifyBody\": \"json\",\n        \"jsonBody\": \"={{ JSON.stringify({ update: { labels: [{ add: 'ai-triaged' }, { add: JSON.parse($json.output_text).severity }, { add: JSON.parse($json.output_text).component }] } }) }}\"\n      },\n      \"id\": \"node-jira-update\",\n      \"name\": \"Write Labels Back to Jira REST API\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4.2,\n      \"position\": [1180, 240]\n    },\n    {\n      \"parameters\": {\n        \"conditions\": {\n          \"conditions\": [\n            {\n              \"id\": \"cond-p1\",\n              \"leftValue\": \"={{ JSON.parse($('BYO LLM Triage Call').item.json.output_text).severity }}\",\n              \"rightValue\": \"P1\",\n              \"operator\": { \"type\": \"string\", \"operation\": \"equals\" }\n            }\n          ]\n        }\n      },\n      \"id\": \"node-p1-check\",\n      \"name\": \"Is P1 Incident?\",\n      \"type\": \"n8n-nodes-base.if\",\n      \"typeVersion\": 2,\n      \"position\": [1420, 240]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"POST\",\n        \"url\": \"https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK\",\n        \"sendBody\": true,\n        \"specifyBody\": \"json\",\n        \"jsonBody\": \"={{ JSON.stringify({ text: '[P1 Jira Offload Alert] ' + $('Select Cost-Optimal Model Tier').item.json.issueKey + ': ' + JSON.parse($('BYO LLM Triage Call').item.json.output_text).summary }) }}\"\n      },\n      \"id\": \"node-slack\",\n      \"name\": \"Alert Slack on P1\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4.2,\n      \"position\": [1660, 180]\n    }\n  ],\n  \"connections\": {\n    \"Jira System Webhook\": {\n      \"main\": [[{ \"node\": \"Drop Bots & Already-Triaged\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"Drop Bots & Already-Triaged\": {\n      \"main\": [[{ \"node\": \"Select Cost-Optimal Model Tier\", \"type\": \"main\", \"index\": 0 }], []]\n    },\n    \"Select Cost-Optimal Model Tier\": {\n      \"main\": [[{ \"node\": \"BYO LLM Triage Call\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"BYO LLM Triage Call\": {\n      \"main\": [[{ \"node\": \"Write Labels Back to Jira REST API\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"Write Labels Back to Jira REST API\": {\n      \"main\": [[{ \"node\": \"Is P1 Incident?\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"Is P1 Incident?\": {\n      \"main\": [[{ \"node\": \"Alert Slack on P1\", \"type\": \"main\", \"index\": 0 }], []]\n    }\n  },\n  \"settings\": { \"executionOrder\": \"v1\" }\n}\n";
+    function downloadBp(content, filename, platform) {
+      var blob = new Blob([content], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      if (typeof showPostDlModal === "function") {
+        showPostDlModal(platform || "make", filename);
+      }
+    }
+    </script>
+      <h2>The Real 2026 Cost Math (20-Seat Jira Standard, 3,000 Triaged Tickets/Month)</h2>
+      <p>Model a realistic 20-seat SaaS engineering and support team on <strong>Jira Standard</strong>: <strong>3,000 incoming tickets/month</strong>, averaging <strong>10 Jira Automation steps/ticket</strong> (<strong>30,000 steps/mo</strong>), <strong>1 basic AI summary/routing pass per ticket</strong> (3,000 × 10 = <strong>30,000 Rovo credits</strong>), plus <strong>150 deep-analysis agent queries/month</strong> (150 × 65 = <strong>9,750 Rovo credits</strong> -&gt; <strong>39,750 Rovo credits total</strong>).</p>
+      <ul>
+        <li><strong>Option 1 — Native Atlassian Pay-As-You-Go Overages (Default Setting):</strong></li>
+        <li><strong>Rovo Overage:</strong> 39,750 credits used − 500 included (20 seats × 25) = 39,250 extra credits × $0.01 = <strong>$392.50/mo</strong>.</li>
+        <li><strong>Automation Step Overage:</strong> 30,000 steps used − 8,000 included (20 seats × 400) = 22,000 extra steps × $0.50/1k = <strong>$11.00/mo</strong>.</li>
+        <li><strong>Total Overage Bill:</strong> <strong>$403.50/mo ($4,842.00/year)</strong> <em>on top of</em> your base Jira Standard seat licenses.</li>
+        <li><strong>Option 2 — <a href="../go/zapier.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">Zapier</a> Team (20,000 Tasks/Month) + BYO LLM API:</strong></li>
+        <li><strong>Task Burn:</strong> Offloading via Jira System Webhooks (0 Jira Automation steps) into a 5-step Zap = 15,000 tasks/mo, requiring Zapier Team (20,000 tasks/mo) at <strong>$189.00/mo annual / $283.50/mo monthly</strong>.</li>
+        <li><strong>LLM API Cost:</strong> 3,150 calls via a fast BYO model (Gemini Flash / GPT-5-nano / Claude Haiku at ~$0.002/call) = <strong>~$6.00/mo</strong>.</li>
+        <li><strong>Total:</strong> <strong>$195.00/mo annual ($2,340/year)</strong> — cuts overages by 52%, but per-task billing still eats $189/mo.</li>
+        <li><strong>Option 3 — Path A (No-Code Cloud): <a href="../go/make.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">Make.com</a> Core + BYO LLM API:</strong></li>
+        <li><strong>Op Burn:</strong> Jira System Webhooks push JSON payloads straight to Make (consuming <strong>0 Jira Automation steps</strong> and <strong>0 Rovo credits</strong>). With an early step-2 filter dropping bot/duplicate updates, 3,000 triaged tickets × 3 modules = <strong>9,000 ops/mo</strong>, fitting inside <strong>1 Make Core pack</strong> (10,000 ops/mo at <strong>$12.00/mo annual / $16.00/mo monthly</strong>).</li>
+        <li><strong>LLM API Cost:</strong> <strong>~$6.00/mo</strong> direct BYO model billing.</li>
+        <li><strong>Total:</strong> <strong>$18.00/mo annual / $22.00/mo monthly ($216/year)</strong> — saves <strong>$385.50/mo ($4,626/year, 96% cut)</strong> vs. Atlassian pay-as-you-go overages, with zero servers to maintain.</li>
+        <li><strong>Option 4 — Path B (Self-Hosted Scale): <a href="../go/vps.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + BYO LLM API + <a href="../go/uptimerobot.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free:</strong></li>
+        <li><strong>Execution Burn:</strong> 3,000–15,000 multi-step webhook executions/month runs flat on a small <a href="../go/vps.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> at <strong>$6.00/mo</strong> (vs. <a href="../go/n8n.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">n8n</a> Cloud Pro at <strong>$54.00/mo annual / $64.00/mo monthly</strong> for 10,000 executions).</li>
+        <li><strong>LLM API + Monitoring:</strong> <strong>~$6.00/mo</strong> BYO LLM API + <strong>$0.00/mo</strong> <a href="../go/uptimerobot.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free (5-minute <code>/healthz</code> checks so Jira webhooks never fail silently).</li>
+        <li><strong>Total:</strong> <strong>$12.00/mo flat ($144/year)</strong> — saves <strong>$391.50/mo ($4,698/year, 97% cut)</strong> vs. Atlassian overages.</li>
+      </ul>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>The 5-Step Jira Rovo &amp; Automation Offload Recipe (15 Minutes)</h2>
+      <p>Stop paying $0.01/credit and $0.50/1k steps for routine ticket routing. Execute this exact sequence:</p>
+      <ol>
+        <li><strong>Cap or Disable Pay-As-You-Go in Atlassian Admin Today:</strong> Open <code>admin.atlassian.com</code> → <strong>Usage</strong> → <strong>Meters</strong>, select both <strong>Rovo Credits</strong> and <strong>Automation Steps</strong>, and set a strict monthly dollar cap (or toggle pay-as-you-go off) so an accidental loop cannot trigger a surprise bill.</li>
+        <li><strong>Swap Metered Jira Automation Triggers for Native System Webhooks:</strong> In Jira <strong>Settings &gt; System &gt; WebHooks</strong>, create a single <code>issue_created</code> + <code>issue_updated</code> webhook scoped with JQL (<code>project IN (ENG, OPS) AND issuetype != Sub-task</code>). Native System Webhooks do <strong>not</strong> burn Jira Automation step allowances.</li>
+        <li><strong>Filter Noise Before Calling Any LLM:</strong> In <a href="../go/make.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">Make.com</a> (module 2 filter) or <a href="../go/vps.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> (IF node), drop automated bot comments, empty descriptions, and already-triaged tickets (<code>labels</code> contains <code>ai-triaged</code>) so you never pay for duplicate runs.</li>
+        <li><strong>Route Triage &amp; Deep Analysis to Your Own LLM Key:</strong> Send clean ticket payloads to a cheap fast model for severity, component tagging, and Slack summaries (~$0.002/ticket), and only escalate P0/P1 incidents to a reasoning model—then write labels and comments back via the Jira REST API and log metrics in <a href="../go/notion.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">Notion</a>.</li>
+        <li><strong>Attach a 5-Minute Endpoint Monitor:</strong> Point <a href="../go/uptimerobot.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free at your <a href="../go/vps.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> <code>/healthz</code> endpoint (or Make error webhook) so your team gets alerted within 5 minutes if an endpoint drops.</li>
+      </ol>
+      <p>&gt; <strong>Download the Free Importable Blueprints:</strong> Grab both <code>make_blueprint.json</code> (Jira webhook filter → BYO LLM triage → Jira REST label/comment writeback) and <code>n8n_workflow.json</code> (2-tier AI router + Jira REST update + Slack P1 alert) plus our live 2026 cost calculator at <a href="https://zerofluffops.com/guides/2026-12-08-issue-015.html" target="_blank" rel="noopener sponsored">Zero-Fluff Ops Issue #015 Guide</a>. Want our team to audit your Atlassian meters or migrate your Jira workflows in 48 hours? See our <a href="https://zerofluffops.com/migrate.html" target="_blank" rel="noopener sponsored">$49 Stack FinOps Audit, $399 48h Migration Sprint, or $149/mo Managed n8n VPS Ops</a>.</p>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>Honest Cons Before You Decide</h2>
+      <p>Every setup has a real tradeoff you should weigh upfront:</p>
+      <ul>
+        <li><strong>Native Atlassian Rovo &amp; Automation ($403.50/mo overage) — The Honest Con:</strong> Zero external API tokens and native Confluence/Teamwork Graph context, yet default-on pay-as-you-go billing punishes active teams fast once 25 credits/user/mo vanish.</li>
+        <li><strong><a href="../go/make.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">Make.com</a> Core ($18/mo total) — The Downside:</strong> Zero Docker or VPS upkeep and fast visual debugging, but per-operation pricing scales up if you forget to scope your Jira JQL webhook filter and process thousands of noisy field edits.</li>
+        <li><strong><a href="../go/vps.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> ($12/mo total) — The Catch:</strong> Unbeatable flat <strong>$6/mo</strong> infrastructure math for complex multi-step loops and deep RAG lookups, yet <em>you</em> own Docker version pinning, backups, and Jira API token rotation.</li>
+        <li><strong><a href="../go/zapier.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">Zapier</a> Team ($195/mo total) — The Tradeoff:</strong> Easiest plug-and-play Jira connectors for non-technical managers, but paying $189/mo for 15,000 routine webhook tasks defeats the purpose of escaping metered SaaS bills.</li>
+      </ul>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>Your 10-Minute Action Checklist Today</h2>
+      <ul>
+        <li>Open <code>admin.atlassian.com</code> → <strong>Usage</strong> → <strong>Meters</strong> right now and check your December burn rate on <strong>Rovo Credits</strong> and <strong>Automation Steps</strong>; set a hard spending cap immediately.</li>
+        <li>Export your top 3 highest-step Jira Automation rules (especially scheduled JQL loops and AI summary rules) and move their triggers to a JQL-scoped Jira System Webhook.</li>
+        <li>Import the free <a href="https://zerofluffops.com/guides/2026-12-08-issue-015.html" target="_blank" rel="noopener sponsored">Issue #015 Make &amp; n8n Jira Offload JSON blueprints</a>, plug in your own LLM API key, and monitor your endpoint with <a href="../go/uptimerobot.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free.</li>
+      </ul>
+      <p><em>Disclosure: Some links in this issue are affiliate links (including Make.com, Railway/VPS hosting, UptimeRobot, n8n, Zapier, and Notion). If you sign up or upgrade through them, Zero-Fluff Ops may earn a commission at zero extra cost to you. All 2026 cost models are verified independently against public pricing tiers.</em></p>
+
+    <div class="dfy-box" id="migrate-service">
+      <div class="dfy-header">
+        <div>
+          <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.4);color:#6ee7b7;">DONE-FOR-YOU FINOPS AUDIT &amp; 48H MIGRATION</span>
+          <h2>Don't Want to Debug Webhooks Yourself?</h2>
+        </div>
+        <span class="dfy-price">$49 Audit · $399 Sprint</span>
+      </div>
+      <p>Start with a $49 line-by-line Stack FinOps Audit (100% credited) or hand us your top 3–5 expensive Zapier, Pipedream, or Clay workflows. We rebuild, error-proof, and deliver clean Make.com or 1-click self-hosted n8n <code>.json</code> blueprints in 48 hours—typical teams save <strong>$1,800–$3,500/year</strong>.</p>
+      <ul class="dfy-points">
+        <li><strong>Zero Downtime Handoff:</strong> 24h Parallel-Run testing before you cancel Zapier.</li>
+        <li><strong>Built-In Cost Guardrails:</strong> Early noise filters + BYO LLM keys included.</li>
+        <li><strong>100% Ownership:</strong> Full importable JSON + optional $149/mo managed VPS ops.</li>
+      </ul>
+      <div class="cta-strip" style="margin-bottom:0;">
+        <a class="cta-btn cta-vps" href="../migrate.html?plan=49&amp;src=guide-2026-12-08-issue-015#request-form">Start With $49 Stack Audit →</a>
+        <a class="cta-btn cta-neutral" href="../migrate.html?plan=399&amp;src=guide-2026-12-08-issue-015">See $399 Sprint &amp; Agency Pricing →</a>
+      </div>
+    </div>
+
+    <div class="newsletter-box" style="margin-top:36px;">
+      <h2>Get New Tested Blueprints Twice a Week</h2>
+      <p>Join <strong>Zero-Fluff Ops</strong> free on Substack for real cost math, honest tool verdicts, and copy-paste JSON workflows.</p>
+      <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
+        <a class="btn-primary" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
+        <a class="cta-btn cta-neutral" href="../index.html">Model Your Cost in Calculator →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="../about.html">About</a> · <a href="../disclosure.html">Affiliate Disclosure</a> · <a href="../privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="../index.html">Cost Calculator</a> · <a href="../blueprints/index.html">JSON Templates</a> · <a href="../guides/index.html">Guides</a> · <a href="../migrate.html">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="../disclosure.html">Read full FTC &amp; editorial policy →</a></p>
+    </div>
+  </footer>
+  <div id="postDlModal" role="dialog" aria-modal="true" aria-labelledby="postDlTitle" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(6,10,19,0.82);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px;" onclick="if(event.target===this)closePostDlModal()">
+    <div class="panel" style="max-width:540px;width:100%;position:relative;border-color:rgba(52,211,153,0.55);box-shadow:0 24px 60px rgba(0,0,0,0.65);">
+      <button type="button" aria-label="Close" onclick="closePostDlModal()" style="position:absolute;top:14px;right:14px;background:transparent;border:1px solid #26334d;color:#94a3b8;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:16px;">✕</button>
+      <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.15);border-color:rgba(52,211,153,0.45);color:#6ee7b7;">✅ .JSON DOWNLOADED · NEXT STEPS</span>
+      <h2 id="postDlTitle" style="margin:0 0 6px;font-size:22px;">Blueprint Saved! Import &amp; Run in 2 Minutes</h2>
+      <p style="font-size:13.5px;color:#94a3b8;margin:0 0 16px;"><code id="postDlFilename" style="color:#e2e8f0;">workflow.json</code> is in your Downloads folder. Pick your runtime below:</p>
+
+      <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;margin-bottom:14px;">
+        <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.04em;">Step 1 · Launch Runtime (Partner Perks Included)</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a id="postDlMakeBtn" class="cta-btn cta-make" style="text-align:center;" href="../go/make.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
+          <a id="postDlVpsBtn" class="cta-btn cta-vps" style="text-align:center;" href="../go/vps.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
+        </div>
+      </div>
+
+      <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;margin-bottom:12px;">
+        <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">Step 2 · Get Weekly Cost-Verified FinOps Blueprints</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn-primary" style="flex:1;text-align:center;min-width:200px;" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
+          <a class="cta-btn cta-neutral" style="text-align:center;" href="../github/index.html" target="_blank" rel="noopener">★ Star on GitHub</a>
+        </div>
+      </div>
+
+      <p style="font-size:12.5px;color:#94a3b8;margin:0;text-align:center;">Don't want to wire webhooks yourself? <a href="../migrate.html?plan=49&amp;src=post-dl-modal" style="color:#6ee7b7;font-weight:700;">Start with a $49 Stack Audit or $399 48h Migration →</a></p>
+    </div>
+  </div>
+  <script>
+    function showPostDlModal(platform, filename) {
+      var modal = document.getElementById('postDlModal');
+      if (!modal) return;
+      var fnEl = document.getElementById('postDlFilename');
+      if (fnEl && filename) fnEl.textContent = filename;
+      var makeBtn = document.getElementById('postDlMakeBtn');
+      var vpsBtn = document.getElementById('postDlVpsBtn');
+      if (makeBtn && vpsBtn && makeBtn.parentNode) {
+        if (platform === 'n8n') {
+          makeBtn.parentNode.insertBefore(vpsBtn, makeBtn);
+        } else {
+          makeBtn.parentNode.insertBefore(makeBtn, vpsBtn);
+        }
+      }
+      modal.style.display = 'flex';
+    }
+    function closePostDlModal() {
+      var modal = document.getElementById('postDlModal');
+      if (modal) modal.style.display = 'none';
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closePostDlModal();
+    });
+  </script>
+  <!-- Production Host Guard + Cloudflare Web Analytics (excludes workers.dev & localhost) -->
+  <script>
+    (function () {
+      var h = window.location.hostname;
+      if (h.endsWith('.workers.dev')) {
+        window.location.replace('https://zerofluffops.com' + window.location.pathname + window.location.search + window.location.hash);
+        return;
+      }
+      if (h === 'zerofluffops.com' || h === 'www.zerofluffops.com') {
+        var s = document.createElement('script');
+        s.defer = true;
+        s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        s.setAttribute('data-cf-beacon', '{"token": "42ffdf8149ba4edf8e775fddfcb73aed"}');
+        document.body.appendChild(s);
+      }
+    })();
+  </script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,140 @@
+{
+  "name": "Zero-Fluff Ops #015 — Jira Rovo & Automation Offload (2-Tier BYO LLM Router)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "jira-triage-offload",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "node-webhook",
+      "name": "Jira System Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "id": "cond-not-triaged",
+              "leftValue": "={{ ($json.body.issue.fields.labels || []).includes('ai-triaged') }}",
+              "rightValue": false,
+              "operator": { "type": "boolean", "operation": "equal" }
+            },
+            {
+              "id": "cond-not-bot",
+              "leftValue": "={{ $json.body.user?.accountType || 'atlassian' }}",
+              "rightValue": "app",
+              "operator": { "type": "string", "operation": "notEquals" }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "node-filter",
+      "name": "Drop Bots & Already-Triaged",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const issue = $input.first().json.body.issue;\nconst summary = issue.fields?.summary || '';\nconst desc = String(issue.fields?.description || '').slice(0, 2500);\nconst isComplex = /outage|security|payment|data loss|500|production down/i.test(summary + ' ' + desc);\nreturn [{ json: {\n  issueKey: issue.key,\n  summary,\n  description: desc,\n  model: isComplex ? 'gpt-5.6-mini' : 'gpt-5-nano',\n  tier: isComplex ? 'deep' : 'fast'\n}}];"
+      },
+      "id": "node-route",
+      "name": "Select Cost-Optimal Model Tier",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [700, 240]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/responses",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $json.model, input: 'Return strict JSON {severity: P1|P2|P3, component: backend|frontend|infra|billing, summary: string, next_action: string} for Jira ' + $json.issueKey + ': ' + $json.summary + ' | ' + $json.description }) }}"
+      },
+      "id": "node-llm",
+      "name": "BYO LLM Triage Call",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [940, 240]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "={{ 'https://YOUR_DOMAIN.atlassian.net/rest/api/3/issue/' + $('Select Cost-Optimal Model Tier').item.json.issueKey }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ update: { labels: [{ add: 'ai-triaged' }, { add: JSON.parse($json.output_text).severity }, { add: JSON.parse($json.output_text).component }] } }) }}"
+      },
+      "id": "node-jira-update",
+      "name": "Write Labels Back to Jira REST API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1180, 240]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "id": "cond-p1",
+              "leftValue": "={{ JSON.parse($('BYO LLM Triage Call').item.json.output_text).severity }}",
+              "rightValue": "P1",
+              "operator": { "type": "string", "operation": "equals" }
+            }
+          ]
+        }
+      },
+      "id": "node-p1-check",
+      "name": "Is P1 Incident?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1420, 240]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: '[P1 Jira Offload Alert] ' + $('Select Cost-Optimal Model Tier').item.json.issueKey + ': ' + JSON.parse($('BYO LLM Triage Call').item.json.output_text).summary }) }}"
+      },
+      "id": "node-slack",
+      "name": "Alert Slack on P1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1660, 180]
+    }
+  ],
+  "connections": {
+    "Jira System Webhook": {
+      "main": [[{ "node": "Drop Bots & Already-Triaged", "type": "main", "index": 0 }]]
+    },
+    "Drop Bots & Already-Triaged": {
+      "main": [[{ "node": "Select Cost-Optimal Model Tier", "type": "main", "index": 0 }], []]
+    },
+    "Select Cost-Optimal Model Tier": {
+      "main": [[{ "node": "BYO LLM Triage Call", "type": "main", "index": 0 }]]
+    },
+    "BYO LLM Triage Call": {
+      "main": [[{ "node": "Write Labels Back to Jira REST API", "type": "main", "index": 0 }]]
+    },
+    "Write Labels Back to Jira REST API": {
+      "main": [[{ "node": "Is P1 Incident?", "type": "main", "index": 0 }]]
+    },
+    "Is P1 Incident?": {
+      "main": [[{ "node": "Alert Slack on P1", "type": "main", "index": 0 }], []]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

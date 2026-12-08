@@ -1,0 +1,139 @@
+{
+  "name": "Zero-Fluff Ops #015 — Jira Rovo & Automation Offload (BYO LLM Triage)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": "jira_system_webhook_issue_created"
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": { "x": 0, "y": 0 },
+        "notes": "Receives Jira System Webhook (Settings > System > WebHooks) with JQL scope. Consumes 0 Jira Automation steps."
+      }
+    },
+    {
+      "id": 2,
+      "module": "openai-gpt-3:CreateCompletion",
+      "version": 1,
+      "parameters": {
+        "model": "gpt-5-nano",
+        "response_format": "json_object"
+      },
+      "filter": {
+        "name": "Early Noise & Duplicate Filter (Saves Make Ops + LLM Tokens)",
+        "conditions": [
+          [
+            {
+              "a": "{{1.issue.fields.labels}}",
+              "b": "ai-triaged",
+              "o": "array:notcontains"
+            },
+            {
+              "a": "{{1.issue.fields.description}}",
+              "o": "exist"
+            },
+            {
+              "a": "{{1.user.accountType}}",
+              "b": "app",
+              "o": "text:notequal"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Triage this Jira ticket. Return strict JSON: {\"severity\":\"P1|P2|P3\",\"component\":\"backend|frontend|infra|billing\",\"summary\":\"2-sentence executive summary\",\"next_action\":\"single concrete step\"}."
+          },
+          {
+            "role": "user",
+            "content": "Key: {{1.issue.key}}\nSummary: {{1.issue.fields.summary}}\nDescription: {{1.issue.fields.description}}"
+          }
+        ]
+      },
+      "metadata": {
+        "designer": { "x": 320, "y": 0 }
+      }
+    },
+    {
+      "id": 3,
+      "module": "json:ParseJSON",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "json": "{{2.choices[].message.content}}"
+      },
+      "metadata": {
+        "designer": { "x": 620, "y": 0 }
+      }
+    },
+    {
+      "id": 4,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true
+      },
+      "mapper": {
+        "url": "https://YOUR_DOMAIN.atlassian.net/rest/api/3/issue/{{1.issue.key}}",
+        "method": "put",
+        "headers": [
+          { "name": "Authorization", "value": "Basic YOUR_BASE64_JIRA_EMAIL_API_TOKEN" },
+          { "name": "Content-Type", "value": "application/json" }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"update\":{\"labels\":[{\"add\":\"ai-triaged\"},{\"add\":\"{{3.severity}}\"},{\"add\":\"{{3.component}}\"}]}}"
+      },
+      "metadata": {
+        "designer": { "x": 920, "y": 0 }
+      }
+    },
+    {
+      "id": 5,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true
+      },
+      "filter": {
+        "name": "Escalate P1 Only to Slack",
+        "conditions": [
+          [
+            {
+              "a": "{{3.severity}}",
+              "b": "P1",
+              "o": "text:equal"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "url": "https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK",
+        "method": "post",
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"text\":\"[P1 Jira Alert] {{1.issue.key}} ({{3.component}}): {{3.summary}} | Next: {{3.next_action}}\"}"
+      },
+      "metadata": {
+        "designer": { "x": 1220, "y": 0 }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "sequential": false
+    },
+    "designer": { "orphans": [] },
+    "zone": "us1.make.com"
+  }
+}
