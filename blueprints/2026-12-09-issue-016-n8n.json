@@ -1,0 +1,137 @@
+{
+  "name": "Zero-Fluff Ops #016 — HubSpot Breeze Credit Offload (Self-Hosted n8n VPS)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hubspot-breeze-offload",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "node-webhook",
+      "name": "HubSpot CRM Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": false },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.body.properties.email }}",
+              "rightValue": "@gmail.com",
+              "operator": { "type": "string", "operation": "notContains" }
+            },
+            {
+              "leftValue": "={{ $json.body.properties.enriched_by_ops }}",
+              "rightValue": "true",
+              "operator": { "type": "string", "operation": "notEquals" }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "node-filter",
+      "name": "Filter Free-Mail & Duplicates",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "url": "=https://apps.emaillistverify.com/api/verifyEmail?secret={{ $env.EMAILLISTVERIFY_KEY }}&email={{ $json.body.properties.email }}",
+        "options": { "timeout": 10000 }
+      },
+      "id": "node-verify",
+      "name": "EmailListVerify Check",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [660, 260]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.firecrawl.dev/v1/scrape",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $env.FIRECRAWL_API_KEY }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ url: 'https://' + $('HubSpot CRM Webhook').item.json.body.properties.email.split('@')[1], formats: ['markdown'], onlyMainContent: true }) }}"
+      },
+      "id": "node-firecrawl",
+      "name": "Firecrawl Company Research",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [880, 260]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/responses",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $env.LLM_API_KEY }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-4o-mini', input: 'Return JSON {icp_fit, summary, icebreaker} from site markdown: ' + ($json.data.markdown || '').slice(0, 2500) }) }}"
+      },
+      "id": "node-llm",
+      "name": "BYO LLM Research & Icebreaker",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1100, 260]
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://api.hubapi.com/crm/v3/objects/contacts/{{ $('HubSpot CRM Webhook').item.json.body.objectId }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $env.HUBSPOT_PRIVATE_APP_TOKEN }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ properties: { enriched_by_ops: 'true', ops_icp_summary: $json.output?.[0]?.content?.[0]?.text || 'Reviewed' } }) }}"
+      },
+      "id": "node-hubspot-patch",
+      "name": "HubSpot CRM v3 Writeback",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1320, 260]
+    }
+  ],
+  "connections": {
+    "HubSpot CRM Webhook": {
+      "main": [[{ "node": "Filter Free-Mail & Duplicates", "type": "main", "index": 0 }]]
+    },
+    "Filter Free-Mail & Duplicates": {
+      "main": [[{ "node": "EmailListVerify Check", "type": "main", "index": 0 }], []]
+    },
+    "EmailListVerify Check": {
+      "main": [[{ "node": "Firecrawl Company Research", "type": "main", "index": 0 }]]
+    },
+    "Firecrawl Company Research": {
+      "main": [[{ "node": "BYO LLM Research & Icebreaker", "type": "main", "index": 0 }]]
+    },
+    "BYO LLM Research & Icebreaker": {
+      "main": [[{ "node": "HubSpot CRM v3 Writeback", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "name": "Zero-Fluff Ops #016 — HubSpot Breeze Credit Offload (Firecrawl + EmailListVerify + BYO LLM)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": "REPLACE_WITH_HUBSPOT_WEBHOOK_ID",
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": { "x": 0, "y": 0 },
+        "notes": "Receives HubSpot Private App contact.creation webhook (0 HubSpot Credits consumed)."
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "filter": {
+        "name": "Drop Free-Mail & Already Enriched Contacts",
+        "conditions": [
+          [
+            {
+              "a": "{{1.properties.email}}",
+              "o": "text:notcontain:ci",
+              "b": "@gmail.com"
+            },
+            {
+              "a": "{{1.properties.email}}",
+              "o": "text:notcontain:ci",
+              "b": "@yahoo.com"
+            },
+            {
+              "a": "{{1.properties.enriched_by_ops}}",
+              "o": "text:notequal",
+              "b": "true"
+            }
+          ]
+        ]
+      },
+      "parameters": {},
+      "mapper": {
+        "url": "https://apps.emaillistverify.com/api/verifyEmail?secret=YOUR_EMAILLISTVERIFY_KEY&email={{1.properties.email}}",
+        "method": "get",
+        "parseResponse": true
+      },
+      "metadata": {
+        "designer": { "x": 300, "y": 0 },
+        "notes": "Verifies email deliverability via EmailListVerify before spending research/LLM tokens."
+      }
+    },
+    {
+      "id": 3,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "filter": {
+        "name": "Proceed Only on Valid Email",
+        "conditions": [
+          [
+            {
+              "a": "{{2.data}}",
+              "o": "text:equal:ci",
+              "b": "ok"
+            }
+          ]
+        ]
+      },
+      "parameters": {},
+      "mapper": {
+        "url": "https://api.firecrawl.dev/v1/scrape",
+        "method": "post",
+        "headers": [
+          { "name": "Authorization", "value": "Bearer YOUR_FIRECRAWL_API_KEY" },
+          { "name": "Content-Type", "value": "application/json" }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"url\":\"https://{{last(split(1.properties.email; '@'))}}\",\"formats\":[\"markdown\"],\"onlyMainContent\":true}",
+        "parseResponse": true
+      },
+      "metadata": {
+        "designer": { "x": 600, "y": 0 },
+        "notes": "Replaces HubSpot Breeze Data Agent (10 credits/record) with Firecrawl Markdown scrape."
+      }
+    },
+    {
+      "id": 4,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {},
+      "mapper": {
+        "url": "https://api.openai.com/v1/responses",
+        "method": "post",
+        "headers": [
+          { "name": "Authorization", "value": "Bearer YOUR_LLM_API_KEY" },
+          { "name": "Content-Type", "value": "application/json" }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"model\":\"gpt-4o-mini\",\"input\":\"Return strict JSON {icp_fit: 'high|med|low', summary: string, icebreaker: string} for company site: {{substring(3.data.data.markdown; 0; 2500)}}\"}",
+        "parseResponse": true
+      },
+      "metadata": {
+        "designer": { "x": 900, "y": 0 },
+        "notes": "Replaces HubSpot Breeze Prospecting Agent (100 credits/lead) using BYO LLM key (~$0.004/lead)."
+      }
+    },
+    {
+      "id": 5,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {},
+      "mapper": {
+        "url": "https://api.hubapi.com/crm/v3/objects/contacts/{{1.objectId}}",
+        "method": "patch",
+        "headers": [
+          { "name": "Authorization", "value": "Bearer YOUR_HUBSPOT_PRIVATE_APP_TOKEN" },
+          { "name": "Content-Type", "value": "application/json" }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"properties\":{\"enriched_by_ops\":\"true\",\"ops_icp_summary\":\"{{4.data.output[0].content[0].text}}\"}}",
+        "parseResponse": true
+      },
+      "metadata": {
+        "designer": { "x": 1200, "y": 0 },
+        "notes": "Writes structured AI research back to HubSpot CRM v3 API at 0 credit cost."
+      }
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "sequential": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}
