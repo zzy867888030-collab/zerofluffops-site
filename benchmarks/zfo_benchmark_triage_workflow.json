@@ -1,0 +1,136 @@
+{
+  "name": "Zero-Fluff Ops — Benchmark 01: Early Noise Filter Triage",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Benchmark 01: Early Noise Filter\n1. Import into n8n\n2. Activate workflow & copy Production Webhook URL\n3. Run: `python3 benchmarks/run_benchmark.py --webhook <URL>`\n4. Check Executions tab for real execution & latency metrics.",
+        "height": 200,
+        "width": 360,
+        "color": 4
+      },
+      "id": "zfo-bench-note",
+      "name": "Benchmark Instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [140, 20]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "zfo-bench-triage",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "zfo-bench-webhook",
+      "name": "Benchmark Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [200, 280],
+      "webhookId": "zfo-bench-triage"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "cond-noreply",
+              "leftValue": "={{ ($json.body?.sender || $json.sender || '').toLowerCase() }}",
+              "rightValue": "no-reply",
+              "operator": { "type": "string", "operation": "notContains" }
+            },
+            {
+              "id": "cond-noreply2",
+              "leftValue": "={{ ($json.body?.sender || $json.sender || '').toLowerCase() }}",
+              "rightValue": "noreply",
+              "operator": { "type": "string", "operation": "notContains" }
+            },
+            {
+              "id": "cond-daemon",
+              "leftValue": "={{ ($json.body?.sender || $json.sender || '').toLowerCase() }}",
+              "rightValue": "mailer-daemon",
+              "operator": { "type": "string", "operation": "notContains" }
+            },
+            {
+              "id": "cond-bot",
+              "leftValue": "={{ Boolean($json.body?.is_bot ?? $json.is_bot) }}",
+              "rightValue": true,
+              "operator": { "type": "boolean", "operation": "notEquals" }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "zfo-bench-if",
+      "name": "Early Noise Filter (Zero-Token)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [440, 280]
+    },
+    {
+      "parameters": {
+        "jsCode": "const p = $input.first().json.body || $input.first().json;\nreturn [{ json: { id: p.id || 'unknown', filtered: false, route: 'llm_crm_pipeline', estimated_tokens_saved: 0, priority: p.priority || 'normal' } }];"
+      },
+      "id": "zfo-bench-signal",
+      "name": "Signal Path (Simulated LLM + CRM)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [700, 180]
+    },
+    {
+      "parameters": {
+        "jsCode": "const p = $input.first().json.body || $input.first().json;\nreturn [{ json: { id: p.id || 'unknown', filtered: true, route: 'dropped_zero_token', estimated_tokens_saved: 850 } }];"
+      },
+      "id": "zfo-bench-drop",
+      "name": "Noise Dropped (Zero Cost)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [700, 380]
+    },
+    {
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {}
+      },
+      "id": "zfo-bench-resp-ok",
+      "name": "Respond Signal",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [940, 180]
+    },
+    {
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {}
+      },
+      "id": "zfo-bench-resp-drop",
+      "name": "Respond Dropped",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [940, 380]
+    }
+  ],
+  "connections": {
+    "Benchmark Webhook": {
+      "main": [[{ "node": "Early Noise Filter (Zero-Token)", "type": "main", "index": 0 }]]
+    },
+    "Early Noise Filter (Zero-Token)": {
+      "main": [
+        [{ "node": "Signal Path (Simulated LLM + CRM)", "type": "main", "index": 0 }],
+        [{ "node": "Noise Dropped (Zero Cost)", "type": "main", "index": 0 }]
+      ]
+    },
+    "Signal Path (Simulated LLM + CRM)": {
+      "main": [[{ "node": "Respond Signal", "type": "main", "index": 0 }]]
+    },
+    "Noise Dropped (Zero Cost)": {
+      "main": [[{ "node": "Respond Dropped", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

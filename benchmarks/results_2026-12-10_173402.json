@@ -1,0 +1,1279 @@
+{
+  "mode": "live",
+  "timestamp_utc": "2026-12-10T09:34:02.664575+00:00",
+  "webhook_host": "zerofluffops.app.n8n.cloud",
+  "total_sent": 100,
+  "http_2xx": 100,
+  "errors": 0,
+  "filtered_count": 35,
+  "signal_count": 65,
+  "latency_p50_ms": 1309.6,
+  "latency_p95_ms": 2505.0,
+  "results": [
+    {
+      "id": "zfo-bench-001",
+      "status": 200,
+      "latency_ms": 3385.0,
+      "body": {
+        "id": "zfo-bench-001",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-036",
+      "status": 200,
+      "latency_ms": 1238.6,
+      "body": {
+        "id": "zfo-bench-036",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-037",
+      "status": 200,
+      "latency_ms": 1618.3,
+      "body": {
+        "id": "zfo-bench-037",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-002",
+      "status": 200,
+      "latency_ms": 1206.7,
+      "body": {
+        "id": "zfo-bench-002",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-038",
+      "status": 200,
+      "latency_ms": 1722.3,
+      "body": {
+        "id": "zfo-bench-038",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-039",
+      "status": 200,
+      "latency_ms": 2593.4,
+      "body": {
+        "id": "zfo-bench-039",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-003",
+      "status": 200,
+      "latency_ms": 1754.5,
+      "body": {
+        "id": "zfo-bench-003",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-040",
+      "status": 200,
+      "latency_ms": 1144.4,
+      "body": {
+        "id": "zfo-bench-040",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-041",
+      "status": 200,
+      "latency_ms": 1402.8,
+      "body": {
+        "id": "zfo-bench-041",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-004",
+      "status": 200,
+      "latency_ms": 1779.0,
+      "body": {
+        "id": "zfo-bench-004",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-042",
+      "status": 200,
+      "latency_ms": 1120.1,
+      "body": {
+        "id": "zfo-bench-042",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-043",
+      "status": 200,
+      "latency_ms": 1629.0,
+      "body": {
+        "id": "zfo-bench-043",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-005",
+      "status": 200,
+      "latency_ms": 1378.6,
+      "body": {
+        "id": "zfo-bench-005",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-044",
+      "status": 200,
+      "latency_ms": 1965.7,
+      "body": {
+        "id": "zfo-bench-044",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-045",
+      "status": 200,
+      "latency_ms": 1800.9,
+      "body": {
+        "id": "zfo-bench-045",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "high"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-006",
+      "status": 200,
+      "latency_ms": 1146.1,
+      "body": {
+        "id": "zfo-bench-006",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-046",
+      "status": 200,
+      "latency_ms": 1116.2,
+      "body": {
+        "id": "zfo-bench-046",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-047",
+      "status": 200,
+      "latency_ms": 1093.6,
+      "body": {
+        "id": "zfo-bench-047",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-007",
+      "status": 200,
+      "latency_ms": 1370.8,
+      "body": {
+        "id": "zfo-bench-007",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-048",
+      "status": 200,
+      "latency_ms": 1023.0,
+      "body": {
+        "id": "zfo-bench-048",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-049",
+      "status": 200,
+      "latency_ms": 1852.4,
+      "body": {
+        "id": "zfo-bench-049",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-008",
+      "status": 200,
+      "latency_ms": 2160.6,
+      "body": {
+        "id": "zfo-bench-008",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-050",
+      "status": 200,
+      "latency_ms": 1228.2,
+      "body": {
+        "id": "zfo-bench-050",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-051",
+      "status": 200,
+      "latency_ms": 1738.1,
+      "body": {
+        "id": "zfo-bench-051",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-009",
+      "status": 200,
+      "latency_ms": 1405.2,
+      "body": {
+        "id": "zfo-bench-009",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-052",
+      "status": 200,
+      "latency_ms": 1417.3,
+      "body": {
+        "id": "zfo-bench-052",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-053",
+      "status": 200,
+      "latency_ms": 1383.9,
+      "body": {
+        "id": "zfo-bench-053",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-010",
+      "status": 200,
+      "latency_ms": 1132.0,
+      "body": {
+        "id": "zfo-bench-010",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-054",
+      "status": 200,
+      "latency_ms": 1391.4,
+      "body": {
+        "id": "zfo-bench-054",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-055",
+      "status": 200,
+      "latency_ms": 1163.2,
+      "body": {
+        "id": "zfo-bench-055",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-011",
+      "status": 200,
+      "latency_ms": 1134.6,
+      "body": {
+        "id": "zfo-bench-011",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-056",
+      "status": 200,
+      "latency_ms": 1880.7,
+      "body": {
+        "id": "zfo-bench-056",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-057",
+      "status": 200,
+      "latency_ms": 1129.1,
+      "body": {
+        "id": "zfo-bench-057",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-012",
+      "status": 200,
+      "latency_ms": 1177.3,
+      "body": {
+        "id": "zfo-bench-012",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-058",
+      "status": 200,
+      "latency_ms": 1406.4,
+      "body": {
+        "id": "zfo-bench-058",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "high"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-059",
+      "status": 200,
+      "latency_ms": 1215.7,
+      "body": {
+        "id": "zfo-bench-059",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-013",
+      "status": 200,
+      "latency_ms": 1022.2,
+      "body": {
+        "id": "zfo-bench-013",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-060",
+      "status": 200,
+      "latency_ms": 1182.2,
+      "body": {
+        "id": "zfo-bench-060",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-061",
+      "status": 200,
+      "latency_ms": 1662.7,
+      "body": {
+        "id": "zfo-bench-061",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-014",
+      "status": 200,
+      "latency_ms": 1790.4,
+      "body": {
+        "id": "zfo-bench-014",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-062",
+      "status": 200,
+      "latency_ms": 1131.4,
+      "body": {
+        "id": "zfo-bench-062",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-063",
+      "status": 200,
+      "latency_ms": 1401.8,
+      "body": {
+        "id": "zfo-bench-063",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-015",
+      "status": 200,
+      "latency_ms": 1720.2,
+      "body": {
+        "id": "zfo-bench-015",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-064",
+      "status": 200,
+      "latency_ms": 1123.7,
+      "body": {
+        "id": "zfo-bench-064",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-065",
+      "status": 200,
+      "latency_ms": 1125.3,
+      "body": {
+        "id": "zfo-bench-065",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-016",
+      "status": 200,
+      "latency_ms": 2490.5,
+      "body": {
+        "id": "zfo-bench-016",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-066",
+      "status": 200,
+      "latency_ms": 1134.8,
+      "body": {
+        "id": "zfo-bench-066",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-067",
+      "status": 200,
+      "latency_ms": 1683.3,
+      "body": {
+        "id": "zfo-bench-067",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-017",
+      "status": 200,
+      "latency_ms": 1189.6,
+      "body": {
+        "id": "zfo-bench-017",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-068",
+      "status": 200,
+      "latency_ms": 1467.1,
+      "body": {
+        "id": "zfo-bench-068",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-069",
+      "status": 200,
+      "latency_ms": 1293.5,
+      "body": {
+        "id": "zfo-bench-069",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-018",
+      "status": 200,
+      "latency_ms": 1720.2,
+      "body": {
+        "id": "zfo-bench-018",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-070",
+      "status": 200,
+      "latency_ms": 1089.7,
+      "body": {
+        "id": "zfo-bench-070",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-071",
+      "status": 200,
+      "latency_ms": 1709.0,
+      "body": {
+        "id": "zfo-bench-071",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "high"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-019",
+      "status": 200,
+      "latency_ms": 1860.0,
+      "body": {
+        "id": "zfo-bench-019",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-072",
+      "status": 200,
+      "latency_ms": 1073.0,
+      "body": {
+        "id": "zfo-bench-072",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-073",
+      "status": 200,
+      "latency_ms": 1073.9,
+      "body": {
+        "id": "zfo-bench-073",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-020",
+      "status": 200,
+      "latency_ms": 2519.8,
+      "body": {
+        "id": "zfo-bench-020",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-074",
+      "status": 200,
+      "latency_ms": 1127.1,
+      "body": {
+        "id": "zfo-bench-074",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-075",
+      "status": 200,
+      "latency_ms": 1090.8,
+      "body": {
+        "id": "zfo-bench-075",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-021",
+      "status": 200,
+      "latency_ms": 1103.0,
+      "body": {
+        "id": "zfo-bench-021",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-076",
+      "status": 200,
+      "latency_ms": 1489.9,
+      "body": {
+        "id": "zfo-bench-076",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-077",
+      "status": 200,
+      "latency_ms": 1545.2,
+      "body": {
+        "id": "zfo-bench-077",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-022",
+      "status": 200,
+      "latency_ms": 1258.8,
+      "body": {
+        "id": "zfo-bench-022",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-078",
+      "status": 200,
+      "latency_ms": 1125.2,
+      "body": {
+        "id": "zfo-bench-078",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-079",
+      "status": 200,
+      "latency_ms": 1151.7,
+      "body": {
+        "id": "zfo-bench-079",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-023",
+      "status": 200,
+      "latency_ms": 1070.2,
+      "body": {
+        "id": "zfo-bench-023",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-080",
+      "status": 200,
+      "latency_ms": 1190.1,
+      "body": {
+        "id": "zfo-bench-080",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-081",
+      "status": 200,
+      "latency_ms": 1862.9,
+      "body": {
+        "id": "zfo-bench-081",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-024",
+      "status": 200,
+      "latency_ms": 1318.0,
+      "body": {
+        "id": "zfo-bench-024",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-082",
+      "status": 200,
+      "latency_ms": 1032.2,
+      "body": {
+        "id": "zfo-bench-082",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-083",
+      "status": 200,
+      "latency_ms": 3381.5,
+      "body": {
+        "id": "zfo-bench-083",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-025",
+      "status": 200,
+      "latency_ms": 2505.0,
+      "body": {
+        "id": "zfo-bench-025",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-084",
+      "status": 200,
+      "latency_ms": 1164.8,
+      "body": {
+        "id": "zfo-bench-084",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "high"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-085",
+      "status": 200,
+      "latency_ms": 1823.5,
+      "body": {
+        "id": "zfo-bench-085",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-026",
+      "status": 200,
+      "latency_ms": 1131.5,
+      "body": {
+        "id": "zfo-bench-026",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-086",
+      "status": 200,
+      "latency_ms": 1327.3,
+      "body": {
+        "id": "zfo-bench-086",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-087",
+      "status": 200,
+      "latency_ms": 1219.7,
+      "body": {
+        "id": "zfo-bench-087",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-027",
+      "status": 200,
+      "latency_ms": 1210.3,
+      "body": {
+        "id": "zfo-bench-027",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-088",
+      "status": 200,
+      "latency_ms": 1190.5,
+      "body": {
+        "id": "zfo-bench-088",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-089",
+      "status": 200,
+      "latency_ms": 1217.0,
+      "body": {
+        "id": "zfo-bench-089",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-028",
+      "status": 200,
+      "latency_ms": 1345.6,
+      "body": {
+        "id": "zfo-bench-028",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-090",
+      "status": 200,
+      "latency_ms": 1405.9,
+      "body": {
+        "id": "zfo-bench-090",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-091",
+      "status": 200,
+      "latency_ms": 1687.9,
+      "body": {
+        "id": "zfo-bench-091",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-029",
+      "status": 200,
+      "latency_ms": 1721.6,
+      "body": {
+        "id": "zfo-bench-029",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-092",
+      "status": 200,
+      "latency_ms": 1446.4,
+      "body": {
+        "id": "zfo-bench-092",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-093",
+      "status": 200,
+      "latency_ms": 1246.5,
+      "body": {
+        "id": "zfo-bench-093",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-030",
+      "status": 200,
+      "latency_ms": 1140.2,
+      "body": {
+        "id": "zfo-bench-030",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-094",
+      "status": 200,
+      "latency_ms": 1123.1,
+      "body": {
+        "id": "zfo-bench-094",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-095",
+      "status": 200,
+      "latency_ms": 1151.0,
+      "body": {
+        "id": "zfo-bench-095",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-031",
+      "status": 200,
+      "latency_ms": 1139.5,
+      "body": {
+        "id": "zfo-bench-031",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-096",
+      "status": 200,
+      "latency_ms": 1207.3,
+      "body": {
+        "id": "zfo-bench-096",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-097",
+      "status": 200,
+      "latency_ms": 1356.8,
+      "body": {
+        "id": "zfo-bench-097",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "high"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-032",
+      "status": 200,
+      "latency_ms": 2348.6,
+      "body": {
+        "id": "zfo-bench-032",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-098",
+      "status": 200,
+      "latency_ms": 1983.1,
+      "body": {
+        "id": "zfo-bench-098",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-099",
+      "status": 200,
+      "latency_ms": 1303.5,
+      "body": {
+        "id": "zfo-bench-099",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-033",
+      "status": 200,
+      "latency_ms": 1168.3,
+      "body": {
+        "id": "zfo-bench-033",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-100",
+      "status": 200,
+      "latency_ms": 1167.2,
+      "body": {
+        "id": "zfo-bench-100",
+        "filtered": false,
+        "route": "llm_crm_pipeline",
+        "estimated_tokens_saved": 0,
+        "priority": "normal"
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-034",
+      "status": 200,
+      "latency_ms": 2251.0,
+      "body": {
+        "id": "zfo-bench-034",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    },
+    {
+      "id": "zfo-bench-035",
+      "status": 200,
+      "latency_ms": 1315.7,
+      "body": {
+        "id": "zfo-bench-035",
+        "filtered": true,
+        "route": "dropped_zero_token",
+        "estimated_tokens_saved": 850
+      },
+      "error": null
+    }
+  ]
+}

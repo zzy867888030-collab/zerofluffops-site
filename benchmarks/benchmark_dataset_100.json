@@ -1,0 +1,1010 @@
+{
+  "name": "Zero-Fluff Ops Standard 100-Payload FinOps Benchmark Dataset",
+  "version": "1.0.0",
+  "created_at": "2026-12-10",
+  "total_payloads": 100,
+  "noise_payloads": 35,
+  "signal_payloads": 65,
+  "payloads": [
+    {
+      "id": "zfo-bench-001",
+      "expected_noise": true,
+      "sender": "no-reply@stripe.com",
+      "subject": "Your Stripe receipt #4821 [1]",
+      "body": "Automated payment receipt for $29.00",
+      "type": "receipt",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-036",
+      "expected_noise": false,
+      "sender": "alex.chen@northstarlogistics.io",
+      "subject": "Need Zapier -> n8n migration quote for 12 workflows [36]",
+      "body": "We spend $490/mo on Zapier Team and hit task limits every month. Can we migrate this week?",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-037",
+      "expected_noise": false,
+      "sender": "sarah@acmesaas.co",
+      "subject": "Jira Rovo bill spiked to $620 after AI rules [37]",
+      "body": "Looking to offload ticket triage to self-hosted n8n + Gemini.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-002",
+      "expected_noise": true,
+      "sender": "mailer-daemon@googlemail.com",
+      "subject": "Delivery Status Notification (Failure) [2]",
+      "body": "Address not found",
+      "type": "bounce",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-038",
+      "expected_noise": false,
+      "sender": "mike.ross@finopsagency.com",
+      "subject": "Agency partnership for 8 client Make.com accounts [38]",
+      "body": "We manage 8 B2B clients and want white-label FinOps audits.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-039",
+      "expected_noise": false,
+      "sender": "elena@cloudscale.dev",
+      "subject": "Pipedream sunsetting migration (14 workflows) [39]",
+      "body": "Need help exporting our Pipedream steps before deadline.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-003",
+      "expected_noise": true,
+      "sender": "noreply@github.com",
+      "subject": "[GitHub] Dependabot alert [3]",
+      "body": "Automated security update notice",
+      "type": "notification",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-040",
+      "expected_noise": false,
+      "sender": "david@retailops.com",
+      "subject": "HubSpot Breeze credits burning $350/mo [40]",
+      "body": "Want webhook offloading with strict JSON parsing.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-041",
+      "expected_noise": false,
+      "sender": "priya@medtech-ops.org",
+      "subject": "Intercom Fin $0.99/resolution cost audit [41]",
+      "body": "Can we pre-filter L1 FAQ tickets before Fin triggers?",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-004",
+      "expected_noise": true,
+      "sender": "no-reply@accounts.google.com",
+      "subject": "Security alert [4]",
+      "body": "New sign-in detected",
+      "type": "notification",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-042",
+      "expected_noise": false,
+      "sender": "tom@b2bdata.io",
+      "subject": "Clay $446/mo CRM sync paywall question [42]",
+      "body": "Want Apify + n8n enrichment waterfall instead.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-043",
+      "expected_noise": false,
+      "sender": "lisa@growthstudio.co",
+      "subject": "n8n v3 Docker upgrade broke Function nodes [43]",
+      "body": "Need help refactoring 6 legacy Function nodes to Code.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-005",
+      "expected_noise": true,
+      "sender": "notifications@slack.com",
+      "subject": "Slackbot reminder [5]",
+      "body": "Weekly digest",
+      "type": "ping",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-044",
+      "expected_noise": false,
+      "sender": "kevin@saasmetrics.ai",
+      "subject": "Make.com ops exploding on Gmail watch trigger [44]",
+      "body": "35k ops/mo mostly from newsletters and receipts.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-045",
+      "expected_noise": false,
+      "sender": "hannah@opsdesk.com",
+      "subject": "Urgent P1: Production webhook failing with 429 [45]",
+      "body": "Need retryOnFail + Slack dead-letter alert setup.",
+      "type": "incident",
+      "is_bot": false,
+      "priority": "high"
+    },
+    {
+      "id": "zfo-bench-006",
+      "expected_noise": true,
+      "sender": "noreply@zoom.us",
+      "subject": "Cloud recording available [6]",
+      "body": "Your meeting recording is ready",
+      "type": "notification",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-046",
+      "expected_noise": false,
+      "sender": "omar@freightflow.io",
+      "subject": "Enterprise webhook volume 85k runs/mo [46]",
+      "body": "Evaluating self-hosted n8n on Railway vs Hetzner.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-047",
+      "expected_noise": false,
+      "sender": "claire@legaltech.co",
+      "subject": "SOC2-friendly local JSON audit inquiry [47]",
+      "body": "Can our team run your auditor internally without uploading JSON?",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-007",
+      "expected_noise": true,
+      "sender": "auto-confirm@amazon.com",
+      "subject": "Your order has shipped [7]",
+      "body": "Tracking number 1Z999",
+      "type": "receipt",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-048",
+      "expected_noise": false,
+      "sender": "ben@ecommerce-hub.com",
+      "subject": "Shopify + Notion AI credit cap exceeded [48]",
+      "body": "Looking to batch-summarize orders via Make/n8n.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-049",
+      "expected_noise": false,
+      "sender": "alex.chen@northstarlogistics.io",
+      "subject": "Need Zapier -> n8n migration quote for 12 workflows [49]",
+      "body": "We spend $490/mo on Zapier Team and hit task limits every month. Can we migrate this week?",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-008",
+      "expected_noise": true,
+      "sender": "no-reply@stripe.com",
+      "subject": "Your Stripe receipt #4821 [8]",
+      "body": "Automated payment receipt for $29.00",
+      "type": "receipt",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-050",
+      "expected_noise": false,
+      "sender": "sarah@acmesaas.co",
+      "subject": "Jira Rovo bill spiked to $620 after AI rules [50]",
+      "body": "Looking to offload ticket triage to self-hosted n8n + Gemini.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-051",
+      "expected_noise": false,
+      "sender": "mike.ross@finopsagency.com",
+      "subject": "Agency partnership for 8 client Make.com accounts [51]",
+      "body": "We manage 8 B2B clients and want white-label FinOps audits.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-009",
+      "expected_noise": true,
+      "sender": "mailer-daemon@googlemail.com",
+      "subject": "Delivery Status Notification (Failure) [9]",
+      "body": "Address not found",
+      "type": "bounce",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-052",
+      "expected_noise": false,
+      "sender": "elena@cloudscale.dev",
+      "subject": "Pipedream sunsetting migration (14 workflows) [52]",
+      "body": "Need help exporting our Pipedream steps before deadline.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-053",
+      "expected_noise": false,
+      "sender": "david@retailops.com",
+      "subject": "HubSpot Breeze credits burning $350/mo [53]",
+      "body": "Want webhook offloading with strict JSON parsing.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-010",
+      "expected_noise": true,
+      "sender": "noreply@github.com",
+      "subject": "[GitHub] Dependabot alert [10]",
+      "body": "Automated security update notice",
+      "type": "notification",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-054",
+      "expected_noise": false,
+      "sender": "priya@medtech-ops.org",
+      "subject": "Intercom Fin $0.99/resolution cost audit [54]",
+      "body": "Can we pre-filter L1 FAQ tickets before Fin triggers?",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-055",
+      "expected_noise": false,
+      "sender": "tom@b2bdata.io",
+      "subject": "Clay $446/mo CRM sync paywall question [55]",
+      "body": "Want Apify + n8n enrichment waterfall instead.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-011",
+      "expected_noise": true,
+      "sender": "no-reply@accounts.google.com",
+      "subject": "Security alert [11]",
+      "body": "New sign-in detected",
+      "type": "notification",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-056",
+      "expected_noise": false,
+      "sender": "lisa@growthstudio.co",
+      "subject": "n8n v3 Docker upgrade broke Function nodes [56]",
+      "body": "Need help refactoring 6 legacy Function nodes to Code.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-057",
+      "expected_noise": false,
+      "sender": "kevin@saasmetrics.ai",
+      "subject": "Make.com ops exploding on Gmail watch trigger [57]",
+      "body": "35k ops/mo mostly from newsletters and receipts.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-012",
+      "expected_noise": true,
+      "sender": "notifications@slack.com",
+      "subject": "Slackbot reminder [12]",
+      "body": "Weekly digest",
+      "type": "ping",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-058",
+      "expected_noise": false,
+      "sender": "hannah@opsdesk.com",
+      "subject": "Urgent P1: Production webhook failing with 429 [58]",
+      "body": "Need retryOnFail + Slack dead-letter alert setup.",
+      "type": "incident",
+      "is_bot": false,
+      "priority": "high"
+    },
+    {
+      "id": "zfo-bench-059",
+      "expected_noise": false,
+      "sender": "omar@freightflow.io",
+      "subject": "Enterprise webhook volume 85k runs/mo [59]",
+      "body": "Evaluating self-hosted n8n on Railway vs Hetzner.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-013",
+      "expected_noise": true,
+      "sender": "noreply@zoom.us",
+      "subject": "Cloud recording available [13]",
+      "body": "Your meeting recording is ready",
+      "type": "notification",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-060",
+      "expected_noise": false,
+      "sender": "claire@legaltech.co",
+      "subject": "SOC2-friendly local JSON audit inquiry [60]",
+      "body": "Can our team run your auditor internally without uploading JSON?",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-061",
+      "expected_noise": false,
+      "sender": "ben@ecommerce-hub.com",
+      "subject": "Shopify + Notion AI credit cap exceeded [61]",
+      "body": "Looking to batch-summarize orders via Make/n8n.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-014",
+      "expected_noise": true,
+      "sender": "auto-confirm@amazon.com",
+      "subject": "Your order has shipped [14]",
+      "body": "Tracking number 1Z999",
+      "type": "receipt",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-062",
+      "expected_noise": false,
+      "sender": "alex.chen@northstarlogistics.io",
+      "subject": "Need Zapier -> n8n migration quote for 12 workflows [62]",
+      "body": "We spend $490/mo on Zapier Team and hit task limits every month. Can we migrate this week?",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-063",
+      "expected_noise": false,
+      "sender": "sarah@acmesaas.co",
+      "subject": "Jira Rovo bill spiked to $620 after AI rules [63]",
+      "body": "Looking to offload ticket triage to self-hosted n8n + Gemini.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-015",
+      "expected_noise": true,
+      "sender": "no-reply@stripe.com",
+      "subject": "Your Stripe receipt #4821 [15]",
+      "body": "Automated payment receipt for $29.00",
+      "type": "receipt",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-064",
+      "expected_noise": false,
+      "sender": "mike.ross@finopsagency.com",
+      "subject": "Agency partnership for 8 client Make.com accounts [64]",
+      "body": "We manage 8 B2B clients and want white-label FinOps audits.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-065",
+      "expected_noise": false,
+      "sender": "elena@cloudscale.dev",
+      "subject": "Pipedream sunsetting migration (14 workflows) [65]",
+      "body": "Need help exporting our Pipedream steps before deadline.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-016",
+      "expected_noise": true,
+      "sender": "mailer-daemon@googlemail.com",
+      "subject": "Delivery Status Notification (Failure) [16]",
+      "body": "Address not found",
+      "type": "bounce",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-066",
+      "expected_noise": false,
+      "sender": "david@retailops.com",
+      "subject": "HubSpot Breeze credits burning $350/mo [66]",
+      "body": "Want webhook offloading with strict JSON parsing.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-067",
+      "expected_noise": false,
+      "sender": "priya@medtech-ops.org",
+      "subject": "Intercom Fin $0.99/resolution cost audit [67]",
+      "body": "Can we pre-filter L1 FAQ tickets before Fin triggers?",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-017",
+      "expected_noise": true,
+      "sender": "noreply@github.com",
+      "subject": "[GitHub] Dependabot alert [17]",
+      "body": "Automated security update notice",
+      "type": "notification",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-068",
+      "expected_noise": false,
+      "sender": "tom@b2bdata.io",
+      "subject": "Clay $446/mo CRM sync paywall question [68]",
+      "body": "Want Apify + n8n enrichment waterfall instead.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-069",
+      "expected_noise": false,
+      "sender": "lisa@growthstudio.co",
+      "subject": "n8n v3 Docker upgrade broke Function nodes [69]",
+      "body": "Need help refactoring 6 legacy Function nodes to Code.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-018",
+      "expected_noise": true,
+      "sender": "no-reply@accounts.google.com",
+      "subject": "Security alert [18]",
+      "body": "New sign-in detected",
+      "type": "notification",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-070",
+      "expected_noise": false,
+      "sender": "kevin@saasmetrics.ai",
+      "subject": "Make.com ops exploding on Gmail watch trigger [70]",
+      "body": "35k ops/mo mostly from newsletters and receipts.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-071",
+      "expected_noise": false,
+      "sender": "hannah@opsdesk.com",
+      "subject": "Urgent P1: Production webhook failing with 429 [71]",
+      "body": "Need retryOnFail + Slack dead-letter alert setup.",
+      "type": "incident",
+      "is_bot": false,
+      "priority": "high"
+    },
+    {
+      "id": "zfo-bench-019",
+      "expected_noise": true,
+      "sender": "notifications@slack.com",
+      "subject": "Slackbot reminder [19]",
+      "body": "Weekly digest",
+      "type": "ping",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-072",
+      "expected_noise": false,
+      "sender": "omar@freightflow.io",
+      "subject": "Enterprise webhook volume 85k runs/mo [72]",
+      "body": "Evaluating self-hosted n8n on Railway vs Hetzner.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-073",
+      "expected_noise": false,
+      "sender": "claire@legaltech.co",
+      "subject": "SOC2-friendly local JSON audit inquiry [73]",
+      "body": "Can our team run your auditor internally without uploading JSON?",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-020",
+      "expected_noise": true,
+      "sender": "noreply@zoom.us",
+      "subject": "Cloud recording available [20]",
+      "body": "Your meeting recording is ready",
+      "type": "notification",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-074",
+      "expected_noise": false,
+      "sender": "ben@ecommerce-hub.com",
+      "subject": "Shopify + Notion AI credit cap exceeded [74]",
+      "body": "Looking to batch-summarize orders via Make/n8n.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-075",
+      "expected_noise": false,
+      "sender": "alex.chen@northstarlogistics.io",
+      "subject": "Need Zapier -> n8n migration quote for 12 workflows [75]",
+      "body": "We spend $490/mo on Zapier Team and hit task limits every month. Can we migrate this week?",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-021",
+      "expected_noise": true,
+      "sender": "auto-confirm@amazon.com",
+      "subject": "Your order has shipped [21]",
+      "body": "Tracking number 1Z999",
+      "type": "receipt",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-076",
+      "expected_noise": false,
+      "sender": "sarah@acmesaas.co",
+      "subject": "Jira Rovo bill spiked to $620 after AI rules [76]",
+      "body": "Looking to offload ticket triage to self-hosted n8n + Gemini.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-077",
+      "expected_noise": false,
+      "sender": "mike.ross@finopsagency.com",
+      "subject": "Agency partnership for 8 client Make.com accounts [77]",
+      "body": "We manage 8 B2B clients and want white-label FinOps audits.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-022",
+      "expected_noise": true,
+      "sender": "no-reply@stripe.com",
+      "subject": "Your Stripe receipt #4821 [22]",
+      "body": "Automated payment receipt for $29.00",
+      "type": "receipt",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-078",
+      "expected_noise": false,
+      "sender": "elena@cloudscale.dev",
+      "subject": "Pipedream sunsetting migration (14 workflows) [78]",
+      "body": "Need help exporting our Pipedream steps before deadline.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-079",
+      "expected_noise": false,
+      "sender": "david@retailops.com",
+      "subject": "HubSpot Breeze credits burning $350/mo [79]",
+      "body": "Want webhook offloading with strict JSON parsing.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-023",
+      "expected_noise": true,
+      "sender": "mailer-daemon@googlemail.com",
+      "subject": "Delivery Status Notification (Failure) [23]",
+      "body": "Address not found",
+      "type": "bounce",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-080",
+      "expected_noise": false,
+      "sender": "priya@medtech-ops.org",
+      "subject": "Intercom Fin $0.99/resolution cost audit [80]",
+      "body": "Can we pre-filter L1 FAQ tickets before Fin triggers?",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-081",
+      "expected_noise": false,
+      "sender": "tom@b2bdata.io",
+      "subject": "Clay $446/mo CRM sync paywall question [81]",
+      "body": "Want Apify + n8n enrichment waterfall instead.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-024",
+      "expected_noise": true,
+      "sender": "noreply@github.com",
+      "subject": "[GitHub] Dependabot alert [24]",
+      "body": "Automated security update notice",
+      "type": "notification",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-082",
+      "expected_noise": false,
+      "sender": "lisa@growthstudio.co",
+      "subject": "n8n v3 Docker upgrade broke Function nodes [82]",
+      "body": "Need help refactoring 6 legacy Function nodes to Code.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-083",
+      "expected_noise": false,
+      "sender": "kevin@saasmetrics.ai",
+      "subject": "Make.com ops exploding on Gmail watch trigger [83]",
+      "body": "35k ops/mo mostly from newsletters and receipts.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-025",
+      "expected_noise": true,
+      "sender": "no-reply@accounts.google.com",
+      "subject": "Security alert [25]",
+      "body": "New sign-in detected",
+      "type": "notification",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-084",
+      "expected_noise": false,
+      "sender": "hannah@opsdesk.com",
+      "subject": "Urgent P1: Production webhook failing with 429 [84]",
+      "body": "Need retryOnFail + Slack dead-letter alert setup.",
+      "type": "incident",
+      "is_bot": false,
+      "priority": "high"
+    },
+    {
+      "id": "zfo-bench-085",
+      "expected_noise": false,
+      "sender": "omar@freightflow.io",
+      "subject": "Enterprise webhook volume 85k runs/mo [85]",
+      "body": "Evaluating self-hosted n8n on Railway vs Hetzner.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-026",
+      "expected_noise": true,
+      "sender": "notifications@slack.com",
+      "subject": "Slackbot reminder [26]",
+      "body": "Weekly digest",
+      "type": "ping",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-086",
+      "expected_noise": false,
+      "sender": "claire@legaltech.co",
+      "subject": "SOC2-friendly local JSON audit inquiry [86]",
+      "body": "Can our team run your auditor internally without uploading JSON?",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-087",
+      "expected_noise": false,
+      "sender": "ben@ecommerce-hub.com",
+      "subject": "Shopify + Notion AI credit cap exceeded [87]",
+      "body": "Looking to batch-summarize orders via Make/n8n.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-027",
+      "expected_noise": true,
+      "sender": "noreply@zoom.us",
+      "subject": "Cloud recording available [27]",
+      "body": "Your meeting recording is ready",
+      "type": "notification",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-088",
+      "expected_noise": false,
+      "sender": "alex.chen@northstarlogistics.io",
+      "subject": "Need Zapier -> n8n migration quote for 12 workflows [88]",
+      "body": "We spend $490/mo on Zapier Team and hit task limits every month. Can we migrate this week?",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-089",
+      "expected_noise": false,
+      "sender": "sarah@acmesaas.co",
+      "subject": "Jira Rovo bill spiked to $620 after AI rules [89]",
+      "body": "Looking to offload ticket triage to self-hosted n8n + Gemini.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-028",
+      "expected_noise": true,
+      "sender": "auto-confirm@amazon.com",
+      "subject": "Your order has shipped [28]",
+      "body": "Tracking number 1Z999",
+      "type": "receipt",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-090",
+      "expected_noise": false,
+      "sender": "mike.ross@finopsagency.com",
+      "subject": "Agency partnership for 8 client Make.com accounts [90]",
+      "body": "We manage 8 B2B clients and want white-label FinOps audits.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-091",
+      "expected_noise": false,
+      "sender": "elena@cloudscale.dev",
+      "subject": "Pipedream sunsetting migration (14 workflows) [91]",
+      "body": "Need help exporting our Pipedream steps before deadline.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-029",
+      "expected_noise": true,
+      "sender": "no-reply@stripe.com",
+      "subject": "Your Stripe receipt #4821 [29]",
+      "body": "Automated payment receipt for $29.00",
+      "type": "receipt",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-092",
+      "expected_noise": false,
+      "sender": "david@retailops.com",
+      "subject": "HubSpot Breeze credits burning $350/mo [92]",
+      "body": "Want webhook offloading with strict JSON parsing.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-093",
+      "expected_noise": false,
+      "sender": "priya@medtech-ops.org",
+      "subject": "Intercom Fin $0.99/resolution cost audit [93]",
+      "body": "Can we pre-filter L1 FAQ tickets before Fin triggers?",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-030",
+      "expected_noise": true,
+      "sender": "mailer-daemon@googlemail.com",
+      "subject": "Delivery Status Notification (Failure) [30]",
+      "body": "Address not found",
+      "type": "bounce",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-094",
+      "expected_noise": false,
+      "sender": "tom@b2bdata.io",
+      "subject": "Clay $446/mo CRM sync paywall question [94]",
+      "body": "Want Apify + n8n enrichment waterfall instead.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-095",
+      "expected_noise": false,
+      "sender": "lisa@growthstudio.co",
+      "subject": "n8n v3 Docker upgrade broke Function nodes [95]",
+      "body": "Need help refactoring 6 legacy Function nodes to Code.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-031",
+      "expected_noise": true,
+      "sender": "noreply@github.com",
+      "subject": "[GitHub] Dependabot alert [31]",
+      "body": "Automated security update notice",
+      "type": "notification",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-096",
+      "expected_noise": false,
+      "sender": "kevin@saasmetrics.ai",
+      "subject": "Make.com ops exploding on Gmail watch trigger [96]",
+      "body": "35k ops/mo mostly from newsletters and receipts.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-097",
+      "expected_noise": false,
+      "sender": "hannah@opsdesk.com",
+      "subject": "Urgent P1: Production webhook failing with 429 [97]",
+      "body": "Need retryOnFail + Slack dead-letter alert setup.",
+      "type": "incident",
+      "is_bot": false,
+      "priority": "high"
+    },
+    {
+      "id": "zfo-bench-032",
+      "expected_noise": true,
+      "sender": "no-reply@accounts.google.com",
+      "subject": "Security alert [32]",
+      "body": "New sign-in detected",
+      "type": "notification",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-098",
+      "expected_noise": false,
+      "sender": "omar@freightflow.io",
+      "subject": "Enterprise webhook volume 85k runs/mo [98]",
+      "body": "Evaluating self-hosted n8n on Railway vs Hetzner.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-099",
+      "expected_noise": false,
+      "sender": "claire@legaltech.co",
+      "subject": "SOC2-friendly local JSON audit inquiry [99]",
+      "body": "Can our team run your auditor internally without uploading JSON?",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-033",
+      "expected_noise": true,
+      "sender": "notifications@slack.com",
+      "subject": "Slackbot reminder [33]",
+      "body": "Weekly digest",
+      "type": "ping",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-100",
+      "expected_noise": false,
+      "sender": "ben@ecommerce-hub.com",
+      "subject": "Shopify + Notion AI credit cap exceeded [100]",
+      "body": "Looking to batch-summarize orders via Make/n8n.",
+      "type": "lead",
+      "is_bot": false,
+      "priority": "normal"
+    },
+    {
+      "id": "zfo-bench-034",
+      "expected_noise": true,
+      "sender": "noreply@zoom.us",
+      "subject": "Cloud recording available [34]",
+      "body": "Your meeting recording is ready",
+      "type": "notification",
+      "is_bot": true,
+      "priority": "low"
+    },
+    {
+      "id": "zfo-bench-035",
+      "expected_noise": true,
+      "sender": "auto-confirm@amazon.com",
+      "subject": "Your order has shipped [35]",
+      "body": "Tracking number 1Z999",
+      "type": "receipt",
+      "is_bot": true,
+      "priority": "low"
+    }
+  ]
+}
