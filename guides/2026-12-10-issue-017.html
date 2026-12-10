@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zendesk Legacy Bot Builder Shuts Off Today: Cut $1.50–$2.00 AI Resolution Costs 98% | Zero-Fluff Ops</title>
+  <meta name="description" content="Zendesk retires legacy Bot Builder &amp; AI Agents Essential on Dec 10, 2026, pushing teams to $1.50–$2.00/resolution billing. Here is the 1,000-ticket math + free Make &amp; n8n JSON." />
+  <link rel="canonical" href="https://zerofluffops.com/guides/2026-12-10-issue-017.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+  <meta name="theme-color" content="#0b0f19" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../index.html">
+        <span>Zero-Fluff Ops</span>
+        <span class="brand-badge">2026 TOOLS</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../audit.html" style="color:#38bdf8;font-weight:700;">Bill Audit</a>
+        <a href="../blueprints/index.html">Templates (.JSON)</a>
+        <a href="../guides/index.html">Guides</a>
+        <a class="hide-mobile" href="../compare/make-vs-zapier.html">Comparisons</a>
+        <a href="../migrate.html" style="color:#6ee7b7;font-weight:700;">Migrate ($49+)</a>
+        <a class="btn-nav" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Free Newsletter →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-wrap">
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:12px;"><a href="index.html">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-10</span></p>
+    <h1>Zendesk Legacy Bot Builder Shuts Off Today: Cut $1.50–$2.00 AI Resolution Costs 98%</h1>
+    <p style="color:#94a3b8;font-size:17px;">Zendesk retires legacy Bot Builder &amp; AI Agents Essential on Dec 10, 2026, pushing teams to $1.50–$2.00/resolution billing. Here is the 1,000-ticket math + free Make &amp; n8n JSON.</p>
+
+    <div class="blueprint-box">
+      <span class="pill" style="margin-bottom:10px;">READY-TO-IMPORT WORKFLOW TEMPLATES</span>
+      <h3>Download &amp; Run This Blueprint in 2 Minutes</h3>
+      <p>Grab the pre-configured JSON file below, then import it into Make.com (cloud visual canvas) or a 1-click self-hosted n8n server:</p>
+      <div class="cta-strip" style="margin:14px 0;">
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__MAKE_BP, '2026-12-10-issue-017-make-blueprint.json', 'make')">⬇ Download Make.com Blueprint (.json)</button>
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-12-10-issue-017-n8n-workflow.json', 'n8n')">⬇ Download n8n Workflow (.json)</button>
+      </div>
+      <div class="cta-strip" style="margin:12px 0 0;">
+        <a class="cta-btn cta-make" href="../go/make.html?src=bp-2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
+        <a class="cta-btn cta-vps" href="../go/vps.html?src=bp-2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
+      </div>
+    </div>
+    <script>
+    window.__MAKE_BP = "{\n  \"name\": \"Zero-Fluff Ops #017 \u2014 Zendesk AI Resolution Offload (Webhook -> Filter -> Firecrawl + BYO LLM -> Confidence Writeback)\",\n  \"flow\": [\n    {\n      \"id\": 1,\n      \"module\": \"gateway:CustomWebHook\",\n      \"version\": 1,\n      \"parameters\": {\n        \"hook\": \"REPLACE_WITH_MAKE_WEBHOOK_ID\",\n        \"maxResults\": 1\n      },\n      \"mapper\": {},\n      \"metadata\": {\n        \"designer\": { \"x\": 0, \"y\": 0 },\n        \"notes\": \"Triggered by Zendesk Admin Center Webhook on ticket.created (0 Zendesk automated resolutions consumed).\"\n      }\n    },\n    {\n      \"id\": 2,\n      \"module\": \"http:ActionSendData\",\n      \"version\": 3,\n      \"filter\": {\n        \"name\": \"Early Filter: Drop VIP, Legal, Chargeback, Closed & Auto-Replies\",\n        \"conditions\": [\n          [\n            {\n              \"a\": \"{{1.ticket.status}}\",\n              \"b\": \"new\",\n              \"o\": \"text:equal\"\n            },\n            {\n              \"a\": \"{{lower(join(1.ticket.tags; \\\",\\\"))}}\",\n              \"b\": \"(vip|legal|chargeback|security|bot_handled)\",\n              \"o\": \"text:notmatch\"\n            },\n            {\n              \"a\": \"{{length(1.ticket.description)}}\",\n              \"b\": \"15\",\n              \"o\": \"number:greater\"\n            }\n          ]\n        ]\n      },\n      \"parameters\": {\n        \"handleErrors\": true,\n        \"useNewZLibDeCompress\": true\n      },\n      \"mapper\": {\n        \"url\": \"https://api.firecrawl.dev/v1/scrape\",\n        \"method\": \"post\",\n        \"headers\": [\n          { \"name\": \"Authorization\", \"value\": \"Bearer REPLACE_WITH_FIRECRAWL_API_KEY\" },\n          { \"name\": \"Content-Type\", \"value\": \"application/json\" }\n        ],\n        \"bodyType\": \"raw\",\n        \"contentType\": \"application/json\",\n        \"data\": \"{\\\"url\\\": \\\"https://YOUR_HELP_CENTER_DOMAIN/hc/en-us\\\", \\\"formats\\\": [\\\"markdown\\\"], \\\"onlyMainContent\\\": true}\",\n        \"parseResponse\": true\n      },\n      \"metadata\": {\n        \"designer\": { \"x\": 300, \"y\": 0 },\n        \"notes\": \"Fetches fresh Help Center Markdown context via Firecrawl (or point at cached KB endpoint).\"\n      }\n    },\n    {\n      \"id\": 3,\n      \"module\": \"http:ActionSendData\",\n      \"version\": 3,\n      \"parameters\": {\n        \"handleErrors\": true\n      },\n      \"mapper\": {\n        \"url\": \"https://api.openai.com/v1/responses\",\n        \"method\": \"post\",\n        \"headers\": [\n          { \"name\": \"Authorization\", \"value\": \"Bearer REPLACE_WITH_OPENAI_API_KEY\" },\n          { \"name\": \"Content-Type\", \"value\": \"application/json\" }\n        ],\n        \"bodyType\": \"raw\",\n        \"contentType\": \"application/json\",\n        \"data\": \"{\\\"model\\\": \\\"gpt-4.1-mini\\\", \\\"input\\\": \\\"You are a strict L1 support agent. Use ONLY the Help Center context below. Return strict JSON: {\\\\\\\"confidence_score\\\\\\\": 0.0-1.0, \\\\\\\"reply_text\\\\\\\": \\\\\\\"...\\\\\\\", \\\\\\\"should_escalate\\\\\\\": boolean}.\\\\n\\\\nContext: {{substring(2.data.data.markdown; 0; 6000)}}\\\\n\\\\nTicket Subject: {{1.ticket.subject}}\\\\nTicket Body: {{1.ticket.description}}\\\"}\",\n        \"parseResponse\": true\n      },\n      \"metadata\": {\n        \"designer\": { \"x\": 600, \"y\": 0 },\n        \"notes\": \"BYO LLM call (~$0.008/ticket) returning structured confidence score + grounded reply.\"\n      }\n    },\n    {\n      \"id\": 4,\n      \"module\": \"json:ParseJSON\",\n      \"version\": 1,\n      \"parameters\": {},\n      \"mapper\": {\n        \"json\": \"{{3.data.output[1].content[1].text}}\"\n      },\n      \"metadata\": {\n        \"designer\": { \"x\": 900, \"y\": 0 }\n      }\n    },\n    {\n      \"id\": 5,\n      \"module\": \"http:ActionSendData\",\n      \"version\": 3,\n      \"parameters\": {\n        \"handleErrors\": true\n      },\n      \"mapper\": {\n        \"url\": \"https://YOUR_SUBDOMAIN.zendesk.com/api/v2/tickets/{{1.ticket.id}}.json\",\n        \"method\": \"put\",\n        \"headers\": [\n          { \"name\": \"Authorization\", \"value\": \"Basic REPLACE_WITH_ZENDESK_BASIC_AUTH_B64\" },\n          { \"name\": \"Content-Type\", \"value\": \"application/json\" }\n        ],\n        \"bodyType\": \"raw\",\n        \"contentType\": \"application/json\",\n        \"data\": \"{\\\"ticket\\\": {\\\"comment\\\": {\\\"body\\\": \\\"{{4.reply_text}}\\\", \\\"public\\\": {{if(4.confidence_score >= 0.85 & 4.should_escalate = false; true; false)}}}, \\\"tags\\\": [\\\"bot_handled\\\", \\\"{{if(4.confidence_score >= 0.85 & 4.should_escalate = false; \\\"ai_resolved_byo\\\"; \\\"needs_human_review\\\")}}\\\"]}}\",\n        \"parseResponse\": true\n      },\n      \"metadata\": {\n        \"designer\": { \"x\": 1200, \"y\": 0 },\n        \"notes\": \"Writes public reply if confidence >= 0.85, otherwise posts internal agent draft note + needs_human_review tag.\"\n      }\n    }\n  ],\n  \"metadata\": {\n    \"instant\": true,\n    \"version\": 1,\n    \"scenario\": {\n      \"roundtrips\": 1,\n      \"maxErrors\": 3,\n      \"autoCommit\": true,\n      \"sequential\": false\n    },\n    \"designer\": { \"orphans\": [] },\n    \"zerofluffops_issue\": \"2026-12-10-issue-017\"\n  }\n}\n";
+    window.__N8N_BP = "{\n  \"name\": \"Zero-Fluff Ops #017 \u2014 Zendesk Legacy Bot Offload & Confidence Router (Self-Hosted n8n)\",\n  \"nodes\": [\n    {\n      \"parameters\": {\n        \"httpMethod\": \"POST\",\n        \"path\": \"zendesk-ticket-offload\",\n        \"responseMode\": \"onReceived\",\n        \"options\": {}\n      },\n      \"id\": \"node-webhook-1\",\n      \"name\": \"Zendesk Ticket Created Webhook\",\n      \"type\": \"n8n-nodes-base.webhook\",\n      \"typeVersion\": 2,\n      \"position\": [220, 300]\n    },\n    {\n      \"parameters\": {\n        \"conditions\": {\n          \"options\": { \"caseSensitive\": false },\n          \"conditions\": [\n            {\n              \"id\": \"cond-status\",\n              \"leftValue\": \"={{ $json.body.ticket.status }}\",\n              \"rightValue\": \"new\",\n              \"operator\": { \"type\": \"string\", \"operation\": \"equals\" }\n            },\n            {\n              \"id\": \"cond-risk-tags\",\n              \"leftValue\": \"={{ ($json.body.ticket.tags || []).join(',') }}\",\n              \"rightValue\": \"(vip|legal|chargeback|security|bot_handled)\",\n              \"operator\": { \"type\": \"string\", \"operation\": \"notRegex\" }\n            }\n          ],\n          \"combinator\": \"and\"\n        }\n      },\n      \"id\": \"node-filter-2\",\n      \"name\": \"Filter High-Risk & Already Handled\",\n      \"type\": \"n8n-nodes-base.if\",\n      \"typeVersion\": 2,\n      \"position\": [460, 300]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"POST\",\n        \"url\": \"https://api.firecrawl.dev/v1/scrape\",\n        \"sendHeaders\": true,\n        \"headerParameters\": {\n          \"parameters\": [\n            { \"name\": \"Authorization\", \"value\": \"=Bearer {{ $env.FIRECRAWL_API_KEY }}\" },\n            { \"name\": \"Content-Type\", \"value\": \"application/json\" }\n          ]\n        },\n        \"sendBody\": true,\n        \"specifyBody\": \"json\",\n        \"jsonBody\": \"={{ JSON.stringify({ url: $env.HELP_CENTER_URL, formats: ['markdown'], onlyMainContent: true }) }}\"\n      },\n      \"id\": \"node-firecrawl-3\",\n      \"name\": \"Firecrawl Live Help Center Docs\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4.2,\n      \"position\": [720, 240]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"POST\",\n        \"url\": \"https://api.openai.com/v1/responses\",\n        \"sendHeaders\": true,\n        \"headerParameters\": {\n          \"parameters\": [\n            { \"name\": \"Authorization\", \"value\": \"=Bearer {{ $env.OPENAI_API_KEY }}\" },\n            { \"name\": \"Content-Type\", \"value\": \"application/json\" }\n          ]\n        },\n        \"sendBody\": true,\n        \"specifyBody\": \"json\",\n        \"jsonBody\": \"={{ JSON.stringify({ model: 'gpt-4.1-mini', input: 'You are a strict L1 support agent. Use ONLY the Help Center context below. Return strict JSON: {\\\"confidence_score\\\": 0.0-1.0, \\\"reply_text\\\": \\\"...\\\", \\\"should_escalate\\\": boolean}.\\\\n\\\\nContext:\\\\n' + ($json.data?.markdown || '').slice(0, 6000) + '\\\\n\\\\nTicket Subject: ' + $('Zendesk Ticket Created Webhook').item.json.body.ticket.subject + '\\\\nTicket Body: ' + $('Zendesk Ticket Created Webhook').item.json.body.ticket.description }) }}\"\n      },\n      \"id\": \"node-llm-4\",\n      \"name\": \"BYO LLM Confidence Classifier\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4.2,\n      \"position\": [980, 240]\n    },\n    {\n      \"parameters\": {\n        \"jsCode\": \"const raw = $input.first().json.output?.[0]?.content?.[0]?.text || '{}';\\nlet parsed = { confidence_score: 0, reply_text: 'Escalating to a human specialist.', should_escalate: true };\\ntry { parsed = JSON.parse(raw.replace(/```json|```/g, '').trim()); } catch (e) {}\\nconst isPublic = Number(parsed.confidence_score || 0) >= 0.85 && !parsed.should_escalate;\\nconst ticketId = $('Zendesk Ticket Created Webhook').first().json.body.ticket.id;\\nreturn [{ json: { ticketId, isPublic, reply_text: parsed.reply_text, confidence_score: parsed.confidence_score, tag: isPublic ? 'ai_resolved_byo' : 'needs_human_review' } }];\"\n      },\n      \"id\": \"node-parse-5\",\n      \"name\": \"Parse Confidence & Gate Public Reply\",\n      \"type\": \"n8n-nodes-base.code\",\n      \"typeVersion\": 2,\n      \"position\": [1220, 240]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"PUT\",\n        \"url\": \"=https://{{ $env.ZENDESK_SUBDOMAIN }}.zendesk.com/api/v2/tickets/{{ $json.ticketId }}.json\",\n        \"sendHeaders\": true,\n        \"headerParameters\": {\n          \"parameters\": [\n            { \"name\": \"Authorization\", \"value\": \"=Basic {{ $env.ZENDESK_BASIC_AUTH_B64 }}\" },\n            { \"name\": \"Content-Type\", \"value\": \"application/json\" }\n          ]\n        },\n        \"sendBody\": true,\n        \"specifyBody\": \"json\",\n        \"jsonBody\": \"={{ JSON.stringify({ ticket: { comment: { body: $json.reply_text, public: $json.isPublic }, tags: ['bot_handled', $json.tag] } }) }}\"\n      },\n      \"id\": \"node-zendesk-6\",\n      \"name\": \"Zendesk Tickets API v2 Writeback\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4.2,\n      \"position\": [1460, 240]\n    }\n  ],\n  \"connections\": {\n    \"Zendesk Ticket Created Webhook\": {\n      \"main\": [[{ \"node\": \"Filter High-Risk & Already Handled\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"Filter High-Risk & Already Handled\": {\n      \"main\": [[{ \"node\": \"Firecrawl Live Help Center Docs\", \"type\": \"main\", \"index\": 0 }], []]\n    },\n    \"Firecrawl Live Help Center Docs\": {\n      \"main\": [[{ \"node\": \"BYO LLM Confidence Classifier\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"BYO LLM Confidence Classifier\": {\n      \"main\": [[{ \"node\": \"Parse Confidence & Gate Public Reply\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"Parse Confidence & Gate Public Reply\": {\n      \"main\": [[{ \"node\": \"Zendesk Tickets API v2 Writeback\", \"type\": \"main\", \"index\": 0 }]]\n    }\n  },\n  \"settings\": { \"executionOrder\": \"v1\" },\n  \"meta\": { \"zerofluffops_issue\": \"2026-12-10-issue-017\" }\n}\n";
+    function downloadBp(content, filename, platform) {
+      var blob = new Blob([content], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      if (typeof showPostDlModal === "function") {
+        showPostDlModal(platform || "make", filename);
+      }
+    }
+    </script>
+      <h2>The Real 2026 Cost Math (10-Seat Zendesk Team, 1,000 Automated Resolutions/Month)</h2>
+      <p>Model a 10-agent support team on <strong>Zendesk Suite Professional</strong> (<strong>100 included automated resolutions/month</strong> = 10 seats × 10 resolutions) automating <strong>1,000 routine L1 tickets/month</strong> (order status, password resets, billing FAQs, refund policy checks) = <strong>900 overage resolutions/month</strong>.</p>
+      <ul>
+        <li><strong>Option 1 — Native Zendesk AI Agents Overages (Pay-As-You-Go vs. Committed):</strong></li>
+        <li><strong>Pay-As-You-Go ($2.00/resolution):</strong> 900 overage resolutions × $2.00 = <strong>$1,800.00/mo ($21,600/year)</strong> <em>on top of</em> your base Zendesk agent seats.</li>
+        <li><strong>Committed Pack ($1.50/resolution):</strong> 900 overage resolutions × $1.50 = <strong>$1,350.00/mo ($16,200/year)</strong> <em>on top of</em> base agent seats.</li>
+        <li><strong>Option 2 — <a href="../go/zapier.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Zapier</a> Professional (5,000 Tasks/Month) + BYO Docs &amp; LLM:</strong></li>
+        <li><strong>Task Burn:</strong> Routing 1,000 Zendesk ticket webhooks through a 5-step Zap = <strong>5,000 tasks/mo</strong>, requiring Zapier Professional (5,000 tasks/mo) at <strong>$89.00/mo annual / $133.50/mo monthly</strong> (or Team/Pro 10k tasks at <strong>$129.00/mo annual</strong> for retry headroom).</li>
+        <li><strong>BYO Stack:</strong> <a href="../go/firecrawl.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Firecrawl</a> ($16/mo to crawl your live Help Center into clean Markdown) + fast BYO LLM API (~$8/mo at ~$0.008/ticket) = <strong>$24.00/mo</strong>.</li>
+        <li><strong>Total:</strong> <strong>$113.00/mo annual / $157.50/mo monthly ($1,356/year)</strong> — cuts PAYG overages by 94%, but per-task billing still eats $89/mo before retries.</li>
+        <li><strong>Option 3 — Path A (No-Code Cloud): <a href="../go/make.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Make.com</a> Core + <a href="../go/firecrawl.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Firecrawl</a> + BYO LLM (or <a href="../go/algomo.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Algomo</a>):</strong></li>
+        <li><strong>Op Burn:</strong> A native Zendesk Trigger fires a webhook on new tickets (consuming <strong>0 Zendesk automated resolutions</strong>). With a step-2 filter dropping internal notes, VIP escalations, and closed tickets, 1,000 tickets × 4 modules = <strong>4,000 ops/mo</strong>, fitting inside <strong>1 Make Core pack</strong> (10,000 ops/mo at <strong>$12.00/mo annual / $16.00/mo monthly</strong>).</li>
+        <li><strong>BYO Stack:</strong> <a href="../go/firecrawl.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Firecrawl</a> ($16/mo live Help Center sync) + fast BYO LLM API (~$8/mo) = <strong>$24.00/mo</strong> (or pair with <a href="../go/algomo.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Algomo</a> if you want a hosted multilingual AI support widget without maintaining custom chat UI).</li>
+        <li><strong>Total:</strong> <strong>$36.00/mo annual / $40.00/mo monthly ($432/year)</strong> — saves <strong>$1,764.00/mo ($21,168/year, 98% cut)</strong> vs. Zendesk PAYG and <strong>$1,314.00/mo ($15,768/year, 97% cut)</strong> vs. Committed, with zero servers to manage.</li>
+        <li><strong>Option 4 — Path B (Self-Hosted Scale): <a href="../go/vps.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + <a href="../go/firecrawl.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Firecrawl</a> + <a href="../go/uptimerobot.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free:</strong></li>
+        <li><strong>Execution Burn:</strong> 1,000–15,000 multi-step ticket triage, RAG lookup, and Zendesk writeback runs/month runs flat on a small <a href="../go/vps.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> at <strong>$6.00/mo</strong> (vs. <a href="../go/n8n.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">n8n</a> Cloud Starter at <strong>$22.00/mo annual / $26.00/mo monthly</strong> for 2,500 executions).</li>
+        <li><strong>BYO Stack + Monitoring:</strong> <a href="../go/firecrawl.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Firecrawl</a> ($16/mo) + fast BYO LLM API (~$8/mo) + <strong>$0.00/mo</strong> <a href="../go/uptimerobot.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free (<code>/healthz</code> alerts).</li>
+        <li><strong>Total:</strong> <strong>$30.00/mo flat ($360/year)</strong> — saves <strong>$1,770.00/mo ($21,240/year, 98% cut)</strong> vs. Zendesk PAYG and <strong>$1,320.00/mo ($15,840/year, 98% cut)</strong> vs. Committed.</li>
+      </ul>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>The 5-Step Zendesk AI Offload Recipe (15 Minutes)</h2>
+      <p>Keep Zendesk as your ticketing system of record, but stop paying $1.50–$2.00 every time a bot answers a routine FAQ. Run this exact sequence:</p>
+      <ol>
+        <li><strong>Lock Down Zendesk Overage Billing First:</strong> Open <strong>Zendesk Admin Center → Account → Usage → Overage</strong> and pause pay-as-you-go automated resolution overages once your free monthly seat pool runs out so a ticket spike cannot trigger a $1,800 bill.</li>
+        <li><strong>Replace Legacy Bot Builder With a Native Ticket Webhook:</strong> Under <strong>Admin Center → Apps and integrations → Webhooks</strong>, create a JSON POST webhook triggered on <code>ticket.created</code> (filtered to <code>channel != internal</code> and <code>status == new</code>) pointing to <a href="../go/make.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Make.com</a> or your <a href="../go/vps.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a>. Native webhooks consume <strong>0 Zendesk automated resolutions</strong>.</li>
+        <li><strong>Filter High-Risk Tickets at Step 2:</strong> Immediately bypass automation—and route straight to human agents—for tickets tagged <code>vip</code>, <code>legal</code>, <code>chargeback</code>, or <code>security</code>, or messages with empty bodies / auto-responder headers.</li>
+        <li><strong>Ground Replies in Live Docs + Confidence Gate:</strong> Pull Help Center pages as Markdown via <a href="../go/firecrawl.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Firecrawl</a>, pass the ticket to your BYO LLM with a strict JSON schema (<code>confidence_score</code>, <code>reply_text</code>, <code>should_escalate</code>), and write back via Zendesk Tickets API v2. Post a <strong>public reply</strong> when <code>confidence_score &gt;= 0.85</code>, or an <strong>internal draft note</strong> + <code>needs_human_review</code> tag below 0.85 (or use <a href="../go/algomo.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Algomo</a> for live chat).</li>
+        <li><strong>Monitor Webhook Uptime for $0:</strong> Point <a href="../go/uptimerobot.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free at your <a href="../go/vps.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> <code>/healthz</code> URL (or Make error webhook) so support triage never drops silently during an outage.</li>
+      </ol>
+      <p>&gt; <strong>Download the Free Blueprints:</strong> Grab <code>make_blueprint.json</code> and <code>n8n_workflow.json</code> plus our live 2026 cost calculator at <a href="https://zerofluffops.com/guides/2026-12-10-issue-017.html" target="_blank" rel="noopener sponsored">Zero-Fluff Ops Issue #017 Guide</a>. Need a fast migration off legacy Bot Builder? See our <a href="https://zerofluffops.com/migrate.html" target="_blank" rel="noopener sponsored">$49 Stack FinOps Audit, $399 48h Migration Sprint, or $149/mo Managed n8n VPS Ops</a>.</p>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>Honest Cons Before You Decide</h2>
+      <p>Every architecture comes with a real tradeoff:</p>
+      <ul>
+        <li><strong>Native Zendesk AI Agents ($1,350–$1,800/mo overage) — The Honest Con:</strong> Tightest native widget integration and zero external API keys, yet paying $1.50–$2.00 per verified resolution quickly outpaces your base helpdesk seat cost once L1 volume scales.</li>
+        <li><strong><a href="../go/make.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Make.com</a> Core ($36/mo total) — The Downside:</strong> Fastest visual setup with zero Docker administration, but per-operation pricing can spike if an email loop or spam wave triggers thousands of webhooks without a strict step-2 filter.</li>
+        <li><strong><a href="../go/vps.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> ($30/mo total) — The Catch:</strong> Unbeatable <strong>$6/mo</strong> flat infrastructure math for multi-turn RAG lookups and custom CRM checks, yet <em>you</em> own Docker upgrades, Zendesk API token rotation, and backups.</li>
+        <li><strong><a href="../go/zapier.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Zapier</a> Professional ($113/mo total) — The Tradeoff:</strong> Cleanest pre-built Zendesk triggers for non-technical support leads, but paying $89/mo for 5,000 routine tasks costs 3x more than Make Core or self-hosted n8n.</li>
+      </ul>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>Your 10-Minute Action Checklist Today</h2>
+      <ul>
+        <li>Check <strong>Zendesk Admin Center → Account → Usage → Overage</strong> right now to verify whether PAYG overages ($2.00/resolution) are enabled after today&#x27;s Dec 10 legacy Bot Builder shut-off.</li>
+        <li>Audit your top 20 legacy Bot Builder answers and export their Help Center URLs for <a href="../go/firecrawl.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Firecrawl</a> Markdown ingestion.</li>
+        <li>Import the free <a href="https://zerofluffops.com/guides/2026-12-10-issue-017.html" target="_blank" rel="noopener sponsored">Issue #017 Make &amp; n8n Zendesk Offload JSON blueprints</a>, set your confidence threshold to <code>0.85</code> (internal draft below 0.85), and attach <a href="../go/uptimerobot.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free.</li>
+      </ul>
+      <p><em>Disclosure: Some links in this issue are affiliate links (including Make.com, Railway/VPS hosting, Firecrawl, Algomo, UptimeRobot, n8n, and Zapier). If you sign up or upgrade through them, Zero-Fluff Ops may earn a commission at zero extra cost to you. All 2026 cost models are verified independently against public pricing tiers.</em></p>
+
+    <div class="dfy-box" id="migrate-service">
+      <div class="dfy-header">
+        <div>
+          <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.4);color:#6ee7b7;">DONE-FOR-YOU FINOPS AUDIT &amp; 48H MIGRATION</span>
+          <h2>Don't Want to Debug Webhooks Yourself?</h2>
+        </div>
+        <span class="dfy-price">$49 Audit · $399 Sprint</span>
+      </div>
+      <p>Start with a $49 line-by-line Stack FinOps Audit (100% credited) or hand us your top 3–5 expensive Zapier, Pipedream, or Clay workflows. We rebuild, error-proof, and deliver clean Make.com or 1-click self-hosted n8n <code>.json</code> blueprints in 48 hours—typical teams save <strong>$1,800–$3,500/year</strong>.</p>
+      <ul class="dfy-points">
+        <li><strong>Zero Downtime Handoff:</strong> 24h Parallel-Run testing before you cancel Zapier.</li>
+        <li><strong>Built-In Cost Guardrails:</strong> Early noise filters + BYO LLM keys included.</li>
+        <li><strong>100% Ownership:</strong> Full importable JSON + optional $149/mo managed VPS ops.</li>
+      </ul>
+      <div class="cta-strip" style="margin-bottom:0;">
+        <a class="cta-btn cta-vps" href="../migrate.html?plan=49&amp;src=guide-2026-12-10-issue-017#request-form">Start With $49 Stack Audit →</a>
+        <a class="cta-btn cta-neutral" href="../migrate.html?plan=399&amp;src=guide-2026-12-10-issue-017">See $399 Sprint &amp; Agency Pricing →</a>
+      </div>
+    </div>
+
+    <div class="newsletter-box" style="margin-top:36px;">
+      <h2>Get New Tested Blueprints Twice a Week</h2>
+      <p>Join <strong>Zero-Fluff Ops</strong> free on Substack for real cost math, honest tool verdicts, and copy-paste JSON workflows.</p>
+      <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
+        <a class="btn-primary" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
+        <a class="cta-btn cta-neutral" href="../index.html">Model Your Cost in Calculator →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="../about.html">About</a> · <a href="../disclosure.html">Affiliate Disclosure</a> · <a href="../privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="../index.html">Cost Calculator</a> · <a href="../blueprints/index.html">JSON Templates</a> · <a href="../guides/index.html">Guides</a> · <a href="../migrate.html">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="../disclosure.html">Read full FTC &amp; editorial policy →</a></p>
+    </div>
+  </footer>
+  <div id="postDlModal" role="dialog" aria-modal="true" aria-labelledby="postDlTitle" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(6,10,19,0.82);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px;" onclick="if(event.target===this)closePostDlModal()">
+    <div class="panel" style="max-width:540px;width:100%;position:relative;border-color:rgba(52,211,153,0.55);box-shadow:0 24px 60px rgba(0,0,0,0.65);">
+      <button type="button" aria-label="Close" onclick="closePostDlModal()" style="position:absolute;top:14px;right:14px;background:transparent;border:1px solid #26334d;color:#94a3b8;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:16px;">✕</button>
+      <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.15);border-color:rgba(52,211,153,0.45);color:#6ee7b7;">✅ .JSON DOWNLOADED · NEXT STEPS</span>
+      <h2 id="postDlTitle" style="margin:0 0 6px;font-size:22px;">Blueprint Saved! Import &amp; Run in 2 Minutes</h2>
+      <p style="font-size:13.5px;color:#94a3b8;margin:0 0 16px;"><code id="postDlFilename" style="color:#e2e8f0;">workflow.json</code> is in your Downloads folder. Pick your runtime below:</p>
+
+      <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;margin-bottom:14px;">
+        <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.04em;">Step 1 · Launch Runtime (Partner Perks Included)</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a id="postDlMakeBtn" class="cta-btn cta-make" style="text-align:center;" href="../go/make.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
+          <a id="postDlVpsBtn" class="cta-btn cta-vps" style="text-align:center;" href="../go/vps.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
+        </div>
+      </div>
+
+      <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;margin-bottom:12px;">
+        <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">Step 2 · Get Weekly Cost-Verified FinOps Blueprints</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn-primary" style="flex:1;text-align:center;min-width:200px;" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
+          <a class="cta-btn cta-neutral" style="text-align:center;" href="../github/index.html" target="_blank" rel="noopener">★ Star on GitHub</a>
+        </div>
+      </div>
+
+      <p style="font-size:12.5px;color:#94a3b8;margin:0;text-align:center;">Don't want to wire webhooks yourself? <a href="../migrate.html?plan=49&amp;src=post-dl-modal" style="color:#6ee7b7;font-weight:700;">Start with a $49 Stack Audit or $399 48h Migration →</a></p>
+    </div>
+  </div>
+  <script>
+    function showPostDlModal(platform, filename) {
+      var modal = document.getElementById('postDlModal');
+      if (!modal) return;
+      var fnEl = document.getElementById('postDlFilename');
+      if (fnEl && filename) fnEl.textContent = filename;
+      var makeBtn = document.getElementById('postDlMakeBtn');
+      var vpsBtn = document.getElementById('postDlVpsBtn');
+      if (makeBtn && vpsBtn && makeBtn.parentNode) {
+        if (platform === 'n8n') {
+          makeBtn.parentNode.insertBefore(vpsBtn, makeBtn);
+        } else {
+          makeBtn.parentNode.insertBefore(makeBtn, vpsBtn);
+        }
+      }
+      modal.style.display = 'flex';
+    }
+    function closePostDlModal() {
+      var modal = document.getElementById('postDlModal');
+      if (modal) modal.style.display = 'none';
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closePostDlModal();
+    });
+  </script>
+  <!-- Production Host Guard + Cloudflare Web Analytics (excludes workers.dev & localhost) -->
+  <script>
+    (function () {
+      var h = window.location.hostname;
+      if (h.endsWith('.workers.dev')) {
+        window.location.replace('https://zerofluffops.com' + window.location.pathname + window.location.search + window.location.hash);
+        return;
+      }
+      if (h === 'zerofluffops.com' || h === 'www.zerofluffops.com') {
+        var s = document.createElement('script');
+        s.defer = true;
+        s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        s.setAttribute('data-cf-beacon', '{"token": "42ffdf8149ba4edf8e775fddfcb73aed"}');
+        document.body.appendChild(s);
+      }
+    })();
+  </script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

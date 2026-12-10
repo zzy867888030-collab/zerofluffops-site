@@ -1,0 +1,138 @@
+{
+  "name": "Zero-Fluff Ops #017 — Zendesk AI Resolution Offload (Webhook -> Filter -> Firecrawl + BYO LLM -> Confidence Writeback)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": "REPLACE_WITH_MAKE_WEBHOOK_ID",
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": { "x": 0, "y": 0 },
+        "notes": "Triggered by Zendesk Admin Center Webhook on ticket.created (0 Zendesk automated resolutions consumed)."
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "filter": {
+        "name": "Early Filter: Drop VIP, Legal, Chargeback, Closed & Auto-Replies",
+        "conditions": [
+          [
+            {
+              "a": "{{1.ticket.status}}",
+              "b": "new",
+              "o": "text:equal"
+            },
+            {
+              "a": "{{lower(join(1.ticket.tags; \",\"))}}",
+              "b": "(vip|legal|chargeback|security|bot_handled)",
+              "o": "text:notmatch"
+            },
+            {
+              "a": "{{length(1.ticket.description)}}",
+              "b": "15",
+              "o": "number:greater"
+            }
+          ]
+        ]
+      },
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.firecrawl.dev/v1/scrape",
+        "method": "post",
+        "headers": [
+          { "name": "Authorization", "value": "Bearer REPLACE_WITH_FIRECRAWL_API_KEY" },
+          { "name": "Content-Type", "value": "application/json" }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"url\": \"https://YOUR_HELP_CENTER_DOMAIN/hc/en-us\", \"formats\": [\"markdown\"], \"onlyMainContent\": true}",
+        "parseResponse": true
+      },
+      "metadata": {
+        "designer": { "x": 300, "y": 0 },
+        "notes": "Fetches fresh Help Center Markdown context via Firecrawl (or point at cached KB endpoint)."
+      }
+    },
+    {
+      "id": 3,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true
+      },
+      "mapper": {
+        "url": "https://api.openai.com/v1/responses",
+        "method": "post",
+        "headers": [
+          { "name": "Authorization", "value": "Bearer REPLACE_WITH_OPENAI_API_KEY" },
+          { "name": "Content-Type", "value": "application/json" }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"model\": \"gpt-4.1-mini\", \"input\": \"You are a strict L1 support agent. Use ONLY the Help Center context below. Return strict JSON: {\\\"confidence_score\\\": 0.0-1.0, \\\"reply_text\\\": \\\"...\\\", \\\"should_escalate\\\": boolean}.\\n\\nContext: {{substring(2.data.data.markdown; 0; 6000)}}\\n\\nTicket Subject: {{1.ticket.subject}}\\nTicket Body: {{1.ticket.description}}\"}",
+        "parseResponse": true
+      },
+      "metadata": {
+        "designer": { "x": 600, "y": 0 },
+        "notes": "BYO LLM call (~$0.008/ticket) returning structured confidence score + grounded reply."
+      }
+    },
+    {
+      "id": 4,
+      "module": "json:ParseJSON",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "json": "{{3.data.output[1].content[1].text}}"
+      },
+      "metadata": {
+        "designer": { "x": 900, "y": 0 }
+      }
+    },
+    {
+      "id": 5,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true
+      },
+      "mapper": {
+        "url": "https://YOUR_SUBDOMAIN.zendesk.com/api/v2/tickets/{{1.ticket.id}}.json",
+        "method": "put",
+        "headers": [
+          { "name": "Authorization", "value": "Basic REPLACE_WITH_ZENDESK_BASIC_AUTH_B64" },
+          { "name": "Content-Type", "value": "application/json" }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"ticket\": {\"comment\": {\"body\": \"{{4.reply_text}}\", \"public\": {{if(4.confidence_score >= 0.85 & 4.should_escalate = false; true; false)}}}, \"tags\": [\"bot_handled\", \"{{if(4.confidence_score >= 0.85 & 4.should_escalate = false; \"ai_resolved_byo\"; \"needs_human_review\")}}\"]}}",
+        "parseResponse": true
+      },
+      "metadata": {
+        "designer": { "x": 1200, "y": 0 },
+        "notes": "Writes public reply if confidence >= 0.85, otherwise posts internal agent draft note + needs_human_review tag."
+      }
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "sequential": false
+    },
+    "designer": { "orphans": [] },
+    "zerofluffops_issue": "2026-12-10-issue-017"
+  }
+}

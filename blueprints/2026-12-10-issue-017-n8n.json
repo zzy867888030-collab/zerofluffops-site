@@ -1,0 +1,137 @@
+{
+  "name": "Zero-Fluff Ops #017 — Zendesk Legacy Bot Offload & Confidence Router (Self-Hosted n8n)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "zendesk-ticket-offload",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "node-webhook-1",
+      "name": "Zendesk Ticket Created Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": false },
+          "conditions": [
+            {
+              "id": "cond-status",
+              "leftValue": "={{ $json.body.ticket.status }}",
+              "rightValue": "new",
+              "operator": { "type": "string", "operation": "equals" }
+            },
+            {
+              "id": "cond-risk-tags",
+              "leftValue": "={{ ($json.body.ticket.tags || []).join(',') }}",
+              "rightValue": "(vip|legal|chargeback|security|bot_handled)",
+              "operator": { "type": "string", "operation": "notRegex" }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "node-filter-2",
+      "name": "Filter High-Risk & Already Handled",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.firecrawl.dev/v1/scrape",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $env.FIRECRAWL_API_KEY }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ url: $env.HELP_CENTER_URL, formats: ['markdown'], onlyMainContent: true }) }}"
+      },
+      "id": "node-firecrawl-3",
+      "name": "Firecrawl Live Help Center Docs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [720, 240]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/responses",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $env.OPENAI_API_KEY }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-4.1-mini', input: 'You are a strict L1 support agent. Use ONLY the Help Center context below. Return strict JSON: {\"confidence_score\": 0.0-1.0, \"reply_text\": \"...\", \"should_escalate\": boolean}.\\n\\nContext:\\n' + ($json.data?.markdown || '').slice(0, 6000) + '\\n\\nTicket Subject: ' + $('Zendesk Ticket Created Webhook').item.json.body.ticket.subject + '\\nTicket Body: ' + $('Zendesk Ticket Created Webhook').item.json.body.ticket.description }) }}"
+      },
+      "id": "node-llm-4",
+      "name": "BYO LLM Confidence Classifier",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [980, 240]
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.output?.[0]?.content?.[0]?.text || '{}';\nlet parsed = { confidence_score: 0, reply_text: 'Escalating to a human specialist.', should_escalate: true };\ntry { parsed = JSON.parse(raw.replace(/```json|```/g, '').trim()); } catch (e) {}\nconst isPublic = Number(parsed.confidence_score || 0) >= 0.85 && !parsed.should_escalate;\nconst ticketId = $('Zendesk Ticket Created Webhook').first().json.body.ticket.id;\nreturn [{ json: { ticketId, isPublic, reply_text: parsed.reply_text, confidence_score: parsed.confidence_score, tag: isPublic ? 'ai_resolved_byo' : 'needs_human_review' } }];"
+      },
+      "id": "node-parse-5",
+      "name": "Parse Confidence & Gate Public Reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1220, 240]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://{{ $env.ZENDESK_SUBDOMAIN }}.zendesk.com/api/v2/tickets/{{ $json.ticketId }}.json",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Basic {{ $env.ZENDESK_BASIC_AUTH_B64 }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ ticket: { comment: { body: $json.reply_text, public: $json.isPublic }, tags: ['bot_handled', $json.tag] } }) }}"
+      },
+      "id": "node-zendesk-6",
+      "name": "Zendesk Tickets API v2 Writeback",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1460, 240]
+    }
+  ],
+  "connections": {
+    "Zendesk Ticket Created Webhook": {
+      "main": [[{ "node": "Filter High-Risk & Already Handled", "type": "main", "index": 0 }]]
+    },
+    "Filter High-Risk & Already Handled": {
+      "main": [[{ "node": "Firecrawl Live Help Center Docs", "type": "main", "index": 0 }], []]
+    },
+    "Firecrawl Live Help Center Docs": {
+      "main": [[{ "node": "BYO LLM Confidence Classifier", "type": "main", "index": 0 }]]
+    },
+    "BYO LLM Confidence Classifier": {
+      "main": [[{ "node": "Parse Confidence & Gate Public Reply", "type": "main", "index": 0 }]]
+    },
+    "Parse Confidence & Gate Public Reply": {
+      "main": [[{ "node": "Zendesk Tickets API v2 Writeback", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "meta": { "zerofluffops_issue": "2026-12-10-issue-017" }
+}
