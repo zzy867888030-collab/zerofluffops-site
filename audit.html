@@ -142,13 +142,18 @@
 
         <div id="audFindings" style="margin:14px 0;"></div>
 
-        <div class="cta-strip" style="margin-top:16px;margin-bottom:10px;">
-          <a class="cta-btn cta-vps" href="migrate.html">Book $49 Stack Audit (100% Credited) →</a>
+        <div id="audSmartCta" style="background:linear-gradient(135deg,rgba(56,189,248,0.10),rgba(15,23,42,0.92));border:1px solid rgba(56,189,248,0.45);border-radius:12px;padding:12px 14px;margin:12px 0;"></div>
+
+        <div class="cta-strip" style="margin-top:12px;margin-bottom:10px;">
           <a class="cta-btn cta-make" href="go/make.html?src=audit-tool" target="_blank" rel="noopener sponsored">Try Make Free (10k Ops) →</a>
-          <a class="cta-btn cta-neutral" href="go/vps.html?src=audit-tool" target="_blank" rel="noopener sponsored">Deploy 1-Click n8n VPS →</a>
-          <a class="cta-btn cta-neutral" href="go/uptimerobot.html?src=audit-tool" target="_blank" rel="noopener sponsored">Monitor n8n With UptimeRobot →</a>
+          <a class="cta-btn cta-vps" href="go/vps.html?src=audit-tool" target="_blank" rel="noopener sponsored">Deploy 1-Click n8n VPS (~$6/mo) →</a>
+          <a class="cta-btn cta-neutral" style="border-color:rgba(251,191,36,0.6);color:#fde68a;" href="https://zzywhirl11.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">All 34 Blueprints ZIP ($19) →</a>
+          <a class="cta-btn cta-neutral" href="migrate.html">Book $49 Stack Audit →</a>
         </div>
-        <button type="button" class="share-btn" id="copyAuditBtn" onclick="copyAuditMarkdown()">Copy Full Diagnostic Report (Markdown)</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="share-btn" id="shareAuditBtn" onclick="copyShareAuditUrl()" style="flex:1;min-width:210px;border-color:rgba(52,211,153,0.6);color:#6ee7b7;font-weight:700;">🔗 Copy Shareable ROI Link (Slack / Team)</button>
+          <button type="button" class="share-btn" id="copyAuditBtn" onclick="copyAuditMarkdown()" style="flex:1;min-width:210px;">Copy Full Diagnostic Report (Markdown)</button>
+        </div>
       </div>
     </div>
   </main>
@@ -173,6 +178,29 @@
       const elJsonStatus = document.getElementById('jsonStatus');
 
       let lastReportMd = "";
+      let lastAuditSignal = null;
+      let telemetryTimer = null;
+
+      function sendFlywheelSignal(sig) {
+        try {
+          if (!navigator.sendBeacon) return;
+          if (location.hostname !== 'zerofluffops.com' && location.hostname !== 'www.zerofluffops.com') return;
+          navigator.sendBeacon('/api/telemetry', JSON.stringify(sig));
+        } catch (e) {}
+      }
+
+      // Hydrate inputs from shareable ROI URL query (?p=zapier&b=350&r=8000&f=5&ai=1&nf=1)
+      (function hydrateFromQuery() {
+        const q = new URLSearchParams(window.location.search);
+        if (q.get('p') && Array.from(elPlatform.options).some(function(o) { return o.value === q.get('p'); })) {
+          elPlatform.value = q.get('p');
+        }
+        if (q.get('b')) elBill.value = Math.max(0, Number(q.get('b')) || 0);
+        if (q.get('r')) elRuns.value = Math.max(100, Number(q.get('r')) || 1000);
+        if (q.get('f')) elFlows.value = Math.max(1, Number(q.get('f')) || 1);
+        if (q.has('ai')) elAi.checked = q.get('ai') !== '0';
+        if (q.has('nf')) elNoise.checked = q.get('nf') !== '0';
+      })();
 
       function inspectJson(raw) {
         const trimmed = (raw || '').trim();
@@ -190,11 +218,22 @@
           const count = isMake ? obj.flow.length : isN8n ? obj.nodes.length : Object.keys(obj).length;
           const hasFilter = /filter|if|notcontain|notContains/i.test(str);
           const hasLlm = /openai|anthropic|gemini|generateContent|chat\/completions|langchain/i.test(str);
+          const hasScraping = /apify|firecrawl|scrape|crawl|cheerio|puppeteer|webSearch|httpRequest/i.test(str);
+          const hasCrm = /hubspot|salesforce|pipedrive|clay|clearbit|apollo/i.test(str);
+          const hasJira = /jira|atlassian|rovo/i.test(str);
+          const hasV3Purged = isN8n && /n8n-nodes-base\.(function|functionItem|cron|interval|itemLists)"/i.test(str);
           const hasBadEnv = /\{\{env\./.test(str);
           const missingParse = /generateContent/i.test(str) && isN8n && !/n8n-nodes-base\.code|n8n-nodes-base\.set/i.test(str);
+          const cats = [];
+          if (hasLlm) cats.push('llm');
+          if (hasScraping) cats.push('scraping');
+          if (hasCrm) cats.push('crm');
+          if (hasJira) cats.push('jira');
+          if (hasFilter) cats.push('filter');
+          if (hasV3Purged) cats.push('v3_purged');
           elJsonStatus.textContent = 'Parsed locally: ' + platform + ' (' + count + ' top-level modules/nodes) ✓';
           elJsonStatus.style.color = '#6ee7b7';
-          return { platform, count, hasFilter, hasLlm, hasBadEnv, missingParse };
+          return { platform, count, hasFilter, hasLlm, hasScraping, hasCrm, hasJira, hasV3Purged, hasBadEnv, missingParse, cats };
         } catch (e) {
           elJsonStatus.textContent = 'Invalid JSON syntax: ' + e.message;
           elJsonStatus.style.color = '#fca5a5';
@@ -259,6 +298,7 @@
         if (j) {
           if (j.hasBadEnv) flags.push({ cls: 'warn', text: 'JSON BUG DETECTED: Found invalid Make syntax "{env.*}" — replace with Scenario Inputs or Connection variables before import.' });
           if (j.missingParse) flags.push({ cls: 'warn', text: 'JSON BUG DETECTED: n8n calls Gemini REST without a Code/Set JSON parser node — downstream IF/Notion fields will be undefined.' });
+          if (j.hasV3Purged) flags.push({ cls: 'warn', text: 'n8n v3 BREAKING NODE: Found legacy purged node (Function / Cron / Interval / Item Lists) — refactor before upgrading to n8n v3 Docker.' });
           if (!j.hasFilter) flags.push({ cls: 'info', text: 'JSON AUDIT: No early noise filter detected in pasted blueprint (' + j.platform + ', ' + j.count + ' nodes).' });
           else flags.push({ cls: 'ok', text: 'JSON AUDIT: Early filter detected in ' + j.platform + ' (' + j.count + ' nodes) ✓' });
         }
@@ -269,6 +309,50 @@
         document.getElementById('audFindings').innerHTML = flags
           .map(function(f) { return '<div class="audit-flag ' + f.cls + '">' + f.text + '</div>'; })
           .join('');
+
+        // Dynamic Node-Aware High-ROI Recommendation (Flywheel Gear 4)
+        const smartBox = document.getElementById('audSmartCta');
+        if (smartBox) {
+          if ((j && j.hasScraping) || plat === 'clay') {
+            smartBox.innerHTML =
+              '<div style="font-size:12px;font-weight:800;color:#7dd3fc;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">🎯 Recommended For Your Scraping / Enrichment Stack</div>' +
+              '<div style="font-size:13.5px;color:#e2e8f0;margin-bottom:8px;">Replace overpriced native web-search &amp; Clay credits with flat-rate scraping actors + LLM-ready Markdown:</div>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+              '<a class="cta-btn cta-vps" style="font-size:13px;padding:8px 12px;" href="go/apify.html?src=audit-smart" target="_blank" rel="noopener sponsored">Try Apify Actors (Free Tier) →</a>' +
+              '<a class="cta-btn cta-make" style="font-size:13px;padding:8px 12px;" href="go/firecrawl.html?src=audit-smart" target="_blank" rel="noopener sponsored">Try Firecrawl Markdown API (10% Off) →</a>' +
+              '</div>';
+          } else if (runs >= 10000 || (j && j.hasV3Purged)) {
+            smartBox.innerHTML =
+              '<div style="font-size:12px;font-weight:800;color:#6ee7b7;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">🎯 Recommended For High-Volume (' + runs.toLocaleString() + '+ Runs/Mo)</div>' +
+              '<div style="font-size:13.5px;color:#e2e8f0;margin-bottom:8px;">Per-task billing explodes at this volume. Move to flat-rate self-hosted n8n + UptimeRobot monitoring:</div>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+              '<a class="cta-btn cta-vps" style="font-size:13px;padding:8px 12px;" href="go/vps.html?src=audit-smart" target="_blank" rel="noopener sponsored">Deploy 1-Click n8n VPS (~$6/mo) →</a>' +
+              '<a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="go/uptimerobot.html?src=audit-smart" target="_blank" rel="noopener sponsored">Free UptimeRobot Alerts →</a>' +
+              '</div>';
+          } else {
+            smartBox.innerHTML =
+              '<div style="font-size:12px;font-weight:800;color:#fde68a;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">🎯 Fastest Cost-Cut Path For Your Stack</div>' +
+              '<div style="font-size:13.5px;color:#e2e8f0;margin-bottom:8px;">Import pre-filtered Make.com or n8n blueprints today—skip 10+ hours of rebuilding from scratch:</div>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+              '<a class="cta-btn cta-make" style="font-size:13px;padding:8px 12px;" href="go/make.html?src=audit-smart" target="_blank" rel="noopener sponsored">Claim 1 Mo Make.com Core Free →</a>' +
+              '<a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;border-color:rgba(251,191,36,0.65);color:#fde68a;" href="https://zzywhirl11.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Download All 34 Blueprints ($19) →</a>' +
+              '</div>';
+          }
+        }
+
+        lastAuditSignal = {
+          event: 'audit',
+          platform: plat,
+          bill_usd: bill,
+          runs_mo: runs,
+          flows: flows,
+          save_yr_usd: saveYr,
+          has_ai: useAi,
+          missing_filter: j ? !j.hasFilter : noFilter,
+          has_json: Boolean(j),
+          detected_cats: j ? j.cats : [],
+          path: location.pathname
+        };
 
         lastReportMd = [
           '### Zero-Fluff Ops — 2026 Automation FinOps Audit',
@@ -281,9 +365,31 @@
           'Findings:',
           ...flags.map(function(f) { return '- ' + f.text; }),
           '',
-          'Generated locally at https://zerofluffops.com/audit.html'
+          'Interactive link: ' + buildShareUrl()
         ].join('\n');
       }
+
+      function buildShareUrl() {
+        const q = new URLSearchParams({
+          p: elPlatform.value,
+          b: String(Math.max(0, Number(elBill.value) || 0)),
+          r: String(Math.max(100, Number(elRuns.value) || 1000)),
+          f: String(Math.max(1, Number(elFlows.value) || 1)),
+          ai: elAi.checked ? '1' : '0',
+          nf: elNoise.checked ? '1' : '0'
+        });
+        return window.location.origin + window.location.pathname + '?' + q.toString();
+      }
+
+      window.copyShareAuditUrl = function() {
+        const url = buildShareUrl();
+        try { window.history.replaceState(null, '', url); } catch (e) {}
+        navigator.clipboard?.writeText(url);
+        if (lastAuditSignal) sendFlywheelSignal(Object.assign({}, lastAuditSignal, { event: 'share' }));
+        const btn = document.getElementById('shareAuditBtn');
+        btn.textContent = 'Copied Team ROI Link ✓ (Paste in Slack!)';
+        setTimeout(function() { btn.textContent = '🔗 Copy Shareable ROI Link (Slack / Team)'; }, 2400);
+      };
 
       window.loadSampleJson = function() {
         elJson.value = JSON.stringify({
@@ -295,18 +401,27 @@
           ]
         }, null, 2);
         runAudit();
+        if (lastAuditSignal) sendFlywheelSignal(lastAuditSignal);
       };
 
       window.copyAuditMarkdown = function() {
         navigator.clipboard?.writeText(lastReportMd);
+        if (lastAuditSignal) sendFlywheelSignal(Object.assign({}, lastAuditSignal, { event: 'share' }));
         const btn = document.getElementById('copyAuditBtn');
         btn.textContent = 'Copied Markdown Report ✓';
         setTimeout(function() { btn.textContent = 'Copy Full Diagnostic Report (Markdown)'; }, 2200);
       };
 
+      function scheduleTelemetry() {
+        clearTimeout(telemetryTimer);
+        telemetryTimer = setTimeout(function() {
+          if (lastAuditSignal) sendFlywheelSignal(lastAuditSignal);
+        }, 1800);
+      }
+
       [elPlatform, elBill, elRuns, elFlows, elAi, elNoise, elJson].forEach(function(el) {
-        el.addEventListener('input', runAudit);
-        el.addEventListener('change', runAudit);
+        el.addEventListener('input', function() { runAudit(); scheduleTelemetry(); });
+        el.addEventListener('change', function() { runAudit(); scheduleTelemetry(); });
       });
       runAudit();
     })();

@@ -290,6 +290,17 @@
       });
       const url = `${window.location.origin}${window.location.pathname}?${q.toString()}`;
       navigator.clipboard?.writeText(url);
+      try {
+        if (navigator.sendBeacon && (location.hostname === "zerofluffops.com" || location.hostname === "www.zerofluffops.com")) {
+          navigator.sendBeacon("/api/telemetry", JSON.stringify({
+            event: "share",
+            platform: "zapier",
+            runs_mo: Number(runsInput.value) || 0,
+            has_ai: Boolean(aiLoopInput.checked),
+            path: location.pathname
+          }));
+        }
+      } catch (e) {}
       shareBtn.textContent = "Copied shareable calculation link!";
       setTimeout(() => {
         shareBtn.textContent = "Copy Shareable Calculation Link";

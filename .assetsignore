@@ -3,3 +3,4 @@ wrangler.jsonc
 .gitignore
 .assetsignore
 .DS_Store
+src
