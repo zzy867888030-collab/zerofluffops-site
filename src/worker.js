@@ -92,6 +92,11 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
+    // 301 redirect preview workers.dev domain to canonical zerofluffops.com
+    if (url.hostname.endsWith(".workers.dev")) {
+      return Response.redirect(`https://zerofluffops.com${url.pathname}${url.search}`, 301);
+    }
+
     // CORS preflight for /api/*
     if (url.pathname.startsWith("/api/") && request.method === "OPTIONS") {
       return new Response(null, {
