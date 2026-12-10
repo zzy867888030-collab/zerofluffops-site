@@ -34,7 +34,10 @@
       <span class="pill">34 READY-TO-IMPORT .JSON TEMPLATES · UPDATED DAILY</span>
       <h1>Free Make.com &amp; n8n Workflow<br/>Blueprints Library</h1>
       <p>Skip dragging nodes from scratch. Every template below includes early noise filters, structured JSON outputs, and a step-by-step cost breakdown.</p>
-      <div class="presets" aria-label="Filter blueprints by platform" style="margin-top:20px;">
+      <div style="max-width:520px;margin:18px auto 0;">
+        <input id="bpSearch" type="search" placeholder="Search 34 templates (e.g. Jira, HubSpot, Clay, Slack, n8n v3)..." oninput="applyBpFilters()" style="width:100%;padding:11px 16px;border-radius:12px;border:1px solid #26334d;background:#0b0f19;color:#f8fafc;font-size:14.5px;" />
+      </div>
+      <div class="presets" aria-label="Filter blueprints by platform" style="margin-top:14px;">
         <button class="preset-btn active" type="button" onclick="filterBp('all', this)">All Templates (34)</button>
         <button class="preset-btn" type="button" onclick="filterBp('make', this)">Make.com Blueprints (17)</button>
         <button class="preset-btn" type="button" onclick="filterBp('n8n', this)">n8n Workflows (17)</button>
@@ -44,21 +47,21 @@
     <div class="cta-strip" style="justify-content:center;margin-bottom:20px;">
       <a class="cta-btn cta-make" href="../go/make.html?src=blueprints-hub" target="_blank" rel="noopener sponsored">Import Into Make.com (1 Mo Core Free) →</a>
       <a class="cta-btn cta-vps" href="../go/vps.html?src=blueprints-hub" target="_blank" rel="noopener sponsored">Deploy 1-Click n8n VPS (~$6/mo) →</a>
-      <a class="cta-btn cta-neutral" href="https://zzywhirl11.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener" style="border-color:rgba(251,191,36,0.55);color:#fde68a;">Get All 34 Blueprints in 1 ZIP ($19) →</a>
+      <a class="cta-btn cta-neutral" href="../audit.html">🧬 Lint Your Own .JSON →</a>
     </div>
 
     <div class="panel" style="margin-bottom:24px;border-color:rgba(251,191,36,0.45);background:linear-gradient(135deg,rgba(251,191,36,0.08),rgba(15,23,42,0.85));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
       <div style="max-width:660px;">
-        <span class="pill" style="margin-bottom:6px;background:rgba(251,191,36,0.14);border-color:rgba(251,191,36,0.45);color:#fde68a;">INSTANT BUNDLE · SAVE 4+ HOURS</span>
-        <div style="font-size:17px;font-weight:800;color:#f8fafc;margin-bottom:4px;">Want All 34 Make.com &amp; n8n Blueprints + 2026 Setup Guide in One ZIP?</div>
-        <div style="font-size:13.5px;color:#cbd5e1;">Download every individual file free below, or grab the organized <strong>2026 Automation Cost-Cut Kit ($19 one-time)</strong> with all 34 verified <code>.json</code> files, quick-import README, and future 2026 updates.</div>
+        <span class="pill" style="margin-bottom:6px;background:rgba(251,191,36,0.14);border-color:rgba(251,191,36,0.45);color:#fde68a;">PRO PRODUCTION KIT · $19 ONE-TIME</span>
+        <div style="font-size:17px;font-weight:800;color:#f8fafc;margin-bottom:4px;">Want All 34 Blueprints + Production Error-Handler &amp; Hardened Docker in 1 ZIP?</div>
+        <div style="font-size:13.5px;color:#cbd5e1;">Download any individual template free below, or grab the <strong>Pro Production Kit ($19)</strong>: all 34 verified <code>.json</code> files + <strong>Global Slack Error-Handler Sub-Workflow</strong> + <strong>Hardened n8n Docker Postgres Compose</strong> + 2026 updates.</div>
       </div>
-      <a class="cta-btn cta-neutral" href="https://zzywhirl11.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener" style="border:1px solid rgba(251,191,36,0.65);color:#fde68a;white-space:nowrap;">Get All 34 Blueprints in 1 ZIP ($19) →</a>
+      <a class="cta-btn cta-neutral" href="https://zzywhirl11.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener" style="border:1px solid rgba(251,191,36,0.65);color:#fde68a;white-space:nowrap;">Get Pro Kit: All 34 Blueprints + Prod Docker ($19) →</a>
     </div>
 
     <section class="section" style="margin-top:0;">
       <div class="pseo-grid" id="bpGrid">
-        <div class="pseo-card bp-card" data-platform="make">
+        <div class="pseo-card bp-card" data-platform="make" data-search="zero-fluff ops #017 — zendesk ai resolution offload (webhook -&gt; filter -&gt; firecrawl + byo llm -&gt; confidence writeback) zendesk retires legacy bot builder &amp; ai agents essential on dec 10, 2026, pushing teams to $1.50–$2.00/resolution billing. here is the 1,000-ticket math + free make &amp; n8n json. 2026-12-10-issue-017">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(168,85,247,0.18);color:#d8b4fe;">Make.com Blueprint</span>
             <span style="font-size:12px;color:#94a3b8;">2026-12-10 · 5 nodes</span>
@@ -67,11 +70,10 @@
           <p style="margin-bottom:14px;">Zendesk retires legacy Bot Builder &amp; AI Agents Essential on Dec 10, 2026, pushing teams to $1.50–$2.00/resolution billing. Here is the 1,000-ticket math + free Make &amp; n8n JSON.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-12-10-issue-017-make.json" download="2026-12-10-issue-017-make.json" onclick="showPostDlModal('make', '2026-12-10-issue-017-make.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-make" style="font-size:13px;padding:8px 12px;" href="../go/make.html?src=bp-card-2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Run on Make (1 Mo Free) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-10-issue-017.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-10-issue-017.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="n8n">
+        <div class="pseo-card bp-card" data-platform="n8n" data-search="zero-fluff ops #017 — zendesk legacy bot offload &amp; confidence router (self-hosted n8n) zendesk retires legacy bot builder &amp; ai agents essential on dec 10, 2026, pushing teams to $1.50–$2.00/resolution billing. here is the 1,000-ticket math + free make &amp; n8n json. 2026-12-10-issue-017">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,0.18);color:#7dd3fc;">n8n Workflow</span>
             <span style="font-size:12px;color:#94a3b8;">2026-12-10 · 6 nodes</span>
@@ -80,11 +82,10 @@
           <p style="margin-bottom:14px;">Zendesk retires legacy Bot Builder &amp; AI Agents Essential on Dec 10, 2026, pushing teams to $1.50–$2.00/resolution billing. Here is the 1,000-ticket math + free Make &amp; n8n JSON.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-12-10-issue-017-n8n.json" download="2026-12-10-issue-017-n8n.json" onclick="showPostDlModal('n8n', '2026-12-10-issue-017-n8n.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-vps" style="font-size:13px;padding:8px 12px;" href="../go/vps.html?src=bp-card-2026-12-10-issue-017" target="_blank" rel="noopener sponsored">1-Click n8n VPS (~$6/mo) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-10-issue-017.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-10-issue-017.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="make">
+        <div class="pseo-card bp-card" data-platform="make" data-search="zero-fluff ops #016 — hubspot breeze credit offload (firecrawl + emaillistverify + byo llm) hubspot lowered email credit rates dec 1, but breeze agents still burn 10–100 credits/action ($0.10–$1.00). here is the 1,500-lead math + free make &amp; n8n json. 2026-12-09-issue-016">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(168,85,247,0.18);color:#d8b4fe;">Make.com Blueprint</span>
             <span style="font-size:12px;color:#94a3b8;">2026-12-09 · 5 nodes</span>
@@ -93,11 +94,10 @@
           <p style="margin-bottom:14px;">HubSpot lowered email credit rates Dec 1, but Breeze Agents still burn 10–100 credits/action ($0.10–$1.00). Here is the 1,500-lead math + free Make &amp; n8n JSON.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-12-09-issue-016-make.json" download="2026-12-09-issue-016-make.json" onclick="showPostDlModal('make', '2026-12-09-issue-016-make.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-make" style="font-size:13px;padding:8px 12px;" href="../go/make.html?src=bp-card-2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Run on Make (1 Mo Free) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-09-issue-016.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-09-issue-016.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="n8n">
+        <div class="pseo-card bp-card" data-platform="n8n" data-search="zero-fluff ops #016 — hubspot breeze credit offload (self-hosted n8n vps) hubspot lowered email credit rates dec 1, but breeze agents still burn 10–100 credits/action ($0.10–$1.00). here is the 1,500-lead math + free make &amp; n8n json. 2026-12-09-issue-016">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,0.18);color:#7dd3fc;">n8n Workflow</span>
             <span style="font-size:12px;color:#94a3b8;">2026-12-09 · 6 nodes</span>
@@ -106,11 +106,10 @@
           <p style="margin-bottom:14px;">HubSpot lowered email credit rates Dec 1, but Breeze Agents still burn 10–100 credits/action ($0.10–$1.00). Here is the 1,500-lead math + free Make &amp; n8n JSON.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-12-09-issue-016-n8n.json" download="2026-12-09-issue-016-n8n.json" onclick="showPostDlModal('n8n', '2026-12-09-issue-016-n8n.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-vps" style="font-size:13px;padding:8px 12px;" href="../go/vps.html?src=bp-card-2026-12-09-issue-016" target="_blank" rel="noopener sponsored">1-Click n8n VPS (~$6/mo) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-09-issue-016.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-09-issue-016.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="make">
+        <div class="pseo-card bp-card" data-platform="make" data-search="zero-fluff ops #015 — jira rovo &amp; automation offload (byo llm triage) atlassian turned on pay-as-you-go rovo credits ($0.01/credit) &amp; automation steps ($0.50/1k) dec 3. here is the 20-seat cost math + free make &amp; n8n offload json. 2026-12-08-issue-015">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(168,85,247,0.18);color:#d8b4fe;">Make.com Blueprint</span>
             <span style="font-size:12px;color:#94a3b8;">2026-12-08 · 5 nodes</span>
@@ -119,11 +118,10 @@
           <p style="margin-bottom:14px;">Atlassian turned on pay-as-you-go Rovo credits ($0.01/credit) &amp; Automation steps ($0.50/1k) Dec 3. Here is the 20-seat cost math + free Make &amp; n8n offload JSON.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-12-08-issue-015-make.json" download="2026-12-08-issue-015-make.json" onclick="showPostDlModal('make', '2026-12-08-issue-015-make.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-make" style="font-size:13px;padding:8px 12px;" href="../go/make.html?src=bp-card-2026-12-08-issue-015" target="_blank" rel="noopener sponsored">Run on Make (1 Mo Free) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-08-issue-015.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-08-issue-015.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="n8n">
+        <div class="pseo-card bp-card" data-platform="n8n" data-search="zero-fluff ops #015 — jira rovo &amp; automation offload (2-tier byo llm router) atlassian turned on pay-as-you-go rovo credits ($0.01/credit) &amp; automation steps ($0.50/1k) dec 3. here is the 20-seat cost math + free make &amp; n8n offload json. 2026-12-08-issue-015">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,0.18);color:#7dd3fc;">n8n Workflow</span>
             <span style="font-size:12px;color:#94a3b8;">2026-12-08 · 7 nodes</span>
@@ -132,11 +130,10 @@
           <p style="margin-bottom:14px;">Atlassian turned on pay-as-you-go Rovo credits ($0.01/credit) &amp; Automation steps ($0.50/1k) Dec 3. Here is the 20-seat cost math + free Make &amp; n8n offload JSON.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-12-08-issue-015-n8n.json" download="2026-12-08-issue-015-n8n.json" onclick="showPostDlModal('n8n', '2026-12-08-issue-015-n8n.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-vps" style="font-size:13px;padding:8px 12px;" href="../go/vps.html?src=bp-card-2026-12-08-issue-015" target="_blank" rel="noopener sponsored">1-Click n8n VPS (~$6/mo) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-08-issue-015.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-08-issue-015.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="make">
+        <div class="pseo-card bp-card" data-platform="make" data-search="zero-fluff ops #014 — n8n v3 heartbeat monitor &amp; webhook failover queue n8n v3.4.1 went stable dec 2 with mandatory docker, purged legacy nodes, and one-way db upgrades. here is the 10k-run cost math + free audit &amp; failover json. 2026-12-07-issue-014">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(168,85,247,0.18);color:#d8b4fe;">Make.com Blueprint</span>
             <span style="font-size:12px;color:#94a3b8;">2026-12-07 · 2 nodes</span>
@@ -145,11 +142,10 @@
           <p style="margin-bottom:14px;">n8n v3.4.1 went stable Dec 2 with mandatory Docker, purged legacy nodes, and one-way DB upgrades. Here is the 10k-run cost math + free audit &amp; failover JSON.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-12-07-issue-014-make.json" download="2026-12-07-issue-014-make.json" onclick="showPostDlModal('make', '2026-12-07-issue-014-make.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-make" style="font-size:13px;padding:8px 12px;" href="../go/make.html?src=bp-card-2026-12-07-issue-014" target="_blank" rel="noopener sponsored">Run on Make (1 Mo Free) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-07-issue-014.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-07-issue-014.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="n8n">
+        <div class="pseo-card bp-card" data-platform="n8n" data-search="zero-fluff ops #014 — n8n v3 pre-upgrade purged-node scanner &amp; health guard n8n v3.4.1 went stable dec 2 with mandatory docker, purged legacy nodes, and one-way db upgrades. here is the 10k-run cost math + free audit &amp; failover json. 2026-12-07-issue-014">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,0.18);color:#7dd3fc;">n8n Workflow</span>
             <span style="font-size:12px;color:#94a3b8;">2026-12-07 · 5 nodes</span>
@@ -158,11 +154,10 @@
           <p style="margin-bottom:14px;">n8n v3.4.1 went stable Dec 2 with mandatory Docker, purged legacy nodes, and one-way DB upgrades. Here is the 10k-run cost math + free audit &amp; failover JSON.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-12-07-issue-014-n8n.json" download="2026-12-07-issue-014-n8n.json" onclick="showPostDlModal('n8n', '2026-12-07-issue-014-n8n.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-vps" style="font-size:13px;padding:8px 12px;" href="../go/vps.html?src=bp-card-2026-12-07-issue-014" target="_blank" rel="noopener sponsored">1-Click n8n VPS (~$6/mo) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-07-issue-014.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-07-issue-014.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="make">
+        <div class="pseo-card bp-card" data-platform="make" data-search="zero-fluff ops #013 — confidence-gated ai support triage (intercom fin alternative) intercom fin charges $0.99 per ai resolution—including silent chat exits and handoffs—on top of $29–$132/seat. here is the 1,000-ticket math + free make &amp; n8n json. 2026-12-06-issue-013">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(168,85,247,0.18);color:#d8b4fe;">Make.com Blueprint</span>
             <span style="font-size:12px;color:#94a3b8;">2026-12-06 · 5 nodes</span>
@@ -171,11 +166,10 @@
           <p style="margin-bottom:14px;">Intercom Fin charges $0.99 per AI resolution—including silent chat exits and handoffs—on top of $29–$132/seat. Here is the 1,000-ticket math + free Make &amp; n8n JSON.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-12-06-issue-013-make.json" download="2026-12-06-issue-013-make.json" onclick="showPostDlModal('make', '2026-12-06-issue-013-make.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-make" style="font-size:13px;padding:8px 12px;" href="../go/make.html?src=bp-card-2026-12-06-issue-013" target="_blank" rel="noopener sponsored">Run on Make (1 Mo Free) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-06-issue-013.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-06-issue-013.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="n8n">
+        <div class="pseo-card bp-card" data-platform="n8n" data-search="zero-fluff ops #013 — byo-key ai support triage (intercom fin alternative) intercom fin charges $0.99 per ai resolution—including silent chat exits and handoffs—on top of $29–$132/seat. here is the 1,000-ticket math + free make &amp; n8n json. 2026-12-06-issue-013">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,0.18);color:#7dd3fc;">n8n Workflow</span>
             <span style="font-size:12px;color:#94a3b8;">2026-12-06 · 9 nodes</span>
@@ -184,11 +178,10 @@
           <p style="margin-bottom:14px;">Intercom Fin charges $0.99 per AI resolution—including silent chat exits and handoffs—on top of $29–$132/seat. Here is the 1,000-ticket math + free Make &amp; n8n JSON.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-12-06-issue-013-n8n.json" download="2026-12-06-issue-013-n8n.json" onclick="showPostDlModal('n8n', '2026-12-06-issue-013-n8n.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-vps" style="font-size:13px;padding:8px 12px;" href="../go/vps.html?src=bp-card-2026-12-06-issue-013" target="_blank" rel="noopener sponsored">1-Click n8n VPS (~$6/mo) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-06-issue-013.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-06-issue-013.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="make">
+        <div class="pseo-card bp-card" data-platform="make" data-search="zero-fluff ops #012 — openai dec 11 migration &amp; 2-tier responses api router (gpt-6-luna / gpt-6.2-sol) openai retires gpt-5, gpt-5-mini, and o3 on dec 11, 2026. here is the 5,000-run cost math + free make &amp; n8n responses api router json. 2026-12-05-issue-012">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(168,85,247,0.18);color:#d8b4fe;">Make.com Blueprint</span>
             <span style="font-size:12px;color:#94a3b8;">2026-12-05 · 2 nodes</span>
@@ -197,11 +190,10 @@
           <p style="margin-bottom:14px;">OpenAI retires gpt-5, gpt-5-mini, and o3 on Dec 11, 2026. Here is the 5,000-run cost math + free Make &amp; n8n Responses API router JSON.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-12-05-issue-012-make.json" download="2026-12-05-issue-012-make.json" onclick="showPostDlModal('make', '2026-12-05-issue-012-make.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-make" style="font-size:13px;padding:8px 12px;" href="../go/make.html?src=bp-card-2026-12-05-issue-012" target="_blank" rel="noopener sponsored">Run on Make (1 Mo Free) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-05-issue-012.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-05-issue-012.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="n8n">
+        <div class="pseo-card bp-card" data-platform="n8n" data-search="zero-fluff ops #012 — openai dec 11 migration &amp; 2-tier responses api router (n8n) openai retires gpt-5, gpt-5-mini, and o3 on dec 11, 2026. here is the 5,000-run cost math + free make &amp; n8n responses api router json. 2026-12-05-issue-012">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,0.18);color:#7dd3fc;">n8n Workflow</span>
             <span style="font-size:12px;color:#94a3b8;">2026-12-05 · 7 nodes</span>
@@ -210,11 +202,10 @@
           <p style="margin-bottom:14px;">OpenAI retires gpt-5, gpt-5-mini, and o3 on Dec 11, 2026. Here is the 5,000-run cost math + free Make &amp; n8n Responses API router JSON.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-12-05-issue-012-n8n.json" download="2026-12-05-issue-012-n8n.json" onclick="showPostDlModal('n8n', '2026-12-05-issue-012-n8n.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-vps" style="font-size:13px;padding:8px 12px;" href="../go/vps.html?src=bp-card-2026-12-05-issue-012" target="_blank" rel="noopener sponsored">1-Click n8n VPS (~$6/mo) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-05-issue-012.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-05-issue-012.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="make">
+        <div class="pseo-card bp-card" data-platform="make" data-search="zero-fluff ops #011 — dec 10 make ai credit shield (firecrawl + byo-key llm -&gt; notion) make unbundles ai web search input, output, and search credits on dec 10, 2026. here is the 2,000-run cost math vs. firecrawl + make core &amp; n8n vps. 2026-12-04-issue-011">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(168,85,247,0.18);color:#d8b4fe;">Make.com Blueprint</span>
             <span style="font-size:12px;color:#94a3b8;">2026-12-04 · 4 nodes</span>
@@ -223,11 +214,10 @@
           <p style="margin-bottom:14px;">Make unbundles AI Web Search input, output, and search credits on Dec 10, 2026. Here is the 2,000-run cost math vs. Firecrawl + Make Core &amp; n8n VPS.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-12-04-issue-011-make.json" download="2026-12-04-issue-011-make.json" onclick="showPostDlModal('make', '2026-12-04-issue-011-make.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-make" style="font-size:13px;padding:8px 12px;" href="../go/make.html?src=bp-card-2026-12-04-issue-011" target="_blank" rel="noopener sponsored">Run on Make (1 Mo Free) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-04-issue-011.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-04-issue-011.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="n8n">
+        <div class="pseo-card bp-card" data-platform="n8n" data-search="zero-fluff ops #011 — self-hosted n8n + firecrawl + byo-key llm research pipeline make unbundles ai web search input, output, and search credits on dec 10, 2026. here is the 2,000-run cost math vs. firecrawl + make core &amp; n8n vps. 2026-12-04-issue-011">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,0.18);color:#7dd3fc;">n8n Workflow</span>
             <span style="font-size:12px;color:#94a3b8;">2026-12-04 · 7 nodes</span>
@@ -236,11 +226,10 @@
           <p style="margin-bottom:14px;">Make unbundles AI Web Search input, output, and search credits on Dec 10, 2026. Here is the 2,000-run cost math vs. Firecrawl + Make Core &amp; n8n VPS.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-12-04-issue-011-n8n.json" download="2026-12-04-issue-011-n8n.json" onclick="showPostDlModal('n8n', '2026-12-04-issue-011-n8n.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-vps" style="font-size:13px;padding:8px 12px;" href="../go/vps.html?src=bp-card-2026-12-04-issue-011" target="_blank" rel="noopener sponsored">1-Click n8n VPS (~$6/mo) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-04-issue-011.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-04-issue-011.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="make">
+        <div class="pseo-card bp-card" data-platform="make" data-search="zero-fluff ops #010 — l1 ai support triage &amp; confidence gate (97% savings vs intercom fin) zapier ended free next gen zaps on dec 1, 2026. here is the 10,000-task cost math vs. make &amp; n8n—plus free importable json migration blueprints. 2026-12-03-issue-010">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(168,85,247,0.18);color:#d8b4fe;">Make.com Blueprint</span>
             <span style="font-size:12px;color:#94a3b8;">2026-12-03 · 5 nodes</span>
@@ -249,11 +238,10 @@
           <p style="margin-bottom:14px;">Zapier ended free Next Gen Zaps on Dec 1, 2026. Here is the 10,000-task cost math vs. Make &amp; n8n—plus free importable JSON migration blueprints.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-12-03-issue-010-make.json" download="2026-12-03-issue-010-make.json" onclick="showPostDlModal('make', '2026-12-03-issue-010-make.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-make" style="font-size:13px;padding:8px 12px;" href="../go/make.html?src=bp-card-2026-12-03-issue-010" target="_blank" rel="noopener sponsored">Run on Make (1 Mo Free) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-03-issue-010.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-03-issue-010.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="n8n">
+        <div class="pseo-card bp-card" data-platform="n8n" data-search="zero-fluff ops #010 — l1 ai support triage &amp; confidence gate (98% savings vs intercom fin) zapier ended free next gen zaps on dec 1, 2026. here is the 10,000-task cost math vs. make &amp; n8n—plus free importable json migration blueprints. 2026-12-03-issue-010">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,0.18);color:#7dd3fc;">n8n Workflow</span>
             <span style="font-size:12px;color:#94a3b8;">2026-12-03 · 8 nodes</span>
@@ -262,11 +250,10 @@
           <p style="margin-bottom:14px;">Zapier ended free Next Gen Zaps on Dec 1, 2026. Here is the 10,000-task cost math vs. Make &amp; n8n—plus free importable JSON migration blueprints.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-12-03-issue-010-n8n.json" download="2026-12-03-issue-010-n8n.json" onclick="showPostDlModal('n8n', '2026-12-03-issue-010-n8n.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-vps" style="font-size:13px;padding:8px 12px;" href="../go/vps.html?src=bp-card-2026-12-03-issue-010" target="_blank" rel="noopener sponsored">1-Click n8n VPS (~$6/mo) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-03-issue-010.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-03-issue-010.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="make">
+        <div class="pseo-card bp-card" data-platform="make" data-search="zero-fluff ops #009 — byo-key b2b lead enrichment waterfall (86% savings vs clay) clay gates crm sync behind its $446/mo growth plan. here is the exact 2026 cost math + free make &amp; n8n 3-layer enrichment waterfall json blueprints. 2026-12-02-issue-009">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(168,85,247,0.18);color:#d8b4fe;">Make.com Blueprint</span>
             <span style="font-size:12px;color:#94a3b8;">2026-12-02 · 5 nodes</span>
@@ -275,11 +262,10 @@
           <p style="margin-bottom:14px;">Clay gates CRM sync behind its $446/mo Growth plan. Here is the exact 2026 cost math + free Make &amp; n8n 3-layer enrichment waterfall JSON blueprints.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-12-02-issue-009-make.json" download="2026-12-02-issue-009-make.json" onclick="showPostDlModal('make', '2026-12-02-issue-009-make.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-make" style="font-size:13px;padding:8px 12px;" href="../go/make.html?src=bp-card-2026-12-02-issue-009" target="_blank" rel="noopener sponsored">Run on Make (1 Mo Free) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-02-issue-009.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-02-issue-009.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="n8n">
+        <div class="pseo-card bp-card" data-platform="n8n" data-search="zero-fluff ops #009 — byo-key b2b lead enrichment waterfall (87% savings vs clay) clay gates crm sync behind its $446/mo growth plan. here is the exact 2026 cost math + free make &amp; n8n 3-layer enrichment waterfall json blueprints. 2026-12-02-issue-009">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,0.18);color:#7dd3fc;">n8n Workflow</span>
             <span style="font-size:12px;color:#94a3b8;">2026-12-02 · 7 nodes</span>
@@ -288,11 +274,10 @@
           <p style="margin-bottom:14px;">Clay gates CRM sync behind its $446/mo Growth plan. Here is the exact 2026 cost math + free Make &amp; n8n 3-layer enrichment waterfall JSON blueprints.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-12-02-issue-009-n8n.json" download="2026-12-02-issue-009-n8n.json" onclick="showPostDlModal('n8n', '2026-12-02-issue-009-n8n.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-vps" style="font-size:13px;padding:8px 12px;" href="../go/vps.html?src=bp-card-2026-12-02-issue-009" target="_blank" rel="noopener sponsored">1-Click n8n VPS (~$6/mo) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-02-issue-009.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-02-issue-009.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="make">
+        <div class="pseo-card bp-card" data-platform="make" data-search="zero-fluff ops #008 — 2-tier ai model router (79% token cut) google doubled gemini 4 argon &amp; carbon api rates today ($4/$20). here is the exact 2026 cost math + free make &amp; n8n 2-tier router blueprints. 2026-12-01-issue-008">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(168,85,247,0.18);color:#d8b4fe;">Make.com Blueprint</span>
             <span style="font-size:12px;color:#94a3b8;">2026-12-01 · 4 nodes</span>
@@ -301,11 +286,10 @@
           <p style="margin-bottom:14px;">Google doubled Gemini 4 Argon &amp; Carbon API rates today ($4/$20). Here is the exact 2026 cost math + free Make &amp; n8n 2-tier router blueprints.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-12-01-issue-008-make.json" download="2026-12-01-issue-008-make.json" onclick="showPostDlModal('make', '2026-12-01-issue-008-make.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-make" style="font-size:13px;padding:8px 12px;" href="../go/make.html?src=bp-card-2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Run on Make (1 Mo Free) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-01-issue-008.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-01-issue-008.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="n8n">
+        <div class="pseo-card bp-card" data-platform="n8n" data-search="zero-fluff ops #008 — 2-tier ai model router (79% token cut) google doubled gemini 4 argon &amp; carbon api rates today ($4/$20). here is the exact 2026 cost math + free make &amp; n8n 2-tier router blueprints. 2026-12-01-issue-008">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,0.18);color:#7dd3fc;">n8n Workflow</span>
             <span style="font-size:12px;color:#94a3b8;">2026-12-01 · 7 nodes</span>
@@ -314,11 +298,10 @@
           <p style="margin-bottom:14px;">Google doubled Gemini 4 Argon &amp; Carbon API rates today ($4/$20). Here is the exact 2026 cost math + free Make &amp; n8n 2-tier router blueprints.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-12-01-issue-008-n8n.json" download="2026-12-01-issue-008-n8n.json" onclick="showPostDlModal('n8n', '2026-12-01-issue-008-n8n.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-vps" style="font-size:13px;padding:8px 12px;" href="../go/vps.html?src=bp-card-2026-12-01-issue-008" target="_blank" rel="noopener sponsored">1-Click n8n VPS (~$6/mo) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-01-issue-008.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-12-01-issue-008.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="make">
+        <div class="pseo-card bp-card" data-platform="make" data-search="zero-fluff ops #007 — byo-key clickup ai triage gateway (make.com) clickup business caps teams at 1,500 ai super credits/seat and 1,000 mcp calls/24h. here is the 10-seat cost math vs. make.com and n8n—plus a 15-min byo-key blueprint. 2026-11-30-issue-007">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(168,85,247,0.18);color:#d8b4fe;">Make.com Blueprint</span>
             <span style="font-size:12px;color:#94a3b8;">2026-11-30 · 5 nodes</span>
@@ -327,11 +310,10 @@
           <p style="margin-bottom:14px;">ClickUp Business caps teams at 1,500 AI Super Credits/seat and 1,000 MCP calls/24h. Here is the 10-seat cost math vs. Make.com and n8n—plus a 15-min BYO-key blueprint.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-11-30-issue-007-make.json" download="2026-11-30-issue-007-make.json" onclick="showPostDlModal('make', '2026-11-30-issue-007-make.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-make" style="font-size:13px;padding:8px 12px;" href="../go/make.html?src=bp-card-2026-11-30-issue-007" target="_blank" rel="noopener sponsored">Run on Make (1 Mo Free) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-30-issue-007.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-30-issue-007.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="n8n">
+        <div class="pseo-card bp-card" data-platform="n8n" data-search="zero-fluff ops #007 — byo-key clickup ai triage gateway (n8n) clickup business caps teams at 1,500 ai super credits/seat and 1,000 mcp calls/24h. here is the 10-seat cost math vs. make.com and n8n—plus a 15-min byo-key blueprint. 2026-11-30-issue-007">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,0.18);color:#7dd3fc;">n8n Workflow</span>
             <span style="font-size:12px;color:#94a3b8;">2026-11-30 · 8 nodes</span>
@@ -340,11 +322,10 @@
           <p style="margin-bottom:14px;">ClickUp Business caps teams at 1,500 AI Super Credits/seat and 1,000 MCP calls/24h. Here is the 10-seat cost math vs. Make.com and n8n—plus a 15-min BYO-key blueprint.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-11-30-issue-007-n8n.json" download="2026-11-30-issue-007-n8n.json" onclick="showPostDlModal('n8n', '2026-11-30-issue-007-n8n.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-vps" style="font-size:13px;padding:8px 12px;" href="../go/vps.html?src=bp-card-2026-11-30-issue-007" target="_blank" rel="noopener sponsored">1-Click n8n VPS (~$6/mo) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-30-issue-007.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-30-issue-007.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="make">
+        <div class="pseo-card bp-card" data-platform="make" data-search="zero-fluff ops #006 — scoped mcp tool gateway (make.com) zapier mcp charges 2 tasks per tool call—here is the 5,000-call math vs. make, n8n mcp server trigger, and notion/clickup credit caps. 2026-11-29-issue-006">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(168,85,247,0.18);color:#d8b4fe;">Make.com Blueprint</span>
             <span style="font-size:12px;color:#94a3b8;">2026-11-29 · 2 nodes</span>
@@ -353,11 +334,10 @@
           <p style="margin-bottom:14px;">Zapier MCP charges 2 tasks per tool call—here is the 5,000-call math vs. Make, n8n MCP Server Trigger, and Notion/ClickUp credit caps.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-11-29-issue-006-make.json" download="2026-11-29-issue-006-make.json" onclick="showPostDlModal('make', '2026-11-29-issue-006-make.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-make" style="font-size:13px;padding:8px 12px;" href="../go/make.html?src=bp-card-2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Run on Make (1 Mo Free) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-29-issue-006.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-29-issue-006.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="n8n">
+        <div class="pseo-card bp-card" data-platform="n8n" data-search="zero-fluff ops #006 — scoped mcp tool gateway (n8n native mcp server trigger) zapier mcp charges 2 tasks per tool call—here is the 5,000-call math vs. make, n8n mcp server trigger, and notion/clickup credit caps. 2026-11-29-issue-006">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,0.18);color:#7dd3fc;">n8n Workflow</span>
             <span style="font-size:12px;color:#94a3b8;">2026-11-29 · 6 nodes</span>
@@ -366,11 +346,10 @@
           <p style="margin-bottom:14px;">Zapier MCP charges 2 tasks per tool call—here is the 5,000-call math vs. Make, n8n MCP Server Trigger, and Notion/ClickUp credit caps.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-11-29-issue-006-n8n.json" download="2026-11-29-issue-006-n8n.json" onclick="showPostDlModal('n8n', '2026-11-29-issue-006-n8n.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-vps" style="font-size:13px;padding:8px 12px;" href="../go/vps.html?src=bp-card-2026-11-29-issue-006" target="_blank" rel="noopener sponsored">1-Click n8n VPS (~$6/mo) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-29-issue-006.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-29-issue-006.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="make">
+        <div class="pseo-card bp-card" data-platform="make" data-search="zero-fluff ops #005 — openai agent builder replacement router (byo api key) openai agent builder, evals, and v1/prompts sunset nov 30, 2026. why zapier&#x27;s 3x–5x ai multipliers spike bills—plus make &amp; n8n json blueprints. 2026-11-28-issue-005">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(168,85,247,0.18);color:#d8b4fe;">Make.com Blueprint</span>
             <span style="font-size:12px;color:#94a3b8;">2026-11-28 · 4 nodes</span>
@@ -379,11 +358,10 @@
           <p style="margin-bottom:14px;">OpenAI Agent Builder, Evals, and v1/prompts sunset Nov 30, 2026. Why Zapier&#x27;s 3x–5x AI multipliers spike bills—plus Make &amp; n8n JSON blueprints.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-11-28-issue-005-make.json" download="2026-11-28-issue-005-make.json" onclick="showPostDlModal('make', '2026-11-28-issue-005-make.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-make" style="font-size:13px;padding:8px 12px;" href="../go/make.html?src=bp-card-2026-11-28-issue-005" target="_blank" rel="noopener sponsored">Run on Make (1 Mo Free) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-28-issue-005.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-28-issue-005.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="n8n">
+        <div class="pseo-card bp-card" data-platform="n8n" data-search="zero-fluff ops #005 — openai agent builder replacement &amp; chatkit backend (n8n) openai agent builder, evals, and v1/prompts sunset nov 30, 2026. why zapier&#x27;s 3x–5x ai multipliers spike bills—plus make &amp; n8n json blueprints. 2026-11-28-issue-005">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,0.18);color:#7dd3fc;">n8n Workflow</span>
             <span style="font-size:12px;color:#94a3b8;">2026-11-28 · 5 nodes</span>
@@ -392,11 +370,10 @@
           <p style="margin-bottom:14px;">OpenAI Agent Builder, Evals, and v1/prompts sunset Nov 30, 2026. Why Zapier&#x27;s 3x–5x AI multipliers spike bills—plus Make &amp; n8n JSON blueprints.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-11-28-issue-005-n8n.json" download="2026-11-28-issue-005-n8n.json" onclick="showPostDlModal('n8n', '2026-11-28-issue-005-n8n.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-vps" style="font-size:13px;padding:8px 12px;" href="../go/vps.html?src=bp-card-2026-11-28-issue-005" target="_blank" rel="noopener sponsored">1-Click n8n VPS (~$6/mo) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-28-issue-005.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-28-issue-005.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="make">
+        <div class="pseo-card bp-card" data-platform="make" data-search="zero-fluff ops #004 — credit-free notion doc &amp; sop ai summarizer (byo api key) notion now caps business workspaces at 1,500 standard + 500 select ai credits/mo. here is the 5-seat math vs. superhuman docs, clickup, and a byo-key make recipe. 2026-11-27-issue-004">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(168,85,247,0.18);color:#d8b4fe;">Make.com Blueprint</span>
             <span style="font-size:12px;color:#94a3b8;">2026-11-27 · 5 nodes</span>
@@ -405,11 +382,10 @@
           <p style="margin-bottom:14px;">Notion now caps Business workspaces at 1,500 Standard + 500 Select AI credits/mo. Here is the 5-seat math vs. Superhuman Docs, ClickUp, and a BYO-key Make recipe.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-11-27-issue-004-make.json" download="2026-11-27-issue-004-make.json" onclick="showPostDlModal('make', '2026-11-27-issue-004-make.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-make" style="font-size:13px;padding:8px 12px;" href="../go/make.html?src=bp-card-2026-11-27-issue-004" target="_blank" rel="noopener sponsored">Run on Make (1 Mo Free) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-27-issue-004.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-27-issue-004.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="n8n">
+        <div class="pseo-card bp-card" data-platform="n8n" data-search="zero-fluff ops #004 — credit-free notion doc summarizer (n8n self-hosted / cloud) notion now caps business workspaces at 1,500 standard + 500 select ai credits/mo. here is the 5-seat math vs. superhuman docs, clickup, and a byo-key make recipe. 2026-11-27-issue-004">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,0.18);color:#7dd3fc;">n8n Workflow</span>
             <span style="font-size:12px;color:#94a3b8;">2026-11-27 · 5 nodes</span>
@@ -418,11 +394,10 @@
           <p style="margin-bottom:14px;">Notion now caps Business workspaces at 1,500 Standard + 500 Select AI credits/mo. Here is the 5-seat math vs. Superhuman Docs, ClickUp, and a BYO-key Make recipe.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-11-27-issue-004-n8n.json" download="2026-11-27-issue-004-n8n.json" onclick="showPostDlModal('n8n', '2026-11-27-issue-004-n8n.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-vps" style="font-size:13px;padding:8px 12px;" href="../go/vps.html?src=bp-card-2026-11-27-issue-004" target="_blank" rel="noopener sponsored">1-Click n8n VPS (~$6/mo) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-27-issue-004.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-27-issue-004.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="make">
+        <div class="pseo-card bp-card" data-platform="make" data-search="zero-fluff ops #003 — credit-saver webhook guardrail &amp; notion approval queue (make.com) model your exact monthly runs, steps, and ai loops in 10 seconds—plus a 5-step audit to cut your automation bill by 70%. 2026-11-26-issue-003">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(168,85,247,0.18);color:#d8b4fe;">Make.com Blueprint</span>
             <span style="font-size:12px;color:#94a3b8;">2026-11-26 · 3 nodes</span>
@@ -431,11 +406,10 @@
           <p style="margin-bottom:14px;">Model your exact monthly runs, steps, and AI loops in 10 seconds—plus a 5-step audit to cut your automation bill by 70%.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-11-26-issue-003-make.json" download="2026-11-26-issue-003-make.json" onclick="showPostDlModal('make', '2026-11-26-issue-003-make.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-make" style="font-size:13px;padding:8px 12px;" href="../go/make.html?src=bp-card-2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Run on Make (1 Mo Free) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-26-issue-003.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-26-issue-003.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="n8n">
+        <div class="pseo-card bp-card" data-platform="n8n" data-search="zero-fluff ops #003 — credit-saver webhook guardrail &amp; notion approval queue (n8n) model your exact monthly runs, steps, and ai loops in 10 seconds—plus a 5-step audit to cut your automation bill by 70%. 2026-11-26-issue-003">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,0.18);color:#7dd3fc;">n8n Workflow</span>
             <span style="font-size:12px;color:#94a3b8;">2026-11-26 · 4 nodes</span>
@@ -444,11 +418,10 @@
           <p style="margin-bottom:14px;">Model your exact monthly runs, steps, and AI loops in 10 seconds—plus a 5-step audit to cut your automation bill by 70%.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-11-26-issue-003-n8n.json" download="2026-11-26-issue-003-n8n.json" onclick="showPostDlModal('n8n', '2026-11-26-issue-003-n8n.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-vps" style="font-size:13px;padding:8px 12px;" href="../go/vps.html?src=bp-card-2026-11-26-issue-003" target="_blank" rel="noopener sponsored">1-Click n8n VPS (~$6/mo) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-26-issue-003.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-26-issue-003.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="make">
+        <div class="pseo-card bp-card" data-platform="make" data-search="zero-fluff ops #002 — 15-minute ai meeting notes to notion &amp; crm logger pipedream workflows sunsets march 31, 2027—here is the honest migration matrix, plus a 15-minute ai meeting notes → notion &amp; crm recipe. 2026-11-26-issue-002">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(168,85,247,0.18);color:#d8b4fe;">Make.com Blueprint</span>
             <span style="font-size:12px;color:#94a3b8;">2026-11-26 · 2 nodes</span>
@@ -457,11 +430,10 @@
           <p style="margin-bottom:14px;">Pipedream Workflows sunsets March 31, 2027—here is the honest migration matrix, plus a 15-minute AI Meeting Notes → Notion &amp; CRM recipe.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-11-26-issue-002-make.json" download="2026-11-26-issue-002-make.json" onclick="showPostDlModal('make', '2026-11-26-issue-002-make.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-make" style="font-size:13px;padding:8px 12px;" href="../go/make.html?src=bp-card-2026-11-26-issue-002" target="_blank" rel="noopener sponsored">Run on Make (1 Mo Free) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-26-issue-002.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-26-issue-002.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="n8n">
+        <div class="pseo-card bp-card" data-platform="n8n" data-search="zero-fluff ops #002 — ai meeting notes to notion &amp; crm logger (n8n) pipedream workflows sunsets march 31, 2027—here is the honest migration matrix, plus a 15-minute ai meeting notes → notion &amp; crm recipe. 2026-11-26-issue-002">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,0.18);color:#7dd3fc;">n8n Workflow</span>
             <span style="font-size:12px;color:#94a3b8;">2026-11-26 · 4 nodes</span>
@@ -470,11 +442,10 @@
           <p style="margin-bottom:14px;">Pipedream Workflows sunsets March 31, 2027—here is the honest migration matrix, plus a 15-minute AI Meeting Notes → Notion &amp; CRM recipe.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-11-26-issue-002-n8n.json" download="2026-11-26-issue-002-n8n.json" onclick="showPostDlModal('n8n', '2026-11-26-issue-002-n8n.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-vps" style="font-size:13px;padding:8px 12px;" href="../go/vps.html?src=bp-card-2026-11-26-issue-002" target="_blank" rel="noopener sponsored">1-Click n8n VPS (~$6/mo) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-26-issue-002.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-26-issue-002.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="make">
+        <div class="pseo-card bp-card" data-platform="make" data-search="zero-fluff ops #001 — zero-panic ai inbox &amp; lead triage (make + notion) why &quot;agentic workflows&quot; broke per-step pricing—and a 15-minute notion + ai triage recipe you can copy today. 2026-11-25-issue-001">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(168,85,247,0.18);color:#d8b4fe;">Make.com Blueprint</span>
             <span style="font-size:12px;color:#94a3b8;">2026-11-25 · 3 nodes</span>
@@ -483,11 +454,10 @@
           <p style="margin-bottom:14px;">Why &quot;agentic workflows&quot; broke per-step pricing—and a 15-minute Notion + AI triage recipe you can copy today.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-11-25-issue-001-make.json" download="2026-11-25-issue-001-make.json" onclick="showPostDlModal('make', '2026-11-25-issue-001-make.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-make" style="font-size:13px;padding:8px 12px;" href="../go/make.html?src=bp-card-2026-11-25-issue-001" target="_blank" rel="noopener sponsored">Run on Make (1 Mo Free) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-25-issue-001.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-25-issue-001.html">Read Guide &amp; Math →</a>
           </div>
         </div>
-        <div class="pseo-card bp-card" data-platform="n8n">
+        <div class="pseo-card bp-card" data-platform="n8n" data-search="zero-fluff ops #001 — zero-panic inbox &amp; lead triage (n8n) why &quot;agentic workflows&quot; broke per-step pricing—and a 15-minute notion + ai triage recipe you can copy today. 2026-11-25-issue-001">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,0.18);color:#7dd3fc;">n8n Workflow</span>
             <span style="font-size:12px;color:#94a3b8;">2026-11-25 · 6 nodes</span>
@@ -496,8 +466,7 @@
           <p style="margin-bottom:14px;">Why &quot;agentic workflows&quot; broke per-step pricing—and a 15-minute Notion + AI triage recipe you can copy today.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
             <a class="dl-btn" style="text-decoration:none;font-size:13px;padding:8px 12px;" href="2026-11-25-issue-001-n8n.json" download="2026-11-25-issue-001-n8n.json" onclick="showPostDlModal('n8n', '2026-11-25-issue-001-n8n.json')">⬇ Download .JSON</a>
-            <a class="cta-btn cta-vps" style="font-size:13px;padding:8px 12px;" href="../go/vps.html?src=bp-card-2026-11-25-issue-001" target="_blank" rel="noopener sponsored">1-Click n8n VPS (~$6/mo) →</a>
-            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-25-issue-001.html">Guide →</a>
+            <a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="../guides/2026-11-25-issue-001.html">Read Guide &amp; Math →</a>
           </div>
         </div>
       </div>
@@ -611,12 +580,20 @@
     });
   </script>
   <script>
+    var currentBpPlatform = 'all';
+    function applyBpFilters() {
+      var q = ((document.getElementById('bpSearch') || {}).value || '').trim().toLowerCase();
+      document.querySelectorAll('#bpGrid .bp-card').forEach(function(card) {
+        var okPlat = (currentBpPlatform === 'all' || card.dataset.platform === currentBpPlatform);
+        var okSearch = !q || (card.dataset.search || '').indexOf(q) >= 0;
+        card.style.display = (okPlat && okSearch) ? '' : 'none';
+      });
+    }
     function filterBp(platform, btn) {
+      currentBpPlatform = platform;
       document.querySelectorAll('.presets .preset-btn').forEach(function(b) { b.classList.remove('active'); });
       if (btn) btn.classList.add('active');
-      document.querySelectorAll('#bpGrid .bp-card').forEach(function(card) {
-        card.style.display = (platform === 'all' || card.dataset.platform === platform) ? '' : 'none';
-      });
+      applyBpFilters();
     }
   </script>
   <!-- Production Host Guard + Cloudflare Web Analytics (excludes workers.dev & localhost) -->

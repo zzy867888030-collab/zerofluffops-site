@@ -66,11 +66,14 @@
             <label class="audit-label" for="audPlatform">Current Platform</label>
             <select id="audPlatform" class="audit-select">
               <option value="zapier">Zapier (Per-Task + AI/MCP Multipliers)</option>
+              <option value="jira">Atlassian Jira Rovo ($0.01/cr) &amp; Automation Steps</option>
+              <option value="hubspot">HubSpot Breeze AI Credits ($0.01/credit)</option>
               <option value="clay">Clay (Actions + Data Credits + CRM Paywall)</option>
+              <option value="support">Intercom Fin / Zendesk AI ($0.99–$2.00/res)</option>
+              <option value="workspace">Notion AI / ClickUp Super Credits Cap</option>
               <option value="pipedream">Pipedream Workflows (Sunsetting Mar 2027)</option>
               <option value="openai">OpenAI Agent Builder (Sunset Nov 30, 2026)</option>
-              <option value="support">Intercom Fin / Zendesk AI ($0.99–$1.50/res)</option>
-              <option value="make">Make.com (Overpaying on Unfiltered Ops)</option>
+              <option value="make">Make.com (Overpaying on Unfiltered Ops / AI Search)</option>
             </select>
           </div>
           <div>
@@ -107,9 +110,13 @@
         </label>
 
         <div style="border-top:1px solid #1e293b;padding-top:16px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <label class="audit-label" for="audJson" style="margin:0;">2. Optional: Paste Workflow JSON (Local Inspection)</label>
-            <button type="button" class="preset-btn" style="padding:4px 10px;font-size:12px;" onclick="loadSampleJson()">Load Sample JSON</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <label class="audit-label" for="audJson" style="margin:0;">2. Optional: Upload or Paste Workflow JSON (100% Local)</label>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <input type="file" id="audJsonFile" accept=".json,application/json" style="display:none;" onchange="handleJsonFileUpload(this)" />
+              <button type="button" class="preset-btn" style="padding:4px 10px;font-size:12px;border-color:rgba(56,189,248,0.55);color:#7dd3fc;" onclick="document.getElementById('audJsonFile').click()">📁 Pick .json File</button>
+              <button type="button" class="preset-btn" style="padding:4px 10px;font-size:12px;" onclick="loadSampleJson()">Load Sample JSON</button>
+            </div>
           </div>
           <textarea id="audJson" class="audit-textarea" rows="6" placeholder="Paste any exported Make.com, n8n, or Zapier JSON here (runs 100% locally in your browser—never sent to a server)..."></textarea>
           <div id="jsonStatus" style="font-size:12.5px;color:#94a3b8;margin-top:6px;">No JSON pasted yet — showing bill-based FinOps diagnostic.</div>
@@ -145,10 +152,8 @@
         <div id="audSmartCta" style="background:linear-gradient(135deg,rgba(56,189,248,0.10),rgba(15,23,42,0.92));border:1px solid rgba(56,189,248,0.45);border-radius:12px;padding:12px 14px;margin:12px 0;"></div>
 
         <div class="cta-strip" style="margin-top:12px;margin-bottom:10px;">
-          <a class="cta-btn cta-make" href="go/make.html?src=audit-tool" target="_blank" rel="noopener sponsored">Try Make Free (10k Ops) →</a>
-          <a class="cta-btn cta-vps" href="go/vps.html?src=audit-tool" target="_blank" rel="noopener sponsored">Deploy 1-Click n8n VPS (~$6/mo) →</a>
-          <a class="cta-btn cta-neutral" style="border-color:rgba(251,191,36,0.6);color:#fde68a;" href="https://zzywhirl11.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">All 34 Blueprints ZIP ($19) →</a>
-          <a class="cta-btn cta-neutral" href="migrate.html">Book $49 Stack Audit →</a>
+          <a class="cta-btn cta-neutral" style="border-color:rgba(251,191,36,0.65);color:#fde68a;" href="https://zzywhirl11.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Pro Kit: 34 Blueprints + Prod Docker ($19) →</a>
+          <a class="cta-btn cta-neutral" href="migrate.html">Book $49 Stack Audit (100% Credited) →</a>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <button type="button" class="share-btn" id="shareAuditBtn" onclick="copyShareAuditUrl()" style="flex:1;min-width:210px;border-color:rgba(52,211,153,0.6);color:#6ee7b7;font-weight:700;">🔗 Copy Shareable ROI Link (Slack / Team)</button>
@@ -292,6 +297,15 @@
         if (plat === 'clay') {
           flags.push({ cls: 'warn', text: 'CRM-SYNC PAYWALL DETECTED: Clay Growth ($446/mo) gates CRM sync; a BYO enrichment API + n8n/Make waterfall removes dual-meter credit markups.' });
         }
+        if (plat === 'jira') {
+          flags.push({ cls: 'warn', text: 'ATLASSIAN DEC 3 UBP METER: Jira System Webhooks consume 0 Jira Automation steps—offloading AI triage to Make/n8n + BYO LLM cuts Rovo ($0.01/credit) overages by ~96%.' });
+        }
+        if (plat === 'hubspot') {
+          flags.push({ cls: 'warn', text: 'HUBSPOT BREEZE CREDIT DRAIN: Breeze Agents burn 10–100 credits/action ($0.10–$1.00) with zero rollover; webhook offloading to Make/n8n + BYO LLM saves ~92%.' });
+        }
+        if (plat === 'workspace') {
+          flags.push({ cls: 'warn', text: 'WORKSPACE AI CREDIT CAP: Turn off auto-triggering AI database fields on bulk imports and route batch summarization through Make/n8n + BYO LLM keys.' });
+        }
         if (noFilter) {
           flags.push({ cls: 'info', text: 'QUICK WIN (~35% NOISE DROP): Adding a zero-token early filter (drop no-reply@, receipts, personal emails) cuts ops & LLM spend immediately.' });
         }
@@ -389,6 +403,18 @@
         const btn = document.getElementById('shareAuditBtn');
         btn.textContent = 'Copied Team ROI Link ✓ (Paste in Slack!)';
         setTimeout(function() { btn.textContent = '🔗 Copy Shareable ROI Link (Slack / Team)'; }, 2400);
+      };
+
+      window.handleJsonFileUpload = function(input) {
+        const file = input && input.files && input.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          elJson.value = String(ev.target?.result || '');
+          runAudit();
+          if (lastAuditSignal) sendFlywheelSignal(lastAuditSignal);
+        };
+        reader.readAsText(file);
       };
 
       window.loadSampleJson = function() {
