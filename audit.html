@@ -70,7 +70,7 @@
 
   <main class="container" style="padding-bottom:56px;">
     <section class="hero" style="padding-bottom:8px;">
-      <span class="pill" style="background:rgba(56,189,248,0.14);border-color:rgba(56,189,248,0.4);color:#7dd3fc;">100% CLIENT-SIDE · ZERO DATA UPLOADED · 2026 FINOPS DIAGNOSTIC</span>
+      <span class="pill" style="background:rgba(56,189,248,0.14);border-color:rgba(56,189,248,0.4);color:#7dd3fc;">100% BROWSER-LOCAL JSON · ZERO WORKFLOW CODE UPLOADED · 2026 FINOPS</span>
       <h1>Automation Bill &amp; JSON<br/>Migration Diagnostic Tool</h1>
       <p>Model your hidden per-task, MCP 2x, or credit-cap tax—or paste an exported Make / n8n / Zapier <code>.json</code> file directly in your browser to get an instant savings &amp; migration complexity report.</p>
     </section>
@@ -470,7 +470,7 @@
                   if (hop <= 2) { hasEarlyFilter = true; badges.push('Early Filter ✓'); }
                   else { hasLateFilter = true; badges.push('Late Filter'); }
                 }
-                if (/openai|anthropic|gemini|ai/i.test(mType) || /generateContent|chat\/completions/i.test(mStr)) { hasLlm = true; badges.push('LLM'); }
+                if (/(openai|anthropic|gemini|claude|chatgpt|perplexity|mistral|langchain|huggingface|cohere|bedrock|vertex|grok|deepseek|\bai\b)/i.test(mType) || /generateContent|chat\/completions|\/v1\/responses/i.test(mStr)) { hasLlm = true; badges.push('LLM'); }
                 if (/apify|firecrawl|scrape|http:ActionSendData/i.test(mType + mStr)) { hasScraping = true; }
                 if (/hubspot|salesforce|pipedrive|clay/i.test(mType + mStr)) { hasCrm = true; }
                 if (/jira|atlassian/i.test(mType + mStr)) { hasJira = true; }
@@ -555,7 +555,94 @@
         };
       }
 
-      window.__ZFO_AUDIT_ENGINE__ = { inspectJson, computeEconomics };
+      function patchN8nWorkflow(sourceObj, meta) {
+        if (!sourceObj || !meta || !meta.isN8n) return null;
+        const patched = JSON.parse(JSON.stringify(sourceObj));
+        patched.nodes = Array.isArray(patched.nodes) ? patched.nodes : [];
+        patched.connections = patched.connections || {};
+        const patchNotes = [];
+
+        // 1. Add retryOnFail to HTTP Request / LLM nodes missing it
+        patched.nodes.forEach(function(n) {
+          const t = String(n.type || '').toLowerCase();
+          if ((t === 'n8n-nodes-base.httprequest' || t.includes('openai') || t.includes('anthropic')) && !n.retryOnFail) {
+            n.retryOnFail = true;
+            n.maxTries = 3;
+            n.waitBetweenTries = 2000;
+            patchNotes.push('Added retryOnFail (3x) to ' + n.name);
+          }
+        });
+
+        // 2. Inject Early Noise Filter IF node right after trigger (by node name lookup, preserving all trigger output branches)
+        if (!meta.hasEarlyFilter && meta.triggerName) {
+          const trig = meta.triggerName;
+          const trigIdx = patched.nodes.findIndex(function(n) { return n && n.name === trig; });
+          const trigType = trigIdx >= 0 ? String(patched.nodes[trigIdx].type || '').toLowerCase() : '';
+          const isEmailTrig = /gmail|imap|email|outlook|mail/.test(trigType);
+          const filterName = 'Early Noise Filter (Auto-Patched)';
+          const filterConds = isEmailTrig
+            ? [
+                { leftValue: '={{ ($json.sender || $json.from || $json.email || "").toLowerCase() }}', rightValue: 'no-reply', operator: { type: 'string', operation: 'notContains' } },
+                { leftValue: '={{ ($json.sender || $json.from || $json.email || "").toLowerCase() }}', rightValue: 'mailer-daemon', operator: { type: 'string', operation: 'notContains' } }
+              ]
+            : [
+                { leftValue: '={{ ($json.type || $json.event || $json.sender || "").toLowerCase() }}', rightValue: 'ping', operator: { type: 'string', operation: 'notEquals' } },
+                { leftValue: '={{ String($json.is_bot || $json.bot || false).toLowerCase() }}', rightValue: 'true', operator: { type: 'string', operation: 'notEquals' } }
+              ];
+          const filterNode = {
+            id: 'zfo-auto-filter',
+            name: filterName,
+            type: 'n8n-nodes-base.if',
+            typeVersion: 2,
+            position: [420, 260],
+            parameters: {
+              conditions: {
+                combinator: 'and',
+                conditions: filterConds
+              }
+            }
+          };
+          const insertIdx = trigIdx >= 0 ? trigIdx + 1 : 0;
+          patched.nodes.splice(insertIdx, 0, filterNode);
+          const origOut = patched.connections[trig] && Array.isArray(patched.connections[trig].main) ? patched.connections[trig].main : [];
+          // Route trigger main[0] -> filterNode; preserve any extra trigger output branches (main[1..N])
+          const newTrigMain = [[{ node: filterName, type: 'main', index: 0 }]].concat(origOut.slice(1));
+          patched.connections[trig] = Object.assign({}, patched.connections[trig] || {}, { main: newTrigMain });
+          if (origOut.length > 0 && Array.isArray(origOut[0]) && origOut[0].length > 0) {
+            patched.connections[filterName] = { main: [origOut[0], []] };
+          }
+          patchNotes.push('Injected Early Noise Filter (IF) after ' + trig);
+        }
+
+        // 3. Inject Strict JSON Parse Code node after REST LLM call if missing (preserving multi-branch outputs)
+        if (meta.missingParse && meta.firstLlmNodeName) {
+          const llmName = meta.firstLlmNodeName;
+          const parseName = 'Strict JSON Parser (Auto-Patched)';
+          const parseNode = {
+            id: 'zfo-auto-json-parse',
+            name: parseName,
+            type: 'n8n-nodes-base.code',
+            typeVersion: 2,
+            position: [860, 260],
+            parameters: {
+              jsCode: "const raw = $input.first().json;\nconst text = raw?.candidates?.[0]?.content?.parts?.[0]?.text || raw?.choices?.[0]?.message?.content || raw?.output_text || '{}';\nconst clean = String(text).replace(/^```json\s*|```$/g, '').trim();\nreturn [{ json: JSON.parse(clean) }];"
+            }
+          };
+          const llmIdx = patched.nodes.findIndex(function(n) { return n && n.name === llmName; });
+          if (llmIdx >= 0) patched.nodes.splice(llmIdx + 1, 0, parseNode);
+          else patched.nodes.push(parseNode);
+          const origLlmOut = patched.connections[llmName] && Array.isArray(patched.connections[llmName].main) ? patched.connections[llmName].main : [];
+          const newLlmMain = [[{ node: parseName, type: 'main', index: 0 }]].concat(origLlmOut.slice(1));
+          patched.connections[llmName] = Object.assign({}, patched.connections[llmName] || {}, { main: newLlmMain });
+          if (origLlmOut.length > 0 && Array.isArray(origLlmOut[0]) && origLlmOut[0].length > 0) {
+            patched.connections[parseName] = { main: [origLlmOut[0]] };
+          }
+          patchNotes.push('Injected Strict JSON Parser (Code) after ' + llmName);
+        }
+        return { patched, patchNotes };
+      }
+
+      window.__ZFO_AUDIT_ENGINE__ = { inspectJson, computeEconomics, patchN8nWorkflow };
 
       function runAudit() {
         const plat = elPlatform.value;
@@ -654,7 +741,7 @@
           addFlag('warn', 'WORKSPACE AI CREDIT CAP', 'Notion AI / ClickUp Super Credits Cap selected.', 'Auto-triggering AI database properties on bulk imports exhausts monthly workspace credits.', 'Disable auto-AI on bulk tables and batch-summarize via Make/n8n + BYO LLM.');
         }
         if (noFilter && !j) {
-          addFlag('info', 'QUICK WIN (~35% NOISE DROP)', 'Early noise filter checkbox is off.', 'No-reply emails, receipts, and bot pings trigger full downstream task/LLM chains.', 'Insert a zero-token IF/Filter right after the trigger to drop no-reply@ & system noise.');
+          addFlag('info', 'QUICK WIN (~35% NOISE DROP)', 'No early noise filter configured on trigger (35% noise estimate enabled).', 'No-reply emails, receipts, and bot pings trigger full downstream task/LLM chains.', 'Insert a zero-token IF/Filter right after the trigger to drop no-reply@ & system noise.');
         }
         if (j) {
           if (j.secretLeakNodes.length > 0) addFlag('warn', 'SECURITY LEAK RISK', 'Hardcoded API key/token pattern detected in node(s): ' + j.secretLeakNodes.join(', ') + '.', 'Exporting or committing this JSON exposes live credentials.', 'Move keys into native n8n Credentials or {{ $env.* }} variables immediately.');
@@ -753,10 +840,10 @@
         lastAuditSignal = {
           event: 'audit',
           platform: plat,
-          bill_usd: bill,
-          runs_mo: runs,
+          bill_usd: 0,
+          runs_mo: 0,
           flows: flows,
-          save_yr_usd: saveYr,
+          save_yr_usd: 0,
           has_ai: useAi,
           missing_filter: j ? !j.hasEarlyFilter : noFilter,
           has_json: Boolean(j),
@@ -786,73 +873,9 @@
       }
 
       window.downloadPatchedJson = function() {
-        if (!lastParsedObj || !lastAuditMeta || !lastAuditMeta.isN8n) return;
-        const patched = JSON.parse(JSON.stringify(lastParsedObj));
-        patched.connections = patched.connections || {};
-        let patchNotes = [];
-
-        // 1. Add retryOnFail to HTTP Request / LLM nodes missing it
-        (patched.nodes || []).forEach(function(n) {
-          const t = String(n.type || '').toLowerCase();
-          if ((t === 'n8n-nodes-base.httprequest' || t.includes('openai') || t.includes('anthropic')) && !n.retryOnFail) {
-            n.retryOnFail = true;
-            n.maxTries = 3;
-            n.waitBetweenTries = 2000;
-            patchNotes.push('Added retryOnFail (3x) to ' + n.name);
-          }
-        });
-
-        // 2. Inject Early Noise Filter IF node right after trigger if missing
-        if (!lastAuditMeta.hasEarlyFilter && lastAuditMeta.triggerName) {
-          const trig = lastAuditMeta.triggerName;
-          const filterName = 'Early Noise Filter (Auto-Patched)';
-          const filterNode = {
-            id: 'zfo-auto-filter',
-            name: filterName,
-            type: 'n8n-nodes-base.if',
-            typeVersion: 2,
-            position: [420, 260],
-            parameters: {
-              conditions: {
-                combinator: 'and',
-                conditions: [
-                  { leftValue: '={{ ($json.sender || $json.from || $json.email || "").toLowerCase() }}', rightValue: 'no-reply', operator: { type: 'string', operation: 'notContains' } },
-                  { leftValue: '={{ ($json.sender || $json.from || $json.email || "").toLowerCase() }}', rightValue: 'mailer-daemon', operator: { type: 'string', operation: 'notContains' } }
-                ]
-              }
-            }
-          };
-          patched.nodes.splice(1, 0, filterNode);
-          const origOut = patched.connections[trig] && patched.connections[trig].main ? patched.connections[trig].main : [];
-          patched.connections[trig] = { main: [[{ node: filterName, type: 'main', index: 0 }]] };
-          if (origOut.length > 0) {
-            patched.connections[filterName] = { main: [origOut[0] || [], []] };
-          }
-          patchNotes.push('Injected Early Noise Filter (IF) after ' + trig);
-        }
-
-        // 3. Inject Strict JSON Parse Code node after REST LLM call if missing
-        if (lastAuditMeta.missingParse && lastAuditMeta.firstLlmNodeName) {
-          const llmName = lastAuditMeta.firstLlmNodeName;
-          const parseName = 'Strict JSON Parser (Auto-Patched)';
-          const parseNode = {
-            id: 'zfo-auto-json-parse',
-            name: parseName,
-            type: 'n8n-nodes-base.code',
-            typeVersion: 2,
-            position: [860, 260],
-            parameters: {
-              jsCode: "const raw = $input.first().json;\nconst text = raw?.candidates?.[0]?.content?.parts?.[0]?.text || raw?.choices?.[0]?.message?.content || raw?.output_text || '{}';\nconst clean = String(text).replace(/^```json\s*|```$/g, '').trim();\nreturn [{ json: JSON.parse(clean) }];"
-            }
-          };
-          patched.nodes.push(parseNode);
-          const origLlmOut = patched.connections[llmName] && patched.connections[llmName].main ? patched.connections[llmName].main : [];
-          patched.connections[llmName] = { main: [[{ node: parseName, type: 'main', index: 0 }]] };
-          if (origLlmOut.length > 0) {
-            patched.connections[parseName] = { main: origLlmOut };
-          }
-          patchNotes.push('Injected Strict JSON Parser (Code) after ' + llmName);
-        }
+        const result = patchN8nWorkflow(lastParsedObj, lastAuditMeta);
+        if (!result) return;
+        const { patched, patchNotes } = result;
 
         const blob = new Blob([JSON.stringify(patched, null, 2) + '\n'], { type: 'application/json' });
         const a = document.createElement('a');
