@@ -12,10 +12,10 @@
   };
 
   const PRESETS = {
-    inbox: { runs: 1500, steps: 5, aiLoop: false, selfHost: false },
-    agency: { runs: 4000, steps: 8, aiLoop: false, selfHost: false },
+    inbox: { runs: 1500, steps: 5, aiLoop: false, selfHost: true },
+    agency: { runs: 4000, steps: 8, aiLoop: false, selfHost: true },
     agent: { runs: 3000, steps: 6, aiLoop: true, selfHost: true },
-    ecom: { runs: 12000, steps: 7, aiLoop: false, selfHost: false }
+    ecom: { runs: 12000, steps: 7, aiLoop: false, selfHost: true }
   };
 
   let activePreset = "inbox";
@@ -170,9 +170,10 @@
         name: "Zapier",
         color: "#fb923c",
         res: zapierRes,
-        ctaText: "Compare Zapier Plans →",
+        ctaText: "See 48h Zapier Exit Plan →",
         ctaClass: "cta-neutral",
-        url: withPreset(LINKS.zapier)
+        url: "compare/best-zapier-alternatives.html",
+        isInternal: true
       }
     ];
 
@@ -182,20 +183,9 @@
         name: "n8n 1-Click Self-Hosted",
         color: "#34d399",
         res: n8nSelfRes,
-        ctaText: "Deploy 1-Click n8n Server (~$6/mo) →",
+        ctaText: "Deploy 1-Click n8n VPS (~$6/mo) →",
         ctaClass: "cta-vps",
         url: withPreset(LINKS.vps || LINKS.n8n)
-      });
-    } else {
-      items.push({
-        id: "reclaim",
-        name: "Bonus: Reclaim.ai",
-        color: "#38bdf8",
-        res: { price: 0, plan: "Free Lite / $10 Starter", note: "Automates deep-work calendar blocks" },
-        ctaText: "Defend Focus Time Free →",
-        ctaClass: "cta-neutral",
-        url: withPreset(LINKS.reclaim),
-        isBonus: true
       });
     }
 
@@ -209,18 +199,30 @@
     document.getElementById("savingsAmount").textContent =
       annualSave > 0 ? `Save ~$${annualSave.toLocaleString()}/yr vs Zapier` : "Within Free Tier!";
 
+    const winnerCta = document.getElementById("winnerPrimaryCta");
+    if (winnerCta) {
+      winnerCta.href = cheapest.url;
+      winnerCta.textContent = cheapest.id === "selfhost"
+        ? `Deploy Winner: 1-Click n8n VPS (~$${cheapest.res.price}/mo) →`
+        : cheapest.id === "make"
+        ? `Start Winner: Make.com (1 Mo Core Free) →`
+        : cheapest.ctaText;
+      winnerCta.className = `cta-btn ${cheapest.ctaClass}`;
+    }
+
     const grid = document.getElementById("resultsGrid");
     grid.innerHTML = items
       .map((item) => {
         const isWinner = !item.isBonus && item.id === cheapest.id;
         const pct = item.isBonus ? 18 : Math.max(8, Math.round((item.res.price / maxPrice) * 100));
+        const linkAttrs = item.isInternal ? "" : ' target="_blank" rel="noopener sponsored"';
         return `
           <div class="tool-card ${isWinner ? "winner" : ""}">
             <div>
               <div class="tool-top">
                 <span class="tool-name" style="color:${item.color}">${item.name}</span>
                 <span class="tag ${isWinner ? "tag-win" : "tag-note"}">
-                  ${isWinner ? "Lowest Cost" : item.isBonus ? "Add-on" : "Compare"}
+                  ${isWinner ? "Lowest Cost" : item.id === "zapier" ? "Baseline" : "Compare"}
                 </span>
               </div>
               <div class="price-row">
@@ -234,7 +236,7 @@
                 <div class="bar-fill" style="width:${pct}%;background:${item.color}"></div>
               </div>
             </div>
-            <a class="cta-btn ${item.ctaClass}" href="${item.url}" target="_blank" rel="noopener sponsored">${item.ctaText}</a>
+            <a class="cta-btn ${item.ctaClass}" href="${item.url}"${linkAttrs}>${item.ctaText}</a>
           </div>
         `;
       })
