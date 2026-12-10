@@ -31,6 +31,23 @@
     .audit-flag.warn { border-color: rgba(248,113,113,0.45); background: rgba(239,68,68,0.08); color: #fecaca; }
     .audit-flag.ok { border-color: rgba(52,211,153,0.45); background: rgba(16,185,129,0.08); color: #a7f3d0; }
     .audit-flag.info { border-color: rgba(56,189,248,0.45); background: rgba(56,189,248,0.08); color: #bae6fd; }
+    .audit-flag-meta { font-size: 12px; color: #cbd5e1; margin-top: 4px; opacity: 0.92; }
+    .audit-flag-meta strong { color: #f8fafc; }
+    .audit-range-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 12px; }
+    @media (max-width: 600px) { .audit-range-bar { grid-template-columns: 1fr; } }
+    .audit-range-card { background: rgba(15,23,42,0.75); border: 1px solid #26334d; border-radius: 10px; padding: 9px 10px; }
+    .audit-range-card small { display: block; font-size: 10.5px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.04em; }
+    .audit-range-card strong { display: block; font-size: 15px; margin-top: 2px; color: #f8fafc; }
+    .audit-range-card span { display: block; font-size: 11px; color: #94a3b8; margin-top: 2px; }
+    .wl-banner { display: none; margin-bottom: 12px; padding: 10px 14px; border-radius: 10px; background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.45); }
+    @media print {
+      header, footer, .hero, #auditInputsPanel, #audSmartCta, .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .audit-grid { display: block !important; }
+      .panel, .audit-kpi, .audit-range-card, .audit-flag, #audNodeTableWrap { background: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+      .audit-kpi strong, .audit-range-card strong, h2, strong { color: #0f172a !important; }
+      .audit-flag-meta, p, small, span, td, th { color: #334155 !important; }
+    }
     </style>
 </head>
 <body>
@@ -59,7 +76,7 @@
     </section>
 
     <div class="audit-grid">
-      <div class="panel">
+      <div class="panel" id="auditInputsPanel">
         <h2 style="margin-top:0;font-size:18px;margin-bottom:14px;">1. Current Stack &amp; Bill Inputs</h2>
         <div class="audit-row">
           <div>
@@ -121,9 +138,28 @@
           <textarea id="audJson" class="audit-textarea" rows="6" placeholder="Paste any exported Make.com, n8n, or Zapier JSON here (runs 100% locally in your browser—never sent to a server)..."></textarea>
           <div id="jsonStatus" style="font-size:12.5px;color:#94a3b8;margin-top:6px;">No JSON pasted yet — showing bill-based FinOps diagnostic.</div>
         </div>
+
+        <details id="agencyDetails" style="margin-top:16px;border-top:1px solid #1e293b;padding-top:14px;">
+          <summary style="cursor:pointer;font-size:13px;font-weight:700;color:#7dd3fc;">🏢 Agency White-Label Mode (Brand Proposal for Client)</summary>
+          <p style="font-size:12px;color:#94a3b8;margin:6px 0 10px;">Running an automation agency? Add your agency &amp; client name to brand the shareable ROI link, Markdown brief, and printable PDF report.</p>
+          <div class="audit-row" style="margin-bottom:0;">
+            <div>
+              <label class="audit-label" for="audAgencyName">Your Agency / Consultant Name</label>
+              <input id="audAgencyName" class="audit-input" type="text" placeholder="e.g. Acme Ops Studio" maxlength="60" />
+            </div>
+            <div>
+              <label class="audit-label" for="audClientName">Prepared For (Client Name)</label>
+              <input id="audClientName" class="audit-input" type="text" placeholder="e.g. Northstar Logistics" maxlength="60" />
+            </div>
+          </div>
+        </details>
       </div>
 
-      <div class="panel" style="border-color:rgba(52,211,153,0.45);">
+      <div class="panel" id="auditReportPanel" style="border-color:rgba(52,211,153,0.45);">
+        <div id="wlBanner" class="wl-banner">
+          <div id="wlClientLine" style="font-size:15px;font-weight:800;color:#f8fafc;"></div>
+          <div id="wlAgencyLine" style="font-size:12px;color:#7dd3fc;margin-top:2px;"></div>
+        </div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
           <span class="pill" style="background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.4);color:#6ee7b7;">INSTANT FINOPS VERDICT</span>
           <span id="audComplexity" style="font-size:12.5px;font-weight:700;color:#fde68a;">Complexity: Medium (48h Sprint)</span>
@@ -147,10 +183,28 @@
           </div>
         </div>
 
+        <div id="audRangeBar" class="audit-range-bar">
+          <div class="audit-range-card">
+            <small>Conservative (incl. Ops Buffer)</small>
+            <strong id="rngCons">$0/yr</strong>
+            <span id="rngConsPct">0% net cut</span>
+          </div>
+          <div class="audit-range-card" style="border-color:rgba(56,189,248,0.45);">
+            <small>Typical (Make / Hybrid)</small>
+            <strong id="rngTyp" style="color:#7dd3fc;">$0/yr</strong>
+            <span id="rngTypPct">0% net cut</span>
+          </div>
+          <div class="audit-range-card" style="border-color:rgba(52,211,153,0.45);">
+            <small>Best Case (Self-Host + Filter)</small>
+            <strong id="rngBest" style="color:#6ee7b7;">$0/yr</strong>
+            <span id="rngBestPct">0% net cut</span>
+          </div>
+        </div>
+
         <details style="margin:10px 0 12px;background:#0b0f19;border:1px solid #26334d;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#cbd5e1;">
-          <summary style="cursor:pointer;font-weight:700;color:#94a3b8;">📐 Show Exact 2026 Formula &amp; Official Pricing Sources</summary>
+          <summary style="cursor:pointer;font-weight:700;color:#94a3b8;">📐 Show Exact 2026 Formula &amp; Official Pricing Sources (Snapshot: 2026-12)</summary>
           <div id="audFormula" style="margin-top:8px;line-height:1.65;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;"></div>
-          <div style="margin-top:8px;color:#94a3b8;font-size:12px;">Official public pricing references: <a href="https://zapier.com/pricing" target="_blank" rel="noopener">Zapier</a> · <a href="https://www.make.com/en/pricing" target="_blank" rel="noopener">Make</a> · <a href="https://n8n.io/pricing" target="_blank" rel="noopener">n8n</a> · <a href="https://www.atlassian.com/software/jira/pricing" target="_blank" rel="noopener">Atlassian Jira</a> · <a href="https://www.hubspot.com/pricing" target="_blank" rel="noopener">HubSpot</a></div>
+          <div style="margin-top:8px;color:#94a3b8;font-size:12px;">Official public pricing references (verified Dec 2026): <a href="https://zapier.com/pricing" target="_blank" rel="noopener">Zapier</a> · <a href="https://www.make.com/en/pricing" target="_blank" rel="noopener">Make</a> · <a href="https://n8n.io/pricing" target="_blank" rel="noopener">n8n</a> · <a href="https://www.atlassian.com/software/jira/pricing" target="_blank" rel="noopener">Atlassian Jira</a> · <a href="https://www.hubspot.com/pricing" target="_blank" rel="noopener">HubSpot</a></div>
         </details>
 
         <div id="audFindings" style="margin:14px 0;"></div>
@@ -158,20 +212,26 @@
         <div id="audNodeTableWrap" style="display:none;margin:12px 0;background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:12px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
             <span style="font-size:12px;font-weight:800;color:#7dd3fc;text-transform:uppercase;letter-spacing:0.04em;">🧬 Graph Topology Breakdown (Parsed Locally)</span>
-            <button type="button" id="autoPatchBtn" class="preset-btn" style="display:none;padding:5px 12px;font-size:12px;border-color:rgba(52,211,153,0.65);color:#6ee7b7;font-weight:700;" onclick="downloadPatchedJson()">🛠️ Auto-Patch &amp; Download Fixed .JSON</button>
+            <button type="button" id="autoPatchBtn" class="preset-btn no-print" style="display:none;padding:5px 12px;font-size:12px;border-color:rgba(52,211,153,0.65);color:#6ee7b7;font-weight:700;" onclick="downloadPatchedJson()">🛠️ Auto-Patch &amp; Download Fixed .JSON</button>
           </div>
           <div id="audNodeTable" style="font-size:12.5px;color:#cbd5e1;overflow-x:auto;"></div>
         </div>
 
-        <div id="audSmartCta" style="background:linear-gradient(135deg,rgba(56,189,248,0.10),rgba(15,23,42,0.92));border:1px solid rgba(56,189,248,0.45);border-radius:12px;padding:12px 14px;margin:12px 0;"></div>
+        <div id="audSmartCta" class="no-print" style="background:linear-gradient(135deg,rgba(56,189,248,0.10),rgba(15,23,42,0.92));border:1px solid rgba(56,189,248,0.45);border-radius:12px;padding:12px 14px;margin:12px 0;"></div>
 
-        <div class="cta-strip" style="margin-top:12px;margin-bottom:10px;">
-          <a class="cta-btn cta-neutral" style="border-color:rgba(251,191,36,0.65);color:#fde68a;" href="https://zzywhirl11.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Pro Kit: 34 Blueprints + Prod Docker ($19) →</a>
-          <a class="cta-btn cta-neutral" href="migrate.html">Book $49 Stack Audit (100% Credited) →</a>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="button" class="share-btn" id="shareAuditBtn" onclick="copyShareAuditUrl()" style="flex:1;min-width:210px;border-color:rgba(52,211,153,0.6);color:#6ee7b7;font-weight:700;">🔗 Copy Shareable ROI Link (Slack / Team)</button>
-          <button type="button" class="share-btn" id="copyAuditBtn" onclick="copyAuditMarkdown()" style="flex:1;min-width:210px;">Copy Full Diagnostic Report (Markdown)</button>
+        <details class="no-print" style="margin:0 0 12px;font-size:12px;color:#94a3b8;">
+          <summary style="cursor:pointer;">More options (34 Blueprints $19 · $49 Stack Audit · 1-Click VPS)</summary>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
+            <a href="https://zzywhirl11.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener" style="color:#fde68a;">Pro Kit: 34 Blueprints + Docker ($19) →</a>
+            <a href="migrate.html" style="color:#7dd3fc;">Book $49 Async Stack Audit →</a>
+            <a href="go/vps.html?src=audit-more" target="_blank" rel="noopener sponsored" style="color:#6ee7b7;">1-Click n8n VPS (~$6/mo) →</a>
+          </div>
+        </details>
+
+        <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="share-btn" id="shareAuditBtn" onclick="copyShareAuditUrl()" style="flex:1;min-width:170px;border-color:rgba(52,211,153,0.6);color:#6ee7b7;font-weight:700;">🔗 Copy Shareable ROI Link</button>
+          <button type="button" class="share-btn" id="copyAuditBtn" onclick="copyAuditMarkdown()" style="flex:1;min-width:170px;">📋 Copy Markdown Brief</button>
+          <button type="button" class="share-btn" id="printAuditBtn" onclick="window.print()" style="min-width:130px;border-color:rgba(56,189,248,0.55);color:#7dd3fc;">🖨️ Print / PDF</button>
         </div>
       </div>
     </div>
@@ -195,6 +255,8 @@
       const elNoise = document.getElementById('audNoise');
       const elJson = document.getElementById('audJson');
       const elJsonStatus = document.getElementById('jsonStatus');
+      const elAgency = document.getElementById('audAgencyName');
+      const elClient = document.getElementById('audClientName');
 
       let lastReportMd = "";
       let lastAuditSignal = null;
@@ -225,6 +287,11 @@
         if (q.get('f')) elFlows.value = Math.max(1, Number(q.get('f')) || 1);
         if (q.has('ai')) elAi.checked = q.get('ai') !== '0';
         if (q.has('nf')) elNoise.checked = q.get('nf') !== '0';
+        if (q.get('agency') && elAgency) elAgency.value = q.get('agency').slice(0, 60);
+        if (q.get('client') && elClient) elClient.value = q.get('client').slice(0, 60);
+        if ((q.get('agency') || q.get('client')) && document.getElementById('agencyDetails')) {
+          document.getElementById('agencyDetails').open = true;
+        }
       })();
 
       const N8N_PURGED_V3 = new Set([
@@ -398,7 +465,8 @@
                 const badges = [];
                 if (hop === 0) badges.push('Trigger');
                 if (/watch|search/i.test(mType) && hop === 0) { hasPolling = true; badges.push('Polling'); }
-                if (mod.filter && Array.isArray(mod.filter.conditions) && mod.filter.conditions.length > 0) {
+                const isMakeFilterMod = mType.toLowerCase() === 'builtin:basicfilter' || (mod.filter && Array.isArray(mod.filter.conditions) && mod.filter.conditions.length > 0);
+                if (isMakeFilterMod) {
                   if (hop <= 2) { hasEarlyFilter = true; badges.push('Early Filter ✓'); }
                   else { hasLateFilter = true; badges.push('Late Filter'); }
                 }
@@ -441,15 +509,14 @@
         }
       }
 
-      function runAudit() {
-        const plat = elPlatform.value;
-        const bill = Math.max(0, Number(elBill.value) || 0);
-        const runs = Math.max(100, Number(elRuns.value) || 1000);
-        const flows = Math.max(1, Number(elFlows.value) || 1);
-        const useAi = elAi.checked;
-        const noFilter = elNoise.checked;
-        const j = inspectJson(elJson.value);
-        lastAuditMeta = j;
+      function computeEconomics(opts) {
+        const plat = opts.plat || 'zapier';
+        const bill = Math.max(0, Number(opts.bill) || 0);
+        const runs = Math.max(100, Number(opts.runs) || 1000);
+        const flows = Math.max(1, Number(opts.flows) || 1);
+        const useAi = Boolean(opts.useAi);
+        const noFilter = Boolean(opts.noFilter);
+        const j = opts.jsonMeta || null;
 
         const effectiveNoFilter = j ? !j.hasEarlyFilter : noFilter;
         const effectiveRuns = effectiveNoFilter ? Math.round(runs * 0.65) : runs;
@@ -468,13 +535,73 @@
         const bestYr = Math.min(makeYr, n8nYr);
         const saveYr = Math.max(0, curYr - bestYr);
         const savePct = curYr > 0 ? Math.round((saveYr / curYr) * 100) : 0;
+
+        // Defensible 3-tier range: Conservative (adds $50/mo ops buffer), Typical (blended/Make + $15/mo buffer), Best (n8n/Make min)
+        const typicalYrCost = Math.round(((makeYr + n8nYr) / 2) + 180);
+        const consYrCost = Math.round(Math.max(makeYr, n8nYr) + 600);
+        const saveTypYr = Math.max(0, Math.min(saveYr, curYr - typicalYrCost));
+        const saveConsYr = Math.max(0, Math.min(saveTypYr, curYr - consYrCost));
+        const savePctTyp = curYr > 0 ? Math.round((saveTypYr / curYr) * 100) : 0;
+        const savePctCons = curYr > 0 ? Math.round((saveConsYr / curYr) * 100) : 0;
+
         const sprintCost = flows <= 5 ? 399 : 899;
-        const paybackDays = saveYr > 0 ? Math.max(7, Math.round((sprintCost / saveYr) * 365)) : 0;
+        const paybackDays = saveTypYr > 0 ? Math.max(7, Math.round((sprintCost / saveTypYr) * 365)) : (saveYr > 0 ? Math.max(7, Math.round((sprintCost / saveYr) * 365)) : 0);
         const shouldStayPut = (plat !== 'pipedream' && plat !== 'openai') && (bill < 50 || saveYr < 600);
+        return {
+          plat, bill, runs, flows, useAi, noFilter, effectiveNoFilter, effectiveRuns, avgSteps,
+          makePacks, makeMonthly, n8nVpsMonthly, byoApiMonthly, curYr, makeTotalMo, n8nTotalMo,
+          makeYr, n8nYr, bestYr, saveYr, savePct, saveTypYr, savePctTyp, saveConsYr, savePctCons,
+          sprintCost, paybackDays, shouldStayPut
+        };
+      }
+
+      window.__ZFO_AUDIT_ENGINE__ = { inspectJson, computeEconomics };
+
+      function runAudit() {
+        const plat = elPlatform.value;
+        const bill = Math.max(0, Number(elBill.value) || 0);
+        const runs = Math.max(100, Number(elRuns.value) || 1000);
+        const flows = Math.max(1, Number(elFlows.value) || 1);
+        const useAi = elAi.checked;
+        const noFilter = elNoise.checked;
+        const agencyName = (elAgency ? elAgency.value : '').trim();
+        const clientName = (elClient ? elClient.value : '').trim();
+        const j = inspectJson(elJson.value);
+        lastAuditMeta = j;
+
+        const eco = computeEconomics({ plat, bill, runs, flows, useAi, noFilter, jsonMeta: j });
+        const {
+          effectiveNoFilter, effectiveRuns, avgSteps, makePacks, makeMonthly, n8nVpsMonthly, byoApiMonthly,
+          curYr, makeTotalMo, n8nTotalMo, makeYr, n8nYr, saveYr, savePct,
+          saveTypYr, savePctTyp, saveConsYr, savePctCons, sprintCost, paybackDays, shouldStayPut
+        } = eco;
+
+        // Agency White-Label Header
+        const wlBanner = document.getElementById('wlBanner');
+        if (wlBanner) {
+          if (agencyName || clientName) {
+            wlBanner.style.display = 'block';
+            document.getElementById('wlClientLine').textContent = clientName ? ('Automation FinOps Proposal — Prepared for ' + clientName) : 'Automation FinOps Audit Proposal';
+            document.getElementById('wlAgencyLine').textContent = agencyName ? ('Prepared by ' + agencyName + ' · 2026 Verified Pricing Model') : '2026 Verified Pricing Model';
+          } else {
+            wlBanner.style.display = 'none';
+          }
+        }
 
         document.getElementById('kpiCurrent').textContent = '$' + curYr.toLocaleString();
         document.getElementById('kpiMake').textContent = '$' + makeYr.toLocaleString();
         document.getElementById('kpiN8n').textContent = '$' + n8nYr.toLocaleString();
+
+        const rngBar = document.getElementById('audRangeBar');
+        if (rngBar) {
+          rngBar.style.display = shouldStayPut ? 'none' : 'grid';
+          document.getElementById('rngCons').textContent = '$' + saveConsYr.toLocaleString() + '/yr';
+          document.getElementById('rngConsPct').textContent = savePctCons + '% net cut';
+          document.getElementById('rngTyp').textContent = '$' + saveTypYr.toLocaleString() + '/yr';
+          document.getElementById('rngTypPct').textContent = savePctTyp + '% net cut';
+          document.getElementById('rngBest').textContent = '$' + saveYr.toLocaleString() + '/yr';
+          document.getElementById('rngBestPct').textContent = savePct + '% net cut';
+        }
 
         const formulaEl = document.getElementById('audFormula');
         if (formulaEl) {
@@ -482,7 +609,8 @@
             'Current: $' + bill + '/mo × 12 = $' + curYr.toLocaleString() + '/yr<br/>' +
             'Effective runs: ' + runs.toLocaleString() + (effectiveNoFilter ? ' × 0.65 (35% early-filter drop) = ' + effectiveRuns.toLocaleString() : ' (already filtered)') + '/mo<br/>' +
             'Make.com: ceil(' + effectiveRuns.toLocaleString() + ' × ' + avgSteps + ' steps / 10,000) = ' + makePacks + ' pack(s) = $' + makeMonthly + '/mo + ~$' + byoApiMonthly + '/mo BYO APIs = $' + makeTotalMo + '/mo<br/>' +
-            'n8n Self-Hosted: $' + n8nVpsMonthly + '/mo VPS + ~$' + byoApiMonthly + '/mo BYO APIs = $' + n8nTotalMo + '/mo';
+            'n8n Self-Hosted: $' + n8nVpsMonthly + '/mo VPS + ~$' + byoApiMonthly + '/mo BYO APIs = $' + n8nTotalMo + '/mo<br/>' +
+            'Savings Range: Conservative $' + saveConsYr.toLocaleString() + '/yr (' + savePctCons + '%, incl. $50/mo ops buffer) · Typical $' + saveTypYr.toLocaleString() + '/yr (' + savePctTyp + '%) · Best $' + saveYr.toLocaleString() + '/yr (' + savePct + '%)';
         }
 
         const comp = shouldStayPut
@@ -494,51 +622,61 @@
           document.getElementById('audSub').textContent =
             'At $' + bill + '/mo, migrating costs more in engineering & maintenance time than it saves. Keep your current stack until monthly spend crosses ~$75–$100/mo, and just add an early filter in-place.';
         } else {
-          document.getElementById('audHeadline').textContent =
-            'Estimated Savings: $' + saveYr.toLocaleString() + '/year (' + savePct + '% cut)';
+          const rangeLabel = saveConsYr > 0 && saveConsYr < saveYr
+            ? ('$' + saveConsYr.toLocaleString() + '–$' + saveYr.toLocaleString() + '/yr (' + savePctCons + '%–' + savePct + '% range)')
+            : ('$' + saveYr.toLocaleString() + '/yr (up to ' + savePct + '% cut)');
+          document.getElementById('audHeadline').textContent = 'Estimated Savings: ' + rangeLabel;
           document.getElementById('audSub').textContent =
-            'Target stack: $' + n8nTotalMo + '/mo on 1-click n8n VPS or $' + makeTotalMo + '/mo on Make Core (incl. ~$' + byoApiMonthly + '/mo BYO APIs).' +
-            (saveYr >= 1200 ? (' A $' + sprintCost + ' migration pays back in ~' + paybackDays + ' days.') : ' Best migrated DIY using free blueprints rather than paying for a migration sprint.');
+            'Typical target: ~$' + saveTypYr.toLocaleString() + '/yr saved ($' + n8nTotalMo + '/mo n8n VPS or $' + makeTotalMo + '/mo Make Core, incl. ~$' + byoApiMonthly + '/mo BYO APIs).' +
+            (saveTypYr >= 1200 ? (' Typical payback on a $' + sprintCost + ' sprint: ~' + paybackDays + ' days.') : ' Best migrated DIY using free blueprints rather than paying for a migration sprint.');
         }
 
         const flags = [];
+        function addFlag(cls, tag, evidence, impact, fix) {
+          flags.push({ cls, tag, evidence, impact, fix });
+        }
         if (plat === 'pipedream' || plat === 'openai') {
-          flags.push({ cls: 'warn', text: 'URGENT SUNSET RISK: Hard platform shutdown deadline requires exporting logic & rebuilding OAuth/webhooks before cutover.' });
+          addFlag('warn', 'URGENT SUNSET RISK', 'Selected platform has a hard shutdown deadline.', 'Active webhooks & automations stop executing after cutover.', 'Export workflow JSON now and rebuild OAuth/webhooks on Make.com or self-hosted n8n.');
         }
         if (plat === 'zapier' && useAi) {
-          flags.push({ cls: 'warn', text: 'HIDDEN AI/MCP MULTIPLIER: Zapier AI steps (3x–5x) and Zapier MCP (2x tasks/call) inflate task bills rapidly compared to flat per-execution n8n.' });
+          addFlag('warn', 'HIDDEN AI/MCP MULTIPLIER', 'Zapier + AI/MCP steps enabled (' + runs.toLocaleString() + ' runs/mo).', 'Zapier AI steps (3x–5x) and MCP (2x tasks/call) inflate task bills rapidly vs flat per-execution n8n.', 'Move multi-step AI loops to n8n (flat per execution) or Make.com + BYO LLM keys.');
         }
         if (plat === 'clay') {
-          flags.push({ cls: 'warn', text: 'CRM-SYNC PAYWALL DETECTED: Clay Growth ($446/mo) gates CRM sync; a BYO enrichment API + n8n/Make waterfall removes dual-meter credit markups.' });
+          addFlag('warn', 'CRM-SYNC PAYWALL', 'Clay selected as primary enrichment orchestrator.', 'Clay Growth ($446/mo) gates CRM sync and stacks credit markups on top of data providers.', 'Run a BYO enrichment API + n8n/Make waterfall with direct HubSpot/Salesforce sync.');
         }
         if (plat === 'jira') {
-          flags.push({ cls: 'warn', text: 'ATLASSIAN DEC 3 UBP METER: Jira System Webhooks consume 0 Jira Automation steps—offloading AI triage to Make/n8n + BYO LLM cuts Rovo ($0.01/credit) overages by ~96%.' });
+          addFlag('warn', 'ATLASSIAN UBP METER', 'Jira Rovo ($0.01/credit) & Automation Steps selected.', 'Per-step automation caps & Rovo AI credits spike on high-ticket queues.', 'Use Jira System Webhooks (0 Jira steps) to offload AI triage to Make/n8n + BYO LLM.');
         }
         if (plat === 'hubspot') {
-          flags.push({ cls: 'warn', text: 'HUBSPOT BREEZE CREDIT DRAIN: Breeze Agents burn 10–100 credits/action ($0.10–$1.00) with zero rollover; webhook offloading to Make/n8n + BYO LLM saves ~92%.' });
+          addFlag('warn', 'HUBSPOT BREEZE DRAIN', 'HubSpot Breeze AI Credits ($0.01/credit, no rollover) selected.', 'Breeze Agents burn 10–100 credits/action ($0.10–$1.00) on routine triage.', 'Trigger Make/n8n via HubSpot webhook and call Gemini/GPT directly via BYO API.');
         }
         if (plat === 'workspace') {
-          flags.push({ cls: 'warn', text: 'WORKSPACE AI CREDIT CAP: Turn off auto-triggering AI database fields on bulk imports and route batch summarization through Make/n8n + BYO LLM keys.' });
+          addFlag('warn', 'WORKSPACE AI CREDIT CAP', 'Notion AI / ClickUp Super Credits Cap selected.', 'Auto-triggering AI database properties on bulk imports exhausts monthly workspace credits.', 'Disable auto-AI on bulk tables and batch-summarize via Make/n8n + BYO LLM.');
         }
-        if (noFilter) {
-          flags.push({ cls: 'info', text: 'QUICK WIN (~35% NOISE DROP): Adding a zero-token early filter (drop no-reply@, receipts, personal emails) cuts ops & LLM spend immediately.' });
+        if (noFilter && !j) {
+          addFlag('info', 'QUICK WIN (~35% NOISE DROP)', 'Early noise filter checkbox is off.', 'No-reply emails, receipts, and bot pings trigger full downstream task/LLM chains.', 'Insert a zero-token IF/Filter right after the trigger to drop no-reply@ & system noise.');
         }
         if (j) {
-          if (j.secretLeakNodes.length > 0) flags.push({ cls: 'warn', text: 'SECURITY LEAK RISK: Possible hardcoded API key/token detected in node(s): ' + j.secretLeakNodes.join(', ') + '. Move secrets to Credentials or $env variables immediately.' });
-          if (j.hasBadEnv) flags.push({ cls: 'warn', text: 'MAKE SYNTAX BUG: Found invalid "{env.*}" placeholder in mapper — replace with Scenario Inputs or Connection variables before import.' });
-          if (j.missingParse) flags.push({ cls: 'warn', text: 'GRAPH BUG: REST LLM node (' + (j.firstLlmNodeName || 'HTTP Request') + ') has no downstream Code/Set JSON parser — downstream IF/CRM fields will read undefined.' });
-          if (j.v3PurgedNodes.length > 0) flags.push({ cls: 'warn', text: 'n8n v3 BREAKING NODES: Purged legacy type(s) found: ' + j.v3PurgedNodes.join(', ') + ' — refactor before pulling n8n v3 Docker.' });
-          if (j.missingRetryNodes.length > 0) flags.push({ cls: 'info', text: 'RELIABILITY GAP: ' + j.missingRetryNodes.length + ' HTTP/LLM node(s) (' + j.missingRetryNodes.join(', ') + ') lack retryOnFail protection against transient 429/502 errors.' });
-          if (j.hasPolling) flags.push({ cls: 'info', text: 'POLLING DRAIN: Trigger uses scheduled polling — switch to an Instant Webhook if your source app supports it to eliminate empty checks.' });
-          if (!j.hasEarlyFilter) flags.push({ cls: 'warn', text: 'TOPOLOGY AUDIT: No IF/Filter/Switch node found in hops 1–2 before LLM/action nodes (' + j.platform + ', ' + j.count + ' active nodes).' + (j.hasLateFilter ? ' (A filter exists too late in the graph—move it right after the trigger.)' : '') });
-          else flags.push({ cls: 'ok', text: 'TOPOLOGY AUDIT: Verified early IF/Filter node positioned before LLM/action nodes in ' + j.platform + ' (' + j.count + ' active nodes) ✓' });
+          if (j.secretLeakNodes.length > 0) addFlag('warn', 'SECURITY LEAK RISK', 'Hardcoded API key/token pattern detected in node(s): ' + j.secretLeakNodes.join(', ') + '.', 'Exporting or committing this JSON exposes live credentials.', 'Move keys into native n8n Credentials or {{ $env.* }} variables immediately.');
+          if (j.hasBadEnv) addFlag('warn', 'MAKE SYNTAX BUG', 'Invalid "{env.*}" placeholder found in Make.com mapper.', 'Blueprint fails or sends literal placeholder strings on import.', 'Replace with Make Scenario Inputs or Connection variables before activating.');
+          if (j.missingParse) addFlag('warn', 'GRAPH BUG (MISSING JSON PARSER)', 'REST LLM node (' + (j.firstLlmNodeName || 'HTTP Request') + ') has no downstream Code/Set parser.', 'Raw markdown-fenced LLM text causes downstream IF/CRM fields to evaluate as undefined.', 'Insert a Code node after ' + (j.firstLlmNodeName || 'the LLM node') + ' (or click Auto-Patch below).');
+          if (j.v3PurgedNodes.length > 0) addFlag('warn', 'n8n v3 BREAKING NODES', 'Purged legacy node type(s): ' + j.v3PurgedNodes.join(', ') + '.', 'Workflow breaks immediately upon upgrading to n8n v3 Docker.', 'Replace Function/Cron/ItemLists with Code, Schedule Trigger, and Split Out nodes.');
+          if (j.missingRetryNodes.length > 0) addFlag('info', 'RELIABILITY GAP', j.missingRetryNodes.length + ' HTTP/LLM node(s) (' + j.missingRetryNodes.join(', ') + ') have retryOnFail disabled.', 'Transient 429 rate-limits or 502 timeouts drop leads silently.', 'Enable retryOnFail (3 tries, 2000ms wait) on each node or click Auto-Patch below.');
+          if (j.hasPolling) addFlag('info', 'POLLING DRAIN', 'Hop 0 trigger uses scheduled polling.', 'Empty polling intervals burn execution quotas even when no new records exist.', 'Switch to an Instant Webhook trigger if your source app supports webhooks.');
+          if (!j.hasEarlyFilter) addFlag('warn', 'TOPOLOGY AUDIT (NO EARLY FILTER)', 'No IF/Filter/Switch node found in hops 1–2 before LLM/action nodes (' + j.platform + ', ' + j.count + ' active nodes).' + (j.hasLateFilter ? ' (A filter exists too late in the graph.)' : ''), '100% of noisy trigger payloads hit paid LLM/CRM steps.', 'Insert an IF/Filter node at Hop 1 right after the trigger (or click Auto-Patch below).');
+          else addFlag('ok', 'TOPOLOGY AUDIT (EARLY FILTER VERIFIED)', 'Verified IF/Filter node at hop 1–2 before LLM/action nodes in ' + j.platform + ' (' + j.count + ' active nodes) ✓', 'Noise is dropped at zero token cost before paid actions run.', 'No change needed — keep filter criteria updated as new noise patterns appear.');
         }
         if (flags.length === 0) {
-          flags.push({ cls: 'ok', text: 'Clean baseline — no major structural or billing leaks detected.' });
+          addFlag('ok', 'CLEAN BASELINE', 'No major structural or billing leaks detected for current inputs.', 'Current setup is within normal operating bounds.', 'Re-audit if monthly run volume doubles or vendor pricing changes.');
         }
 
         document.getElementById('audFindings').innerHTML = flags
-          .map(function(f) { return '<div class="audit-flag ' + f.cls + '">' + escHtml(f.text) + '</div>'; })
+          .map(function(f) {
+            return '<div class="audit-flag ' + f.cls + '">' +
+              '<div><strong>' + escHtml(f.tag) + ':</strong> ' + escHtml(f.evidence) + '</div>' +
+              '<div class="audit-flag-meta"><strong>Impact:</strong> ' + escHtml(f.impact) + ' · <strong>Fix:</strong> ' + escHtml(f.fix) + '</div>' +
+              '</div>';
+          })
           .join('');
 
         // Render Node-by-Node Topology Table + Auto-Patch Button
@@ -566,10 +704,18 @@
           wrap.style.display = 'none';
         }
 
-        // Dynamic Node-Aware High-ROI Recommendation (Flywheel Gear 4)
+        // Dynamic 2-CTA Recommendation (Strictly 2 Focused Actions — No Choice Overload)
         const smartBox = document.getElementById('audSmartCta');
         if (smartBox) {
-          if ((j && j.hasScraping) || plat === 'clay') {
+          if (shouldStayPut) {
+            smartBox.innerHTML =
+              '<div style="font-size:12px;font-weight:800;color:#6ee7b7;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">🎯 Recommended Next Step (Optimize In-Place)</div>' +
+              '<div style="font-size:13.5px;color:#e2e8f0;margin-bottom:8px;">No migration needed at this spend. Grab our free filter patterns &amp; guides to stop noise leaks in-place:</div>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+              '<a class="cta-btn cta-vps" style="font-size:13px;padding:8px 12px;" href="blueprints/index.html">Browse Free .JSON Blueprints →</a>' +
+              '<a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="guides/index.html">Read 2026 Cost-Cut Guides →</a>' +
+              '</div>';
+          } else if ((j && j.hasScraping) || plat === 'clay') {
             smartBox.innerHTML =
               '<div style="font-size:12px;font-weight:800;color:#7dd3fc;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">🎯 Recommended For Your Scraping / Enrichment Stack</div>' +
               '<div style="font-size:13.5px;color:#e2e8f0;margin-bottom:8px;">Replace overpriced native web-search &amp; Clay credits with flat-rate scraping actors + LLM-ready Markdown:</div>' +
@@ -577,13 +723,21 @@
               '<a class="cta-btn cta-vps" style="font-size:13px;padding:8px 12px;" href="go/apify.html?src=audit-smart" target="_blank" rel="noopener sponsored">Try Apify Actors (Free Tier) →</a>' +
               '<a class="cta-btn cta-make" style="font-size:13px;padding:8px 12px;" href="go/firecrawl.html?src=audit-smart" target="_blank" rel="noopener sponsored">Try Firecrawl Markdown API (10% Off) →</a>' +
               '</div>';
-          } else if (runs >= 10000 || (j && j.hasV3Purged)) {
+          } else if (runs >= 10000 || (j && j.v3PurgedNodes && j.v3PurgedNodes.length > 0)) {
             smartBox.innerHTML =
               '<div style="font-size:12px;font-weight:800;color:#6ee7b7;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">🎯 Recommended For High-Volume (' + runs.toLocaleString() + '+ Runs/Mo)</div>' +
-              '<div style="font-size:13.5px;color:#e2e8f0;margin-bottom:8px;">Per-task billing explodes at this volume. Move to flat-rate self-hosted n8n + UptimeRobot monitoring:</div>' +
+              '<div style="font-size:13.5px;color:#e2e8f0;margin-bottom:8px;">Per-task billing explodes at this volume. Move to flat-rate self-hosted n8n or book an async architecture review:</div>' +
               '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
               '<a class="cta-btn cta-vps" style="font-size:13px;padding:8px 12px;" href="go/vps.html?src=audit-smart" target="_blank" rel="noopener sponsored">Deploy 1-Click n8n VPS (~$6/mo) →</a>' +
-              '<a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="go/uptimerobot.html?src=audit-smart" target="_blank" rel="noopener sponsored">Free UptimeRobot Alerts →</a>' +
+              '<a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="migrate.html">Book $49 Async Stack Audit →</a>' +
+              '</div>';
+          } else if (plat === 'make' || (j && j.isN8n)) {
+            smartBox.innerHTML =
+              '<div style="font-size:12px;font-weight:800;color:#fde68a;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">🎯 Fastest Upgrade For Your Existing Make / n8n Stack</div>' +
+              '<div style="font-size:13.5px;color:#e2e8f0;margin-bottom:8px;">Drop in pre-filtered, production-hardened blueprints + Postgres backup Docker or get a 48h async review:</div>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+              '<a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;border-color:rgba(251,191,36,0.65);color:#fde68a;" href="https://zzywhirl11.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Download All 34 Blueprints + Docker ($19) →</a>' +
+              '<a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="migrate.html">Book $49 Async Stack Audit →</a>' +
               '</div>';
           } else {
             smartBox.innerHTML =
@@ -610,16 +764,22 @@
           path: location.pathname
         };
 
+        const mdTitle = (agencyName || clientName)
+          ? ('### ' + (agencyName || 'Automation FinOps') + ' — 2026 Audit Proposal' + (clientName ? (' for ' + clientName) : ''))
+          : '### Zero-Fluff Ops — 2026 Automation FinOps Audit';
         lastReportMd = [
-          '### Zero-Fluff Ops — 2026 Automation FinOps Audit',
+          mdTitle,
           '- Current Platform: ' + elPlatform.options[elPlatform.selectedIndex].text,
           '- Current Spend: $' + bill + '/mo ($' + curYr.toLocaleString() + '/yr) | ' + runs.toLocaleString() + ' runs/mo | ' + flows + ' workflows',
           '- Projected Make Core + BYO APIs: $' + makeTotalMo + '/mo ($' + makeYr.toLocaleString() + '/yr)',
           '- Projected 1-Click n8n VPS + BYO APIs: $' + n8nTotalMo + '/mo ($' + n8nYr.toLocaleString() + '/yr)',
-          '- Verdict: ' + (shouldStayPut ? 'STAY PUT (Do not migrate yet)' : ('Estimated Annual Savings: $' + saveYr.toLocaleString() + '/yr (' + savePct + '%)')),
+          '- Verdict: ' + (shouldStayPut
+            ? 'STAY PUT (Do not migrate yet)'
+            : ('Savings Range: $' + saveConsYr.toLocaleString() + '–$' + saveYr.toLocaleString() + '/yr (' + savePctCons + '%–' + savePct + '%, Typical: $' + saveTypYr.toLocaleString() + '/yr)')),
+          '- Pricing Snapshot: 2026-12 (Public tiers)',
           '',
-          'Findings:',
-          ...flags.map(function(f) { return '- ' + f.text; }),
+          'Findings (Evidence -> Impact -> Fix):',
+          ...flags.map(function(f) { return '- [' + f.tag + '] ' + f.evidence + ' | Impact: ' + f.impact + ' | Fix: ' + f.fix; }),
           '',
           'Interactive link: ' + buildShareUrl()
         ].join('\n');
@@ -719,6 +879,8 @@
           ai: elAi.checked ? '1' : '0',
           nf: elNoise.checked ? '1' : '0'
         });
+        if (elAgency && elAgency.value.trim()) q.set('agency', elAgency.value.trim());
+        if (elClient && elClient.value.trim()) q.set('client', elClient.value.trim());
         return window.location.origin + window.location.pathname + '?' + q.toString();
       }
 
@@ -776,7 +938,8 @@
         }, 1800);
       }
 
-      [elPlatform, elBill, elRuns, elFlows, elAi, elNoise, elJson].forEach(function(el) {
+      [elPlatform, elBill, elRuns, elFlows, elAi, elNoise, elJson, elAgency, elClient].forEach(function(el) {
+        if (!el) return;
         el.addEventListener('input', function() { runAudit(); scheduleTelemetry(); });
         el.addEventListener('change', function() { runAudit(); scheduleTelemetry(); });
       });
