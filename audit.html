@@ -147,7 +147,21 @@
           </div>
         </div>
 
+        <details style="margin:10px 0 12px;background:#0b0f19;border:1px solid #26334d;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#cbd5e1;">
+          <summary style="cursor:pointer;font-weight:700;color:#94a3b8;">📐 Show Exact 2026 Formula &amp; Official Pricing Sources</summary>
+          <div id="audFormula" style="margin-top:8px;line-height:1.65;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;"></div>
+          <div style="margin-top:8px;color:#94a3b8;font-size:12px;">Official public pricing references: <a href="https://zapier.com/pricing" target="_blank" rel="noopener">Zapier</a> · <a href="https://www.make.com/en/pricing" target="_blank" rel="noopener">Make</a> · <a href="https://n8n.io/pricing" target="_blank" rel="noopener">n8n</a> · <a href="https://www.atlassian.com/software/jira/pricing" target="_blank" rel="noopener">Atlassian Jira</a> · <a href="https://www.hubspot.com/pricing" target="_blank" rel="noopener">HubSpot</a></div>
+        </details>
+
         <div id="audFindings" style="margin:14px 0;"></div>
+
+        <div id="audNodeTableWrap" style="display:none;margin:12px 0;background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <span style="font-size:12px;font-weight:800;color:#7dd3fc;text-transform:uppercase;letter-spacing:0.04em;">🧬 Graph Topology Breakdown (Parsed Locally)</span>
+            <button type="button" id="autoPatchBtn" class="preset-btn" style="display:none;padding:5px 12px;font-size:12px;border-color:rgba(52,211,153,0.65);color:#6ee7b7;font-weight:700;" onclick="downloadPatchedJson()">🛠️ Auto-Patch &amp; Download Fixed .JSON</button>
+          </div>
+          <div id="audNodeTable" style="font-size:12.5px;color:#cbd5e1;overflow-x:auto;"></div>
+        </div>
 
         <div id="audSmartCta" style="background:linear-gradient(135deg,rgba(56,189,248,0.10),rgba(15,23,42,0.92));border:1px solid rgba(56,189,248,0.45);border-radius:12px;padding:12px 14px;margin:12px 0;"></div>
 
@@ -184,7 +198,13 @@
 
       let lastReportMd = "";
       let lastAuditSignal = null;
+      let lastParsedObj = null;
+      let lastAuditMeta = null;
       let telemetryTimer = null;
+
+      function escHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
 
       function sendFlywheelSignal(sig) {
         try {
@@ -207,8 +227,23 @@
         if (q.has('nf')) elNoise.checked = q.get('nf') !== '0';
       })();
 
+      const N8N_PURGED_V3 = new Set([
+        'n8n-nodes-base.function',
+        'n8n-nodes-base.functionitem',
+        'n8n-nodes-base.cron',
+        'n8n-nodes-base.interval',
+        'n8n-nodes-base.itemlists'
+      ]);
+      const N8N_FILTER_TYPES = new Set([
+        'n8n-nodes-base.if',
+        'n8n-nodes-base.filter',
+        'n8n-nodes-base.switch'
+      ]);
+      const SECRET_RE = /(sk-[A-Za-z0-9]{20,}|AIza[A-Za-z0-9_-]{25,}|xox[baprs]-[A-Za-z0-9-]{15,}|Bearer\s+[A-Za-z0-9._-]{24,})/;
+
       function inspectJson(raw) {
         const trimmed = (raw || '').trim();
+        lastParsedObj = null;
         if (!trimmed) {
           elJsonStatus.textContent = 'No JSON pasted yet — showing bill-based FinOps diagnostic.';
           elJsonStatus.style.color = '#94a3b8';
@@ -216,29 +251,189 @@
         }
         try {
           const obj = JSON.parse(trimmed);
-          const str = JSON.stringify(obj);
+          lastParsedObj = obj;
           const isMake = Array.isArray(obj.flow);
           const isN8n = Array.isArray(obj.nodes);
-          const platform = isMake ? 'Make.com Blueprint' : isN8n ? 'n8n Workflow' : 'Zapier / Generic JSON';
-          const count = isMake ? obj.flow.length : isN8n ? obj.nodes.length : Object.keys(obj).length;
-          const hasFilter = /filter|if|notcontain|notContains/i.test(str);
-          const hasLlm = /openai|anthropic|gemini|generateContent|chat\/completions|langchain/i.test(str);
-          const hasScraping = /apify|firecrawl|scrape|crawl|cheerio|puppeteer|webSearch|httpRequest/i.test(str);
-          const hasCrm = /hubspot|salesforce|pipedrive|clay|clearbit|apollo/i.test(str);
-          const hasJira = /jira|atlassian|rovo/i.test(str);
-          const hasV3Purged = isN8n && /n8n-nodes-base\.(function|functionItem|cron|interval|itemLists)"/i.test(str);
-          const hasBadEnv = /\{\{env\./.test(str);
-          const missingParse = /generateContent/i.test(str) && isN8n && !/n8n-nodes-base\.code|n8n-nodes-base\.set/i.test(str);
+          const platform = isMake ? 'Make.com Blueprint' : isN8n ? 'n8n Workflow' : 'Generic JSON';
+          let count = 0;
+          let hasEarlyFilter = false;
+          let hasLateFilter = false;
+          let hasLlm = false;
+          let hasScraping = false;
+          let hasCrm = false;
+          let hasJira = false;
+          let hasPolling = false;
+          let hasBadEnv = false;
+          let missingParse = false;
+          const v3PurgedNodes = [];
+          const missingRetryNodes = [];
+          const secretLeakNodes = [];
+          const nodeRows = [];
+          let firstLlmNodeName = null;
+          let triggerName = null;
+
+          if (isN8n) {
+            const activeNodes = obj.nodes.filter(function(n) {
+              return n && String(n.type || '').toLowerCase() !== 'n8n-nodes-base.stickynote';
+            });
+            count = activeNodes.length;
+            // Build adjacency list from connections
+            const adj = {};
+            const inDeg = {};
+            activeNodes.forEach(function(n) { adj[n.name] = []; inDeg[n.name] = 0; });
+            const conns = obj.connections || {};
+            Object.keys(conns).forEach(function(fromName) {
+              const mainBranches = (conns[fromName] && conns[fromName].main) || [];
+              mainBranches.forEach(function(branch) {
+                if (!Array.isArray(branch)) return;
+                branch.forEach(function(edge) {
+                  if (edge && edge.node && adj[fromName]) {
+                    adj[fromName].push(edge.node);
+                    inDeg[edge.node] = (inDeg[edge.node] || 0) + 1;
+                  }
+                });
+              });
+            });
+            // Find trigger / root nodes for BFS hop depth
+            const roots = activeNodes.filter(function(n) {
+              const t = String(n.type || '').toLowerCase();
+              return t.includes('trigger') || t.endsWith('.webhook') || (inDeg[n.name] || 0) === 0;
+            });
+            if (roots.length === 0 && activeNodes.length > 0) roots.push(activeNodes[0]);
+            triggerName = roots[0] ? roots[0].name : null;
+
+            const depth = {};
+            const queue = [];
+            roots.forEach(function(r) { depth[r.name] = 0; queue.push(r.name); });
+            while (queue.length > 0) {
+              const cur = queue.shift();
+              (adj[cur] || []).forEach(function(nxt) {
+                if (depth[nxt] === undefined) {
+                  depth[nxt] = depth[cur] + 1;
+                  queue.push(nxt);
+                }
+              });
+            }
+            // Fallback linear depth if connections object is missing
+            activeNodes.forEach(function(n, idx) {
+              if (depth[n.name] === undefined) depth[n.name] = idx;
+            });
+
+            let earliestLlmDepth = 999;
+            let earliestFilterDepth = 999;
+            let hasCodeOrSetAfterLlm = false;
+
+            activeNodes.forEach(function(n) {
+              const t = String(n.type || '').toLowerCase();
+              const pStr = JSON.stringify(n.parameters || {});
+              const d = depth[n.name];
+              const badges = [];
+
+              if (d === 0 || t.includes('trigger') || t.endsWith('.webhook')) badges.push('Trigger');
+              if (t.includes('scheduletrigger') || t.endsWith('.cron') || t.endsWith('.interval')) {
+                hasPolling = true;
+                badges.push('Polling');
+              }
+              if (N8N_FILTER_TYPES.has(t)) {
+                earliestFilterDepth = Math.min(earliestFilterDepth, d);
+                badges.push(d <= 2 ? 'Early Filter ✓' : 'Late Filter');
+              }
+              if (N8N_PURGED_V3.has(t)) {
+                v3PurgedNodes.push(n.name + ' (' + n.type + ')');
+                badges.push('v3 Purged!');
+              }
+              const isLlmNode = t.includes('openai') || t.includes('anthropic') || t.includes('langchain') || /generateContent|chat\/completions|\/v1\/responses|anthropic\.com/i.test(pStr);
+              if (isLlmNode) {
+                hasLlm = true;
+                if (d < earliestLlmDepth) { earliestLlmDepth = d; firstLlmNodeName = n.name; }
+                badges.push('LLM');
+              }
+              if (t.includes('apify') || t.includes('firecrawl') || /apify\.com|firecrawl\.dev|scrape|crawl/i.test(pStr)) {
+                hasScraping = true;
+                badges.push('Scraping');
+              }
+              if (t.includes('hubspot') || t.includes('salesforce') || t.includes('pipedrive') || /clay\.com|apollo\.io/i.test(pStr)) {
+                hasCrm = true;
+                badges.push('CRM');
+              }
+              if (t.includes('jira') || /atlassian\.net/i.test(pStr)) {
+                hasJira = true;
+                badges.push('Jira');
+              }
+              if ((t === 'n8n-nodes-base.httprequest' || isLlmNode) && !n.retryOnFail) {
+                missingRetryNodes.push(n.name);
+                badges.push('No Retry');
+              }
+              if (SECRET_RE.test(pStr) && !/\{\{\s*\$env\./.test(pStr)) {
+                secretLeakNodes.push(n.name);
+                badges.push('Secret Risk!');
+              }
+              nodeRows.push({ name: n.name, type: n.type || 'unknown', hop: d, badges });
+            });
+
+            // Check if Code/Set parser exists at depth > earliestLlmDepth
+            if (hasLlm) {
+              const llmHttpRest = activeNodes.some(function(n) {
+                const t = String(n.type || '').toLowerCase();
+                const pStr = JSON.stringify(n.parameters || {});
+                return t === 'n8n-nodes-base.httprequest' && /generateContent|chat\/completions|\/v1\/responses/i.test(pStr);
+              });
+              hasCodeOrSetAfterLlm = activeNodes.some(function(n) {
+                const t = String(n.type || '').toLowerCase();
+                return (t === 'n8n-nodes-base.code' || t === 'n8n-nodes-base.set') && depth[n.name] > earliestLlmDepth;
+              });
+              missingParse = llmHttpRest && !hasCodeOrSetAfterLlm;
+            }
+            hasEarlyFilter = earliestFilterDepth <= 2 && earliestFilterDepth < earliestLlmDepth;
+            hasLateFilter = earliestFilterDepth < 999 && !hasEarlyFilter;
+            nodeRows.sort(function(a, b) { return a.hop - b.hop; });
+          } else if (isMake) {
+            function walkMake(flowArr, hopOffset) {
+              (flowArr || []).forEach(function(mod, idx) {
+                if (!mod) return;
+                count += 1;
+                const hop = hopOffset + idx;
+                const mType = String(mod.module || mod.type || 'module');
+                const mStr = JSON.stringify(mod.mapper || {});
+                const badges = [];
+                if (hop === 0) badges.push('Trigger');
+                if (/watch|search/i.test(mType) && hop === 0) { hasPolling = true; badges.push('Polling'); }
+                if (mod.filter && Array.isArray(mod.filter.conditions) && mod.filter.conditions.length > 0) {
+                  if (hop <= 2) { hasEarlyFilter = true; badges.push('Early Filter ✓'); }
+                  else { hasLateFilter = true; badges.push('Late Filter'); }
+                }
+                if (/openai|anthropic|gemini|ai/i.test(mType) || /generateContent|chat\/completions/i.test(mStr)) { hasLlm = true; badges.push('LLM'); }
+                if (/apify|firecrawl|scrape|http:ActionSendData/i.test(mType + mStr)) { hasScraping = true; }
+                if (/hubspot|salesforce|pipedrive|clay/i.test(mType + mStr)) { hasCrm = true; }
+                if (/jira|atlassian/i.test(mType + mStr)) { hasJira = true; }
+                if (/\{\{env\./.test(mStr)) { hasBadEnv = true; badges.push('Invalid {env.*}'); }
+                if (SECRET_RE.test(mStr)) { secretLeakNodes.push(mType); badges.push('Secret Risk!'); }
+                nodeRows.push({ name: mod.metadata?.designer?.name || mType, type: mType, hop, badges });
+                if (Array.isArray(mod.routes)) {
+                  mod.routes.forEach(function(r) { walkMake(r.flow, hop + 1); });
+                }
+              });
+            }
+            walkMake(obj.flow, 0);
+          } else {
+            count = Object.keys(obj).length;
+          }
+
           const cats = [];
           if (hasLlm) cats.push('llm');
           if (hasScraping) cats.push('scraping');
           if (hasCrm) cats.push('crm');
           if (hasJira) cats.push('jira');
-          if (hasFilter) cats.push('filter');
-          if (hasV3Purged) cats.push('v3_purged');
-          elJsonStatus.textContent = 'Parsed locally: ' + platform + ' (' + count + ' top-level modules/nodes) ✓';
+          if (hasEarlyFilter) cats.push('filter');
+          if (v3PurgedNodes.length > 0) cats.push('v3_purged');
+
+          elJsonStatus.textContent = 'AST Graph Parsed Locally: ' + platform + ' (' + count + ' active nodes, 0 bytes uploaded) ✓';
           elJsonStatus.style.color = '#6ee7b7';
-          return { platform, count, hasFilter, hasLlm, hasScraping, hasCrm, hasJira, hasV3Purged, hasBadEnv, missingParse, cats };
+          return {
+            isN8n, isMake, platform, count, hasEarlyFilter, hasLateFilter, hasLlm, hasScraping, hasCrm, hasJira,
+            hasPolling, hasBadEnv, missingParse, v3PurgedNodes, missingRetryNodes, secretLeakNodes,
+            nodeRows, firstLlmNodeName, triggerName, cats
+          };
         } catch (e) {
           elJsonStatus.textContent = 'Invalid JSON syntax: ' + e.message;
           elJsonStatus.style.color = '#fca5a5';
@@ -254,9 +449,11 @@
         const useAi = elAi.checked;
         const noFilter = elNoise.checked;
         const j = inspectJson(elJson.value);
+        lastAuditMeta = j;
 
-        const effectiveRuns = noFilter ? Math.round(runs * 0.65) : runs;
-        const avgSteps = j ? Math.max(4, j.count) : (useAi ? 7 : 5);
+        const effectiveNoFilter = j ? !j.hasEarlyFilter : noFilter;
+        const effectiveRuns = effectiveNoFilter ? Math.round(runs * 0.65) : runs;
+        const avgSteps = j ? Math.max(3, j.count) : (useAi ? 7 : 5);
         const makeOps = effectiveRuns * avgSteps;
         const makePacks = Math.max(1, Math.ceil(makeOps / P.make.core_ops_per_pack));
         const makeMonthly = makePacks <= 4 ? +(makePacks * P.make.core_annual_usd).toFixed(2) : +(makePacks * P.make.pro_annual_usd_per_10k).toFixed(2);
@@ -273,19 +470,36 @@
         const savePct = curYr > 0 ? Math.round((saveYr / curYr) * 100) : 0;
         const sprintCost = flows <= 5 ? 399 : 899;
         const paybackDays = saveYr > 0 ? Math.max(7, Math.round((sprintCost / saveYr) * 365)) : 0;
+        const shouldStayPut = (plat !== 'pipedream' && plat !== 'openai') && (bill < 50 || saveYr < 600);
 
         document.getElementById('kpiCurrent').textContent = '$' + curYr.toLocaleString();
         document.getElementById('kpiMake').textContent = '$' + makeYr.toLocaleString();
         document.getElementById('kpiN8n').textContent = '$' + n8nYr.toLocaleString();
 
-        const comp = flows <= 5 ? 'Low–Medium (48h $399 Sprint)' : flows <= 15 ? 'Medium–High (72h $899 Stack)' : 'Enterprise Custom';
-        document.getElementById('audComplexity').textContent = 'Scope: ' + comp;
-        document.getElementById('audHeadline').textContent =
-          saveYr > 0 ? ('Estimated Savings: $' + saveYr.toLocaleString() + '/year (' + savePct + '% cut)') : 'Your current stack is already lean!';
-        document.getElementById('audSub').textContent =
-          saveYr > 0
-            ? ('Target stack: $' + n8nTotalMo + '/mo on 1-click n8n VPS or $' + makeTotalMo + '/mo on Make Core (incl. ~$' + byoApiMonthly + '/mo BYO APIs). A $' + sprintCost + ' migration pays back in ~' + paybackDays + ' days.')
-            : 'Consider adding early noise filters or BYO model routing as volume grows.';
+        const formulaEl = document.getElementById('audFormula');
+        if (formulaEl) {
+          formulaEl.innerHTML =
+            'Current: $' + bill + '/mo × 12 = $' + curYr.toLocaleString() + '/yr<br/>' +
+            'Effective runs: ' + runs.toLocaleString() + (effectiveNoFilter ? ' × 0.65 (35% early-filter drop) = ' + effectiveRuns.toLocaleString() : ' (already filtered)') + '/mo<br/>' +
+            'Make.com: ceil(' + effectiveRuns.toLocaleString() + ' × ' + avgSteps + ' steps / 10,000) = ' + makePacks + ' pack(s) = $' + makeMonthly + '/mo + ~$' + byoApiMonthly + '/mo BYO APIs = $' + makeTotalMo + '/mo<br/>' +
+            'n8n Self-Hosted: $' + n8nVpsMonthly + '/mo VPS + ~$' + byoApiMonthly + '/mo BYO APIs = $' + n8nTotalMo + '/mo';
+        }
+
+        const comp = shouldStayPut
+          ? 'Recommendation: Stay Put (Optimize In-Place)'
+          : (flows <= 5 ? 'Scope: Low–Medium (48h $399 Sprint)' : flows <= 15 ? 'Scope: Medium–High (72h $899 Stack)' : 'Scope: Enterprise Custom');
+        document.getElementById('audComplexity').textContent = comp;
+        if (shouldStayPut) {
+          document.getElementById('audHeadline').textContent = 'VERDICT: Stay Put — Do Not Migrate Yet' + (saveYr > 0 ? ' (Only ~$' + saveYr.toLocaleString() + '/yr delta)' : '');
+          document.getElementById('audSub').textContent =
+            'At $' + bill + '/mo, migrating costs more in engineering & maintenance time than it saves. Keep your current stack until monthly spend crosses ~$75–$100/mo, and just add an early filter in-place.';
+        } else {
+          document.getElementById('audHeadline').textContent =
+            'Estimated Savings: $' + saveYr.toLocaleString() + '/year (' + savePct + '% cut)';
+          document.getElementById('audSub').textContent =
+            'Target stack: $' + n8nTotalMo + '/mo on 1-click n8n VPS or $' + makeTotalMo + '/mo on Make Core (incl. ~$' + byoApiMonthly + '/mo BYO APIs).' +
+            (saveYr >= 1200 ? (' A $' + sprintCost + ' migration pays back in ~' + paybackDays + ' days.') : ' Best migrated DIY using free blueprints rather than paying for a migration sprint.');
+        }
 
         const flags = [];
         if (plat === 'pipedream' || plat === 'openai') {
@@ -310,19 +524,47 @@
           flags.push({ cls: 'info', text: 'QUICK WIN (~35% NOISE DROP): Adding a zero-token early filter (drop no-reply@, receipts, personal emails) cuts ops & LLM spend immediately.' });
         }
         if (j) {
-          if (j.hasBadEnv) flags.push({ cls: 'warn', text: 'JSON BUG DETECTED: Found invalid Make syntax "{env.*}" — replace with Scenario Inputs or Connection variables before import.' });
-          if (j.missingParse) flags.push({ cls: 'warn', text: 'JSON BUG DETECTED: n8n calls Gemini REST without a Code/Set JSON parser node — downstream IF/Notion fields will be undefined.' });
-          if (j.hasV3Purged) flags.push({ cls: 'warn', text: 'n8n v3 BREAKING NODE: Found legacy purged node (Function / Cron / Interval / Item Lists) — refactor before upgrading to n8n v3 Docker.' });
-          if (!j.hasFilter) flags.push({ cls: 'info', text: 'JSON AUDIT: No early noise filter detected in pasted blueprint (' + j.platform + ', ' + j.count + ' nodes).' });
-          else flags.push({ cls: 'ok', text: 'JSON AUDIT: Early filter detected in ' + j.platform + ' (' + j.count + ' nodes) ✓' });
+          if (j.secretLeakNodes.length > 0) flags.push({ cls: 'warn', text: 'SECURITY LEAK RISK: Possible hardcoded API key/token detected in node(s): ' + j.secretLeakNodes.join(', ') + '. Move secrets to Credentials or $env variables immediately.' });
+          if (j.hasBadEnv) flags.push({ cls: 'warn', text: 'MAKE SYNTAX BUG: Found invalid "{env.*}" placeholder in mapper — replace with Scenario Inputs or Connection variables before import.' });
+          if (j.missingParse) flags.push({ cls: 'warn', text: 'GRAPH BUG: REST LLM node (' + (j.firstLlmNodeName || 'HTTP Request') + ') has no downstream Code/Set JSON parser — downstream IF/CRM fields will read undefined.' });
+          if (j.v3PurgedNodes.length > 0) flags.push({ cls: 'warn', text: 'n8n v3 BREAKING NODES: Purged legacy type(s) found: ' + j.v3PurgedNodes.join(', ') + ' — refactor before pulling n8n v3 Docker.' });
+          if (j.missingRetryNodes.length > 0) flags.push({ cls: 'info', text: 'RELIABILITY GAP: ' + j.missingRetryNodes.length + ' HTTP/LLM node(s) (' + j.missingRetryNodes.join(', ') + ') lack retryOnFail protection against transient 429/502 errors.' });
+          if (j.hasPolling) flags.push({ cls: 'info', text: 'POLLING DRAIN: Trigger uses scheduled polling — switch to an Instant Webhook if your source app supports it to eliminate empty checks.' });
+          if (!j.hasEarlyFilter) flags.push({ cls: 'warn', text: 'TOPOLOGY AUDIT: No IF/Filter/Switch node found in hops 1–2 before LLM/action nodes (' + j.platform + ', ' + j.count + ' active nodes).' + (j.hasLateFilter ? ' (A filter exists too late in the graph—move it right after the trigger.)' : '') });
+          else flags.push({ cls: 'ok', text: 'TOPOLOGY AUDIT: Verified early IF/Filter node positioned before LLM/action nodes in ' + j.platform + ' (' + j.count + ' active nodes) ✓' });
         }
         if (flags.length === 0) {
-          flags.push({ cls: 'ok', text: 'Clean baseline — use our $49 FinOps Audit if you want a line-by-line review of your live invoices.' });
+          flags.push({ cls: 'ok', text: 'Clean baseline — no major structural or billing leaks detected.' });
         }
 
         document.getElementById('audFindings').innerHTML = flags
-          .map(function(f) { return '<div class="audit-flag ' + f.cls + '">' + f.text + '</div>'; })
+          .map(function(f) { return '<div class="audit-flag ' + f.cls + '">' + escHtml(f.text) + '</div>'; })
           .join('');
+
+        // Render Node-by-Node Topology Table + Auto-Patch Button
+        const wrap = document.getElementById('audNodeTableWrap');
+        const tbl = document.getElementById('audNodeTable');
+        const patchBtn = document.getElementById('autoPatchBtn');
+        if (j && j.nodeRows && j.nodeRows.length > 0 && wrap && tbl) {
+          wrap.style.display = 'block';
+          tbl.innerHTML =
+            '<table style="width:100%;border-collapse:collapse;font-size:12px;">' +
+            '<thead><tr style="border-bottom:1px solid #26334d;color:#94a3b8;text-align:left;"><th style="padding:4px 6px;">Hop</th><th style="padding:4px 6px;">Node</th><th style="padding:4px 6px;">Exact Type</th><th style="padding:4px 6px;">Flags</th></tr></thead><tbody>' +
+            j.nodeRows.map(function(r) {
+              return '<tr style="border-bottom:1px solid rgba(38,51,77,0.45);">' +
+                '<td style="padding:5px 6px;color:#94a3b8;">' + r.hop + '</td>' +
+                '<td style="padding:5px 6px;font-weight:700;color:#f8fafc;">' + escHtml(r.name) + '</td>' +
+                '<td style="padding:5px 6px;font-family:ui-monospace,monospace;color:#94a3b8;">' + escHtml(r.type) + '</td>' +
+                '<td style="padding:5px 6px;">' + (r.badges.length ? r.badges.map(function(b) {
+                  const isWarn = /!|No Retry|Late|Polling/.test(b);
+                  return '<span style="display:inline-block;padding:2px 6px;margin:1px 3px 1px 0;border-radius:6px;font-size:11px;font-weight:700;background:' + (isWarn ? 'rgba(248,113,113,0.16);color:#fecaca' : 'rgba(52,211,153,0.15);color:#6ee7b7') + ';">' + escHtml(b) + '</span>';
+                }).join('') : '<span style="color:#64748b;">—</span>') + '</td></tr>';
+            }).join('') + '</tbody></table>';
+          const canPatch = j.isN8n && (!j.hasEarlyFilter || j.missingParse || j.missingRetryNodes.length > 0);
+          if (patchBtn) patchBtn.style.display = canPatch ? 'inline-block' : 'none';
+        } else if (wrap) {
+          wrap.style.display = 'none';
+        }
 
         // Dynamic Node-Aware High-ROI Recommendation (Flywheel Gear 4)
         const smartBox = document.getElementById('audSmartCta');
@@ -362,7 +604,7 @@
           flows: flows,
           save_yr_usd: saveYr,
           has_ai: useAi,
-          missing_filter: j ? !j.hasFilter : noFilter,
+          missing_filter: j ? !j.hasEarlyFilter : noFilter,
           has_json: Boolean(j),
           detected_cats: j ? j.cats : [],
           path: location.pathname
@@ -374,7 +616,7 @@
           '- Current Spend: $' + bill + '/mo ($' + curYr.toLocaleString() + '/yr) | ' + runs.toLocaleString() + ' runs/mo | ' + flows + ' workflows',
           '- Projected Make Core + BYO APIs: $' + makeTotalMo + '/mo ($' + makeYr.toLocaleString() + '/yr)',
           '- Projected 1-Click n8n VPS + BYO APIs: $' + n8nTotalMo + '/mo ($' + n8nYr.toLocaleString() + '/yr)',
-          '- Estimated Annual Savings: $' + saveYr.toLocaleString() + '/yr (' + savePct + '%) | Payback: ~' + paybackDays + ' days',
+          '- Verdict: ' + (shouldStayPut ? 'STAY PUT (Do not migrate yet)' : ('Estimated Annual Savings: $' + saveYr.toLocaleString() + '/yr (' + savePct + '%)')),
           '',
           'Findings:',
           ...flags.map(function(f) { return '- ' + f.text; }),
@@ -382,6 +624,91 @@
           'Interactive link: ' + buildShareUrl()
         ].join('\n');
       }
+
+      window.downloadPatchedJson = function() {
+        if (!lastParsedObj || !lastAuditMeta || !lastAuditMeta.isN8n) return;
+        const patched = JSON.parse(JSON.stringify(lastParsedObj));
+        patched.connections = patched.connections || {};
+        let patchNotes = [];
+
+        // 1. Add retryOnFail to HTTP Request / LLM nodes missing it
+        (patched.nodes || []).forEach(function(n) {
+          const t = String(n.type || '').toLowerCase();
+          if ((t === 'n8n-nodes-base.httprequest' || t.includes('openai') || t.includes('anthropic')) && !n.retryOnFail) {
+            n.retryOnFail = true;
+            n.maxTries = 3;
+            n.waitBetweenTries = 2000;
+            patchNotes.push('Added retryOnFail (3x) to ' + n.name);
+          }
+        });
+
+        // 2. Inject Early Noise Filter IF node right after trigger if missing
+        if (!lastAuditMeta.hasEarlyFilter && lastAuditMeta.triggerName) {
+          const trig = lastAuditMeta.triggerName;
+          const filterName = 'Early Noise Filter (Auto-Patched)';
+          const filterNode = {
+            id: 'zfo-auto-filter',
+            name: filterName,
+            type: 'n8n-nodes-base.if',
+            typeVersion: 2,
+            position: [420, 260],
+            parameters: {
+              conditions: {
+                combinator: 'and',
+                conditions: [
+                  { leftValue: '={{ ($json.sender || $json.from || $json.email || "").toLowerCase() }}', rightValue: 'no-reply', operator: { type: 'string', operation: 'notContains' } },
+                  { leftValue: '={{ ($json.sender || $json.from || $json.email || "").toLowerCase() }}', rightValue: 'mailer-daemon', operator: { type: 'string', operation: 'notContains' } }
+                ]
+              }
+            }
+          };
+          patched.nodes.splice(1, 0, filterNode);
+          const origOut = patched.connections[trig] && patched.connections[trig].main ? patched.connections[trig].main : [];
+          patched.connections[trig] = { main: [[{ node: filterName, type: 'main', index: 0 }]] };
+          if (origOut.length > 0) {
+            patched.connections[filterName] = { main: [origOut[0] || [], []] };
+          }
+          patchNotes.push('Injected Early Noise Filter (IF) after ' + trig);
+        }
+
+        // 3. Inject Strict JSON Parse Code node after REST LLM call if missing
+        if (lastAuditMeta.missingParse && lastAuditMeta.firstLlmNodeName) {
+          const llmName = lastAuditMeta.firstLlmNodeName;
+          const parseName = 'Strict JSON Parser (Auto-Patched)';
+          const parseNode = {
+            id: 'zfo-auto-json-parse',
+            name: parseName,
+            type: 'n8n-nodes-base.code',
+            typeVersion: 2,
+            position: [860, 260],
+            parameters: {
+              jsCode: "const raw = $input.first().json;\nconst text = raw?.candidates?.[0]?.content?.parts?.[0]?.text || raw?.choices?.[0]?.message?.content || raw?.output_text || '{}';\nconst clean = String(text).replace(/^```json\s*|```$/g, '').trim();\nreturn [{ json: JSON.parse(clean) }];"
+            }
+          };
+          patched.nodes.push(parseNode);
+          const origLlmOut = patched.connections[llmName] && patched.connections[llmName].main ? patched.connections[llmName].main : [];
+          patched.connections[llmName] = { main: [[{ node: parseName, type: 'main', index: 0 }]] };
+          if (origLlmOut.length > 0) {
+            patched.connections[parseName] = { main: origLlmOut };
+          }
+          patchNotes.push('Injected Strict JSON Parser (Code) after ' + llmName);
+        }
+
+        const blob = new Blob([JSON.stringify(patched, null, 2) + '\n'], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        const safeBase = String(patched.name || 'workflow').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        a.download = 'patched-' + (safeBase || 'workflow') + '.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        const btn = document.getElementById('autoPatchBtn');
+        if (btn) {
+          btn.textContent = 'Downloaded Patched .JSON (' + patchNotes.length + ' fixes) ✓';
+          setTimeout(function() { btn.textContent = '🛠️ Auto-Patch & Download Fixed .JSON'; }, 2600);
+        }
+        if (lastAuditSignal) sendFlywheelSignal(Object.assign({}, lastAuditSignal, { event: 'download', cta: 'auto-patch' }));
+      };
 
       function buildShareUrl() {
         const q = new URLSearchParams({
@@ -421,10 +748,14 @@
         elJson.value = JSON.stringify({
           name: "Legacy Unfiltered AI Lead Triage",
           nodes: [
-            { name: "Webhook", type: "n8n-nodes-base.webhook" },
-            { name: "Gemini REST", type: "n8n-nodes-base.httpRequest", parameters: { url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-argon:generateContent" } },
-            { name: "HubSpot Update", type: "n8n-nodes-base.hubspot" }
-          ]
+            { name: "Webhook", type: "n8n-nodes-base.webhook", position: [200, 260] },
+            { name: "Gemini REST", type: "n8n-nodes-base.httpRequest", position: [520, 260], parameters: { url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-argon:generateContent" } },
+            { name: "HubSpot Update", type: "n8n-nodes-base.hubspot", position: [840, 260] }
+          ],
+          connections: {
+            "Webhook": { main: [[{ node: "Gemini REST", type: "main", index: 0 }]] },
+            "Gemini REST": { main: [[{ node: "HubSpot Update", type: "main", index: 0 }]] }
+          }
         }, null, 2);
         runAudit();
         if (lastAuditSignal) sendFlywheelSignal(lastAuditSignal);
