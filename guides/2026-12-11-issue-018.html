@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Microsoft Copilot Credits Jump 25% Jan 1: Cut Power Automate AI Costs 96% | Zero-Fluff Ops</title>
+  <meta name="description" content="AI Builder credits hit EOL Nov 1 and Copilot Credit packs jump from $200 to $250/mo on Jan 1, 2027. Here is the 5,000-page math + free Make &amp; n8n JSON." />
+  <link rel="canonical" href="https://zerofluffops.com/guides/2026-12-11-issue-018.html" />
+  <meta property="og:image" content="https://zerofluffops.com/assets/cards/2026-12-11-issue-018.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://zerofluffops.com/assets/cards/2026-12-11-issue-018.png" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+  <meta name="theme-color" content="#0b0f19" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../index.html">
+        <span>Zero-Fluff Ops</span>
+        <span class="brand-badge">2026 TOOLS</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../audit.html" style="color:#38bdf8;font-weight:700;">Bill Audit</a>
+        <a href="../benchmarks.html">Benchmarks</a>
+        <a href="../blueprints/index.html">Templates (.JSON)</a>
+        <a href="../guides/index.html">Guides</a>
+        <a class="hide-mobile" href="../compare/make-vs-zapier.html">Comparisons</a>
+        <a href="../migrate.html" style="color:#6ee7b7;font-weight:700;">Migrate ($49+)</a>
+        <a class="btn-nav" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Free Newsletter →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-wrap">
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:12px;"><a href="index.html">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-11</span></p>
+    <h1>Microsoft Copilot Credits Jump 25% Jan 1: Cut Power Automate AI Costs 96%</h1>
+    <p style="color:#94a3b8;font-size:17px;">AI Builder credits hit EOL Nov 1 and Copilot Credit packs jump from $200 to $250/mo on Jan 1, 2027. Here is the 5,000-page math + free Make &amp; n8n JSON.</p>
+    <figure style="margin:18px 0 22px;">
+      <img src="../assets/cards/2026-12-11-issue-018.png" alt="Microsoft Copilot Credits Jump 25% Jan 1: Cut Power Automate AI Costs 96% — 2026 Cost &amp; Architecture Cheatsheet" loading="eager" style="width:100%;height:auto;border-radius:14px;border:1px solid #26334d;display:block;" />
+    </figure>
+
+    <div class="blueprint-box">
+      <span class="pill" style="margin-bottom:10px;">READY-TO-IMPORT WORKFLOW TEMPLATES</span>
+      <h3>Download &amp; Run This Blueprint in 2 Minutes</h3>
+      <p>Grab the pre-configured JSON file below, then import it into Make.com (cloud visual canvas) or a 1-click self-hosted n8n server:</p>
+      <div class="cta-strip" style="margin:14px 0;">
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__MAKE_BP, '2026-12-11-issue-018-make-blueprint.json', 'make')">⬇ Download Make.com Blueprint (.json)</button>
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-12-11-issue-018-n8n-workflow.json', 'n8n')">⬇ Download n8n Workflow (.json)</button>
+      </div>
+      <div class="cta-strip" style="margin:12px 0 0;">
+        <a class="cta-btn cta-make" href="../go/make.html?src=bp-2026-12-11-issue-018" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
+        <a class="cta-btn cta-vps" href="../go/vps.html?src=bp-2026-12-11-issue-018" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
+      </div>
+    </div>
+    <script>
+    window.__MAKE_BP = "{\n  \"name\": \"Zero-Fluff Ops #018 \u2014 Power Automate AI Builder Offload (Webhook -> Filter -> Vision LLM -> SharePoint/ERP Writeback)\",\n  \"flow\": [\n    {\n      \"id\": 1,\n      \"module\": \"gateway:CustomWebHook\",\n      \"version\": 1,\n      \"parameters\": {\n        \"hook\": \"REPLACE_WITH_MAKE_WEBHOOK_ID\",\n        \"maxResults\": 1\n      },\n      \"mapper\": {},\n      \"metadata\": {\n        \"designer\": { \"x\": 0, \"y\": 0 },\n        \"notes\": \"Triggered by Power Automate standard HTTP POST action on SharePoint/Outlook PDF arrival (0 Copilot Credits consumed).\"\n      }\n    },\n    {\n      \"id\": 2,\n      \"module\": \"http:ActionSendData\",\n      \"version\": 3,\n      \"filter\": {\n        \"name\": \"Early Filter: PDFs Only, Size <= 15MB, Skip Already Processed\",\n        \"conditions\": [\n          [\n            {\n              \"a\": \"{{lower(1.mime_type)}}\",\n              \"b\": \"application/pdf\",\n              \"o\": \"text:equal\"\n            },\n            {\n              \"a\": \"{{1.file_size_bytes}}\",\n              \"b\": \"1024\",\n              \"o\": \"number:greater\"\n            },\n            {\n              \"a\": \"{{1.file_size_bytes}}\",\n              \"b\": \"15728640\",\n              \"o\": \"number:less\"\n            },\n            {\n              \"a\": \"{{1.already_processed}}\",\n              \"b\": \"true\",\n              \"o\": \"text:notequal\"\n            }\n          ]\n        ]\n      },\n      \"parameters\": {\n        \"handleErrors\": true\n      },\n      \"mapper\": {\n        \"url\": \"https://api.openai.com/v1/responses\",\n        \"method\": \"post\",\n        \"headers\": [\n          { \"name\": \"Authorization\", \"value\": \"Bearer REPLACE_WITH_OPENAI_API_KEY\" },\n          { \"name\": \"Content-Type\", \"value\": \"application/json\" }\n        ],\n        \"bodyType\": \"raw\",\n        \"contentType\": \"application/json\",\n        \"data\": \"{\\\"model\\\": \\\"gpt-4.1-mini\\\", \\\"input\\\": [{\\\"role\\\": \\\"user\\\", \\\"content\\\": [{\\\"type\\\": \\\"input_text\\\", \\\"text\\\": \\\"Extract invoice fields and return strict JSON only: {\\\\\\\"vendor_name\\\\\\\": string, \\\\\\\"invoice_number\\\\\\\": string, \\\\\\\"invoice_date\\\\\\\": string, \\\\\\\"total_amount\\\\\\\": number, \\\\\\\"currency\\\\\\\": string, \\\\\\\"po_number\\\\\\\": string, \\\\\\\"confidence_score\\\\\\\": 0.0-1.0}.\\\"}, {\\\"type\\\": \\\"input_file\\\", \\\"file_url\\\": \\\"{{1.file_download_url}}\\\"}]}]}\",\n        \"parseResponse\": true\n      },\n      \"metadata\": {\n        \"designer\": { \"x\": 320, \"y\": 0 },\n        \"notes\": \"BYO Vision LLM extraction (~$0.002/page vs. 8 Copilot Credits/page = $0.08/page).\"\n      }\n    },\n    {\n      \"id\": 3,\n      \"module\": \"json:ParseJSON\",\n      \"version\": 1,\n      \"parameters\": {},\n      \"mapper\": {\n        \"json\": \"{{2.data.output[1].content[1].text}}\"\n      },\n      \"metadata\": {\n        \"designer\": { \"x\": 640, \"y\": 0 },\n        \"notes\": \"Parses strict JSON output including confidence_score.\"\n      }\n    },\n    {\n      \"id\": 4,\n      \"module\": \"http:ActionSendData\",\n      \"version\": 3,\n      \"parameters\": {\n        \"handleErrors\": true\n      },\n      \"mapper\": {\n        \"url\": \"https://graph.microsoft.com/v1.0/sites/REPLACE_WITH_SITE_ID/lists/REPLACE_WITH_LIST_ID/items/{{1.sharepoint_item_id}}/fields\",\n        \"method\": \"patch\",\n        \"headers\": [\n          { \"name\": \"Authorization\", \"value\": \"Bearer REPLACE_WITH_MS_GRAPH_TOKEN\" },\n          { \"name\": \"Content-Type\", \"value\": \"application/json\" }\n        ],\n        \"bodyType\": \"raw\",\n        \"contentType\": \"application/json\",\n        \"data\": \"{\\\"VendorName\\\": \\\"{{3.vendor_name}}\\\", \\\"InvoiceNumber\\\": \\\"{{3.invoice_number}}\\\", \\\"TotalAmount\\\": {{3.total_amount}}, \\\"Currency\\\": \\\"{{3.currency}}\\\", \\\"PONumber\\\": \\\"{{3.po_number}}\\\", \\\"ExtractionConfidence\\\": {{3.confidence_score}}, \\\"ReviewStatus\\\": \\\"{{if(3.confidence_score >= 0.9; \\\"AutoApproved\\\"; \\\"NeedsHumanReview\\\")}}\\\"}\",\n        \"parseResponse\": true\n      },\n      \"metadata\": {\n        \"designer\": { \"x\": 960, \"y\": 0 },\n        \"notes\": \"Writes extracted fields back to SharePoint/ERP; flags confidence < 0.90 for human review.\"\n      }\n    }\n  ],\n  \"metadata\": {\n    \"instant\": true,\n    \"version\": 1,\n    \"scenario\": {\n      \"roundtrips\": 1,\n      \"maxErrors\": 3,\n      \"autoCommit\": true,\n      \"sequential\": false\n    },\n    \"designer\": { \"orphans\": [] },\n    \"zerofluffops_issue\": \"2026-12-11-issue-018\"\n  }\n}\n";
+    window.__N8N_BP = "{\n  \"name\": \"Zero-Fluff Ops #018 \u2014 Power Automate AI Builder Offload & Confidence Gate (Self-Hosted n8n)\",\n  \"nodes\": [\n    {\n      \"parameters\": {\n        \"httpMethod\": \"POST\",\n        \"path\": \"power-automate-doc-offload\",\n        \"responseMode\": \"onReceived\",\n        \"options\": {}\n      },\n      \"id\": \"node-webhook-1\",\n      \"name\": \"Power Automate HTTP Webhook\",\n      \"type\": \"n8n-nodes-base.webhook\",\n      \"typeVersion\": 2,\n      \"position\": [220, 300]\n    },\n    {\n      \"parameters\": {\n        \"conditions\": {\n          \"options\": { \"caseSensitive\": false },\n          \"conditions\": [\n            {\n              \"id\": \"cond-mime\",\n              \"leftValue\": \"={{ $json.body.mime_type }}\",\n              \"rightValue\": \"application/pdf\",\n              \"operator\": { \"type\": \"string\", \"operation\": \"equals\" }\n            },\n            {\n              \"id\": \"cond-size-min\",\n              \"leftValue\": \"={{ Number($json.body.file_size_bytes || 0) }}\",\n              \"rightValue\": 1024,\n              \"operator\": { \"type\": \"number\", \"gt\": true }\n            },\n            {\n              \"id\": \"cond-size-max\",\n              \"leftValue\": \"={{ Number($json.body.file_size_bytes || 0) }}\",\n              \"rightValue\": 15728640,\n              \"operator\": { \"type\": \"number\", \"lt\": true }\n            }\n          ],\n          \"combinator\": \"and\"\n        }\n      },\n      \"id\": \"node-filter-2\",\n      \"name\": \"Filter Non-PDFs & Junk Files\",\n      \"type\": \"n8n-nodes-base.if\",\n      \"typeVersion\": 2,\n      \"position\": [460, 300]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"POST\",\n        \"url\": \"https://api.openai.com/v1/responses\",\n        \"sendHeaders\": true,\n        \"headerParameters\": {\n          \"parameters\": [\n            { \"name\": \"Authorization\", \"value\": \"=Bearer {{ $env.OPENAI_API_KEY }}\" },\n            { \"name\": \"Content-Type\", \"value\": \"application/json\" }\n          ]\n        },\n        \"sendBody\": true,\n        \"specifyBody\": \"json\",\n        \"jsonBody\": \"={{ JSON.stringify({ model: 'gpt-4.1-mini', input: [{ role: 'user', content: [{ type: 'input_text', text: 'Extract invoice fields and return strict JSON only: {\\\"vendor_name\\\": string, \\\"invoice_number\\\": string, \\\"invoice_date\\\": string, \\\"total_amount\\\": number, \\\"currency\\\": string, \\\"po_number\\\": string, \\\"confidence_score\\\": 0.0-1.0}.' }, { type: 'input_file', file_url: $json.body.file_download_url }] }] }) }}\"\n      },\n      \"id\": \"node-llm-3\",\n      \"name\": \"BYO Vision LLM Invoice Extractor\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4.2,\n      \"position\": [720, 240]\n    },\n    {\n      \"parameters\": {\n        \"jsCode\": \"const raw = $input.first().json.output?.[0]?.content?.[0]?.text || '{}';\\nlet parsed = { vendor_name: '', invoice_number: '', invoice_date: '', total_amount: 0, currency: 'USD', po_number: '', confidence_score: 0 };\\ntry { parsed = JSON.parse(raw.replace(/```json|```/g, '').trim()); } catch (e) {}\\nconst confidence = Number(parsed.confidence_score || 0);\\nconst reviewStatus = confidence >= 0.90 ? 'AutoApproved' : 'NeedsHumanReview';\\nconst itemId = $('Power Automate HTTP Webhook').first().json.body.sharepoint_item_id;\\nreturn [{ json: { itemId, ...parsed, confidence_score: confidence, reviewStatus } }];\"\n      },\n      \"id\": \"node-parse-4\",\n      \"name\": \"Parse JSON & Apply 0.90 Confidence Gate\",\n      \"type\": \"n8n-nodes-base.code\",\n      \"typeVersion\": 2,\n      \"position\": [980, 240]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"PATCH\",\n        \"url\": \"=https://graph.microsoft.com/v1.0/sites/{{ $env.MS_SITE_ID }}/lists/{{ $env.MS_LIST_ID }}/items/{{ $json.itemId }}/fields\",\n        \"sendHeaders\": true,\n        \"headerParameters\": {\n          \"parameters\": [\n            { \"name\": \"Authorization\", \"value\": \"=Bearer {{ $env.MS_GRAPH_TOKEN }}\" },\n            { \"name\": \"Content-Type\", \"value\": \"application/json\" }\n          ]\n        },\n        \"sendBody\": true,\n        \"specifyBody\": \"json\",\n        \"jsonBody\": \"={{ JSON.stringify({ VendorName: $json.vendor_name, InvoiceNumber: $json.invoice_number, TotalAmount: $json.total_amount, Currency: $json.currency, PONumber: $json.po_number, ExtractionConfidence: $json.confidence_score, ReviewStatus: $json.reviewStatus }) }}\"\n      },\n      \"id\": \"node-graph-5\",\n      \"name\": \"Microsoft Graph SharePoint Writeback\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4.2,\n      \"position\": [1240, 240]\n    }\n  ],\n  \"connections\": {\n    \"Power Automate HTTP Webhook\": {\n      \"main\": [[{ \"node\": \"Filter Non-PDFs & Junk Files\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"Filter Non-PDFs & Junk Files\": {\n      \"main\": [[{ \"node\": \"BYO Vision LLM Invoice Extractor\", \"type\": \"main\", \"index\": 0 }], []]\n    },\n    \"BYO Vision LLM Invoice Extractor\": {\n      \"main\": [[{ \"node\": \"Parse JSON & Apply 0.90 Confidence Gate\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"Parse JSON & Apply 0.90 Confidence Gate\": {\n      \"main\": [[{ \"node\": \"Microsoft Graph SharePoint Writeback\", \"type\": \"main\", \"index\": 0 }]]\n    }\n  },\n  \"settings\": { \"executionOrder\": \"v1\" },\n  \"meta\": { \"zerofluffops_issue\": \"2026-12-11-issue-018\" }\n}\n";
+    function downloadBp(content, filename, platform) {
+      var blob = new Blob([content], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      if (typeof showPostDlModal === "function") {
+        showPostDlModal(platform || "make", filename);
+      }
+    }
+    </script>
+      <h2>The Real 2026–2027 Cost Math (5,000 Document Pages / 2,500 Two-Page Invoices per Month)</h2>
+      <p>Model a finance or operations team extracting vendor names, line items, tax totals, and PO numbers from <strong>2,500 two-page PDFs/month</strong> (<strong>5,000 pages/month</strong>) arriving in SharePoint or Outlook:</p>
+      <ul>
+        <li><strong>Option 1 — Native Microsoft Copilot Credits (Starting Jan 1, 2027 List Price):</strong></li>
+        <li><strong>Credit Burn:</strong> 5,000 pages × 8 Copilot Credits/page = <strong>40,000 Copilot Credits/month</strong>.</li>
+        <li><strong>2 Capacity Packs ($250/mo each):</strong> Because packs sell in 25,000-credit blocks, 40,000 credits requires 2 packs = <strong>$500.00/mo ($6,000/year)</strong>—up 25% from $400/mo before Jan 1, 2027—<em>on top of</em> your existing Power Automate licenses.</li>
+        <li><strong>1 Capacity Pack + PAYG Overage ($0.01/credit):</strong> $250.00 + (15,000 overage credits × $0.01 = $150.00) = <strong>$400.00/mo ($4,800/year)</strong>.</li>
+        <li><strong>Option 2 — <a href="../go/zapier.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">Zapier</a> Team/Pro (10,000 Tasks/Month) + BYO Vision LLM API:</strong></li>
+        <li><strong>Task Burn:</strong> 2,500 PDFs × 4 steps (Webhook trigger → fetch file → Vision LLM JSON extraction → write back to SharePoint/ERP) = <strong>10,000 tasks/month</strong>, requiring Zapier Team/Pro (10,000 tasks/mo) at <strong>$129.00/mo annual / $193.50/mo monthly</strong>.</li>
+        <li><strong>BYO Vision LLM API:</strong> 5,000 pages processed via a fast multimodal LLM (~$0.002/page) = <strong>~$10.00/mo</strong>.</li>
+        <li><strong>Total:</strong> <strong>$139.00/mo annual / $203.50/mo monthly ($1,668/year)</strong> — cuts 2-pack Copilot Credits by 72%, but per-task billing still eats $129/mo before retries.</li>
+        <li><strong>Option 3 — Path A (No-Code Cloud): <a href="../go/make.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">Make.com</a> Core + BYO Vision LLM API:</strong></li>
+        <li><strong>Op Burn:</strong> Keep Power Automate as a lightweight trigger that fires a single standard HTTP webhook (consuming <strong>0 Copilot Credits</strong> and <strong>0 AI Builder credits</strong>). With a step-2 filter rejecting non-PDFs, zero-byte attachments, and duplicate file hashes, 2,500 documents × 4 modules = <strong>10,000 ops/mo</strong>, fitting inside <strong>1 Make Core pack</strong> (10,000 ops/mo at <strong>$12.00/mo annual / $16.00/mo monthly</strong>).</li>
+        <li><strong>BYO Vision LLM API:</strong> 5,000 pages (~$0.002/page) = <strong>~$10.00/mo</strong> (add <a href="../go/firecrawl.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">Firecrawl</a> only if you also scrape vendor billing portals into clean Markdown).</li>
+        <li><strong>Total:</strong> <strong>$22.00/mo annual / $26.00/mo monthly ($264/year)</strong> — saves <strong>$478.00/mo ($5,736/year, 96% cut)</strong> vs. 2 Copilot Credit Packs and <strong>$378.00/mo ($4,536/year, 95% cut)</strong> vs. 1 Pack + PAYG, with zero servers to maintain.</li>
+        <li><strong>Option 4 — Path B (Self-Hosted Scale): <a href="../go/vps.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + BYO Vision LLM API + <a href="../go/uptimerobot.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free:</strong></li>
+        <li><strong>Execution Burn:</strong> 2,500 multi-page invoice runs/month (up to 15,000 runs/mo) runs flat on a small <a href="../go/vps.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> at <strong>$6.00/mo</strong> (vs. <a href="../go/n8n.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">n8n</a> Cloud Starter at <strong>$22.00/mo annual / $26.00/mo monthly</strong> for 2,500 executions).</li>
+        <li><strong>BYO Vision LLM API + Monitoring:</strong> ~$10.00/mo + <strong>$0.00/mo</strong> <a href="../go/uptimerobot.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free (<code>/healthz</code> alerts).</li>
+        <li><strong>Total:</strong> <strong>$16.00/mo flat ($192/year)</strong> — saves <strong>$484.00/mo ($5,808/year, 97% cut)</strong> vs. 2 Copilot Credit Packs and <strong>$384.00/mo ($4,608/year, 96% cut)</strong> vs. 1 Pack + PAYG.</li>
+      </ul>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>The 5-Step Power Automate AI Offload Recipe (15 Minutes)</h2>
+      <p>Keep SharePoint, Outlook, and Power Automate as your Microsoft 365 intake layer, but stop paying 8 Copilot Credits per page for routine extraction:</p>
+      <ol>
+        <li><strong>Audit Expiring AI Builder Entitlements &amp; Disable Auto-Renew:</strong> Open <strong>Power Platform Admin Center → Licensing → Capacity</strong> to inspect peak monthly AI Builder consumption, verify your contract renewal cutoff, and turn off legacy AI Builder add-on auto-renewals before Jan 1.</li>
+        <li><strong>Swap AI Builder Actions for One Standard HTTP Webhook:</strong> In Power Automate, replace the <code>Extract information from invoices</code> AI Builder step with a single <code>HTTP POST</code> action sending the file URL, SharePoint item ID, and MIME type to <a href="../go/make.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">Make.com</a> or your <a href="../go/vps.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a>. Standard HTTP calls burn <strong>0 Copilot Credits</strong>.</li>
+        <li><strong>Filter Non-PDFs &amp; Duplicate Hashes at Step 2:</strong> Reject inline email signatures (<code>.png</code>/<code>.jpg</code>), files over 15 MB, or already-processed SHA-256 hashes immediately so junk attachments never hit your LLM API or burn extra Make operations.</li>
+        <li><strong>Extract Strict JSON + Confidence Gate:</strong> Send the document to your BYO Vision LLM with a strict schema (<code>vendor_name</code>, <code>invoice_number</code>, <code>total_amount</code>, <code>currency</code>, <code>confidence_score</code>). Auto-post to your ERP or SharePoint list when <code>confidence_score &gt;= 0.90</code>, and route anything below <code>0.90</code> to a Teams/Slack human-review queue.</li>
+        <li><strong>Monitor Webhook Uptime for $0:</strong> Point <a href="../go/uptimerobot.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free at your <a href="../go/vps.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> <code>/healthz</code> endpoint (or Make error webhook) so month-end invoice batches never stall silently.</li>
+      </ol>
+      <p>&gt; <strong>Download the Free Blueprints:</strong> Grab <code>make_blueprint.json</code> and <code>n8n_workflow.json</code> plus our live 2026 cost calculator at <a href="https://zerofluffops.com/guides/2026-12-11-issue-018.html" target="_blank" rel="noopener sponsored">Zero-Fluff Ops Issue #018 Guide</a>. Need a fast migration off AI Builder before Jan 1? See our <a href="https://zerofluffops.com/migrate.html" target="_blank" rel="noopener sponsored">$49 Stack FinOps Audit, $399 48h Migration Sprint, or $149/mo Managed n8n VPS Ops</a>.</p>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>Honest Cons Before You Decide</h2>
+      <p>Every architecture has a real tradeoff:</p>
+      <ul>
+        <li><strong>Native Microsoft Copilot Credits ($400–$500/mo) — The Honest Con:</strong> Easiest path for strict Microsoft-only compliance teams that cannot route PDFs outside their Azure tenant, yet 8 credits/page at the Jan 1 <strong>$250/pack</strong> rate makes high-volume document ops 25x–30x pricier than BYO APIs.</li>
+        <li><strong><a href="../go/make.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">Make.com</a> Core ($22/mo total) — The Downside:</strong> Zero Docker maintenance and rapid visual debugging, but per-operation billing climbs fast if an inbox loop sends hundreds of non-invoice attachments without a strict step-2 filter.</li>
+        <li><strong><a href="../go/vps.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> ($16/mo total) — The Catch:</strong> Unbeatable <strong>$6/mo</strong> flat infrastructure math for multi-page batching and custom ERP retries, yet <em>you</em> own Docker updates, Microsoft Graph token rotation, and encrypted backups.</li>
+        <li><strong><a href="../go/zapier.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">Zapier</a> Team/Pro ($139/mo total) — The Tradeoff:</strong> Cleanest pre-built Microsoft 365 connectors for non-technical ops leads, but paying $129/mo for 10,000 tasks costs 6x–8x more than Make Core or self-hosted n8n.</li>
+      </ul>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>Your 10-Minute Action Checklist Today</h2>
+      <ul>
+        <li>Check <strong>Power Platform Admin Center → Licensing → Capacity</strong> right now to confirm when your seeded AI Builder credits expire and whether flows are about to hit Copilot Credit fallbacks.</li>
+        <li>List your top 3 Power Automate flows using AI Builder document or prompt actions and measure their monthly page count.</li>
+        <li>Import the free <a href="https://zerofluffops.com/guides/2026-12-11-issue-018.html" target="_blank" rel="noopener sponsored">Issue #018 Make &amp; n8n Power Automate Offload JSON blueprints</a>, set your confidence gate to <code>0.90</code>, and attach <a href="../go/uptimerobot.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free before the Jan 1 price hike takes effect.</li>
+      </ul>
+      <p><em>Disclosure: Some links in this issue are affiliate links (including Make.com, Railway/VPS hosting, Firecrawl, UptimeRobot, n8n, and Zapier). If you sign up or upgrade through them, Zero-Fluff Ops may earn a commission at zero extra cost to you. All 2026–2027 cost models are verified independently against public pricing tiers.</em></p>
+
+    <div class="dfy-box" id="migrate-service">
+      <div class="dfy-header">
+        <div>
+          <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.4);color:#6ee7b7;">DONE-FOR-YOU FINOPS AUDIT &amp; 48H MIGRATION</span>
+          <h2>Don't Want to Debug Webhooks Yourself?</h2>
+        </div>
+        <span class="dfy-price">$49 Audit · $399 Sprint</span>
+      </div>
+      <p>Start with a $49 line-by-line Stack FinOps Audit (100% credited) or hand us your top 3–5 expensive Zapier, Pipedream, or Clay workflows. We rebuild, error-proof, and deliver clean Make.com or 1-click self-hosted n8n <code>.json</code> blueprints in 48 hours—typical teams save <strong>$1,800–$3,500/year</strong>.</p>
+      <ul class="dfy-points">
+        <li><strong>Zero Downtime Handoff:</strong> 24h Parallel-Run testing before you cancel Zapier.</li>
+        <li><strong>Built-In Cost Guardrails:</strong> Early noise filters + BYO LLM keys included.</li>
+        <li><strong>100% Ownership:</strong> Full importable JSON + optional $149/mo managed VPS ops.</li>
+      </ul>
+      <div class="cta-strip" style="margin-bottom:0;">
+        <a class="cta-btn cta-vps" href="../migrate.html?plan=49&amp;src=guide-2026-12-11-issue-018#request-form">Start With $49 Stack Audit →</a>
+        <a class="cta-btn cta-neutral" href="../migrate.html?plan=399&amp;src=guide-2026-12-11-issue-018">See $399 Sprint &amp; Agency Pricing →</a>
+      </div>
+    </div>
+
+    <div class="newsletter-box" style="margin-top:36px;">
+      <h2>Get New Tested Blueprints Every Week</h2>
+      <p>Join <strong>Zero-Fluff Ops</strong> free on Substack for real 2026 cost math, honest tool verdicts, and copy-paste JSON workflows.</p>
+      <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
+        <a class="btn-primary" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
+        <a class="cta-btn cta-neutral" style="border-color:rgba(251,191,36,0.65);color:#fde68a;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">All 34 Blueprints + Prod Docker ($19) →</a>
+        <a class="cta-btn cta-neutral" href="../index.html">Model Your Cost in Calculator →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="../about.html">About</a> · <a href="../benchmarks.html">Benchmarks</a> · <a href="../disclosure.html">Affiliate Disclosure</a> · <a href="../privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="../index.html">Cost Calculator</a> · <a href="../blueprints/index.html">JSON Templates</a> · <a href="../guides/index.html">Guides</a> · <a href="../migrate.html">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="../disclosure.html">Read full FTC &amp; editorial policy →</a></p>
+    </div>
+  </footer>
+  <div id="postDlModal" role="dialog" aria-modal="true" aria-labelledby="postDlTitle" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(6,10,19,0.82);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px;" onclick="if(event.target===this)closePostDlModal()">
+    <div class="panel" style="max-width:540px;width:100%;position:relative;border-color:rgba(52,211,153,0.55);box-shadow:0 24px 60px rgba(0,0,0,0.65);">
+      <button type="button" aria-label="Close" onclick="closePostDlModal()" style="position:absolute;top:14px;right:14px;background:transparent;border:1px solid #26334d;color:#94a3b8;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:16px;">✕</button>
+      <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.15);border-color:rgba(52,211,153,0.45);color:#6ee7b7;">✅ .JSON DOWNLOADED · NEXT STEPS</span>
+      <h2 id="postDlTitle" style="margin:0 0 6px;font-size:22px;">Blueprint Saved! Import &amp; Run in 2 Minutes</h2>
+      <p style="font-size:13.5px;color:#94a3b8;margin:0 0 16px;"><code id="postDlFilename" style="color:#e2e8f0;">workflow.json</code> is in your Downloads folder. Pick your runtime below:</p>
+
+      <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;margin-bottom:14px;">
+        <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.04em;">Step 1 · Launch Runtime (Partner Perks Included)</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a id="postDlMakeBtn" class="cta-btn cta-make" style="text-align:center;" href="../go/make.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
+          <a id="postDlVpsBtn" class="cta-btn cta-vps" style="text-align:center;" href="../go/vps.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
+        </div>
+      </div>
+
+      <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;margin-bottom:12px;">
+        <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">Step 2 · Get Weekly Cost-Verified FinOps Blueprints</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn-primary" style="flex:1;text-align:center;min-width:200px;" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
+          <a class="cta-btn cta-neutral" style="text-align:center;" href="../github/index.html" target="_blank" rel="noopener">★ Star on GitHub</a>
+        </div>
+      </div>
+
+      <div id="postDlKitBanner" style="background:linear-gradient(135deg,rgba(251,191,36,0.12),rgba(15,23,42,0.9));border:1px solid rgba(251,191,36,0.5);border-radius:12px;padding:12px 14px;margin-bottom:12px;">
+        <div id="postDlKitHeading" style="font-size:12.5px;font-weight:800;color:#fde68a;margin-bottom:6px;">⚡ Want all 34 Make.com &amp; n8n .JSON blueprints in 1 organized ZIP?</div>
+        <a class="cta-btn cta-neutral" style="display:block;text-align:center;border:1px solid rgba(251,191,36,0.65);color:#fde68a;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Get All 34 Blueprints + 2026 Setup Guide ($19 One-Time) →</a>
+      </div>
+
+      <p style="font-size:12.5px;color:#94a3b8;margin:0;text-align:center;">Don't want to wire webhooks yourself? <a href="../migrate.html?plan=49&amp;src=post-dl-modal" style="color:#6ee7b7;font-weight:700;">Start with a $49 Stack Audit or $399 48h Migration →</a></p>
+    </div>
+  </div>
+  <script>
+    function showPostDlModal(platform, filename) {
+      var modal = document.getElementById('postDlModal');
+      if (!modal) return;
+      var fnEl = document.getElementById('postDlFilename');
+      if (fnEl && filename) fnEl.textContent = filename;
+      var makeBtn = document.getElementById('postDlMakeBtn');
+      var vpsBtn = document.getElementById('postDlVpsBtn');
+      if (makeBtn && vpsBtn && makeBtn.parentNode) {
+        if (platform === 'n8n') {
+          makeBtn.parentNode.insertBefore(vpsBtn, makeBtn);
+        } else {
+          makeBtn.parentNode.insertBefore(makeBtn, vpsBtn);
+        }
+      }
+      try {
+        var dlCount = (parseInt(localStorage.getItem('zfo_dl_count') || '0', 10) || 0) + 1;
+        localStorage.setItem('zfo_dl_count', String(dlCount));
+        var kitHeading = document.getElementById('postDlKitHeading');
+        if (kitHeading && dlCount >= 2) {
+          kitHeading.textContent = '🔥 You downloaded ' + dlCount + ' blueprints — save hours & grab all 34 in 1 ZIP ($19):';
+        }
+        if (navigator.sendBeacon && (location.hostname === 'zerofluffops.com' || location.hostname === 'www.zerofluffops.com')) {
+          navigator.sendBeacon('/api/telemetry', JSON.stringify({ event: 'download', platform: platform === 'n8n' ? 'n8n' : 'make', path: location.pathname }));
+        }
+      } catch (e) {}
+      modal.style.display = 'flex';
+    }
+    function closePostDlModal() {
+      var modal = document.getElementById('postDlModal');
+      if (modal) modal.style.display = 'none';
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closePostDlModal();
+    });
+  </script>
+  <!-- Production Host Guard + Cloudflare Web Analytics (excludes workers.dev & localhost) -->
+  <script>
+    (function () {
+      var h = window.location.hostname;
+      if (h.endsWith('.workers.dev')) {
+        window.location.replace('https://zerofluffops.com' + window.location.pathname + window.location.search + window.location.hash);
+        return;
+      }
+      if (h === 'zerofluffops.com' || h === 'www.zerofluffops.com') {
+        var s = document.createElement('script');
+        s.defer = true;
+        s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        s.setAttribute('data-cf-beacon', '{"token": "42ffdf8149ba4edf8e775fddfcb73aed"}');
+        document.body.appendChild(s);
+      }
+    })();
+  </script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

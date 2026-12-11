@@ -1,0 +1,119 @@
+{
+  "name": "Zero-Fluff Ops #018 — Power Automate AI Builder Offload & Confidence Gate (Self-Hosted n8n)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "power-automate-doc-offload",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "node-webhook-1",
+      "name": "Power Automate HTTP Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": false },
+          "conditions": [
+            {
+              "id": "cond-mime",
+              "leftValue": "={{ $json.body.mime_type }}",
+              "rightValue": "application/pdf",
+              "operator": { "type": "string", "operation": "equals" }
+            },
+            {
+              "id": "cond-size-min",
+              "leftValue": "={{ Number($json.body.file_size_bytes || 0) }}",
+              "rightValue": 1024,
+              "operator": { "type": "number", "gt": true }
+            },
+            {
+              "id": "cond-size-max",
+              "leftValue": "={{ Number($json.body.file_size_bytes || 0) }}",
+              "rightValue": 15728640,
+              "operator": { "type": "number", "lt": true }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "node-filter-2",
+      "name": "Filter Non-PDFs & Junk Files",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/responses",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $env.OPENAI_API_KEY }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-4.1-mini', input: [{ role: 'user', content: [{ type: 'input_text', text: 'Extract invoice fields and return strict JSON only: {\"vendor_name\": string, \"invoice_number\": string, \"invoice_date\": string, \"total_amount\": number, \"currency\": string, \"po_number\": string, \"confidence_score\": 0.0-1.0}.' }, { type: 'input_file', file_url: $json.body.file_download_url }] }] }) }}"
+      },
+      "id": "node-llm-3",
+      "name": "BYO Vision LLM Invoice Extractor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [720, 240]
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.output?.[0]?.content?.[0]?.text || '{}';\nlet parsed = { vendor_name: '', invoice_number: '', invoice_date: '', total_amount: 0, currency: 'USD', po_number: '', confidence_score: 0 };\ntry { parsed = JSON.parse(raw.replace(/```json|```/g, '').trim()); } catch (e) {}\nconst confidence = Number(parsed.confidence_score || 0);\nconst reviewStatus = confidence >= 0.90 ? 'AutoApproved' : 'NeedsHumanReview';\nconst itemId = $('Power Automate HTTP Webhook').first().json.body.sharepoint_item_id;\nreturn [{ json: { itemId, ...parsed, confidence_score: confidence, reviewStatus } }];"
+      },
+      "id": "node-parse-4",
+      "name": "Parse JSON & Apply 0.90 Confidence Gate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [980, 240]
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://graph.microsoft.com/v1.0/sites/{{ $env.MS_SITE_ID }}/lists/{{ $env.MS_LIST_ID }}/items/{{ $json.itemId }}/fields",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $env.MS_GRAPH_TOKEN }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ VendorName: $json.vendor_name, InvoiceNumber: $json.invoice_number, TotalAmount: $json.total_amount, Currency: $json.currency, PONumber: $json.po_number, ExtractionConfidence: $json.confidence_score, ReviewStatus: $json.reviewStatus }) }}"
+      },
+      "id": "node-graph-5",
+      "name": "Microsoft Graph SharePoint Writeback",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1240, 240]
+    }
+  ],
+  "connections": {
+    "Power Automate HTTP Webhook": {
+      "main": [[{ "node": "Filter Non-PDFs & Junk Files", "type": "main", "index": 0 }]]
+    },
+    "Filter Non-PDFs & Junk Files": {
+      "main": [[{ "node": "BYO Vision LLM Invoice Extractor", "type": "main", "index": 0 }], []]
+    },
+    "BYO Vision LLM Invoice Extractor": {
+      "main": [[{ "node": "Parse JSON & Apply 0.90 Confidence Gate", "type": "main", "index": 0 }]]
+    },
+    "Parse JSON & Apply 0.90 Confidence Gate": {
+      "main": [[{ "node": "Microsoft Graph SharePoint Writeback", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "meta": { "zerofluffops_issue": "2026-12-11-issue-018" }
+}

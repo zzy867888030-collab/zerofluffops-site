@@ -1,0 +1,119 @@
+{
+  "name": "Zero-Fluff Ops #018 — Power Automate AI Builder Offload (Webhook -> Filter -> Vision LLM -> SharePoint/ERP Writeback)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": "REPLACE_WITH_MAKE_WEBHOOK_ID",
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": { "x": 0, "y": 0 },
+        "notes": "Triggered by Power Automate standard HTTP POST action on SharePoint/Outlook PDF arrival (0 Copilot Credits consumed)."
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "filter": {
+        "name": "Early Filter: PDFs Only, Size <= 15MB, Skip Already Processed",
+        "conditions": [
+          [
+            {
+              "a": "{{lower(1.mime_type)}}",
+              "b": "application/pdf",
+              "o": "text:equal"
+            },
+            {
+              "a": "{{1.file_size_bytes}}",
+              "b": "1024",
+              "o": "number:greater"
+            },
+            {
+              "a": "{{1.file_size_bytes}}",
+              "b": "15728640",
+              "o": "number:less"
+            },
+            {
+              "a": "{{1.already_processed}}",
+              "b": "true",
+              "o": "text:notequal"
+            }
+          ]
+        ]
+      },
+      "parameters": {
+        "handleErrors": true
+      },
+      "mapper": {
+        "url": "https://api.openai.com/v1/responses",
+        "method": "post",
+        "headers": [
+          { "name": "Authorization", "value": "Bearer REPLACE_WITH_OPENAI_API_KEY" },
+          { "name": "Content-Type", "value": "application/json" }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"model\": \"gpt-4.1-mini\", \"input\": [{\"role\": \"user\", \"content\": [{\"type\": \"input_text\", \"text\": \"Extract invoice fields and return strict JSON only: {\\\"vendor_name\\\": string, \\\"invoice_number\\\": string, \\\"invoice_date\\\": string, \\\"total_amount\\\": number, \\\"currency\\\": string, \\\"po_number\\\": string, \\\"confidence_score\\\": 0.0-1.0}.\"}, {\"type\": \"input_file\", \"file_url\": \"{{1.file_download_url}}\"}]}]}",
+        "parseResponse": true
+      },
+      "metadata": {
+        "designer": { "x": 320, "y": 0 },
+        "notes": "BYO Vision LLM extraction (~$0.002/page vs. 8 Copilot Credits/page = $0.08/page)."
+      }
+    },
+    {
+      "id": 3,
+      "module": "json:ParseJSON",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "json": "{{2.data.output[1].content[1].text}}"
+      },
+      "metadata": {
+        "designer": { "x": 640, "y": 0 },
+        "notes": "Parses strict JSON output including confidence_score."
+      }
+    },
+    {
+      "id": 4,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true
+      },
+      "mapper": {
+        "url": "https://graph.microsoft.com/v1.0/sites/REPLACE_WITH_SITE_ID/lists/REPLACE_WITH_LIST_ID/items/{{1.sharepoint_item_id}}/fields",
+        "method": "patch",
+        "headers": [
+          { "name": "Authorization", "value": "Bearer REPLACE_WITH_MS_GRAPH_TOKEN" },
+          { "name": "Content-Type", "value": "application/json" }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"VendorName\": \"{{3.vendor_name}}\", \"InvoiceNumber\": \"{{3.invoice_number}}\", \"TotalAmount\": {{3.total_amount}}, \"Currency\": \"{{3.currency}}\", \"PONumber\": \"{{3.po_number}}\", \"ExtractionConfidence\": {{3.confidence_score}}, \"ReviewStatus\": \"{{if(3.confidence_score >= 0.9; \"AutoApproved\"; \"NeedsHumanReview\")}}\"}",
+        "parseResponse": true
+      },
+      "metadata": {
+        "designer": { "x": 960, "y": 0 },
+        "notes": "Writes extracted fields back to SharePoint/ERP; flags confidence < 0.90 for human review."
+      }
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "sequential": false
+    },
+    "designer": { "orphans": [] },
+    "zerofluffops_issue": "2026-12-11-issue-018"
+  }
+}
