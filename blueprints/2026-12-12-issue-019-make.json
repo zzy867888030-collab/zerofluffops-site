@@ -1,0 +1,166 @@
+{
+  "name": "Zero-Fluff Ops #019 — monday.com AI Credit Offload (Webhook -> Loop Guard -> BYO LLM -> GraphQL Writeback)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": "REPLACE_WITH_MAKE_WEBHOOK_ID",
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": { "x": 0, "y": 0 },
+        "notes": "Triggered by monday.com standard webhook on item creation or status change (0 monday AI credits consumed)."
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "filter": {
+        "name": "Early Loop Guard: Skip Bot User Edits & Empty Items",
+        "conditions": [
+          [
+            {
+              "a": "{{1.event.userId}}",
+              "b": "REPLACE_WITH_BOT_USER_ID",
+              "o": "text:notequal"
+            },
+            {
+              "a": "{{length(trim(1.event.pulseName))}}",
+              "b": "3",
+              "o": "number:greater"
+            },
+            {
+              "a": "{{1.event.pulseId}}",
+              "b": "",
+              "o": "text:notequal"
+            }
+          ]
+        ]
+      },
+      "parameters": {
+        "handleErrors": true
+      },
+      "mapper": {
+        "url": "https://api.openai.com/v1/responses",
+        "method": "post",
+        "headers": [
+          { "name": "Authorization", "value": "Bearer REPLACE_WITH_OPENAI_API_KEY" },
+          { "name": "Content-Type", "value": "application/json" }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"model\":\"gpt-5-mini-2025-08-07\",\"input\":\"Classify and summarize this monday.com board item. Return strict JSON with keys: priority (High|Medium|Low), category, summary (max 25 words), confidence_score (0-1). Item: {{1.event.pulseName}} | Context: {{1.event.value.label.text}}\",\"text\":{\"format\":{\"type\":\"json_object\"}}}",
+        "parseResponse": true
+      },
+      "metadata": {
+        "designer": { "x": 320, "y": 0 },
+        "notes": "BYO LLM structured JSON triage (~$0.001-$0.002/item vs. $0.08 native monday AI Block / $0.50+ Agent run)."
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "filter": {
+                "name": "Confidence Gate >= 0.85 -> Auto-Writeback to monday.com GraphQL",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.data.output_parsed.confidence_score}}",
+                      "b": "0.85",
+                      "o": "number:greaterorequal"
+                    }
+                  ]
+                ]
+              },
+              "parameters": {
+                "handleErrors": true
+              },
+              "mapper": {
+                "url": "https://api.monday.com/v2",
+                "method": "post",
+                "headers": [
+                  { "name": "Authorization", "value": "REPLACE_WITH_MONDAY_API_TOKEN" },
+                  { "name": "Content-Type", "value": "application/json" },
+                  { "name": "API-Version", "value": "2024-10" }
+                ],
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\"query\":\"mutation ($boardId: ID!, $itemId: ID!, $columnVals: JSON!) { change_multiple_column_values(board_id: $boardId, item_id: $itemId, column_values: $columnVals) { id } }\",\"variables\":{\"boardId\":\"{{1.event.boardId}}\",\"itemId\":\"{{1.event.pulseId}}\",\"columnVals\":\"{\\\"priority\\\":\\\"{{2.data.output_parsed.priority}}\\\",\\\"text_summary\\\":\\\"{{2.data.output_parsed.summary}}\\\",\\\"status_category\\\":\\\"{{2.data.output_parsed.category}}\\\"}\"}}",
+                "parseResponse": true
+              },
+              "metadata": {
+                "designer": { "x": 660, "y": -100 },
+                "notes": "Updates multiple monday.com columns in one GraphQL call (0 AI credits)."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "filter": {
+                "name": "Low Confidence (< 0.85) -> Slack Human Review Queue",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.data.output_parsed.confidence_score}}",
+                      "b": "0.85",
+                      "o": "number:less"
+                    }
+                  ]
+                ]
+              },
+              "parameters": {
+                "handleErrors": true
+              },
+              "mapper": {
+                "url": "REPLACE_WITH_SLACK_INCOMING_WEBHOOK_URL",
+                "method": "post",
+                "headers": [
+                  { "name": "Content-Type", "value": "application/json" }
+                ],
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\"text\":\"[monday.com AI Review Needed] Item {{1.event.pulseName}} (ID: {{1.event.pulseId}}) scored {{2.data.output_parsed.confidence_score}} confidence. Draft summary: {{2.data.output_parsed.summary}}\"}"
+              },
+              "metadata": {
+                "designer": { "x": 660, "y": 100 },
+                "notes": "Routes low-confidence items to Slack instead of overwriting board columns."
+              }
+            }
+          ]
+        }
+      ],
+      "metadata": {
+        "designer": { "x": 520, "y": 0 }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "sequential": false
+    },
+    "designer": { "orphans": [] },
+    "zone": "us1.make.com"
+  }
+}

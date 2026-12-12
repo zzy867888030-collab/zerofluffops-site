@@ -1,0 +1,209 @@
+{
+  "name": "Zero-Fluff Ops #019 — monday.com AI Credit Offload & Loop Guard (Self-Hosted n8n)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "monday-ai-credit-offload",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "node-webhook-1",
+      "name": "monday.com Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": false },
+          "conditions": [
+            {
+              "id": "cond-challenge",
+              "leftValue": "={{ $json.body.challenge }}",
+              "rightValue": "",
+              "operator": { "type": "string", "operation": "notEmpty" }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "node-challenge-2",
+      "name": "Is Webhook Challenge?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"challenge\": $json.body.challenge } }}",
+        "options": {}
+      },
+      "id": "node-respond-challenge",
+      "name": "Echo monday Challenge",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [680, 140]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": false },
+          "conditions": [
+            {
+              "id": "cond-not-bot",
+              "leftValue": "={{ String($json.body.event?.userId || '') }}",
+              "rightValue": "={{ $env.MONDAY_BOT_USER_ID }}",
+              "operator": { "type": "string", "operation": "notEquals" }
+            },
+            {
+              "id": "cond-has-name",
+              "leftValue": "={{ String($json.body.event?.pulseName || '').trim().length }}",
+              "rightValue": 3,
+              "operator": { "type": "number", "gt": true }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "node-loop-guard-3",
+      "name": "Loop Guard & Noise Filter",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [680, 380]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/responses",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-5-mini-2025-08-07', input: 'Classify and summarize this monday.com board item. Return strict JSON with keys: priority (High|Medium|Low), category, summary (max 25 words), confidence_score (0-1). Item: ' + ($json.body.event?.pulseName || '') + ' | Column Value: ' + JSON.stringify($json.body.event?.value || {}), text: { format: { type: 'json_object' } } }) }}",
+        "options": { "timeout": 30000 }
+      },
+      "id": "node-llm-4",
+      "name": "BYO LLM JSON Triage",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [920, 320],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": false },
+          "conditions": [
+            {
+              "id": "cond-confidence",
+              "leftValue": "={{ Number(JSON.parse($json.output_text || '{}').confidence_score || 0) }}",
+              "rightValue": 0.85,
+              "operator": { "type": "number", "gte": true }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "node-confidence-5",
+      "name": "Confidence Gate (>= 0.85)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1160, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.monday.com/v2",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "API-Version", "value": "2024-10" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ query: 'mutation ($boardId: ID!, $itemId: ID!, $columnVals: JSON!) { change_multiple_column_values(board_id: $boardId, item_id: $itemId, column_values: $columnVals) { id } }', variables: { boardId: String($('monday.com Webhook Trigger').item.json.body.event.boardId), itemId: String($('monday.com Webhook Trigger').item.json.body.event.pulseId), columnVals: JSON.stringify({ priority: JSON.parse($json.output_text || '{}').priority, text_summary: JSON.parse($json.output_text || '{}').summary, status_category: JSON.parse($json.output_text || '{}').category }) } }) }}",
+        "options": { "timeout": 15000 }
+      },
+      "id": "node-monday-writeback-6",
+      "name": "monday.com GraphQL Writeback",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1420, 200]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_REVIEW_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: '[monday.com AI Review Needed] Item ' + $('monday.com Webhook Trigger').item.json.body.event.pulseName + ' (ID: ' + $('monday.com Webhook Trigger').item.json.body.event.pulseId + ') requires human review. Output: ' + ($json.output_text || $json.error?.message || 'LLM error') }) }}",
+        "options": {}
+      },
+      "id": "node-slack-review-7",
+      "name": "Slack Human Review Queue",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1420, 420]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"status\": \"ok\" } }}",
+        "options": {}
+      },
+      "id": "node-respond-ok-8",
+      "name": "Acknowledge Webhook 200",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1660, 300]
+    }
+  ],
+  "connections": {
+    "monday.com Webhook Trigger": {
+      "main": [
+        [{ "node": "Is Webhook Challenge?", "type": "main", "index": 0 }]
+      ]
+    },
+    "Is Webhook Challenge?": {
+      "main": [
+        [{ "node": "Echo monday Challenge", "type": "main", "index": 0 }],
+        [{ "node": "Loop Guard & Noise Filter", "type": "main", "index": 0 }]
+      ]
+    },
+    "Loop Guard & Noise Filter": {
+      "main": [
+        [{ "node": "BYO LLM JSON Triage", "type": "main", "index": 0 }],
+        [{ "node": "Acknowledge Webhook 200", "type": "main", "index": 0 }]
+      ]
+    },
+    "BYO LLM JSON Triage": {
+      "main": [
+        [{ "node": "Confidence Gate (>= 0.85)", "type": "main", "index": 0 }],
+        [{ "node": "Slack Human Review Queue", "type": "main", "index": 0 }]
+      ]
+    },
+    "Confidence Gate (>= 0.85)": {
+      "main": [
+        [{ "node": "monday.com GraphQL Writeback", "type": "main", "index": 0 }],
+        [{ "node": "Slack Human Review Queue", "type": "main", "index": 0 }]
+      ]
+    },
+    "monday.com GraphQL Writeback": {
+      "main": [
+        [{ "node": "Acknowledge Webhook 200", "type": "main", "index": 0 }]
+      ]
+    },
+    "Slack Human Review Queue": {
+      "main": [
+        [{ "node": "Acknowledge Webhook 200", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}
