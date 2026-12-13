@@ -178,14 +178,14 @@
     <section class="section">
       <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
         <h2 style="margin-bottom:0;">Deep-Dive 2026 Comparisons &amp; Stack Guides</h2>
-        <span style="font-size:13px;color:#94a3b8;">29 independent benchmarks</span>
+        <span style="font-size:13px;color:#94a3b8;">33 independent benchmarks</span>
       </div>
       <div class="presets" style="justify-content:flex-start;margin:0 0 16px;" aria-label="Filter comparisons">
         <button class="preset-btn active" type="button" onclick="filterPseo('top', this)">★ Top 6 Picks</button>
         <button class="preset-btn" type="button" onclick="filterPseo('core', this)">Platform vs. Platform</button>
         <button class="preset-btn" type="button" onclick="filterPseo('ai_caps', this)">AI Credit Caps (Jira / HubSpot / Clay)</button>
         <button class="preset-btn" type="button" onclick="filterPseo('migration', this)">Shutdown &amp; v3 Migrations</button>
-        <button class="preset-btn" type="button" onclick="filterPseo('all', this)">Show All (29)</button>
+        <button class="preset-btn" type="button" onclick="filterPseo('all', this)">Show All (33)</button>
       </div>
       <div class="pseo-grid" id="pseoHomeGrid">
         <a class="pseo-card pseo-filterable" data-cat="core" data-top="1" href="compare/make-vs-zapier.html">
@@ -304,6 +304,22 @@
           <h3>Google Custom Search API Shutdown (Jan 1, 2027) Alternatives: Firecrawl vs. Apify vs. SerpApi + Make & n8n</h3>
           <p>Google shuts down customsearch/v1 on Jan 1, 2027 and Vertex AI Search is not a drop-in open-web API. Compare 2,500-search monthly cost math: Zapier + SerpApi ($204/mo) vs. Make + Firecrawl ($28/mo) and 1-click n8n VPS + Firecrawl/Apify ($22–$23/mo).</p>
         </a>
+        <a class="pseo-card pseo-filterable" data-cat="migration" data-top="0" href="compare/gumloop-alternatives-2026.html" style="display:none;">
+          <h3>Gumloop Retired Free Tier & 16% BYO-Key Tax (2026): Make vs. n8n Cost Math</h3>
+          <p>Gumloop discontinued its free tier ($37/mo Pro minimum) and charges an 8% orchestration fee (16% if you bring your own API key). Compare 2,000-run monthly costs vs. Make Core ($12/mo) and 1-click n8n VPS ($6/mo).</p>
+        </a>
+        <a class="pseo-card pseo-filterable" data-cat="core" data-top="0" href="compare/lindy-vs-make-n8n-pricing-2026.html" style="display:none;">
+          <h3>Lindy ($49.99/Seat) vs. Make & n8n Pricing (2026): 5-Person Team Cost Math</h3>
+          <p>Lindy charges $49.99/active user/month (no free tier) plus $10/1,000 credit top-ups. Compare 5-seat Lindy bills ($249.95/mo) vs. Make Core ($12/mo) and 1-click n8n VPS ($6/mo).</p>
+        </a>
+        <a class="pseo-card pseo-filterable" data-cat="core" data-top="0" href="compare/2027-ai-automation-cost-cliff.html" style="display:none;">
+          <h3>2027 Automation Cost Cliff (Jan 1–5): Gemini Flash 2x, Zapier MCP 2x & OpenAI Fine-Tuning Cutoff</h3>
+          <p>Prepare for the Dec 15–Jan 5 automation cost cliff: OpenAI self-serve fine-tuning cutoff (Dec 15), Gemini 3.8/3.6 Flash 2x hike (Jan 1), Google Custom Search shutdown (Jan 1), and Zapier MCP 2x billing (Jan 5).</p>
+        </a>
+        <a class="pseo-card pseo-filterable" data-cat="core" data-top="0" href="compare/n8n-self-hosted-business-vs-community-2026.html" style="display:none;">
+          <h3>n8n Self-Hosted Business (€667/mo) vs. Community Edition + Queue Mode vs. Activepieces (2026)</h3>
+          <p>Hitting n8n's €667/mo Self-Hosted Business SSO/SAML paywall? Compare Community Edition + Redis Queue Mode ($6–$12/mo VPS) vs. n8n Cloud Pro ($54/mo) vs. Activepieces Team ($200/mo).</p>
+        </a>
       </div>
     </section>
 
@@ -375,7 +391,7 @@
   </footer>
 
   <script>
-    window.AFF_LINKS = {"make": "go/make.html?src=calculator", "vps": "go/vps.html?src=calculator", "vps_dev": "go/vps_dev.html?src=calculator", "n8n": "go/n8n.html?src=calculator", "notion": "go/notion.html?src=calculator", "reclaim": "go/reclaim.html?src=calculator", "elevenlabs": "go/elevenlabs.html?src=calculator", "mindstudio": "go/mindstudio.html?src=calculator", "glide": "go/glide.html?src=calculator", "zapier": "go/zapier.html?src=calculator", "clickup": "go/clickup.html?src=calculator", "apify": "go/apify.html?src=calculator", "firecrawl": "go/firecrawl.html?src=calculator", "latenode": "go/latenode.html?src=calculator", "pabbly": "go/pabbly.html?src=calculator", "fillout": "go/fillout.html?src=calculator", "algomo": "go/algomo.html?src=calculator", "uptimerobot": "go/uptimerobot.html?src=calculator", "emaillistverify": "go/emaillistverify.html?src=calculator", "woodpecker": "go/woodpecker.html?src=calculator"};
+    window.AFF_LINKS = {"make": "go/make.html?src=calculator", "vps": "go/vps.html?src=calculator", "vps_dev": "go/vps_dev.html?src=calculator", "n8n": "go/n8n.html?src=calculator", "notion": "go/notion.html?src=calculator", "reclaim": "go/reclaim.html?src=calculator", "elevenlabs": "go/elevenlabs.html?src=calculator", "mindstudio": "go/mindstudio.html?src=calculator", "glide": "go/glide.html?src=calculator", "zapier": "go/zapier.html?src=calculator", "clickup": "go/clickup.html?src=calculator", "apify": "go/apify.html?src=calculator", "firecrawl": "go/firecrawl.html?src=calculator", "latenode": "go/latenode.html?src=calculator", "pabbly": "go/pabbly.html?src=calculator", "fillout": "go/fillout.html?src=calculator", "algomo": "go/algomo.html?src=calculator", "uptimerobot": "go/uptimerobot.html?src=calculator", "emaillistverify": "go/emaillistverify.html?src=calculator", "woodpecker": "go/woodpecker.html?src=calculator", "vultr": "go/vultr.html?src=calculator", "relevance_ai": "go/relevance_ai.html?src=calculator"};
     window.PRICING_2026 = {"updated_at": "2026-12-03", "currency": "USD", "notes": "Single source of truth for Zero-Fluff Ops 2026 cost calculator, pSEO comparison tables, and editorial articles. Supports apples-to-apples Annual vs. Monthly billing comparisons.", "make": {"free_ops": 1000, "core_ops_per_pack": 10000, "core_annual_usd": 12.0, "core_monthly_usd": 16.0, "pro_annual_usd_per_10k": 21.0, "pro_monthly_usd_per_10k": 29.0}, "n8n_cloud": {"starter_executions": 2500, "starter_annual_usd": 22.0, "starter_monthly_usd": 26.0, "pro_executions": 10000, "pro_annual_usd": 54.0, "pro_monthly_usd": 64.0, "extra_10k_usd": 45.0}, "n8n_selfhost": {"small_vps_max_runs": 15000, "small_vps_usd": 6.0, "medium_vps_usd": 12.0}, "zapier": {"free_tasks": 100, "tiers": [{"max_tasks": 750, "price": 19.99, "annual": 19.99, "monthly": 29.99, "label": "Professional (750 tasks/mo)"}, {"max_tasks": 2000, "price": 49.0, "annual": 49.0, "monthly": 73.5, "label": "Professional (2,000 tasks/mo)"}, {"max_tasks": 5000, "price": 89.0, "annual": 89.0, "monthly": 133.5, "label": "Professional (5,000 tasks/mo)"}, {"max_tasks": 10000, "price": 129.0, "annual": 129.0, "monthly": 193.5, "label": "Team/Pro (10,000 tasks/mo)"}, {"max_tasks": 20000, "price": 189.0, "annual": 189.0, "monthly": 283.5, "label": "Team (20,000 tasks/mo)"}, {"max_tasks": 50000, "price": 299.0, "annual": 299.0, "monthly": 448.5, "label": "Team (50,000 tasks/mo)"}], "extra_50k_usd": 250.0, "extra_50k_monthly_usd": 300.0, "mcp_multiplier": 2}, "workspaces": {"notion_business_seat_annual_usd": 20, "notion_business_standard_credits": 1500, "notion_business_select_credits": 500, "clickup_core_seat_annual_usd": 9, "clickup_business_seat_annual_usd": 17, "clickup_business_super_credits": 1500}};
     function filterPseo(mode, btn) {
       var wrap = btn && btn.parentNode;
