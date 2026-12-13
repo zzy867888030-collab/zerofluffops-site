@@ -1,0 +1,171 @@
+{
+  "name": "Zero-Fluff Ops #020 — Google Custom Search API Drop-In Replacement (Firecrawl + Apify Failover)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "search-v1-migration",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "node-webhook-1",
+      "name": "Drop-In Search Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": false },
+          "conditions": [
+            {
+              "id": "cond-query-len",
+              "leftValue": "={{ String($json.body.q || '').trim().length }}",
+              "rightValue": 3,
+              "operator": { "type": "number", "gte": true }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "node-guard-2",
+      "name": "Query Length Guard (>= 3 chars)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"error\": \"Query 'q' must be at least 3 characters\", \"items\": [] } }}",
+        "options": { "responseCode": 400 }
+      },
+      "id": "node-bad-req",
+      "name": "Reject Empty Query (400)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [680, 480]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.firecrawl.dev/v1/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ query: String($json.body.q || '').trim(), limit: Math.min(Number($json.body.limit || 5), 10), scrapeOptions: { formats: ['markdown'] } }) }}",
+        "options": { "timeout": 25000 }
+      },
+      "id": "node-firecrawl-3",
+      "name": "Firecrawl Search + Markdown",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 220],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://api.apify.com/v2/acts/apify~google-search-scraper/run-sync-get-dataset-items?token=' + $env.APIFY_API_TOKEN }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ queries: String($('Drop-In Search Webhook').item.json.body.q || '').trim(), maxPagesPerQuery: 1, resultsPerPage: Math.min(Number($('Drop-In Search Webhook').item.json.body.limit || 5), 10) }) }}",
+        "options": { "timeout": 45000 }
+      },
+      "id": "node-apify-fallback-4",
+      "name": "Apify Google SERP Failover",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [940, 340],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json;\nconst origQuery = $('Drop-In Search Webhook').first().json.body?.q || '';\n\n// Normalize Firecrawl response\nif (Array.isArray(raw.data)) {\n  const items = raw.data.map((r) => ({\n    title: r.title || '',\n    link: r.url || '',\n    snippet: r.description || '',\n    markdown: r.markdown || ''\n  }));\n  return [{ json: { provider: 'firecrawl', query: origQuery, count: items.length, items } }];\n}\n\n// Normalize Apify Google Search Scraper response\nconst organic = Array.isArray(raw.organicResults) ? raw.organicResults : [];\nconst items = organic.map((r) => ({\n  title: r.title || '',\n  link: r.url || '',\n  snippet: r.description || '',\n  markdown: ''\n}));\nreturn [{ json: { provider: 'apify', query: origQuery, count: items.length, items } }];"
+      },
+      "id": "node-normalize-5",
+      "name": "Normalize to Legacy items[] Schema",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1180, 240]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": { "responseCode": 200 }
+      },
+      "id": "node-respond-ok-6",
+      "name": "Return Normalized JSON (200)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1420, 240]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_ALERT_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: 'ALERT: Both Firecrawl and Apify search endpoints failed for query: ' + ($('Drop-In Search Webhook').item.json.body?.q || 'unknown') }) }}",
+        "options": { "timeout": 10000 }
+      },
+      "id": "node-slack-alert-7",
+      "name": "Slack Credit/Failover Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1180, 440]
+    }
+  ],
+  "connections": {
+    "Drop-In Search Webhook": {
+      "main": [
+        [
+          { "node": "Query Length Guard (>= 3 chars)", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Query Length Guard (>= 3 chars)": {
+      "main": [
+        [
+          { "node": "Firecrawl Search + Markdown", "type": "main", "index": 0 }
+        ],
+        [
+          { "node": "Reject Empty Query (400)", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Firecrawl Search + Markdown": {
+      "main": [
+        [
+          { "node": "Normalize to Legacy items[] Schema", "type": "main", "index": 0 }
+        ],
+        [
+          { "node": "Apify Google SERP Failover", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Apify Google SERP Failover": {
+      "main": [
+        [
+          { "node": "Normalize to Legacy items[] Schema", "type": "main", "index": 0 }
+        ],
+        [
+          { "node": "Slack Credit/Failover Alert", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Normalize to Legacy items[] Schema": {
+      "main": [
+        [
+          { "node": "Return Normalized JSON (200)", "type": "main", "index": 0 }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
