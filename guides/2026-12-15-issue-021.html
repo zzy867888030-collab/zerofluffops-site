@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenAI Kills GPT-4o &amp; GPT-4.1 in 30 Days: Cut Migration Costs 93% | Zero-Fluff Ops</title>
+  <meta name="description" content="OpenAI shuts down gpt-4o, gpt-4o-mini, gpt-4.1, and fine-tunes Jan 14, 2027. Here is the 5,000-run cost math + free Make &amp; n8n gpt-6-luna router JSON." />
+  <link rel="canonical" href="https://zerofluffops.com/guides/2026-12-15-issue-021.html" />
+  <meta property="og:image" content="https://zerofluffops.com/assets/cards/2026-12-15-issue-021.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://zerofluffops.com/assets/cards/2026-12-15-issue-021.png" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+  <meta name="theme-color" content="#0b0f19" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../index.html">
+        <span>Zero-Fluff Ops</span>
+        <span class="brand-badge">2026 TOOLS</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../audit.html" style="color:#38bdf8;font-weight:700;">Bill Audit</a>
+        <a href="../benchmarks.html">Benchmarks</a>
+        <a href="../blueprints/index.html">Templates (.JSON)</a>
+        <a href="../guides/index.html">Guides</a>
+        <a class="hide-mobile" href="../compare/make-vs-zapier.html">Comparisons</a>
+        <a href="../migrate.html" style="color:#6ee7b7;font-weight:700;">Migrate ($49+)</a>
+        <a class="btn-nav" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Free Newsletter →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-wrap">
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:12px;"><a href="index.html">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-15</span></p>
+    <h1>OpenAI Kills GPT-4o &amp; GPT-4.1 in 30 Days: Cut Migration Costs 93%</h1>
+    <p style="color:#94a3b8;font-size:17px;">OpenAI shuts down gpt-4o, gpt-4o-mini, gpt-4.1, and fine-tunes Jan 14, 2027. Here is the 5,000-run cost math + free Make &amp; n8n gpt-6-luna router JSON.</p>
+    <figure style="margin:18px 0 22px;">
+      <img src="../assets/cards/2026-12-15-issue-021.png" alt="OpenAI Kills GPT-4o &amp; GPT-4.1 in 30 Days: Cut Migration Costs 93% — 2026 Cost &amp; Architecture Cheatsheet" loading="eager" style="width:100%;height:auto;border-radius:14px;border:1px solid #26334d;display:block;" />
+    </figure>
+
+    <div class="blueprint-box">
+      <span class="pill" style="margin-bottom:10px;">READY-TO-IMPORT WORKFLOW TEMPLATES</span>
+      <h3>Download &amp; Run This Blueprint in 2 Minutes</h3>
+      <p>Grab the pre-configured JSON file below, then import it into Make.com (cloud visual canvas) or a 1-click self-hosted n8n server:</p>
+      <div class="cta-strip" style="margin:14px 0;">
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__MAKE_BP, '2026-12-15-issue-021-make-blueprint.json', 'make')">⬇ Download Make.com Blueprint (.json)</button>
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-12-15-issue-021-n8n-workflow.json', 'n8n')">⬇ Download n8n Workflow (.json)</button>
+      </div>
+      <div class="cta-strip" style="margin:12px 0 0;">
+        <a class="cta-btn cta-make" href="../go/make.html?src=bp-2026-12-15-issue-021" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
+        <a class="cta-btn cta-vps" href="../go/vps.html?src=bp-2026-12-15-issue-021" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
+      </div>
+    </div>
+    <script>
+    window.__MAKE_BP = "{\n  \"name\": \"Zero-Fluff Ops #021 \u2014 GPT-4o / GPT-4.1 Jan 14 Migration Router (Webhook -> Payload Guard -> gpt-6-luna [reasoning:none] / gpt-6.2-sol -> Normalized JSON)\",\n  \"flow\": [\n    {\n      \"id\": 1,\n      \"module\": \"gateway:CustomWebHook\",\n      \"version\": 1,\n      \"parameters\": {\n        \"hook\": \"REPLACE_WITH_MAKE_WEBHOOK_ID\",\n        \"maxResults\": 1\n      },\n      \"mapper\": {},\n      \"metadata\": {\n        \"designer\": { \"x\": 0, \"y\": 0 },\n        \"notes\": \"Centralized replacement webhook accepting { text, complexity, system_prompt } before OpenAI shuts down gpt-4o & gpt-4.1 on Jan 14, 2027.\"\n      }\n    },\n    {\n      \"id\": 2,\n      \"module\": \"builtin:BasicRouter\",\n      \"version\": 1,\n      \"filter\": {\n        \"name\": \"Early Payload Guard: Reject Blank or Short Payloads (< 10 chars)\",\n        \"conditions\": [\n          [\n            {\n              \"a\": \"{{length(trim(1.text))}}\",\n              \"b\": \"10\",\n              \"o\": \"number:greaterorequal\"\n            }\n          ]\n        ]\n      },\n      \"routes\": [\n        {\n          \"flow\": [\n            {\n              \"id\": 3,\n              \"module\": \"http:ActionSendData\",\n              \"version\": 3,\n              \"filter\": {\n                \"name\": \"Route A (80% Routine Runs): gpt-6-luna with reasoning.effort = none\",\n                \"conditions\": [\n                  [\n                    {\n                      \"a\": \"{{lower(ifempty(1.complexity; 'low'))}}\",\n                      \"b\": \"high\",\n                      \"o\": \"text:notequal\"\n                    }\n                  ]\n                ]\n              },\n              \"parameters\": {\n                \"handleErrors\": true\n              },\n              \"mapper\": {\n                \"url\": \"https://api.openai.com/v1/responses\",\n                \"serializeUrl\": false,\n                \"method\": \"post\",\n                \"headers\": [\n                  {\n                    \"name\": \"Authorization\",\n                    \"value\": \"Bearer REPLACE_WITH_OPENAI_API_KEY\"\n                  },\n                  {\n                    \"name\": \"Content-Type\",\n                    \"value\": \"application/json\"\n                  }\n                ],\n                \"bodyType\": \"raw\",\n                \"parseResponse\": true,\n                \"contentType\": \"application/json\",\n                \"data\": \"{\\\"model\\\":\\\"gpt-6-luna\\\",\\\"reasoning\\\":{\\\"effort\\\":\\\"none\\\"},\\\"instructions\\\":\\\"{{ifempty(1.system_prompt; 'You are a concise operations classifier. Return valid JSON only.')}}\\\",\\\"input\\\":\\\"{{1.text}}\\\"}\"\n              },\n              \"metadata\": {\n                \"designer\": { \"x\": 450, \"y\": -140 },\n                \"notes\": \"Explicitly sets reasoning.effort=none to avoid default medium reasoning latency and hidden output token billing ($0.10/1M in, $0.01/1M cached, $0.50/1M out).\"\n              }\n            },\n            {\n              \"id\": 4,\n              \"module\": \"gateway:WebhookRespond\",\n              \"version\": 1,\n              \"parameters\": {},\n              \"mapper\": {\n                \"status\": \"200\",\n                \"body\": \"{\\\"model_used\\\":\\\"gpt-6-luna\\\",\\\"reasoning_effort\\\":\\\"none\\\",\\\"output_text\\\":\\\"{{3.data.output_text}}\\\",\\\"usage\\\":{{3.data.usage}}}\",\n                \"headers\": [\n                  {\n                    \"key\": \"Content-Type\",\n                    \"value\": \"application/json\"\n                  }\n                ]\n              },\n              \"metadata\": {\n                \"designer\": { \"x\": 750, \"y\": -140 },\n                \"notes\": \"Returns normalized JSON payload to caller.\"\n              }\n            }\n          ]\n        },\n        {\n          \"flow\": [\n            {\n              \"id\": 5,\n              \"module\": \"http:ActionSendData\",\n              \"version\": 3,\n              \"filter\": {\n                \"name\": \"Route B (20% Complex Escalations): gpt-6.2-sol\",\n                \"conditions\": [\n                  [\n                    {\n                      \"a\": \"{{lower(1.complexity)}}\",\n                      \"b\": \"high\",\n                      \"o\": \"text:equal\"\n                    }\n                  ]\n                ]\n              },\n              \"parameters\": {\n                \"handleErrors\": true\n              },\n              \"mapper\": {\n                \"url\": \"https://api.openai.com/v1/responses\",\n                \"serializeUrl\": false,\n                \"method\": \"post\",\n                \"headers\": [\n                  {\n                    \"name\": \"Authorization\",\n                    \"value\": \"Bearer REPLACE_WITH_OPENAI_API_KEY\"\n                  },\n                  {\n                    \"name\": \"Content-Type\",\n                    \"value\": \"application/json\"\n                  }\n                ],\n                \"bodyType\": \"raw\",\n                \"parseResponse\": true,\n                \"contentType\": \"application/json\",\n                \"data\": \"{\\\"model\\\":\\\"gpt-6.2-sol\\\",\\\"instructions\\\":\\\"{{ifempty(1.system_prompt; 'You are a senior operations analyst. Return structured JSON.')}}\\\",\\\"input\\\":\\\"{{1.text}}\\\"}\"\n              },\n              \"metadata\": {\n                \"designer\": { \"x\": 450, \"y\": 140 },\n                \"notes\": \"Escalates complex multi-step reasoning tasks to gpt-6.2-sol ($2.00/1M in, $10.00/1M out).\"\n              }\n            },\n            {\n              \"id\": 6,\n              \"module\": \"gateway:WebhookRespond\",\n              \"version\": 1,\n              \"parameters\": {},\n              \"mapper\": {\n                \"status\": \"200\",\n                \"body\": \"{\\\"model_used\\\":\\\"gpt-6.2-sol\\\",\\\"reasoning_effort\\\":\\\"default\\\",\\\"output_text\\\":\\\"{{5.data.output_text}}\\\",\\\"usage\\\":{{5.data.usage}}}\",\n                \"headers\": [\n                  {\n                    \"key\": \"Content-Type\",\n                    \"value\": \"application/json\"\n                  }\n                ]\n              },\n              \"metadata\": {\n                \"designer\": { \"x\": 750, \"y\": 140 },\n                \"notes\": \"Returns normalized JSON payload for escalated runs.\"\n              }\n            }\n          ]\n        }\n      ],\n      \"metadata\": {\n        \"designer\": { \"x\": 220, \"y\": 0 }\n      }\n    }\n  ],\n  \"metadata\": {\n    \"instant\": true,\n    \"version\": 1,\n    \"scenario\": {\n      \"roundtrips\": 1,\n      \"maxErrors\": 3,\n      \"autoCommit\": true,\n      \"autoCommitTriggerLast\": true,\n      \"sequential\": false,\n      \"confidential\": false,\n      \"dataloss\": false,\n      \"dlq\": false\n    },\n    \"designer\": {\n      \"orphans\": []\n    },\n    \"zone\": \"us1.make.com\"\n  }\n}\n";
+    window.__N8N_BP = "{\n  \"name\": \"Zero-Fluff Ops #021 \u2014 GPT-4o / GPT-4.1 Jan 14 Migration 2-Tier Router (gpt-6-luna + gpt-6.2-sol)\",\n  \"nodes\": [\n    {\n      \"parameters\": {\n        \"httpMethod\": \"POST\",\n        \"path\": \"gpt4-migration-router\",\n        \"responseMode\": \"responseNode\",\n        \"options\": {}\n      },\n      \"id\": \"node-webhook-in\",\n      \"name\": \"Migration Router Webhook\",\n      \"type\": \"n8n-nodes-base.webhook\",\n      \"typeVersion\": 2,\n      \"position\": [220, 300]\n    },\n    {\n      \"parameters\": {\n        \"jsCode\": \"const body = $input.first().json.body || $input.first().json;\\nconst text = String(body.text || '').trim();\\nif (text.length < 10) {\\n  return [{ json: { skip: true, error: 'Payload too short (< 10 chars)', complexity: 'skip' } }];\\n}\\nconst complexity = String(body.complexity || (text.length > 3500 ? 'high' : 'low')).toLowerCase();\\nconst systemPrompt = body.system_prompt || 'You are a concise operations classifier. Use the cached examples below and return valid JSON only.';\\nreturn [{ json: { skip: false, text, complexity, system_prompt: systemPrompt } }];\"\n      },\n      \"id\": \"node-guard-classify\",\n      \"name\": \"Payload Guard & Complexity Router\",\n      \"type\": \"n8n-nodes-base.code\",\n      \"typeVersion\": 2,\n      \"position\": [440, 300]\n    },\n    {\n      \"parameters\": {\n        \"conditions\": {\n          \"options\": {\n            \"caseSensitive\": false,\n            \"leftValue\": \"\",\n            \"typeValidation\": \"strict\"\n          },\n          \"conditions\": [\n            {\n              \"id\": \"cond-high-complexity\",\n              \"leftValue\": \"={{ $json.complexity }}\",\n              \"rightValue\": \"high\",\n              \"operator\": {\n                \"type\": \"string\",\n                \"operation\": \"equals\"\n              }\n            }\n          ],\n          \"combinator\": \"and\"\n        }\n      },\n      \"id\": \"node-if-complex\",\n      \"name\": \"Is High Complexity?\",\n      \"type\": \"n8n-nodes-base.if\",\n      \"typeVersion\": 2,\n      \"position\": [680, 300]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"POST\",\n        \"url\": \"https://api.openai.com/v1/responses\",\n        \"sendHeaders\": true,\n        \"headerParameters\": {\n          \"parameters\": [\n            {\n              \"name\": \"Authorization\",\n              \"value\": \"=Bearer {{ $env.OPENAI_API_KEY }}\"\n            },\n            {\n              \"name\": \"Content-Type\",\n              \"value\": \"application/json\"\n            }\n          ]\n        },\n        \"sendBody\": true,\n        \"specifyBody\": \"json\",\n        \"jsonBody\": \"={{ JSON.stringify({ model: 'gpt-6-luna', reasoning: { effort: 'none' }, instructions: $json.system_prompt, input: $json.text }) }}\",\n        \"options\": {\n          \"timeout\": 15000\n        }\n      },\n      \"id\": \"node-gpt6-luna\",\n      \"name\": \"OpenAI gpt-6-luna (reasoning: none)\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4.2,\n      \"position\": [940, 420]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"POST\",\n        \"url\": \"https://api.openai.com/v1/responses\",\n        \"sendHeaders\": true,\n        \"headerParameters\": {\n          \"parameters\": [\n            {\n              \"name\": \"Authorization\",\n              \"value\": \"=Bearer {{ $env.OPENAI_API_KEY }}\"\n            },\n            {\n              \"name\": \"Content-Type\",\n              \"value\": \"application/json\"\n            }\n          ]\n        },\n        \"sendBody\": true,\n        \"specifyBody\": \"json\",\n        \"jsonBody\": \"={{ JSON.stringify({ model: 'gpt-6.2-sol', instructions: $json.system_prompt, input: $json.text }) }}\",\n        \"options\": {\n          \"timeout\": 30000\n        }\n      },\n      \"id\": \"node-gpt62-sol\",\n      \"name\": \"OpenAI gpt-6.2-sol (Complex Escalation)\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4.2,\n      \"position\": [940, 180]\n    },\n    {\n      \"parameters\": {\n        \"jsCode\": \"const res = $input.first().json;\\nconst textOut = res.output_text || (res.output && res.output[0] && res.output[0].content && res.output[0].content[0] && res.output[0].content[0].text) || '';\\nreturn [{ json: { model_used: res.model || 'unknown', output_text: textOut, usage: res.usage || {}, migrated_from: 'gpt-4o/4.1' } }];\"\n      },\n      \"id\": \"node-normalize\",\n      \"name\": \"Normalize Response Schema\",\n      \"type\": \"n8n-nodes-base.code\",\n      \"typeVersion\": 2,\n      \"position\": [1180, 300]\n    },\n    {\n      \"parameters\": {\n        \"respondWith\": \"json\",\n        \"responseBody\": \"={{ $json }}\",\n        \"options\": {\n          \"responseCode\": 200\n        }\n      },\n      \"id\": \"node-respond\",\n      \"name\": \"Respond to Webhook\",\n      \"type\": \"n8n-nodes-base.respondToWebhook\",\n      \"typeVersion\": 1.1,\n      \"position\": [1400, 300]\n    }\n  ],\n  \"connections\": {\n    \"Migration Router Webhook\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Payload Guard & Complexity Router\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"Payload Guard & Complexity Router\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Is High Complexity?\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"Is High Complexity?\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"OpenAI gpt-6.2-sol (Complex Escalation)\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ],\n        [\n          {\n            \"node\": \"OpenAI gpt-6-luna (reasoning: none)\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"OpenAI gpt-6-luna (reasoning: none)\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Normalize Response Schema\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"OpenAI gpt-6.2-sol (Complex Escalation)\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Normalize Response Schema\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"Normalize Response Schema\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Respond to Webhook\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    }\n  },\n  \"active\": false,\n  \"settings\": {\n    \"executionOrder\": \"v1\"\n  }\n}\n";
+    function downloadBp(content, filename, platform) {
+      var blob = new Blob([content], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      if (typeof showPostDlModal === "function") {
+        showPostDlModal(platform || "make", filename);
+      }
+    }
+    </script>
+      <h2>The Real 2026 Cost Math (5,000 AI Workflow Runs/Month)</h2>
+      <p>Model an ops or AI engineering team processing <strong>5,000 tickets, leads, or documents/month</strong>—averaging <strong>2,000 input tokens + 500 output tokens</strong> per run (<strong>10M input + 2.5M output tokens/month</strong>) across a 4-step workflow (Webhook → Guard/Filter → OpenAI Call → CRM/Slack Write = <strong>20,000 steps/ops/month</strong>):</p>
+      <ul>
+        <li><strong>Option 1 — <a href="../go/zapier.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">Zapier</a> Team (20,000 Tasks/mo) + Blanket <code>gpt-6.2-sol</code> Upgrade:</strong></li>
+        <li><strong>Orchestration:</strong> 5,000 runs × 4 steps = <strong>20,000 tasks/month</strong>, requiring Zapier Team at <strong>$189.00/mo annual / $283.50/mo monthly</strong>.</li>
+        <li><strong>LLM API (<code>gpt-6.2-sol</code> at $2.00 in / $10.00 out):</strong> 10M input ($20.00) + 2.5M output ($25.00) = <strong>$45.00/mo</strong>.</li>
+        <li><strong>Total:</strong> <strong>$234.00/mo annual / $328.50/mo monthly ($2,808/year)</strong> — zero routing logic, paying mid-tier token rates and per-task glue for every trivial payload.</li>
+        <li><strong>Option 2 — Path A (No-Code Cloud): <a href="../go/make.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">Make.com</a> Core + 80/20 <code>gpt-6-luna</code> / <code>gpt-6.2-sol</code> Router:</strong></li>
+        <li><strong>Orchestration:</strong> With a step-2 payload guard blocking empty or test webhooks, 5,000 runs × 4 modules = <strong>20,000 ops/mo</strong>, fitting inside <strong>2 Make Core packs</strong> (<strong>$24.00/mo annual / $32.00/mo monthly</strong>, at $12/mo annual per 10k ops).</li>
+        <li><strong>LLM API (80/20 Router):</strong> 4,000 routine runs on <code>gpt-6-luna</code> with <code>reasoning.effort: &quot;none&quot;</code> (8M in = $0.80 + 2M out = $1.00 = <strong>$1.80/mo</strong>) + 1,000 complex escalations on <code>gpt-6.2-sol</code> (2M in = $4.00 + 0.5M out = $5.00 = <strong>$9.00/mo</strong>) = <strong>$10.80/mo</strong> <em>(or <strong>$2.25/mo</strong> on 100% <code>gpt-6-luna</code>!)</em>.</li>
+        <li><strong>Total:</strong> <strong>$34.80/mo annual / $42.80/mo monthly ($417.60/year)</strong> — saves <strong>$199.20/mo ($2,390.40/year, 85% cut)</strong> vs. Zapier + <code>gpt-6.2-sol</code> (or <strong>$26.25/mo, 89% cut</strong> on 100% <code>gpt-6-luna</code>), with zero servers to manage.</li>
+        <li><strong>Option 3 — Path B (Self-Hosted AI Scale): <a href="../go/vps.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + 80/20 Router + <a href="../go/uptimerobot.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free:</strong></li>
+        <li><strong>Orchestration:</strong> 5,000 runs/month (scaling up to 15,000 runs/mo) runs flat on a small <a href="../go/vps.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> at <strong>$6.00/mo</strong> (vs. <a href="../go/n8n.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">n8n</a> Cloud Pro at <strong>$54.00/mo annual / $64.00/mo monthly</strong> for 10,000 executions, since 5,000 runs exceeds Cloud Starter&#x27;s 2,500-execution cap at $22/mo annual).</li>
+        <li><strong>LLM API + Monitoring:</strong> Same 80/20 <code>gpt-6-luna</code> / <code>gpt-6.2-sol</code> router (<strong>$10.80/mo</strong>, or <strong>$2.25/mo</strong> on pure <code>gpt-6-luna</code>) + <a href="../go/uptimerobot.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free (<strong>$0.00/mo</strong>) for <code>/healthz</code> checks.</li>
+        <li><strong>Total:</strong> <strong>$16.80/mo ($201.60/year)</strong> — saves <strong>$217.20/mo ($2,606.40/year, 93% cut)</strong> vs. Zapier + <code>gpt-6.2-sol</code> (and drops to <strong>$8.25/mo, 96% cut</strong> on 100% <code>gpt-6-luna</code>).</li>
+      </ul>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>The 5-Step GPT-4o / GPT-4.1 Migration Recipe (15 Minutes)</h2>
+      <p>Swap out every retiring model before January 14 without triggering hidden reasoning latency or breaking downstream JSON parsers:</p>
+      <ol>
+        <li><strong>Audit Every Hardcoded Model String &amp; Fine-Tune:</strong> Search your Make scenarios, n8n workflows, and HTTP nodes for <code>gpt-4o</code>, <code>gpt-4.1</code>, and <code>ft:gpt-4</code>. Flag any node returning strict JSON or running inside a 10-second webhook timeout.</li>
+        <li><strong>Deploy One Centralized Router Webhook:</strong> Stand up a single webhook in <a href="../go/make.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">Make.com</a> or your <a href="../go/vps.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> accepting <code>{ &quot;text&quot;: &quot;...&quot;, &quot;complexity&quot;: &quot;low|high&quot;, &quot;schema&quot;: &quot;...&quot; }</code>, with a step-2 filter rejecting blank payloads (&lt; 10 chars).</li>
+        <li><strong>Force <code>reasoning: { effort: &quot;none&quot; }</code> on <code>gpt-6-luna</code>:</strong> Route 80% of standard extraction, tagging, and routing runs to <code>gpt-6-luna</code> with <code>reasoning.effort</code> explicitly set to <code>&quot;none&quot;</code> so it matches <code>gpt-4o-mini</code> speed without burning hidden thinking tokens. Escalate only <code>complexity == &quot;high&quot;</code> payloads to <code>gpt-6.2-sol</code>.</li>
+        <li><strong>Replace Fine-Tuned Models With Cached Few-Shot Prompts:</strong> Move your top 15–20 labeled examples from your retiring <code>ft:gpt-4o</code> dataset into a static prefix in the system prompt. OpenAI caches static prefixes on <code>gpt-6-luna</code> at <strong>$0.01 per 1M tokens</strong> (a 90% input discount), matching fine-tune consistency without managing checkpoints.</li>
+        <li><strong>Wire Free Uptime &amp; Error Alerts Before Holidays:</strong> Point <a href="../go/uptimerobot.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free at your <a href="../go/vps.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> <code>/healthz</code> endpoint and log any HTTP <code>404</code>/<code>410</code> model-deprecation errors straight to Slack so zero legacy workflows fail silently on January 14.</li>
+      </ol>
+      <p>&gt; <strong>Download the Free Blueprints:</strong> Grab <code>make_blueprint.json</code> and <code>n8n_workflow.json</code> plus our live 2026 cost calculator at <a href="https://zerofluffops.com/guides/2026-12-15-issue-021.html" target="_blank" rel="noopener sponsored">Zero-Fluff Ops Issue #021 Guide</a>. Want us to audit your retiring GPT-4o/4.1 endpoints or migrate your AI workflows before Jan 14? See our <a href="https://zerofluffops.com/migrate.html" target="_blank" rel="noopener sponsored">$49 Stack FinOps Audit, $399 48h Migration Sprint, or $149/mo Managed n8n VPS Ops</a>.</p>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>Honest Cons Before You Decide</h2>
+      <p>Every migration path carries a real operational tradeoff:</p>
+      <ul>
+        <li><strong><code>gpt-6-luna</code> ($0.10/$0.50 per 1M) — The Honest Con:</strong> Cheaper and faster than <code>gpt-4o-mini</code> once tuned, yet its default <code>medium</code> reasoning effort silently adds latency and output tokens if a developer forgets to set <code>reasoning.effort: &quot;none&quot;</code>, and it offers zero fine-tuning support.</li>
+        <li><strong><a href="../go/make.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">Make.com</a> Core ($12/mo annual per 10k ops) — The Tradeoff:</strong> Zero server ops and a visual router any ops manager can edit in minutes, but per-operation billing still rises linearly if you loop over individual array items instead of batching payloads.</li>
+        <li><strong><a href="../go/vps.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> ($6/mo flat) — The Catch:</strong> Unbeatable flat unit economics up to 15,000 runs/mo with full JavaScript/Python control over prompt caching and JSON schema validation, yet <em>you</em> own Docker upgrades, TLS renewals, and backup snapshots.</li>
+        <li><strong><a href="../go/zapier.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">Zapier</a> Team ($189/mo annual) — The Downside:</strong> Still has the broadest long-tail SaaS connector library, but paying per-task fees on top of LLM calls makes multi-step AI routing 6x–14x more expensive than Make or self-hosted n8n.</li>
+      </ul>
+      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <h2>Your 10-Minute Action Checklist Today</h2>
+      <ul>
+        <li>Grep all active workflows, scripts, and custom GPT actions for <code>gpt-4o</code>, <code>gpt-4.1</code>, and <code>ft:gpt-4</code>—you have <strong>30 days</strong> before the January 14, 2027 hard shutdown.</li>
+        <li>Test your golden 20-prompt eval set on <code>gpt-6-luna</code> with <code>reasoning: { effort: &quot;none&quot; }</code> first, and convert any fine-tuned classifiers into cached few-shot system prompts ($0.01/1M cached input).</li>
+        <li>Import the free <a href="https://zerofluffops.com/guides/2026-12-15-issue-021.html" target="_blank" rel="noopener sponsored">Issue #021 Make &amp; n8n GPT-4o Migration Router JSON blueprints</a> and attach <a href="../go/uptimerobot.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free before the year-end code freeze.</li>
+      </ul>
+      <p><em>Disclosure: Some links in this issue are affiliate links (including Make.com, Railway/VPS hosting, UptimeRobot, n8n, and Zapier). If you sign up or upgrade through them, Zero-Fluff Ops may earn a commission at zero extra cost to you. All 2026 cost models are verified independently against public pricing tiers.</em></p>
+
+    <div class="dfy-box" id="migrate-service">
+      <div class="dfy-header">
+        <div>
+          <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.4);color:#6ee7b7;">DONE-FOR-YOU FINOPS AUDIT &amp; 48H MIGRATION</span>
+          <h2>Don't Want to Debug Webhooks Yourself?</h2>
+        </div>
+        <span class="dfy-price">$49 Audit · $399 Sprint</span>
+      </div>
+      <p>Start with a $49 line-by-line Stack FinOps Audit (100% credited) or hand us your top 3–5 expensive Zapier, Pipedream, or Clay workflows. We rebuild, error-proof, and deliver clean Make.com or 1-click self-hosted n8n <code>.json</code> blueprints in 48 hours—typical teams save <strong>$1,800–$3,500/year</strong>.</p>
+      <ul class="dfy-points">
+        <li><strong>Zero Downtime Handoff:</strong> 24h Parallel-Run testing before you cancel Zapier.</li>
+        <li><strong>Built-In Cost Guardrails:</strong> Early noise filters + BYO LLM keys included.</li>
+        <li><strong>100% Ownership:</strong> Full importable JSON + optional $149/mo managed VPS ops.</li>
+      </ul>
+      <div class="cta-strip" style="margin-bottom:0;">
+        <a class="cta-btn cta-vps" href="../migrate.html?plan=49&amp;src=guide-2026-12-15-issue-021#request-form">Start With $49 Stack Audit →</a>
+        <a class="cta-btn cta-neutral" href="../migrate.html?plan=399&amp;src=guide-2026-12-15-issue-021">See $399 Sprint &amp; Agency Pricing →</a>
+      </div>
+    </div>
+
+    <div class="newsletter-box" style="margin-top:36px;">
+      <h2>Get New Tested Blueprints Every Week</h2>
+      <p>Join <strong>Zero-Fluff Ops</strong> free on Substack for real 2026 cost math, honest tool verdicts, and copy-paste JSON workflows.</p>
+      <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
+        <a class="btn-primary" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
+        <a class="cta-btn cta-neutral" style="border-color:rgba(251,191,36,0.65);color:#fde68a;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">All 34 Blueprints + Prod Docker ($19) →</a>
+        <a class="cta-btn cta-neutral" href="../index.html">Model Your Cost in Calculator →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="../about.html">About</a> · <a href="../benchmarks.html">Benchmarks</a> · <a href="../disclosure.html">Affiliate Disclosure</a> · <a href="../privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="../index.html">Cost Calculator</a> · <a href="../blueprints/index.html">JSON Templates</a> · <a href="../guides/index.html">Guides</a> · <a href="../migrate.html">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="../disclosure.html">Read full FTC &amp; editorial policy →</a></p>
+    </div>
+  </footer>
+  <div id="postDlModal" role="dialog" aria-modal="true" aria-labelledby="postDlTitle" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(6,10,19,0.82);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px;" onclick="if(event.target===this)closePostDlModal()">
+    <div class="panel" style="max-width:540px;width:100%;position:relative;border-color:rgba(52,211,153,0.55);box-shadow:0 24px 60px rgba(0,0,0,0.65);">
+      <button type="button" aria-label="Close" onclick="closePostDlModal()" style="position:absolute;top:14px;right:14px;background:transparent;border:1px solid #26334d;color:#94a3b8;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:16px;">✕</button>
+      <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.15);border-color:rgba(52,211,153,0.45);color:#6ee7b7;">✅ .JSON DOWNLOADED · NEXT STEPS</span>
+      <h2 id="postDlTitle" style="margin:0 0 6px;font-size:22px;">Blueprint Saved! Import &amp; Run in 2 Minutes</h2>
+      <p style="font-size:13.5px;color:#94a3b8;margin:0 0 16px;"><code id="postDlFilename" style="color:#e2e8f0;">workflow.json</code> is in your Downloads folder. Pick your runtime below:</p>
+
+      <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;margin-bottom:14px;">
+        <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.04em;">Step 1 · Launch Runtime (Partner Perks Included)</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a id="postDlMakeBtn" class="cta-btn cta-make" style="text-align:center;" href="../go/make.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
+          <a id="postDlVpsBtn" class="cta-btn cta-vps" style="text-align:center;" href="../go/vps.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
+        </div>
+      </div>
+
+      <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;margin-bottom:12px;">
+        <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">Step 2 · Get Weekly Cost-Verified FinOps Blueprints</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn-primary" style="flex:1;text-align:center;min-width:200px;" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
+          <a class="cta-btn cta-neutral" style="text-align:center;" href="../github/index.html" target="_blank" rel="noopener">★ Star on GitHub</a>
+        </div>
+      </div>
+
+      <div id="postDlKitBanner" style="background:linear-gradient(135deg,rgba(251,191,36,0.12),rgba(15,23,42,0.9));border:1px solid rgba(251,191,36,0.5);border-radius:12px;padding:12px 14px;margin-bottom:12px;">
+        <div id="postDlKitHeading" style="font-size:12.5px;font-weight:800;color:#fde68a;margin-bottom:6px;">⚡ Want all 34 Make.com &amp; n8n .JSON blueprints in 1 organized ZIP?</div>
+        <a class="cta-btn cta-neutral" style="display:block;text-align:center;border:1px solid rgba(251,191,36,0.65);color:#fde68a;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Get All 34 Blueprints + 2026 Setup Guide ($19 One-Time) →</a>
+      </div>
+
+      <p style="font-size:12.5px;color:#94a3b8;margin:0;text-align:center;">Don't want to wire webhooks yourself? <a href="../migrate.html?plan=49&amp;src=post-dl-modal" style="color:#6ee7b7;font-weight:700;">Start with a $49 Stack Audit or $399 48h Migration →</a></p>
+    </div>
+  </div>
+  <script>
+    function showPostDlModal(platform, filename) {
+      var modal = document.getElementById('postDlModal');
+      if (!modal) return;
+      var fnEl = document.getElementById('postDlFilename');
+      if (fnEl && filename) fnEl.textContent = filename;
+      var makeBtn = document.getElementById('postDlMakeBtn');
+      var vpsBtn = document.getElementById('postDlVpsBtn');
+      if (makeBtn && vpsBtn && makeBtn.parentNode) {
+        if (platform === 'n8n') {
+          makeBtn.parentNode.insertBefore(vpsBtn, makeBtn);
+        } else {
+          makeBtn.parentNode.insertBefore(makeBtn, vpsBtn);
+        }
+      }
+      try {
+        var dlCount = (parseInt(localStorage.getItem('zfo_dl_count') || '0', 10) || 0) + 1;
+        localStorage.setItem('zfo_dl_count', String(dlCount));
+        var kitHeading = document.getElementById('postDlKitHeading');
+        if (kitHeading && dlCount >= 2) {
+          kitHeading.textContent = '🔥 You downloaded ' + dlCount + ' blueprints — save hours & grab all 34 in 1 ZIP ($19):';
+        }
+        if (navigator.sendBeacon && (location.hostname === 'zerofluffops.com' || location.hostname === 'www.zerofluffops.com')) {
+          navigator.sendBeacon('/api/telemetry', JSON.stringify({ event: 'download', platform: platform === 'n8n' ? 'n8n' : 'make', path: location.pathname }));
+        }
+      } catch (e) {}
+      modal.style.display = 'flex';
+    }
+    function closePostDlModal() {
+      var modal = document.getElementById('postDlModal');
+      if (modal) modal.style.display = 'none';
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closePostDlModal();
+    });
+  </script>
+  <!-- Production Host Guard + Cloudflare Web Analytics (excludes workers.dev & localhost) -->
+  <script>
+    (function () {
+      var h = window.location.hostname;
+      if (h.endsWith('.workers.dev')) {
+        window.location.replace('https://zerofluffops.com' + window.location.pathname + window.location.search + window.location.hash);
+        return;
+      }
+      if (h === 'zerofluffops.com' || h === 'www.zerofluffops.com') {
+        var s = document.createElement('script');
+        s.defer = true;
+        s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        s.setAttribute('data-cf-beacon', '{"token": "42ffdf8149ba4edf8e775fddfcb73aed"}');
+        document.body.appendChild(s);
+      }
+    })();
+  </script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

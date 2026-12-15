@@ -1,0 +1,193 @@
+{
+  "name": "Zero-Fluff Ops #021 — GPT-4o / GPT-4.1 Jan 14 Migration Router (Webhook -> Payload Guard -> gpt-6-luna [reasoning:none] / gpt-6.2-sol -> Normalized JSON)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": "REPLACE_WITH_MAKE_WEBHOOK_ID",
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": { "x": 0, "y": 0 },
+        "notes": "Centralized replacement webhook accepting { text, complexity, system_prompt } before OpenAI shuts down gpt-4o & gpt-4.1 on Jan 14, 2027."
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "filter": {
+        "name": "Early Payload Guard: Reject Blank or Short Payloads (< 10 chars)",
+        "conditions": [
+          [
+            {
+              "a": "{{length(trim(1.text))}}",
+              "b": "10",
+              "o": "number:greaterorequal"
+            }
+          ]
+        ]
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 3,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "filter": {
+                "name": "Route A (80% Routine Runs): gpt-6-luna with reasoning.effort = none",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{lower(ifempty(1.complexity; 'low'))}}",
+                      "b": "high",
+                      "o": "text:notequal"
+                    }
+                  ]
+                ]
+              },
+              "parameters": {
+                "handleErrors": true
+              },
+              "mapper": {
+                "url": "https://api.openai.com/v1/responses",
+                "serializeUrl": false,
+                "method": "post",
+                "headers": [
+                  {
+                    "name": "Authorization",
+                    "value": "Bearer REPLACE_WITH_OPENAI_API_KEY"
+                  },
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "bodyType": "raw",
+                "parseResponse": true,
+                "contentType": "application/json",
+                "data": "{\"model\":\"gpt-6-luna\",\"reasoning\":{\"effort\":\"none\"},\"instructions\":\"{{ifempty(1.system_prompt; 'You are a concise operations classifier. Return valid JSON only.')}}\",\"input\":\"{{1.text}}\"}"
+              },
+              "metadata": {
+                "designer": { "x": 450, "y": -140 },
+                "notes": "Explicitly sets reasoning.effort=none to avoid default medium reasoning latency and hidden output token billing ($0.10/1M in, $0.01/1M cached, $0.50/1M out)."
+              }
+            },
+            {
+              "id": 4,
+              "module": "gateway:WebhookRespond",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "status": "200",
+                "body": "{\"model_used\":\"gpt-6-luna\",\"reasoning_effort\":\"none\",\"output_text\":\"{{3.data.output_text}}\",\"usage\":{{3.data.usage}}}",
+                "headers": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ]
+              },
+              "metadata": {
+                "designer": { "x": 750, "y": -140 },
+                "notes": "Returns normalized JSON payload to caller."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "filter": {
+                "name": "Route B (20% Complex Escalations): gpt-6.2-sol",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{lower(1.complexity)}}",
+                      "b": "high",
+                      "o": "text:equal"
+                    }
+                  ]
+                ]
+              },
+              "parameters": {
+                "handleErrors": true
+              },
+              "mapper": {
+                "url": "https://api.openai.com/v1/responses",
+                "serializeUrl": false,
+                "method": "post",
+                "headers": [
+                  {
+                    "name": "Authorization",
+                    "value": "Bearer REPLACE_WITH_OPENAI_API_KEY"
+                  },
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "bodyType": "raw",
+                "parseResponse": true,
+                "contentType": "application/json",
+                "data": "{\"model\":\"gpt-6.2-sol\",\"instructions\":\"{{ifempty(1.system_prompt; 'You are a senior operations analyst. Return structured JSON.')}}\",\"input\":\"{{1.text}}\"}"
+              },
+              "metadata": {
+                "designer": { "x": 450, "y": 140 },
+                "notes": "Escalates complex multi-step reasoning tasks to gpt-6.2-sol ($2.00/1M in, $10.00/1M out)."
+              }
+            },
+            {
+              "id": 6,
+              "module": "gateway:WebhookRespond",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "status": "200",
+                "body": "{\"model_used\":\"gpt-6.2-sol\",\"reasoning_effort\":\"default\",\"output_text\":\"{{5.data.output_text}}\",\"usage\":{{5.data.usage}}}",
+                "headers": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ]
+              },
+              "metadata": {
+                "designer": { "x": 750, "y": 140 },
+                "notes": "Returns normalized JSON payload for escalated runs."
+              }
+            }
+          ]
+        }
+      ],
+      "metadata": {
+        "designer": { "x": 220, "y": 0 }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com"
+  }
+}

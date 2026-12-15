@@ -1,0 +1,219 @@
+{
+  "name": "Zero-Fluff Ops #021 — GPT-4o / GPT-4.1 Jan 14 Migration 2-Tier Router (gpt-6-luna + gpt-6.2-sol)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "gpt4-migration-router",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "node-webhook-in",
+      "name": "Migration Router Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst text = String(body.text || '').trim();\nif (text.length < 10) {\n  return [{ json: { skip: true, error: 'Payload too short (< 10 chars)', complexity: 'skip' } }];\n}\nconst complexity = String(body.complexity || (text.length > 3500 ? 'high' : 'low')).toLowerCase();\nconst systemPrompt = body.system_prompt || 'You are a concise operations classifier. Use the cached examples below and return valid JSON only.';\nreturn [{ json: { skip: false, text, complexity, system_prompt: systemPrompt } }];"
+      },
+      "id": "node-guard-classify",
+      "name": "Payload Guard & Complexity Router",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-high-complexity",
+              "leftValue": "={{ $json.complexity }}",
+              "rightValue": "high",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "node-if-complex",
+      "name": "Is High Complexity?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/responses",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.OPENAI_API_KEY }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-6-luna', reasoning: { effort: 'none' }, instructions: $json.system_prompt, input: $json.text }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "node-gpt6-luna",
+      "name": "OpenAI gpt-6-luna (reasoning: none)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [940, 420]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/responses",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.OPENAI_API_KEY }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-6.2-sol', instructions: $json.system_prompt, input: $json.text }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "node-gpt62-sol",
+      "name": "OpenAI gpt-6.2-sol (Complex Escalation)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [940, 180]
+    },
+    {
+      "parameters": {
+        "jsCode": "const res = $input.first().json;\nconst textOut = res.output_text || (res.output && res.output[0] && res.output[0].content && res.output[0].content[0] && res.output[0].content[0].text) || '';\nreturn [{ json: { model_used: res.model || 'unknown', output_text: textOut, usage: res.usage || {}, migrated_from: 'gpt-4o/4.1' } }];"
+      },
+      "id": "node-normalize",
+      "name": "Normalize Response Schema",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1180, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "node-respond",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1400, 300]
+    }
+  ],
+  "connections": {
+    "Migration Router Webhook": {
+      "main": [
+        [
+          {
+            "node": "Payload Guard & Complexity Router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Payload Guard & Complexity Router": {
+      "main": [
+        [
+          {
+            "node": "Is High Complexity?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is High Complexity?": {
+      "main": [
+        [
+          {
+            "node": "OpenAI gpt-6.2-sol (Complex Escalation)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "OpenAI gpt-6-luna (reasoning: none)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI gpt-6-luna (reasoning: none)": {
+      "main": [
+        [
+          {
+            "node": "Normalize Response Schema",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI gpt-6.2-sol (Complex Escalation)": {
+      "main": [
+        [
+          {
+            "node": "Normalize Response Schema",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Response Schema": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
