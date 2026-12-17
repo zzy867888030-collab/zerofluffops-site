@@ -74,6 +74,11 @@
       <span class="pill" style="background:rgba(56,189,248,0.14);border-color:rgba(56,189,248,0.4);color:#7dd3fc;">100% BROWSER-LOCAL JSON · ZERO WORKFLOW CODE UPLOADED · 2026 FINOPS</span>
       <h1>Automation Bill &amp; JSON<br/>Migration Diagnostic Tool</h1>
       <p>Model your hidden per-task, MCP 2x, or credit-cap tax—or paste an exported Make / n8n / Zapier <code>.json</code> file directly in your browser to get an instant savings &amp; migration complexity report.</p>
+      <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px;">
+        <button type="button" class="preset-btn" style="padding:7px 14px;font-size:13px;font-weight:700;border-color:rgba(52,211,153,0.65);background:rgba(16,185,129,0.12);color:#6ee7b7;" onclick="applyAuditDemo('n8n_broken')">⚡ Try Demo: Broken n8n JSON (See Auto-Patch)</button>
+        <button type="button" class="preset-btn" style="padding:7px 14px;font-size:13px;border-color:rgba(56,189,248,0.5);color:#7dd3fc;" onclick="applyAuditDemo('zapier_team')">💸 Demo: Zapier $283/mo (15k Tasks)</button>
+        <button type="button" class="preset-btn" style="padding:7px 14px;font-size:13px;border-color:rgba(251,191,36,0.5);color:#fde68a;" onclick="applyAuditDemo('clay_waterfall')">🔍 Demo: Clay $446/mo Enrichment</button>
+      </div>
     </section>
 
     <div class="audit-grid">
@@ -943,6 +948,39 @@
             "Gemini REST": { main: [[{ node: "HubSpot Update", type: "main", index: 0 }]] }
           }
         }, null, 2);
+        runAudit();
+        if (lastAuditSignal) sendFlywheelSignal(lastAuditSignal);
+      };
+
+      window.applyAuditDemo = function(preset) {
+        if (preset === 'n8n_broken') {
+          elPlatform.value = 'zapier';
+          elBill.value = 283;
+          elRuns.value = 3000;
+          elFlows.value = 5;
+          elAi.checked = true;
+          elNoise.checked = true;
+          window.loadSampleJson();
+          const wrap = document.getElementById('audNodeTableWrap');
+          if (wrap && window.innerWidth < 900) wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          return;
+        }
+        elJson.value = '';
+        if (preset === 'zapier_team') {
+          elPlatform.value = 'zapier';
+          elBill.value = 283;
+          elRuns.value = 3000;
+          elFlows.value = 5;
+          elAi.checked = true;
+          elNoise.checked = true;
+        } else if (preset === 'clay_waterfall') {
+          elPlatform.value = 'clay';
+          elBill.value = 446;
+          elRuns.value = 5000;
+          elFlows.value = 4;
+          elAi.checked = true;
+          elNoise.checked = true;
+        }
         runAudit();
         if (lastAuditSignal) sendFlywheelSignal(lastAuditSignal);
       };
