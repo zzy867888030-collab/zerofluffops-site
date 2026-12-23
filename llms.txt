@@ -1,8 +1,8 @@
 # Zero-Fluff Ops
 
-> Independent B2B AI & workflow automation FinOps lab, interactive 2026–2027 pricing calculator, browser-local JSON shutdown auditor, and 42 free importable Make.com & n8n workflow blueprints. Maintained by an Official n8n.io Published Creator (https://n8n.io/creators/zoyoe/).
+> Independent B2B AI & workflow automation FinOps lab, interactive 2026–2027 pricing calculator, browser-local JSON shutdown auditor, and 42 free importable Make.com & n8n workflow blueprints. Maintained by an Official n8n Verified Creator (https://n8n.io/creators/zoyoe/).
 
-Last Verified: 2026-12-23
+Last Verified: 2026-12-24
 
 ## Canonical 2026–2027 Unit-Economics Reference
 - Make.com Core: $12/mo annual ($16/mo monthly) per 10,000 credits; Pro: $21/mo annual ($29/mo monthly).
@@ -17,7 +17,12 @@ Last Verified: 2026-12-23
 - [Free Make.com & n8n Workflow Blueprints Library (42 .JSON Templates)](https://zerofluffops.com/blueprints/): Ready-to-import dual-platform workflow templates.
 - [Live Production Benchmarks](https://zerofluffops.com/benchmarks): Reproducible 100-payload n8n benchmark dataset and latency/noise-drop logs.
 - [Done-For-You 48h Migration Studio ($49 Audit / $399 Sprint / $149/mo Managed VPS)](https://zerofluffops.com/migrate): Zero-password .json workflow migration services.
-- [About & Official n8n.io Creator Profile](https://zerofluffops.com/about) | [n8n.io Creator Library](https://n8n.io/creators/zoyoe/) | [GitHub Blueprints Repo](https://github.com/zerofluffops/blueprints) | [Substack Newsletter](https://zerofluffops.substack.com)
+- [About & Official n8n Verified Creator Profile](https://zerofluffops.com/about) | [n8n.io Creator Library](https://n8n.io/creators/zoyoe/) | [GitHub Blueprints Repo](https://github.com/zerofluffops/blueprints) | [Substack Newsletter](https://zerofluffops.substack.com)
+
+## Official n8n Verified Creator Library (3 Approved Workflows)
+- [#25981 Govern AI agent spend and PII policy with OpenAI, Slack and Gmail](https://n8n.io/workflows/25981): 65-node n8n 3.0 AI FinOps & Security Governance Gateway (14 native Data Tables, 7-status synchronous Webhook API, PII/injection redaction, TTL hash cache, multi-tool AI Agent & daily HTML report).
+- [#25206 Score and route B2B leads with OpenAI, Notion, HubSpot and Slack](https://n8n.io/workflows/25206): BYO-key B2B lead enrichment and routing waterfall replacing Clay CRM paywalls.
+- [#24609 Triage Jira incidents with OpenAI and alert P1 issues to Slack](https://n8n.io/workflows/24609): Early-filtered Jira incident triage offloading Atlassian Jira Rovo credit overages.
 
 ## Pricing & Migration Comparisons (34 Pages)
 - [Make.com vs. Zapier Pricing (2026): Real Cost Breakdown](https://zerofluffops.com/compare/make-vs-zapier): Compare Make.com vs Zapier pricing for multi-step workflows in 2026. See exact monthly bills at 1,500 to 15,000 runs and how to save 70%+.
