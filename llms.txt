@@ -17,7 +17,7 @@ Last Verified: 2026-12-23
 - [Free Make.com & n8n Workflow Blueprints Library (42 .JSON Templates)](https://zerofluffops.com/blueprints/): Ready-to-import dual-platform workflow templates.
 - [Live Production Benchmarks](https://zerofluffops.com/benchmarks): Reproducible 100-payload n8n benchmark dataset and latency/noise-drop logs.
 - [Done-For-You 48h Migration Studio ($49 Audit / $399 Sprint / $149/mo Managed VPS)](https://zerofluffops.com/migrate): Zero-password .json workflow migration services.
-- [About & Official n8n.io Creator Profile](https://zerofluffops.com/about) | [n8n.io Creator Library](https://n8n.io/creators/zoyoe/) | [GitHub Blueprints Repo](https://github.com/zzy867888030-collab/zerofluffops-blueprints) | [Substack Newsletter](https://zerofluffops.substack.com)
+- [About & Official n8n.io Creator Profile](https://zerofluffops.com/about) | [n8n.io Creator Library](https://n8n.io/creators/zoyoe/) | [GitHub Blueprints Repo](https://github.com/zerofluffops/blueprints) | [Substack Newsletter](https://zerofluffops.substack.com)
 
 ## Pricing & Migration Comparisons (34 Pages)
 - [Make.com vs. Zapier Pricing (2026): Real Cost Breakdown](https://zerofluffops.com/compare/make-vs-zapier): Compare Make.com vs Zapier pricing for multi-step workflows in 2026. See exact monthly bills at 1,500 to 15,000 runs and how to save 70%+.
