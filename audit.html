@@ -71,9 +71,9 @@
 
   <main class="container" style="padding-bottom:56px;">
     <section class="hero" style="padding-bottom:8px;">
-      <span class="pill" style="background:rgba(56,189,248,0.14);border-color:rgba(56,189,248,0.4);color:#7dd3fc;">100% BROWSER-LOCAL JSON · ZERO WORKFLOW CODE UPLOADED · 2026 FINOPS</span>
-      <h1>Automation Bill &amp; JSON<br/>Migration Diagnostic Tool</h1>
-      <p>Model your hidden per-task, MCP 2x, or credit-cap tax—or paste an exported Make / n8n / Zapier <code>.json</code> file directly in your browser to get an instant savings &amp; migration complexity report.</p>
+      <span class="pill" style="background:rgba(56,189,248,0.14);border-color:rgba(56,189,248,0.4);color:#7dd3fc;">100% BROWSER-LOCAL JSON · 2027-01 SHUTDOWN RADAR · ZERO CODE UPLOADED</span>
+      <h1>Automation Bill, JSON &amp; Jan 2027<br/>Shutdown Diagnostic Tool</h1>
+      <p>Model hidden per-task, MCP 2x, or credit-cap taxes—or paste an exported Make / n8n / Pipedream <code>.json</code> directly in your browser to scan for <strong>Jan 2027 OpenAI, Gemini, Google Search &amp; Claude shutdowns</strong> plus billing leaks.</p>
       <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px;">
         <button type="button" class="preset-btn" style="padding:7px 14px;font-size:13px;font-weight:700;border-color:rgba(52,211,153,0.65);background:rgba(16,185,129,0.12);color:#6ee7b7;" onclick="applyAuditDemo('n8n_broken')">⚡ Try Demo: Broken n8n JSON (See Auto-Patch)</button>
         <button type="button" class="preset-btn" style="padding:7px 14px;font-size:13px;border-color:rgba(56,189,248,0.5);color:#7dd3fc;" onclick="applyAuditDemo('zapier_team')">💸 Demo: Zapier $283/mo (15k Tasks)</button>
@@ -100,7 +100,7 @@
               <option value="clay">Clay (Actions + Data Credits + CRM Paywall)</option>
               <option value="support">Intercom Fin / Zendesk AI ($0.99–$2.00/res)</option>
               <option value="workspace">Notion AI / ClickUp Super Credits Cap</option>
-              <option value="pipedream">Pipedream Workflows (Sunsetting Mar 2027)</option>
+              <option value="pipedream">Pipedream Workflows (Shut Down Dec 17, 2026)</option>
               <option value="openai">OpenAI Agent Builder (Sunset Nov 30, 2026)</option>
               <option value="make">Make.com (Overpaying on Unfiltered Ops / AI Search)</option>
             </select>
@@ -232,9 +232,9 @@
         <div id="audSmartCta" class="no-print" style="background:linear-gradient(135deg,rgba(56,189,248,0.10),rgba(15,23,42,0.92));border:1px solid rgba(56,189,248,0.45);border-radius:12px;padding:12px 14px;margin:12px 0;"></div>
 
         <details class="no-print" style="margin:0 0 12px;font-size:12px;color:#94a3b8;">
-          <summary style="cursor:pointer;">More options (34 Blueprints $19 · $49 Stack Audit · 1-Click VPS)</summary>
+          <summary style="cursor:pointer;">More options (42 Blueprints $19 · $49 Stack Audit · 1-Click VPS)</summary>
           <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
-            <a href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener" style="color:#fde68a;">Pro Kit: 34 Blueprints + Docker ($19) →</a>
+            <a href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener" style="color:#fde68a;">Pro Kit: 42 Blueprints + Docker ($19) →</a>
             <a href="migrate.html" style="color:#7dd3fc;">Book $49 Async Stack Audit →</a>
             <a href="go/vps.html?src=audit-more" target="_blank" rel="noopener sponsored" style="color:#6ee7b7;">1-Click n8n VPS (~$6/mo) →</a>
           </div>
@@ -319,6 +319,15 @@
         'n8n-nodes-base.switch'
       ]);
       const SECRET_RE = /(sk-[A-Za-z0-9]{20,}|AIza[A-Za-z0-9_-]{25,}|xox[baprs]-[A-Za-z0-9-]{15,}|Bearer\s+[A-Za-z0-9._-]{24,})/;
+      const SHUTDOWN_RADAR_RULES = [
+        { id: 'google_cse', re: /customsearch\/v1|googleapis\.com\/customsearch/i, label: 'Google Custom Search API (customsearch/v1)', deadline: 'Jan 1, 2027 (Hard Shutdown)', fix: 'Swap customsearch/v1 HTTP calls for Firecrawl /v1/search or Apify Google Search Scraper.' },
+        { id: 'gemini_flash_2x', re: /gemini-3\.[68]-flash/i, label: 'Gemini 3.8 / 3.6 Flash', deadline: 'Jan 1, 2027 (Rate DOUBLES 2x)', fix: 'Add an early noise filter + 2-tier model router before promotional rates expire Jan 1.' },
+        { id: 'gemini_legacy', re: /gemini-2\.5-(pro|flash)|gemini-4-argon/i, label: 'Gemini 2.5 / 4-Argon Legacy ID', deadline: 'Dec 2026 (Auto-Routed / 2x Cost)', fix: 'Update model IDs explicitly and enforce tiered routing + prompt caching.' },
+        { id: 'openai_tts', re: /\b(tts-1|tts-1-hd|gpt-4o-mini-tts)\b/i, label: 'OpenAI Legacy TTS (tts-1 / gpt-4o-mini-tts)', deadline: 'Jan 6, 2027 (Hard Shutdown)', fix: 'Migrate TTS nodes to gpt-realtime-2.1-mini or ElevenLabs before Jan 6.' },
+        { id: 'openai_gpt4', re: /\b(gpt-4o-mini|gpt-4o|gpt-4\.1-mini|gpt-4\.1)\b|ft:gpt-4/i, label: 'OpenAI GPT-4o / GPT-4.1 / Fine-Tunes', deadline: 'Jan 14, 2027 (Hard Shutdown)', fix: 'Route 80% of traffic to gpt-6-luna (reasoning.effort: "none") + cached few-shot prompts.' },
+        { id: 'openai_gpt5_o3', re: /\b(gpt-5(?:-mini|-nano|-pro)?|o3-pro)\b|"model"\s*:\s*"o3"/i, label: 'OpenAI GPT-5 / o3 Legacy API', deadline: 'Dec 11, 2026 (Already Retired)', fix: 'Replace retired model IDs immediately to stop HTTP 404/410 failures.' },
+        { id: 'claude_45', re: /claude-(opus|sonnet)-4-5/i, label: 'Anthropic Claude 4.5 (Opus/Sonnet)', deadline: 'Jan 22, 2027 (Opus 4.5 Shutdown)', fix: 'Upgrade model IDs to Claude 5.5 (Sonnet/Opus) and check tokenizer token-count impact.' }
+      ];
 
       function inspectJson(raw) {
         const trimmed = (raw || '').trim();
@@ -333,7 +342,9 @@
           lastParsedObj = obj;
           const isMake = Array.isArray(obj.flow);
           const isN8n = Array.isArray(obj.nodes);
-          const platform = isMake ? 'Make.com Blueprint' : isN8n ? 'n8n Workflow' : 'Generic JSON';
+          const isPipedream = !isMake && !isN8n && (String(obj.schema || '').startsWith('workflow/') || (Array.isArray(obj.steps) && (obj.triggers || /pipedream/i.test(trimmed))));
+          const platform = isMake ? 'Make.com Blueprint' : isN8n ? 'n8n Workflow' : isPipedream ? 'Pipedream Exported Workflow' : 'Generic JSON';
+          const shutdownHits = SHUTDOWN_RADAR_RULES.filter(function(r) { return r.re.test(trimmed); });
           let count = 0;
           let hasEarlyFilter = false;
           let hasLateFilter = false;
@@ -506,13 +517,14 @@
           if (hasJira) cats.push('jira');
           if (hasEarlyFilter) cats.push('filter');
           if (v3PurgedNodes.length > 0) cats.push('v3_purged');
+          if (shutdownHits.length > 0 || isPipedream) cats.push('shutdown_risk');
 
-          elJsonStatus.textContent = 'AST Graph Parsed Locally: ' + platform + ' (' + count + ' active nodes, 0 bytes uploaded) ✓';
-          elJsonStatus.style.color = '#6ee7b7';
+          elJsonStatus.textContent = 'AST Graph Parsed Locally: ' + platform + ' (' + count + ' active nodes' + (shutdownHits.length ? ', ' + shutdownHits.length + ' Jan-2027 shutdown hit(s)!' : '') + ', 0 bytes uploaded) ✓';
+          elJsonStatus.style.color = (shutdownHits.length > 0 || isPipedream) ? '#fca5a5' : '#6ee7b7';
           return {
-            isN8n, isMake, platform, count, hasEarlyFilter, hasLateFilter, hasLlm, hasScraping, hasCrm, hasJira,
+            isN8n, isMake, isPipedream, platform, count, hasEarlyFilter, hasLateFilter, hasLlm, hasScraping, hasCrm, hasJira,
             hasPolling, hasBadEnv, missingParse, v3PurgedNodes, missingRetryNodes, secretLeakNodes,
-            nodeRows, firstLlmNodeName, triggerName, cats
+            shutdownHits, nodeRows, firstLlmNodeName, triggerName, cats
           };
         } catch (e) {
           elJsonStatus.textContent = 'Invalid JSON syntax: ' + e.message;
@@ -756,6 +768,12 @@
           addFlag('info', 'QUICK WIN (~35% NOISE DROP)', 'No early noise filter configured on trigger (35% noise estimate enabled).', 'No-reply emails, receipts, and bot pings trigger full downstream task/LLM chains.', 'Insert a zero-token IF/Filter right after the trigger to drop no-reply@ & system noise.');
         }
         if (j) {
+          if (j.isPipedream) addFlag('warn', 'PIPEDREAM SHUT DOWN (DEC 17, 2026)', 'Detected Pipedream exported workflow JSON (' + (j.count || 'multi-step') + ' keys/steps).', 'Pipedream Workflows & String stopped executing Dec 17, 2026; JSON exports exclude Secrets, OAuth & Data Stores (wiped Apr 30, 2027).', 'Rotate exposed keys and rebuild webhooks/code steps on a $6/mo 1-click n8n VPS or Make.com Core ($12/mo).');
+          if (j.shutdownHits && j.shutdownHits.length > 0) {
+            j.shutdownHits.forEach(function(hit) {
+              addFlag('warn', '2027-01 SHUTDOWN RADAR: ' + hit.label, 'Hardcoded deprecated endpoint/model detected in pasted JSON — ' + hit.deadline + '.', 'Production workflow will fail with HTTP errors or double in API cost after the cutoff date.', hit.fix);
+            });
+          }
           if (j.secretLeakNodes.length > 0) addFlag('warn', 'SECURITY LEAK RISK', 'Hardcoded API key/token pattern detected in node(s): ' + j.secretLeakNodes.join(', ') + '.', 'Exporting or committing this JSON exposes live credentials.', 'Move keys into native n8n Credentials or {{ $env.* }} variables immediately.');
           if (j.hasBadEnv) addFlag('warn', 'MAKE SYNTAX BUG', 'Invalid "{env.*}" placeholder found in Make.com mapper.', 'Blueprint fails or sends literal placeholder strings on import.', 'Replace with Make Scenario Inputs or Connection variables before activating.');
           if (j.missingParse) addFlag('warn', 'GRAPH BUG (MISSING JSON PARSER)', 'REST LLM node (' + (j.firstLlmNodeName || 'HTTP Request') + ') has no downstream Code/Set parser.', 'Raw markdown-fenced LLM text causes downstream IF/CRM fields to evaluate as undefined.', 'Insert a Code node after ' + (j.firstLlmNodeName || 'the LLM node') + ' (or click Auto-Patch below).');
@@ -835,7 +853,7 @@
               '<div style="font-size:12px;font-weight:800;color:#fde68a;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">🎯 Fastest Upgrade For Your Existing Make / n8n Stack</div>' +
               '<div style="font-size:13.5px;color:#e2e8f0;margin-bottom:8px;">Drop in pre-filtered, production-hardened blueprints + Postgres backup Docker or get a 48h async review:</div>' +
               '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-              '<a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;border-color:rgba(251,191,36,0.65);color:#fde68a;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Download All 34 Blueprints + Docker ($19) →</a>' +
+              '<a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;border-color:rgba(251,191,36,0.65);color:#fde68a;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Download All 42 Blueprints + Docker ($19) →</a>' +
               '<a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="migrate.html">Book $49 Async Stack Audit →</a>' +
               '</div>';
           } else {
@@ -844,7 +862,7 @@
               '<div style="font-size:13.5px;color:#e2e8f0;margin-bottom:8px;">Import pre-filtered Make.com or n8n blueprints today—skip 10+ hours of rebuilding from scratch:</div>' +
               '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
               '<a class="cta-btn cta-make" style="font-size:13px;padding:8px 12px;" href="go/make.html?src=audit-smart" target="_blank" rel="noopener sponsored">Claim 1 Mo Make.com Core Free →</a>' +
-              '<a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;border-color:rgba(251,191,36,0.65);color:#fde68a;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Download All 34 Blueprints ($19) →</a>' +
+              '<a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;border-color:rgba(251,191,36,0.65);color:#fde68a;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Download All 42 Blueprints ($19) →</a>' +
               '</div>';
           }
         }
