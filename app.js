@@ -3,12 +3,12 @@
 
 (function () {
   const LINKS = window.AFF_LINKS || {
-    make: "go/make.html?src=calculator",
-    vps: "go/vps.html?src=calculator",
-    n8n: "go/n8n.html?src=calculator",
-    zapier: "go/zapier.html?src=calculator",
-    reclaim: "go/reclaim.html?src=calculator",
-    notion: "go/notion.html?src=calculator"
+    make: "/go/make?src=calculator",
+    vps: "/go/vps?src=calculator",
+    n8n: "/go/n8n?src=calculator",
+    zapier: "/go/zapier?src=calculator",
+    reclaim: "/go/reclaim?src=calculator",
+    notion: "/go/notion?src=calculator"
   };
 
   const PRESETS = {
@@ -219,7 +219,7 @@
         name: "Zapier Team",
         res: zapierRes,
         ctaText: "Audit .JSON →",
-        url: "audit.html?p=zapier&b=" + encodeURIComponent(String(Math.round(zapierRes.price))) + "&r=" + encodeURIComponent(String(runs)) + "&ai=" + (aiLoop ? "1" : "0"),
+        url: "/audit?p=zapier&b=" + encodeURIComponent(String(Math.round(zapierRes.price))) + "&r=" + encodeURIComponent(String(runs)) + "&ai=" + (aiLoop ? "1" : "0"),
         isInternal: true
       }
     );
@@ -256,7 +256,7 @@
         const btnCls = isWinner ? "matrix-btn is-primary" : "matrix-btn";
         const labelExtra = item.id === "make" && item.res.price > 48 ? "Make.com Pro" : item.name;
         const subPlan = isZapier
-          ? `${item.res.note} · <a href="compare/best-zapier-alternatives.html" style="color:#52525B;">48h exit plan</a>`
+          ? `${item.res.note} · <a href="/compare/best-zapier-alternatives" style="color:#52525B;">48h exit plan</a>`
           : item.res.plan;
 
         return `

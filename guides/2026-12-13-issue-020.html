@@ -21,7 +21,7 @@
 <body>
   <header class="site-header">
     <nav class="swiss-nav" aria-label="Primary navigation">
-      <a class="brand-cell" href="../index.html">
+      <a class="brand-cell" href="/">
         <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
           <rect width="64" height="64" rx="4" fill="#18181B"/>
           <path d="M18 18 H46 L24 46 H46" fill="none" stroke="#F4F4F0" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter"/>
@@ -31,29 +31,31 @@
         <span>ZERO-FLUFF OPS<span class="brand-sub"> // FINOPS LAB</span></span>
       </a>
       <div class="nav-cells">
-        <a class="nav-cell" href="../index.html"><span class="nav-idx">01</span>Calculator</a>
-        <a class="nav-cell" href="../audit.html"><span class="nav-idx">02</span>JSON Audit</a>
-        <a class="nav-cell" href="../blueprints/index.html"><span class="nav-idx">03</span>Blueprints (42)</a>
-        <a class="nav-cell" href="../migrate.html"><span class="nav-idx">04</span>Migrate ($49+)</a>
+        <a class="nav-cell" href="/"><span class="nav-idx">01</span>Calculator</a>
+        <a class="nav-cell" href="/audit"><span class="nav-idx">02</span>JSON Audit</a>
+        <a class="nav-cell" href="/radar"><span class="nav-idx">03</span>Radar</a>
+        <a class="nav-cell" href="/blueprints/"><span class="nav-idx">04</span>Blueprints (42)</a>
+        <a class="nav-cell" href="/migrate"><span class="nav-idx">05</span>Migrate ($49+)</a>
       </div>
       <a class="nav-cta-cell" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe →</a>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNavDrawer" onclick="var d=document.getElementById('mobileNavDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'CLOSE':'MENU';">MENU</button>
     </nav>
     <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
-      <a href="../index.html"><span>01 Calculator</span><span>→</span></a>
-      <a href="../audit.html"><span>02 JSON Audit</span><span>→</span></a>
-      <a href="../blueprints/index.html"><span>03 Blueprints (42)</span><span>→</span></a>
-      <a href="../migrate.html"><span>04 Migrate ($49+)</span><span>→</span></a>
-      <a href="../benchmarks.html"><span>05 Benchmarks</span><span>→</span></a>
-      <a class="active" href="../guides/index.html"><span>06 Guides</span><span>→</span></a>
-      <a href="../compare/make-vs-zapier.html"><span>07 Comparisons</span><span>→</span></a>
+      <a href="/"><span>01 Calculator</span><span>→</span></a>
+      <a href="/audit"><span>02 JSON Audit</span><span>→</span></a>
+      <a href="/radar"><span>03 Shutdown Radar</span><span>→</span></a>
+      <a href="/blueprints/"><span>04 Blueprints (42)</span><span>→</span></a>
+      <a href="/migrate"><span>05 Migrate ($49+)</span><span>→</span></a>
+      <a href="/benchmarks"><span>06 Benchmarks</span><span>→</span></a>
+      <a class="active" href="/guides/"><span>07 Guides</span><span>→</span></a>
+      <a href="/radar#all-comparisons"><span>08 Comparisons</span><span>→</span></a>
       <a class="mobile-cta" href="https://zerofluffops.substack.com" target="_blank" rel="noopener"><span>Subscribe Free</span><span>→</span></a>
     </div>
   </header>
 
   <main class="container article-wrap">
     <div class="editorial-sheet">
-      <p class="breadcrumb-meta"><a href="index.html">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-13</span></p>
+      <p class="breadcrumb-meta"><a href="/guides/">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-13</span></p>
       <h1>Google Custom Search API Shuts Down Jan 1: Cut Search Costs 89%</h1>
       <p class="lead">Google kills customsearch/v1 on Jan 1, 2027. Here is the 2,500-query cost math (Firecrawl vs. Apify vs. SerpApi) + free Make &amp; n8n JSON blueprints.</p>
     <figure style="margin:18px 0 22px;">
@@ -69,8 +71,8 @@
         <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-12-13-issue-020-n8n-workflow.json', 'n8n')">⬇ Download n8n Workflow (.json)</button>
       </div>
       <div class="cta-strip" style="margin:12px 0 0;">
-        <a class="cta-btn cta-make" href="../go/make.html?src=bp-2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
-        <a class="cta-btn cta-vps" href="../go/vps.html?src=bp-2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
+        <a class="cta-btn cta-make" href="/go/make?src=bp-2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
+        <a class="cta-btn cta-vps" href="/go/vps?src=bp-2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
       </div>
     </div>
     <script>
@@ -92,48 +94,48 @@
       <h2>The Real 2026 Cost Math (2,500 Web Searches/Month)</h2>
       <p>Model a growth or AI ops team running <strong>2,500 live web searches/month</strong>—fetching top results, extracting clean page text for an LLM, and writing structured briefs to a CRM or Slack:</p>
       <ul>
-        <li><strong>Option 1 — <a href="../go/zapier.html?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Zapier</a> Team/Pro (10,000 Tasks/mo) + SerpApi:</strong></li>
+        <li><strong>Option 1 — <a href="/go/zapier?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Zapier</a> Team/Pro (10,000 Tasks/mo) + SerpApi:</strong></li>
         <li><strong>Task Burn:</strong> 2,500 searches × 4 steps (webhook trigger → SerpApi search → HTTP scrape/parse → CRM/Slack write) = <strong>10,000 tasks/month</strong>, requiring Zapier Team/Pro at <strong>$129.00/mo annual / $193.50/mo monthly</strong>.</li>
         <li><strong>Search API:</strong> SerpApi 5,000-search tier = <strong>$75.00/mo</strong> (returns raw SERP JSON snippets only).</li>
         <li><strong>Total:</strong> <strong>$204.00/mo annual / $268.50/mo monthly ($2,448/year)</strong> — predictable SERP parity, but 7x–9x more expensive than decoupled orchestration.</li>
-        <li><strong>Option 2 — Path A (No-Code Cloud): <a href="../go/make.html?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Make.com</a> Core + <a href="../go/firecrawl.html?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Firecrawl</a> Hobby:</strong></li>
+        <li><strong>Option 2 — Path A (No-Code Cloud): <a href="/go/make?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Make.com</a> Core + <a href="/go/firecrawl?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Firecrawl</a> Hobby:</strong></li>
         <li><strong>Op Burn:</strong> With a step-2 filter blocking blank or duplicate queries, 2,500 searches × 4 modules = <strong>10,000 ops/mo</strong>, fitting inside <strong>1 Make Core pack</strong> (<strong>$12.00/mo annual / $16.00/mo monthly</strong>).</li>
-        <li><strong>Search + Markdown API:</strong> <a href="../go/firecrawl.html?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Firecrawl</a> Hobby includes <strong>5,000 credits/month</strong> at <strong>$16.00/mo annual / $19.00/mo monthly</strong> (or 1,000 free credits/mo to test). Firecrawl <code>/v1/search</code> burns <strong>2 credits per 10 results</strong>, covering all 2,500 searches—or 1,000 searches + 3,000 full-page Markdown scrapes (1 credit/page) with zero separate headless browser.</li>
+        <li><strong>Search + Markdown API:</strong> <a href="/go/firecrawl?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Firecrawl</a> Hobby includes <strong>5,000 credits/month</strong> at <strong>$16.00/mo annual / $19.00/mo monthly</strong> (or 1,000 free credits/mo to test). Firecrawl <code>/v1/search</code> burns <strong>2 credits per 10 results</strong>, covering all 2,500 searches—or 1,000 searches + 3,000 full-page Markdown scrapes (1 credit/page) with zero separate headless browser.</li>
         <li><strong>Total:</strong> <strong>$28.00/mo annual / $35.00/mo monthly ($336/year)</strong> — saves <strong>$176.00/mo ($2,112/year, 86% cut)</strong> vs. Zapier + SerpApi, with zero servers to maintain.</li>
-        <li><strong>Option 3 — Path B (Self-Hosted AI/RAG Scale): <a href="../go/vps.html?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + <a href="../go/firecrawl.html?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Firecrawl</a> Hobby + <a href="../go/uptimerobot.html?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free:</strong></li>
-        <li><strong>Execution Burn:</strong> 2,500 runs/month (scaling up to 15,000 runs/mo) runs flat on a small <a href="../go/vps.html?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> at <strong>$6.00/mo</strong> (vs. <a href="../go/n8n.html?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">n8n</a> Cloud Starter at <strong>$22.00/mo annual / $26.00/mo monthly</strong> for 2,500 executions).</li>
-        <li><strong>Search + Monitoring:</strong> <a href="../go/firecrawl.html?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Firecrawl</a> Hobby (<strong>$16.00/mo annual</strong>) + <a href="../go/uptimerobot.html?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free (<strong>$0.00/mo</strong> for <code>/healthz</code> alerts).</li>
+        <li><strong>Option 3 — Path B (Self-Hosted AI/RAG Scale): <a href="/go/vps?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + <a href="/go/firecrawl?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Firecrawl</a> Hobby + <a href="/go/uptimerobot?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free:</strong></li>
+        <li><strong>Execution Burn:</strong> 2,500 runs/month (scaling up to 15,000 runs/mo) runs flat on a small <a href="/go/vps?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> at <strong>$6.00/mo</strong> (vs. <a href="/go/n8n?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">n8n</a> Cloud Starter at <strong>$22.00/mo annual / $26.00/mo monthly</strong> for 2,500 executions).</li>
+        <li><strong>Search + Monitoring:</strong> <a href="/go/firecrawl?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Firecrawl</a> Hobby (<strong>$16.00/mo annual</strong>) + <a href="/go/uptimerobot?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free (<strong>$0.00/mo</strong> for <code>/healthz</code> alerts).</li>
         <li><strong>Total:</strong> <strong>$22.00/mo annual / $25.00/mo monthly ($264/year)</strong> — saves <strong>$182.00/mo ($2,184/year, 89% cut)</strong> vs. Zapier + SerpApi.</li>
-        <li><strong>Option 4 — Path C (Exact Google SERP Parity): <a href="../go/vps.html?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + <a href="../go/apify.html?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Apify</a> Starter:</strong></li>
-        <li><strong>When You Need Real Google SERPs:</strong> If your workflow depends on exact Google organic rankings, regional results, or People Also Ask blocks rather than LLM-ready Markdown, run <a href="../go/apify.html?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Apify</a>&#x27;s Google Search Scraper Actor on <strong>Apify Starter</strong> (<strong>$17.00/mo annual / $19.00/mo monthly</strong> prepaid usage at $0.20/CU; Free tier includes $5/mo prepaid usage).</li>
+        <li><strong>Option 4 — Path C (Exact Google SERP Parity): <a href="/go/vps?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + <a href="/go/apify?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Apify</a> Starter:</strong></li>
+        <li><strong>When You Need Real Google SERPs:</strong> If your workflow depends on exact Google organic rankings, regional results, or People Also Ask blocks rather than LLM-ready Markdown, run <a href="/go/apify?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Apify</a>&#x27;s Google Search Scraper Actor on <strong>Apify Starter</strong> (<strong>$17.00/mo annual / $19.00/mo monthly</strong> prepaid usage at $0.20/CU; Free tier includes $5/mo prepaid usage).</li>
         <li><strong>Total:</strong> <strong>$23.00/mo annual / $25.00/mo monthly ($276/year)</strong> — <strong>89% cut</strong> vs. Zapier + SerpApi while keeping exact Google SERP structure.</li>
       </ul>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>The 5-Step Drop-In Search Migration Recipe (15 Minutes)</h2>
       <p>Replace every <code>customsearch/v1</code> call across your automations without rewriting downstream LLM prompts or CRM mappings:</p>
       <ol>
-        <li><strong>Grep and Export Every Legacy Endpoint:</strong> Search your Make scenarios, n8n workflows, and agent tools for <code>customsearch/v1</code> or <code>cx=</code> parameters, and log whether each workflow needs clean page text (use <a href="../go/firecrawl.html?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Firecrawl</a>) or strict Google SERP rankings (use <a href="../go/apify.html?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Apify</a>).</li>
-        <li><strong>Stand Up One Normalized Webhook Wrapper:</strong> Create a single webhook endpoint in <a href="../go/make.html?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Make.com</a> or your <a href="../go/vps.html?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> accepting <code>{ &quot;q&quot;: &quot;...&quot;, &quot;limit&quot;: 5, &quot;mode&quot;: &quot;markdown&quot; }</code>. Add a step-2 filter rejecting empty queries (&lt; 3 chars) so noisy triggers never burn search credits.</li>
+        <li><strong>Grep and Export Every Legacy Endpoint:</strong> Search your Make scenarios, n8n workflows, and agent tools for <code>customsearch/v1</code> or <code>cx=</code> parameters, and log whether each workflow needs clean page text (use <a href="/go/firecrawl?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Firecrawl</a>) or strict Google SERP rankings (use <a href="/go/apify?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Apify</a>).</li>
+        <li><strong>Stand Up One Normalized Webhook Wrapper:</strong> Create a single webhook endpoint in <a href="/go/make?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Make.com</a> or your <a href="/go/vps?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> accepting <code>{ &quot;q&quot;: &quot;...&quot;, &quot;limit&quot;: 5, &quot;mode&quot;: &quot;markdown&quot; }</code>. Add a step-2 filter rejecting empty queries (&lt; 3 chars) so noisy triggers never burn search credits.</li>
         <li><strong>Route to Firecrawl Search (Primary) or Apify Google SERP (Fallback):</strong> Call <code>POST https://api.firecrawl.dev/v1/search</code> with <code>scrapeOptions: { formats: [&quot;markdown&quot;] }</code> for AI grounding, or trigger <code>apify/google-search-scraper</code> when exact Google organic results are required.</li>
         <li><strong>Map Back to Legacy <code>items[]</code> JSON Schema:</strong> Normalize the response into <code>{ &quot;items&quot;: [{ &quot;title&quot;, &quot;link&quot;, &quot;snippet&quot;, &quot;markdown&quot; }] }</code> so every downstream prompt, Notion database, or CRM step keeps working untouched.</li>
-        <li><strong>Attach Free Uptime &amp; Failure Alerts:</strong> Point <a href="../go/uptimerobot.html?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free at your <a href="../go/vps.html?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> <code>/healthz</code> endpoint (or Make error webhook) and set a Slack alert on HTTP <code>402/429</code> credit exhaustion so Jan 1 cutovers never fail silently.</li>
+        <li><strong>Attach Free Uptime &amp; Failure Alerts:</strong> Point <a href="/go/uptimerobot?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free at your <a href="/go/vps?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> <code>/healthz</code> endpoint (or Make error webhook) and set a Slack alert on HTTP <code>402/429</code> credit exhaustion so Jan 1 cutovers never fail silently.</li>
       </ol>
       <p>&gt; <strong>Download the Free Blueprints:</strong> Grab <code>make_blueprint.json</code> and <code>n8n_workflow.json</code> plus our live 2026 cost calculator at <a href="https://zerofluffops.com/guides/2026-12-13-issue-020.html" target="_blank" rel="noopener sponsored">Zero-Fluff Ops Issue #020 Guide</a>. Want us to audit your deprecated API endpoints or migrate your search workflows before Jan 1? See our <a href="https://zerofluffops.com/migrate.html" target="_blank" rel="noopener sponsored">$49 Stack FinOps Audit, $399 48h Migration Sprint, or $149/mo Managed n8n VPS Ops</a>.</p>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>Honest Cons Before You Decide</h2>
       <p>Every replacement path carries a real operational tradeoff:</p>
       <ul>
-        <li><strong><a href="../go/firecrawl.html?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Firecrawl</a> Hobby ($16/mo annual) — The Honest Con:</strong> Best all-in-one search + clean Markdown output for AI agents, yet scraping full pages on top of search burns additional credits (1 credit/page) and can exhaust the 5,000-credit Hobby pool quickly if you scrape 10 URLs per query without capping <code>limit: 3–5</code>.</li>
-        <li><strong><a href="../go/apify.html?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Apify</a> Starter ($17/mo annual) — The Downside:</strong> Gives true Google SERP parity and massive Actor flexibility, but Actor runs have higher cold-start latency (5–15 seconds) than a synchronous REST search call, making it better for async enrichment than live chat agents.</li>
-        <li><strong><a href="../go/make.html?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Make.com</a> Core ($12/mo annual) — The Tradeoff:</strong> Fastest no-code setup with zero server maintenance, but per-operation pricing scales linearly if you loop over 10 search results individually instead of aggregating them in one array.</li>
-        <li><strong><a href="../go/vps.html?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> ($6/mo flat) — The Catch:</strong> Unbeatable flat infrastructure math with native Firecrawl-to-Apify failover routing, yet <em>you</em> own Docker updates, API key rotation, and VPS backups. <em>(If you only need raw links from an independent non-Google index, Brave Search API is also worth evaluating alongside these two.)</em></li>
+        <li><strong><a href="/go/firecrawl?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Firecrawl</a> Hobby ($16/mo annual) — The Honest Con:</strong> Best all-in-one search + clean Markdown output for AI agents, yet scraping full pages on top of search burns additional credits (1 credit/page) and can exhaust the 5,000-credit Hobby pool quickly if you scrape 10 URLs per query without capping <code>limit: 3–5</code>.</li>
+        <li><strong><a href="/go/apify?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Apify</a> Starter ($17/mo annual) — The Downside:</strong> Gives true Google SERP parity and massive Actor flexibility, but Actor runs have higher cold-start latency (5–15 seconds) than a synchronous REST search call, making it better for async enrichment than live chat agents.</li>
+        <li><strong><a href="/go/make?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Make.com</a> Core ($12/mo annual) — The Tradeoff:</strong> Fastest no-code setup with zero server maintenance, but per-operation pricing scales linearly if you loop over 10 search results individually instead of aggregating them in one array.</li>
+        <li><strong><a href="/go/vps?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> ($6/mo flat) — The Catch:</strong> Unbeatable flat infrastructure math with native Firecrawl-to-Apify failover routing, yet <em>you</em> own Docker updates, API key rotation, and VPS backups. <em>(If you only need raw links from an independent non-Google index, Brave Search API is also worth evaluating alongside these two.)</em></li>
       </ul>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>Your 10-Minute Action Checklist Today</h2>
       <ul>
         <li>Search all active workflows and scripts for <code>customsearch/v1</code> today—19 days before Google&#x27;s <strong>January 1, 2027</strong> hard shutdown.</li>
-        <li>Decide per workflow whether you need LLM-ready Markdown (<a href="../go/firecrawl.html?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Firecrawl</a>) or strict Google SERP rankings (<a href="../go/apify.html?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Apify</a>), and cap results at <code>limit: 5</code> to protect credits.</li>
-        <li>Import the free <a href="https://zerofluffops.com/guides/2026-12-13-issue-020.html" target="_blank" rel="noopener sponsored">Issue #020 Make &amp; n8n Search Migration JSON blueprints</a>, test your normalized <code>items[]</code> output, and wire <a href="../go/uptimerobot.html?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free before the holidays.</li>
+        <li>Decide per workflow whether you need LLM-ready Markdown (<a href="/go/firecrawl?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Firecrawl</a>) or strict Google SERP rankings (<a href="/go/apify?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">Apify</a>), and cap results at <code>limit: 5</code> to protect credits.</li>
+        <li>Import the free <a href="https://zerofluffops.com/guides/2026-12-13-issue-020.html" target="_blank" rel="noopener sponsored">Issue #020 Make &amp; n8n Search Migration JSON blueprints</a>, test your normalized <code>items[]</code> output, and wire <a href="/go/uptimerobot?src=2026-12-13-issue-020" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free before the holidays.</li>
       </ul>
       <p><em>Disclosure: Some links in this issue are affiliate links (including Make.com, Railway/VPS hosting, Firecrawl, Apify, UptimeRobot, n8n, and Zapier). If you sign up or upgrade through them, Zero-Fluff Ops may earn a commission at zero extra cost to you. All 2026 cost models are verified independently against public pricing tiers.</em></p>
 
@@ -152,8 +154,8 @@
         <li><strong>100% Ownership:</strong> Full importable JSON + optional $149/mo managed VPS ops.</li>
       </ul>
       <div class="cta-strip" style="margin-bottom:0;">
-        <a class="cta-btn cta-vps" href="../migrate.html?plan=49&amp;src=guide-2026-12-13-issue-020#request-form">Start With $49 Stack Audit →</a>
-        <a class="cta-btn cta-neutral" href="../migrate.html?plan=399&amp;src=guide-2026-12-13-issue-020">See $399 Sprint &amp; Agency Pricing →</a>
+        <a class="cta-btn cta-vps" href="/migrate?plan=49&amp;src=guide-2026-12-13-issue-020#request-form">Start With $49 Stack Audit →</a>
+        <a class="cta-btn cta-neutral" href="/migrate?plan=399&amp;src=guide-2026-12-13-issue-020">See $399 Sprint &amp; Agency Pricing →</a>
       </div>
     </div>
     </div>
@@ -164,15 +166,15 @@
       <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
         <a class="btn-primary" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
         <a class="cta-btn cta-neutral" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">All 42 Blueprints + Prod Docker ($19) →</a>
-        <a class="cta-btn cta-neutral" href="../index.html">Open Cost Calculator →</a>
+        <a class="cta-btn cta-neutral" href="/">Open Cost Calculator →</a>
       </div>
     </div>
   </main>
 
   <footer>
     <div class="container">
-      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="../about.html">About</a> · <a href="../benchmarks.html">Benchmarks</a> · <a href="../disclosure.html">Affiliate Disclosure</a> · <a href="../privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="../index.html">Cost Calculator</a> · <a href="../blueprints/index.html">JSON Templates</a> · <a href="../guides/index.html">Guides</a> · <a href="../migrate.html">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
-      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="../disclosure.html">Read full FTC &amp; editorial policy →</a></p>
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="/about">About</a> · <a href="/radar">Shutdown Radar</a> · <a href="/benchmarks">Benchmarks</a> · <a href="/disclosure">Affiliate Disclosure</a> · <a href="/privacy">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="/">Cost Calculator</a> · <a href="/blueprints/">JSON Templates</a> · <a href="/guides/">Guides</a> · <a href="/migrate">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="/disclosure">Read full FTC &amp; editorial policy →</a></p>
     </div>
   </footer>
   <div id="postDlModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="postDlTitle" onclick="if(event.target===this)closePostDlModal()">
@@ -185,8 +187,8 @@
       <div class="modal-step">
         <div class="modal-step-title">Step 1 // Launch Runtime (Partner Perks Included)</div>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <a id="postDlMakeBtn" class="cta-btn cta-make" href="../go/make.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
-          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="../go/vps.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
+          <a id="postDlMakeBtn" class="cta-btn cta-make" href="/go/make?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
+          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="/go/vps?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
         </div>
       </div>
 
@@ -194,7 +196,7 @@
         <div class="modal-step-title">Step 2 // Weekly Cost-Verified FinOps Blueprints</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="btn-primary" style="flex:1;min-width:200px;" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
-          <a class="cta-btn cta-neutral" href="../github/index.html" target="_blank" rel="noopener">GitHub Repo ↗</a>
+          <a class="cta-btn cta-neutral" href="/github/" target="_blank" rel="noopener">GitHub Repo ↗</a>
         </div>
       </div>
 
@@ -203,7 +205,7 @@
         <a class="cta-btn cta-neutral" style="display:block;width:100%;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Get All 42 Blueprints + 2026 Setup Guide ($19) →</a>
       </div>
 
-      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="../migrate.html?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
+      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="/migrate?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
     </div>
   </div>
   <script>

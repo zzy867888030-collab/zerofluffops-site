@@ -21,7 +21,7 @@
 <body>
   <header class="site-header">
     <nav class="swiss-nav" aria-label="Primary navigation">
-      <a class="brand-cell" href="../index.html">
+      <a class="brand-cell" href="/">
         <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
           <rect width="64" height="64" rx="4" fill="#18181B"/>
           <path d="M18 18 H46 L24 46 H46" fill="none" stroke="#F4F4F0" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter"/>
@@ -31,29 +31,31 @@
         <span>ZERO-FLUFF OPS<span class="brand-sub"> // FINOPS LAB</span></span>
       </a>
       <div class="nav-cells">
-        <a class="nav-cell" href="../index.html"><span class="nav-idx">01</span>Calculator</a>
-        <a class="nav-cell" href="../audit.html"><span class="nav-idx">02</span>JSON Audit</a>
-        <a class="nav-cell" href="../blueprints/index.html"><span class="nav-idx">03</span>Blueprints (42)</a>
-        <a class="nav-cell" href="../migrate.html"><span class="nav-idx">04</span>Migrate ($49+)</a>
+        <a class="nav-cell" href="/"><span class="nav-idx">01</span>Calculator</a>
+        <a class="nav-cell" href="/audit"><span class="nav-idx">02</span>JSON Audit</a>
+        <a class="nav-cell" href="/radar"><span class="nav-idx">03</span>Radar</a>
+        <a class="nav-cell" href="/blueprints/"><span class="nav-idx">04</span>Blueprints (42)</a>
+        <a class="nav-cell" href="/migrate"><span class="nav-idx">05</span>Migrate ($49+)</a>
       </div>
       <a class="nav-cta-cell" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe →</a>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNavDrawer" onclick="var d=document.getElementById('mobileNavDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'CLOSE':'MENU';">MENU</button>
     </nav>
     <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
-      <a href="../index.html"><span>01 Calculator</span><span>→</span></a>
-      <a href="../audit.html"><span>02 JSON Audit</span><span>→</span></a>
-      <a href="../blueprints/index.html"><span>03 Blueprints (42)</span><span>→</span></a>
-      <a href="../migrate.html"><span>04 Migrate ($49+)</span><span>→</span></a>
-      <a href="../benchmarks.html"><span>05 Benchmarks</span><span>→</span></a>
-      <a class="active" href="../guides/index.html"><span>06 Guides</span><span>→</span></a>
-      <a href="../compare/make-vs-zapier.html"><span>07 Comparisons</span><span>→</span></a>
+      <a href="/"><span>01 Calculator</span><span>→</span></a>
+      <a href="/audit"><span>02 JSON Audit</span><span>→</span></a>
+      <a href="/radar"><span>03 Shutdown Radar</span><span>→</span></a>
+      <a href="/blueprints/"><span>04 Blueprints (42)</span><span>→</span></a>
+      <a href="/migrate"><span>05 Migrate ($49+)</span><span>→</span></a>
+      <a href="/benchmarks"><span>06 Benchmarks</span><span>→</span></a>
+      <a class="active" href="/guides/"><span>07 Guides</span><span>→</span></a>
+      <a href="/radar#all-comparisons"><span>08 Comparisons</span><span>→</span></a>
       <a class="mobile-cta" href="https://zerofluffops.substack.com" target="_blank" rel="noopener"><span>Subscribe Free</span><span>→</span></a>
     </div>
   </header>
 
   <main class="container article-wrap">
     <div class="editorial-sheet">
-      <p class="breadcrumb-meta"><a href="index.html">← All Workflow Blueprints &amp; Guides</a> · <span>2026-11-25</span></p>
+      <p class="breadcrumb-meta"><a href="/guides/">← All Workflow Blueprints &amp; Guides</a> · <span>2026-11-25</span></p>
       <h1>n8n vs. Make + Notion: The 2026 No-Code AI Stack (Without Burning Credits)</h1>
       <p class="lead">Why &quot;agentic workflows&quot; broke per-step pricing—and a 15-minute Notion + AI triage recipe you can copy today.</p>
     <figure style="margin:18px 0 22px;">
@@ -69,8 +71,8 @@
         <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-11-25-issue-001-n8n-workflow.json', 'n8n')">⬇ Download n8n Workflow (.json)</button>
       </div>
       <div class="cta-strip" style="margin:12px 0 0;">
-        <a class="cta-btn cta-make" href="../go/make.html?src=bp-2026-11-25-issue-001" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
-        <a class="cta-btn cta-vps" href="../go/vps.html?src=bp-2026-11-25-issue-001" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
+        <a class="cta-btn cta-make" href="/go/make?src=bp-2026-11-25-issue-001" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
+        <a class="cta-btn cta-vps" href="/go/vps?src=bp-2026-11-25-issue-001" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
       </div>
     </div>
     <script>
@@ -95,20 +97,20 @@
       <p>Here is the honest breakdown of the three tools forming the core no-code AI stack right now, when each one makes sense, and one practical workflow you can deploy this afternoon.</p>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>1. The Core Verdict: n8n vs. Make.com</h2>
-      <h3 style="margin:20px 0 8px;font-size:18px;"><a href="../go/n8n.html?src=2026-11-25-issue-001" target="_blank" rel="noopener sponsored">n8n</a> — Best for Heavy AI Agents &amp; Cost Control</h3>
+      <h3 style="margin:20px 0 8px;font-size:18px;"><a href="/go/n8n?src=2026-11-25-issue-001" target="_blank" rel="noopener sponsored">n8n</a> — Best for Heavy AI Agents &amp; Cost Control</h3>
       <p>With its architectural upgrades (isolated Task Runners, much faster local database pooling, and native LangChain-style AI Agent nodes), n8n has become the default engine for anyone running multi-step AI workflows.</p>
       <ul>
         <li><strong>Why operators switch:</strong> You can wire up vector stores, conversation memory, and multi-model routing (e.g., use a cheap fast model for triage and a frontier model for final drafting) directly on one canvas.</li>
         <li><strong>The killer edge:</strong> Flat execution pricing on Cloud—or <strong>free self-hosting</strong> on a cheap VPS. If your AI agent loops 15 times per run, you don&#x27;t get punished per step.</li>
         <li><strong>The honest con:</strong> Steeper learning curve. If you&#x27;ve never looked at a JSON payload or webhook header, the first afternoon will feel technical.</li>
       </ul>
-      <h3 style="margin:20px 0 8px;font-size:18px;"><a href="../go/make.html?src=2026-11-25-issue-001" target="_blank" rel="noopener sponsored">Make.com</a> — Best for Speed &amp; Business Ops Guardrails</h3>
+      <h3 style="margin:20px 0 8px;font-size:18px;"><a href="/go/make?src=2026-11-25-issue-001" target="_blank" rel="noopener sponsored">Make.com</a> — Best for Speed &amp; Business Ops Guardrails</h3>
       <p>Make remains the cleanest visual canvas on the market. With its <strong>Maia AI assistant</strong> and tighter structured-output / MCP guardrails, Make is leaning hard into <em>reliability</em>: letting AI classify and draft while keeping strict deterministic routing around it.</p>
       <ul>
         <li><strong>Why teams love it:</strong> You can build a clean, multi-branch CRM or client onboarding flow in 20 minutes without touching infrastructure.</li>
         <li><strong>The honest con:</strong> Credit-based pricing adds up fast if you run high-volume loops or large polling intervals. Keep your loops tight and filter early.</li>
       </ul>
-      <h3 style="margin:20px 0 8px;font-size:18px;"><a href="../go/notion.html?src=2026-11-25-issue-001" target="_blank" rel="noopener sponsored">Notion</a> — Your Human-Friendly Control Plane</h3>
+      <h3 style="margin:20px 0 8px;font-size:18px;"><a href="/go/notion?src=2026-11-25-issue-001" target="_blank" rel="noopener sponsored">Notion</a> — Your Human-Friendly Control Plane</h3>
       <p>Notion isn&#x27;t an automation engine, and that&#x27;s why it works so well here. Instead of forcing your team to stare at JSON logs, use a Notion database as:</p>
       <ol>
         <li><strong>The Knowledge Layer (RAG):</strong> Store your SOPs, brand voice, and FAQs so your n8n/Make AI agent can retrieve real context.</li>
@@ -117,14 +119,14 @@
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>2. Quick Decision Matrix</h2>
       <ul>
-        <li><strong>Complex multi-step AI agents, high volume, lowest cost</strong> → Pick <strong><a href="../go/n8n.html?src=2026-11-25-issue-001" target="_blank" rel="noopener sponsored">n8n</a></strong></li>
-        <li><strong>Fast visual setup for business/marketing ops, zero DevOps</strong> → Pick <strong><a href="../go/make.html?src=2026-11-25-issue-001" target="_blank" rel="noopener sponsored">Make.com</a></strong></li>
-        <li><strong>Team-friendly database, SOP hub, and human-in-the-loop review</strong> → Pick <strong><a href="../go/notion.html?src=2026-11-25-issue-001" target="_blank" rel="noopener sponsored">Notion</a></strong></li>
-        <li><strong>Automatically protecting focus time around chaotic calendars</strong> → Pick <strong><a href="../go/reclaim.html?src=2026-11-25-issue-001" target="_blank" rel="noopener sponsored">Reclaim.ai</a></strong></li>
+        <li><strong>Complex multi-step AI agents, high volume, lowest cost</strong> → Pick <strong><a href="/go/n8n?src=2026-11-25-issue-001" target="_blank" rel="noopener sponsored">n8n</a></strong></li>
+        <li><strong>Fast visual setup for business/marketing ops, zero DevOps</strong> → Pick <strong><a href="/go/make?src=2026-11-25-issue-001" target="_blank" rel="noopener sponsored">Make.com</a></strong></li>
+        <li><strong>Team-friendly database, SOP hub, and human-in-the-loop review</strong> → Pick <strong><a href="/go/notion?src=2026-11-25-issue-001" target="_blank" rel="noopener sponsored">Notion</a></strong></li>
+        <li><strong>Automatically protecting focus time around chaotic calendars</strong> → Pick <strong><a href="/go/reclaim?src=2026-11-25-issue-001" target="_blank" rel="noopener sponsored">Reclaim.ai</a></strong></li>
       </ul>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>3. Copy-Paste Workflow of the Week: The &quot;Zero-Panic&quot; Inbox &amp; Lead Triage</h2>
-      <p>Stop letting client emails or inbound form submissions rot in your inbox. Build this in 15 minutes with <strong><a href="../go/make.html?src=2026-11-25-issue-001" target="_blank" rel="noopener sponsored">Make.com</a></strong> (or <strong><a href="../go/n8n.html?src=2026-11-25-issue-001" target="_blank" rel="noopener sponsored">n8n</a></strong>) + <strong><a href="../go/notion.html?src=2026-11-25-issue-001" target="_blank" rel="noopener sponsored">Notion</a></strong>:</p>
+      <p>Stop letting client emails or inbound form submissions rot in your inbox. Build this in 15 minutes with <strong><a href="/go/make?src=2026-11-25-issue-001" target="_blank" rel="noopener sponsored">Make.com</a></strong> (or <strong><a href="/go/n8n?src=2026-11-25-issue-001" target="_blank" rel="noopener sponsored">n8n</a></strong>) + <strong><a href="/go/notion?src=2026-11-25-issue-001" target="_blank" rel="noopener sponsored">Notion</a></strong>:</p>
       <ol>
         <li><strong>Trigger:</strong> Watch new inbound emails (Gmail/Outlook) or Typeform/Tally leads.</li>
         <li><strong>Filter (Crucial for saving credits):</strong> Skip newsletters, <code>no-reply@</code> senders, and automated receipts <em>before</em> calling any LLM.</li>
@@ -136,13 +138,13 @@
         <li><code>draft_reply</code>: A concise 3-sentence reply using your Notion FAQ context.</li>
       </ul>
       <ol>
-        <li><strong>Action:</strong> Create a new row in your <strong><a href="../go/notion.html?src=2026-11-25-issue-001" target="_blank" rel="noopener sponsored">Notion</a></strong> &quot;Inbox Triage&quot; database with the draft reply ready to copy.</li>
+        <li><strong>Action:</strong> Create a new row in your <strong><a href="/go/notion?src=2026-11-25-issue-001" target="_blank" rel="noopener sponsored">Notion</a></strong> &quot;Inbox Triage&quot; database with the draft reply ready to copy.</li>
         <li><strong>Alert:</strong> Only send a Slack/Telegram ping if <code>urgency == High</code>.</li>
       </ol>
       <p><strong>Result:</strong> Instead of checking email 12 times a day, you review a clean Notion table once in the morning and once in the afternoon—with 80% of replies already drafted.</p>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>One Tool Worth Watching This Week</h2>
-      <p>If your calendar is the real bottleneck (not your inbox), take a look at <strong><a href="../go/reclaim.html?src=2026-11-25-issue-001" target="_blank" rel="noopener sponsored">Reclaim.ai</a></strong>. It automatically defends deep-work blocks and reschedules flexible habits when urgent meetings land—no manual calendar Tetris required.</p>
+      <p>If your calendar is the real bottleneck (not your inbox), take a look at <strong><a href="/go/reclaim?src=2026-11-25-issue-001" target="_blank" rel="noopener sponsored">Reclaim.ai</a></strong>. It automatically defends deep-work blocks and reschedules flexible habits when urgent meetings land—no manual calendar Tetris required.</p>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <p><em>Hit reply and tell me: what&#x27;s the most repetitive 30-minute task on your plate this week? I&#x27;ll pick one reader&#x27;s workflow and build a step-by-step no-code blueprint in next week&#x27;s issue.</em></p>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
@@ -163,8 +165,8 @@
         <li><strong>100% Ownership:</strong> Full importable JSON + optional $149/mo managed VPS ops.</li>
       </ul>
       <div class="cta-strip" style="margin-bottom:0;">
-        <a class="cta-btn cta-vps" href="../migrate.html?plan=49&amp;src=guide-2026-11-25-issue-001#request-form">Start With $49 Stack Audit →</a>
-        <a class="cta-btn cta-neutral" href="../migrate.html?plan=399&amp;src=guide-2026-11-25-issue-001">See $399 Sprint &amp; Agency Pricing →</a>
+        <a class="cta-btn cta-vps" href="/migrate?plan=49&amp;src=guide-2026-11-25-issue-001#request-form">Start With $49 Stack Audit →</a>
+        <a class="cta-btn cta-neutral" href="/migrate?plan=399&amp;src=guide-2026-11-25-issue-001">See $399 Sprint &amp; Agency Pricing →</a>
       </div>
     </div>
     </div>
@@ -175,15 +177,15 @@
       <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
         <a class="btn-primary" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
         <a class="cta-btn cta-neutral" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">All 42 Blueprints + Prod Docker ($19) →</a>
-        <a class="cta-btn cta-neutral" href="../index.html">Open Cost Calculator →</a>
+        <a class="cta-btn cta-neutral" href="/">Open Cost Calculator →</a>
       </div>
     </div>
   </main>
 
   <footer>
     <div class="container">
-      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="../about.html">About</a> · <a href="../benchmarks.html">Benchmarks</a> · <a href="../disclosure.html">Affiliate Disclosure</a> · <a href="../privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="../index.html">Cost Calculator</a> · <a href="../blueprints/index.html">JSON Templates</a> · <a href="../guides/index.html">Guides</a> · <a href="../migrate.html">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
-      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="../disclosure.html">Read full FTC &amp; editorial policy →</a></p>
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="/about">About</a> · <a href="/radar">Shutdown Radar</a> · <a href="/benchmarks">Benchmarks</a> · <a href="/disclosure">Affiliate Disclosure</a> · <a href="/privacy">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="/">Cost Calculator</a> · <a href="/blueprints/">JSON Templates</a> · <a href="/guides/">Guides</a> · <a href="/migrate">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="/disclosure">Read full FTC &amp; editorial policy →</a></p>
     </div>
   </footer>
   <div id="postDlModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="postDlTitle" onclick="if(event.target===this)closePostDlModal()">
@@ -196,8 +198,8 @@
       <div class="modal-step">
         <div class="modal-step-title">Step 1 // Launch Runtime (Partner Perks Included)</div>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <a id="postDlMakeBtn" class="cta-btn cta-make" href="../go/make.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
-          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="../go/vps.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
+          <a id="postDlMakeBtn" class="cta-btn cta-make" href="/go/make?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
+          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="/go/vps?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
         </div>
       </div>
 
@@ -205,7 +207,7 @@
         <div class="modal-step-title">Step 2 // Weekly Cost-Verified FinOps Blueprints</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="btn-primary" style="flex:1;min-width:200px;" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
-          <a class="cta-btn cta-neutral" href="../github/index.html" target="_blank" rel="noopener">GitHub Repo ↗</a>
+          <a class="cta-btn cta-neutral" href="/github/" target="_blank" rel="noopener">GitHub Repo ↗</a>
         </div>
       </div>
 
@@ -214,7 +216,7 @@
         <a class="cta-btn cta-neutral" style="display:block;width:100%;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Get All 42 Blueprints + 2026 Setup Guide ($19) →</a>
       </div>
 
-      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="../migrate.html?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
+      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="/migrate?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
     </div>
   </div>
   <script>

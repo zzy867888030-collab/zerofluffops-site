@@ -21,7 +21,7 @@
 <body>
   <header class="site-header">
     <nav class="swiss-nav" aria-label="Primary navigation">
-      <a class="brand-cell" href="../index.html">
+      <a class="brand-cell" href="/">
         <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
           <rect width="64" height="64" rx="4" fill="#18181B"/>
           <path d="M18 18 H46 L24 46 H46" fill="none" stroke="#F4F4F0" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter"/>
@@ -31,29 +31,31 @@
         <span>ZERO-FLUFF OPS<span class="brand-sub"> // FINOPS LAB</span></span>
       </a>
       <div class="nav-cells">
-        <a class="nav-cell" href="../index.html"><span class="nav-idx">01</span>Calculator</a>
-        <a class="nav-cell" href="../audit.html"><span class="nav-idx">02</span>JSON Audit</a>
-        <a class="nav-cell" href="../blueprints/index.html"><span class="nav-idx">03</span>Blueprints (42)</a>
-        <a class="nav-cell" href="../migrate.html"><span class="nav-idx">04</span>Migrate ($49+)</a>
+        <a class="nav-cell" href="/"><span class="nav-idx">01</span>Calculator</a>
+        <a class="nav-cell" href="/audit"><span class="nav-idx">02</span>JSON Audit</a>
+        <a class="nav-cell" href="/radar"><span class="nav-idx">03</span>Radar</a>
+        <a class="nav-cell" href="/blueprints/"><span class="nav-idx">04</span>Blueprints (42)</a>
+        <a class="nav-cell" href="/migrate"><span class="nav-idx">05</span>Migrate ($49+)</a>
       </div>
       <a class="nav-cta-cell" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe →</a>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNavDrawer" onclick="var d=document.getElementById('mobileNavDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'CLOSE':'MENU';">MENU</button>
     </nav>
     <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
-      <a href="../index.html"><span>01 Calculator</span><span>→</span></a>
-      <a href="../audit.html"><span>02 JSON Audit</span><span>→</span></a>
-      <a href="../blueprints/index.html"><span>03 Blueprints (42)</span><span>→</span></a>
-      <a href="../migrate.html"><span>04 Migrate ($49+)</span><span>→</span></a>
-      <a href="../benchmarks.html"><span>05 Benchmarks</span><span>→</span></a>
-      <a class="active" href="../guides/index.html"><span>06 Guides</span><span>→</span></a>
-      <a href="../compare/make-vs-zapier.html"><span>07 Comparisons</span><span>→</span></a>
+      <a href="/"><span>01 Calculator</span><span>→</span></a>
+      <a href="/audit"><span>02 JSON Audit</span><span>→</span></a>
+      <a href="/radar"><span>03 Shutdown Radar</span><span>→</span></a>
+      <a href="/blueprints/"><span>04 Blueprints (42)</span><span>→</span></a>
+      <a href="/migrate"><span>05 Migrate ($49+)</span><span>→</span></a>
+      <a href="/benchmarks"><span>06 Benchmarks</span><span>→</span></a>
+      <a class="active" href="/guides/"><span>07 Guides</span><span>→</span></a>
+      <a href="/radar#all-comparisons"><span>08 Comparisons</span><span>→</span></a>
       <a class="mobile-cta" href="https://zerofluffops.substack.com" target="_blank" rel="noopener"><span>Subscribe Free</span><span>→</span></a>
     </div>
   </header>
 
   <main class="container article-wrap">
     <div class="editorial-sheet">
-      <p class="breadcrumb-meta"><a href="index.html">← All Workflow Blueprints &amp; Guides</a> · <span>2026-11-26</span></p>
+      <p class="breadcrumb-meta"><a href="/guides/">← All Workflow Blueprints &amp; Guides</a> · <span>2026-11-26</span></p>
       <h1>I Built a Free 2026 Automation Cost Calculator (Zapier vs. Make vs. n8n Math)</h1>
       <p class="lead">Model your exact monthly runs, steps, and AI loops in 10 seconds—plus a 5-step audit to cut your automation bill by 70%.</p>
     <figure style="margin:18px 0 22px;">
@@ -69,8 +71,8 @@
         <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-11-26-issue-003-n8n-workflow.json', 'n8n')">⬇ Download n8n Workflow (.json)</button>
       </div>
       <div class="cta-strip" style="margin:12px 0 0;">
-        <a class="cta-btn cta-make" href="../go/make.html?src=bp-2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
-        <a class="cta-btn cta-vps" href="../go/vps.html?src=bp-2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
+        <a class="cta-btn cta-make" href="/go/make?src=bp-2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
+        <a class="cta-btn cta-vps" href="/go/vps?src=bp-2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
       </div>
     </div>
     <script>
@@ -91,8 +93,8 @@
     </script>
       <p>Last week, I audited a solo founder&#x27;s automation stack that was costing <strong>$283/month</strong> on Zapier for four fairly simple workflows.</p>
       <p>Nothing fancy. Just lead capture, an AI email classifier, Notion logging, and Slack alerts.</p>
-      <p>When we modeled the exact same workload on <strong><a href="../go/make.html?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Make.com</a></strong> and <strong><a href="../go/n8n.html?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">n8n</a></strong>, the monthly bill dropped to <strong>$21.18/month on Make</strong>—and <strong>$6/month on self-hosted n8n</strong>. That is over <strong>$3,100/year saved</strong> without losing a single feature.</p>
-      <p>The problem isn&#x27;t that people don&#x27;t care about pricing. It&#x27;s that comparing per-task billing (<strong><a href="../go/zapier.html?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Zapier</a></strong>), per-operation billing (<strong><a href="../go/make.html?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Make.com</a></strong>), and per-execution billing (<strong><a href="../go/n8n.html?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">n8n</a></strong>) in your head is painful—especially once AI agent loops multiply your step count.</p>
+      <p>When we modeled the exact same workload on <strong><a href="/go/make?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Make.com</a></strong> and <strong><a href="/go/n8n?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">n8n</a></strong>, the monthly bill dropped to <strong>$21.18/month on Make</strong>—and <strong>$6/month on self-hosted n8n</strong>. That is over <strong>$3,100/year saved</strong> without losing a single feature.</p>
+      <p>The problem isn&#x27;t that people don&#x27;t care about pricing. It&#x27;s that comparing per-task billing (<strong><a href="/go/zapier?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Zapier</a></strong>), per-operation billing (<strong><a href="/go/make?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Make.com</a></strong>), and per-execution billing (<strong><a href="/go/n8n?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">n8n</a></strong>) in your head is painful—especially once AI agent loops multiply your step count.</p>
       <p>So I built a free, zero-login tool to do the math for you:</p>
       <ul>
         <li><strong>Try the free calculator here:</strong> <strong><a href="https://zerofluffops.com/" target="_blank" rel="noopener sponsored">2026 AI Automation Cost Calculator</a></strong></li>
@@ -102,32 +104,32 @@
       <p>Here is what happens across three real-world workloads when you plug them into the <strong><a href="https://zerofluffops.com/" target="_blank" rel="noopener sponsored">cost calculator</a></strong>:</p>
       <ul>
         <li><strong>Solo Founder Inbox Triage (1,500 runs/mo × 5 steps = 7,500 ops):</strong></li>
-        <li><strong><a href="../go/make.html?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Make.com</a></strong>: <strong>~$10.59/mo</strong> (Core 10k tier — and you get 1 month free via partner signup)</li>
-        <li><strong><a href="../go/n8n.html?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">n8n</a> Cloud</strong>: <strong>$24/mo</strong> (Starter 2,500 executions)</li>
-        <li><strong><a href="../go/zapier.html?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Zapier</a></strong>: <strong>~$193.50/mo</strong> (6,000+ billable action tasks)</li>
+        <li><strong><a href="/go/make?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Make.com</a></strong>: <strong>~$10.59/mo</strong> (Core 10k tier — and you get 1 month free via partner signup)</li>
+        <li><strong><a href="/go/n8n?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">n8n</a> Cloud</strong>: <strong>$24/mo</strong> (Starter 2,500 executions)</li>
+        <li><strong><a href="/go/zapier?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Zapier</a></strong>: <strong>~$193.50/mo</strong> (6,000+ billable action tasks)</li>
         <li><strong>Annual savings vs. Zapier:</strong> <strong>~$2,195/year</strong></li>
       </ul>
       <ul>
         <li><strong>Agency CRM &amp; Onboarding (4,000 runs/mo × 8 steps = 32,000 ops):</strong></li>
-        <li><strong><a href="../go/make.html?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Make.com</a></strong>: <strong>~$42.36/mo</strong> (40k ops tier)</li>
-        <li><strong><a href="../go/n8n.html?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">n8n</a> Cloud</strong>: <strong>$60/mo</strong> (Pro 10k executions)</li>
-        <li><strong><a href="../go/zapier.html?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Zapier</a></strong>: <strong>~$448.50/mo</strong> (28,000 billable tasks)</li>
+        <li><strong><a href="/go/make?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Make.com</a></strong>: <strong>~$42.36/mo</strong> (40k ops tier)</li>
+        <li><strong><a href="/go/n8n?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">n8n</a> Cloud</strong>: <strong>$60/mo</strong> (Pro 10k executions)</li>
+        <li><strong><a href="/go/zapier?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Zapier</a></strong>: <strong>~$448.50/mo</strong> (28,000 billable tasks)</li>
         <li><strong>Annual savings vs. Zapier:</strong> <strong>~$4,874/year</strong></li>
       </ul>
       <ul>
         <li><strong>Heavy AI Agent Loop (3,000 runs/mo × 16 effective steps with RAG &amp; retries = 48,000 ops):</strong></li>
-        <li><strong><a href="../go/n8n.html?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">n8n</a> Self-Hosted</strong>: <strong>~$6/mo</strong> (Community Edition $0 + basic VPS)</li>
-        <li><strong><a href="../go/n8n.html?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">n8n</a> Cloud</strong>: <strong>$60/mo</strong> (steps inside a loop are free)</li>
-        <li><strong><a href="../go/make.html?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Make.com</a></strong>: <strong>~$80/mo</strong> (Pro tier — honest con: noisy loops burn operations fast if you skip early filters)</li>
-        <li><strong><a href="../go/zapier.html?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Zapier</a></strong>: <strong>~$448.50+/mo</strong></li>
+        <li><strong><a href="/go/n8n?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">n8n</a> Self-Hosted</strong>: <strong>~$6/mo</strong> (Community Edition $0 + basic VPS)</li>
+        <li><strong><a href="/go/n8n?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">n8n</a> Cloud</strong>: <strong>$60/mo</strong> (steps inside a loop are free)</li>
+        <li><strong><a href="/go/make?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Make.com</a></strong>: <strong>~$80/mo</strong> (Pro tier — honest con: noisy loops burn operations fast if you skip early filters)</li>
+        <li><strong><a href="/go/zapier?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Zapier</a></strong>: <strong>~$448.50+/mo</strong></li>
       </ul>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>2. Honest Tradeoffs (Don&#x27;t Switch Blindly)</h2>
       <p>Cheapest on paper isn&#x27;t always best for your team. Here is the catch with each option:</p>
       <ul>
-        <li><strong><a href="../go/make.html?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Make.com</a> honest con:</strong> Operations add up quickly if you poll every 1 minute or feed spam emails straight into AI steps. Always drop noise with a Filter right after the trigger.</li>
-        <li><strong><a href="../go/n8n.html?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">n8n</a> honest con:</strong> Self-hosting saves thousands, but you own upgrades, Docker, and webhook uptime. If your flows run under 10,000 ops/month, paying $10.59/mo for Make is cheaper than two hours of server debugging.</li>
-        <li><strong><a href="../go/zapier.html?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Zapier</a> honest con:</strong> Unbeatable for niche legacy connectors and zero-learning-curve speed, but the &quot;Zapier Tax&quot; punishes multi-step AI workflows hard.</li>
+        <li><strong><a href="/go/make?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Make.com</a> honest con:</strong> Operations add up quickly if you poll every 1 minute or feed spam emails straight into AI steps. Always drop noise with a Filter right after the trigger.</li>
+        <li><strong><a href="/go/n8n?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">n8n</a> honest con:</strong> Self-hosting saves thousands, but you own upgrades, Docker, and webhook uptime. If your flows run under 10,000 ops/month, paying $10.59/mo for Make is cheaper than two hours of server debugging.</li>
+        <li><strong><a href="/go/zapier?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Zapier</a> honest con:</strong> Unbeatable for niche legacy connectors and zero-learning-curve speed, but the &quot;Zapier Tax&quot; punishes multi-step AI workflows hard.</li>
       </ul>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>3. Copy-Paste 5-Step Audit to Cut Your Bill by 70% This Afternoon</h2>
@@ -136,8 +138,8 @@
         <li><strong>Export your top 3 credit hogs:</strong> Sort your current automation dashboard by highest monthly tasks/operations. Usually 2 workflows cause 80% of your bill.</li>
         <li><strong>Plug them into the calculator:</strong> Open the <strong><a href="https://zerofluffops.com/" target="_blank" rel="noopener sponsored">2026 AI Automation Cost Calculator</a></strong>, toggle <strong>Multi-step AI Agent loop</strong> if you use LLMs, and check your real annual savings.</li>
         <li><strong>Add a zero-cost early Filter:</strong> Drop <code>no-reply@</code>, receipts, test submissions, and duplicate webhooks <em>before</em> any AI or enrichment step runs.</li>
-        <li><strong>Migrate only the #1 noisy flow first:</strong> Move linear CRM/marketing flows to <strong><a href="../go/make.html?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Make.com</a></strong> (grab the 1-month Core + 10k credits free trial) or move looping AI agents to <strong><a href="../go/n8n.html?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">n8n</a></strong>.</li>
-        <li><strong>Route external outputs through Notion:</strong> Log AI drafts into a Notion <code>Needs Review</code> table instead of auto-sending raw replies—and pair with <strong><a href="../go/reclaim.html?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Reclaim.ai</a></strong> if calendar chaos is your next bottleneck.</li>
+        <li><strong>Migrate only the #1 noisy flow first:</strong> Move linear CRM/marketing flows to <strong><a href="/go/make?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Make.com</a></strong> (grab the 1-month Core + 10k credits free trial) or move looping AI agents to <strong><a href="/go/n8n?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">n8n</a></strong>.</li>
+        <li><strong>Route external outputs through Notion:</strong> Log AI drafts into a Notion <code>Needs Review</code> table instead of auto-sending raw replies—and pair with <strong><a href="/go/reclaim?src=2026-11-26-issue-003" target="_blank" rel="noopener sponsored">Reclaim.ai</a></strong> if calendar chaos is your next bottleneck.</li>
       </ol>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <p><em>Try the <strong><a href="https://zerofluffops.com/" target="_blank" rel="noopener sponsored">free calculator</a></strong> and hit reply with your monthly savings number—I&#x27;d love to hear which workflow was secretly draining your credits!</em></p>
@@ -159,8 +161,8 @@
         <li><strong>100% Ownership:</strong> Full importable JSON + optional $149/mo managed VPS ops.</li>
       </ul>
       <div class="cta-strip" style="margin-bottom:0;">
-        <a class="cta-btn cta-vps" href="../migrate.html?plan=49&amp;src=guide-2026-11-26-issue-003#request-form">Start With $49 Stack Audit →</a>
-        <a class="cta-btn cta-neutral" href="../migrate.html?plan=399&amp;src=guide-2026-11-26-issue-003">See $399 Sprint &amp; Agency Pricing →</a>
+        <a class="cta-btn cta-vps" href="/migrate?plan=49&amp;src=guide-2026-11-26-issue-003#request-form">Start With $49 Stack Audit →</a>
+        <a class="cta-btn cta-neutral" href="/migrate?plan=399&amp;src=guide-2026-11-26-issue-003">See $399 Sprint &amp; Agency Pricing →</a>
       </div>
     </div>
     </div>
@@ -171,15 +173,15 @@
       <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
         <a class="btn-primary" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
         <a class="cta-btn cta-neutral" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">All 42 Blueprints + Prod Docker ($19) →</a>
-        <a class="cta-btn cta-neutral" href="../index.html">Open Cost Calculator →</a>
+        <a class="cta-btn cta-neutral" href="/">Open Cost Calculator →</a>
       </div>
     </div>
   </main>
 
   <footer>
     <div class="container">
-      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="../about.html">About</a> · <a href="../benchmarks.html">Benchmarks</a> · <a href="../disclosure.html">Affiliate Disclosure</a> · <a href="../privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="../index.html">Cost Calculator</a> · <a href="../blueprints/index.html">JSON Templates</a> · <a href="../guides/index.html">Guides</a> · <a href="../migrate.html">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
-      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="../disclosure.html">Read full FTC &amp; editorial policy →</a></p>
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="/about">About</a> · <a href="/radar">Shutdown Radar</a> · <a href="/benchmarks">Benchmarks</a> · <a href="/disclosure">Affiliate Disclosure</a> · <a href="/privacy">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="/">Cost Calculator</a> · <a href="/blueprints/">JSON Templates</a> · <a href="/guides/">Guides</a> · <a href="/migrate">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="/disclosure">Read full FTC &amp; editorial policy →</a></p>
     </div>
   </footer>
   <div id="postDlModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="postDlTitle" onclick="if(event.target===this)closePostDlModal()">
@@ -192,8 +194,8 @@
       <div class="modal-step">
         <div class="modal-step-title">Step 1 // Launch Runtime (Partner Perks Included)</div>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <a id="postDlMakeBtn" class="cta-btn cta-make" href="../go/make.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
-          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="../go/vps.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
+          <a id="postDlMakeBtn" class="cta-btn cta-make" href="/go/make?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
+          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="/go/vps?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
         </div>
       </div>
 
@@ -201,7 +203,7 @@
         <div class="modal-step-title">Step 2 // Weekly Cost-Verified FinOps Blueprints</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="btn-primary" style="flex:1;min-width:200px;" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
-          <a class="cta-btn cta-neutral" href="../github/index.html" target="_blank" rel="noopener">GitHub Repo ↗</a>
+          <a class="cta-btn cta-neutral" href="/github/" target="_blank" rel="noopener">GitHub Repo ↗</a>
         </div>
       </div>
 
@@ -210,7 +212,7 @@
         <a class="cta-btn cta-neutral" style="display:block;width:100%;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Get All 42 Blueprints + 2026 Setup Guide ($19) →</a>
       </div>
 
-      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="../migrate.html?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
+      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="/migrate?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
     </div>
   </div>
   <script>

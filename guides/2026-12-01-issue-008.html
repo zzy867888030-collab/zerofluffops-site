@@ -21,7 +21,7 @@
 <body>
   <header class="site-header">
     <nav class="swiss-nav" aria-label="Primary navigation">
-      <a class="brand-cell" href="../index.html">
+      <a class="brand-cell" href="/">
         <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
           <rect width="64" height="64" rx="4" fill="#18181B"/>
           <path d="M18 18 H46 L24 46 H46" fill="none" stroke="#F4F4F0" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter"/>
@@ -31,29 +31,31 @@
         <span>ZERO-FLUFF OPS<span class="brand-sub"> // FINOPS LAB</span></span>
       </a>
       <div class="nav-cells">
-        <a class="nav-cell" href="../index.html"><span class="nav-idx">01</span>Calculator</a>
-        <a class="nav-cell" href="../audit.html"><span class="nav-idx">02</span>JSON Audit</a>
-        <a class="nav-cell" href="../blueprints/index.html"><span class="nav-idx">03</span>Blueprints (42)</a>
-        <a class="nav-cell" href="../migrate.html"><span class="nav-idx">04</span>Migrate ($49+)</a>
+        <a class="nav-cell" href="/"><span class="nav-idx">01</span>Calculator</a>
+        <a class="nav-cell" href="/audit"><span class="nav-idx">02</span>JSON Audit</a>
+        <a class="nav-cell" href="/radar"><span class="nav-idx">03</span>Radar</a>
+        <a class="nav-cell" href="/blueprints/"><span class="nav-idx">04</span>Blueprints (42)</a>
+        <a class="nav-cell" href="/migrate"><span class="nav-idx">05</span>Migrate ($49+)</a>
       </div>
       <a class="nav-cta-cell" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe →</a>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNavDrawer" onclick="var d=document.getElementById('mobileNavDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'CLOSE':'MENU';">MENU</button>
     </nav>
     <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
-      <a href="../index.html"><span>01 Calculator</span><span>→</span></a>
-      <a href="../audit.html"><span>02 JSON Audit</span><span>→</span></a>
-      <a href="../blueprints/index.html"><span>03 Blueprints (42)</span><span>→</span></a>
-      <a href="../migrate.html"><span>04 Migrate ($49+)</span><span>→</span></a>
-      <a href="../benchmarks.html"><span>05 Benchmarks</span><span>→</span></a>
-      <a class="active" href="../guides/index.html"><span>06 Guides</span><span>→</span></a>
-      <a href="../compare/make-vs-zapier.html"><span>07 Comparisons</span><span>→</span></a>
+      <a href="/"><span>01 Calculator</span><span>→</span></a>
+      <a href="/audit"><span>02 JSON Audit</span><span>→</span></a>
+      <a href="/radar"><span>03 Shutdown Radar</span><span>→</span></a>
+      <a href="/blueprints/"><span>04 Blueprints (42)</span><span>→</span></a>
+      <a href="/migrate"><span>05 Migrate ($49+)</span><span>→</span></a>
+      <a href="/benchmarks"><span>06 Benchmarks</span><span>→</span></a>
+      <a class="active" href="/guides/"><span>07 Guides</span><span>→</span></a>
+      <a href="/radar#all-comparisons"><span>08 Comparisons</span><span>→</span></a>
       <a class="mobile-cta" href="https://zerofluffops.substack.com" target="_blank" rel="noopener"><span>Subscribe Free</span><span>→</span></a>
     </div>
   </header>
 
   <main class="container article-wrap">
     <div class="editorial-sheet">
-      <p class="breadcrumb-meta"><a href="index.html">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-01</span></p>
+      <p class="breadcrumb-meta"><a href="/guides/">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-01</span></p>
       <h1>Gemini 4 Rates Just Doubled: Cut AI Workflow Costs 79% With Model Routing</h1>
       <p class="lead">Google doubled Gemini 4 Argon &amp; Carbon API rates today ($4/$20). Here is the exact 2026 cost math + free Make &amp; n8n 2-tier router blueprints.</p>
     <figure style="margin:18px 0 22px;">
@@ -69,8 +71,8 @@
         <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-12-01-issue-008-n8n-workflow.json', 'n8n')">⬇ Download n8n Workflow (.json)</button>
       </div>
       <div class="cta-strip" style="margin:12px 0 0;">
-        <a class="cta-btn cta-make" href="../go/make.html?src=bp-2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
-        <a class="cta-btn cta-vps" href="../go/vps.html?src=bp-2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
+        <a class="cta-btn cta-make" href="/go/make?src=bp-2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
+        <a class="cta-btn cta-vps" href="/go/vps?src=bp-2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
       </div>
     </div>
     <script>
@@ -92,18 +94,18 @@
       <h2>The Real December 2026 Cost Math (3,000 Runs/Month)</h2>
       <p>Assume a realistic mid-sized operations workflow: <strong>3,000 inbound leads or support emails per month</strong>, averaging <strong>3,000 input tokens</strong> (thread history + SOP context) and <strong>800 output tokens</strong> (structured JSON + draft reply), across <strong>5 billable workflow steps</strong>.</p>
       <ul>
-        <li><strong>Naive Single-Model Stack (<a href="../go/zapier.html?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Zapier</a> + Frontier Model Only):</strong></li>
+        <li><strong>Naive Single-Model Stack (<a href="/go/zapier?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Zapier</a> + Frontier Model Only):</strong></li>
         <li><strong>LLM Tokens (post-Dec 1):</strong> 3,000 runs × $0.028/run = <strong>$84.00/mo</strong> (up from $42.00/mo yesterday).</li>
-        <li><strong>Orchestration:</strong> 3,000 runs × 5 steps = 15,000 tasks → <a href="../go/zapier.html?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Zapier</a> Team 20,000-task tier = <strong>$283.50/mo</strong>.</li>
+        <li><strong>Orchestration:</strong> 3,000 runs × 5 steps = 15,000 tasks → <a href="/go/zapier?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Zapier</a> Team 20,000-task tier = <strong>$283.50/mo</strong>.</li>
         <li><strong>Total:</strong> <strong>$367.50/mo ($4,410/year)</strong>.</li>
-        <li><strong>Path A — Visual Speed (<a href="../go/make.html?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Make.com</a> Core + 2-Tier Router):</strong></li>
+        <li><strong>Path A — Visual Speed (<a href="/go/make?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Make.com</a> Core + 2-Tier Router):</strong></li>
         <li><strong>Early Deterministic Filter:</strong> Drops 40% of noise (no-reply senders, receipts, internal threads) at <strong>$0 token cost</strong>.</li>
         <li><strong>2-Tier LLM Split (1,800 remaining runs):</strong> 80% (1,440 runs) go to a fast Flash/Mini model ($0.75/$3.75 → <strong>$7.56/mo</strong>); only 20% (360 VIP or complex runs) escalate to Gemini 4 Argon/Carbon (<strong>$10.08/mo</strong>). Total tokens = <strong>$17.64/mo</strong> (<strong>79% token reduction</strong>).</li>
-        <li><strong>Orchestration:</strong> 9,600 monthly ops fits cleanly inside <a href="../go/make.html?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Make.com</a> Core (10,000 ops/mo at <strong>$10.59/mo</strong> annual, or $16/mo monthly).</li>
+        <li><strong>Orchestration:</strong> 9,600 monthly ops fits cleanly inside <a href="/go/make?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Make.com</a> Core (10,000 ops/mo at <strong>$10.59/mo</strong> annual, or $16/mo monthly).</li>
         <li><strong>Total:</strong> <strong>$28.23/mo ($339/year)</strong> — saves <strong>$4,071/year</strong>.</li>
-        <li><strong>Path B — Heavy AI &amp; Unlimited Loops (<a href="../go/vps.html?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + 2-Tier Router):</strong></li>
+        <li><strong>Path B — Heavy AI &amp; Unlimited Loops (<a href="/go/vps?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + 2-Tier Router):</strong></li>
         <li><strong>LLM Tokens:</strong> Same <strong>$17.64/mo</strong> via BYO API keys.</li>
-        <li><strong>Orchestration:</strong> <a href="../go/vps.html?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> runs up to 15,000 full executions/month for <strong>$6.00/mo</strong> flat (or n8n Cloud Pro at $54/mo for 10,000 executions).</li>
+        <li><strong>Orchestration:</strong> <a href="/go/vps?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> runs up to 15,000 full executions/month for <strong>$6.00/mo</strong> flat (or n8n Cloud Pro at $54/mo for 10,000 executions).</li>
         <li><strong>Total:</strong> <strong>$23.64/mo ($284/year)</strong> — saves <strong>$4,126/year</strong>.</li>
       </ul>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
@@ -114,17 +116,17 @@
         <li><strong>Block 40% of Noise With a Zero-Token Filter:</strong> Place a deterministic filter right after the trigger to drop <code>no-reply@</code>, <code>mailer-daemon</code>, automated receipts, and messages under 30 characters before any LLM executes.</li>
         <li><strong>Run Fast-Tier Triage &amp; Confidence Scoring:</strong> Send surviving payloads to a fast model (Flash / Mini / Haiku) with strict JSON output returning <code>intent</code>, <code>priority</code>, <code>confidence</code> (0–100), and <code>draft_reply</code>.</li>
         <li><strong>Escalate Only the Top 20% to Frontier Reasoning:</strong> Branch on <code>priority == &quot;high&quot; OR confidence &lt; 85</code>. Only those edge cases call Gemini 4 Argon/Carbon (or your preferred frontier model) with full SOP context.</li>
-        <li><strong>Log Drafts to a Human-in-the-Loop Approval Table:</strong> Write every final draft into a <a href="../go/notion.html?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Notion</a> database with status <code>Needs Review</code> and a <code>model_tier</code> audit column so you can verify your monthly savings and approve sends in one click.</li>
+        <li><strong>Log Drafts to a Human-in-the-Loop Approval Table:</strong> Write every final draft into a <a href="/go/notion?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Notion</a> database with status <code>Needs Review</code> and a <code>model_tier</code> audit column so you can verify your monthly savings and approve sends in one click.</li>
       </ol>
       <p>&gt; <strong>Grab the Free Importable Blueprints:</strong> Download both <code>make_blueprint.json</code> and <code>n8n_workflow.json</code> on the permanent guide page at <a href="https://zerofluffops.com/guides/2026-12-01-issue-008.html" target="_blank" rel="noopener sponsored">Zero-Fluff Ops Issue #008 Guide</a>. Short on engineering time? Our team also runs a flat <a href="https://zerofluffops.com/migrate.html" target="_blank" rel="noopener sponsored">$299 48-hour Zapier-to-Make/n8n migration</a>.</p>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>Honest Cons Before You Switch</h2>
       <p>Every architecture has a real tradeoff. Here is what to watch out for before migrating:</p>
       <ul>
-        <li><strong><a href="../go/make.html?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Make.com</a> — The Catch:</strong> You still pay per module operation. If you forget the early noise filter on step 2 or loop over large arrays without an aggregator, you will burn past the 10,000-op Core allowance quickly.</li>
-        <li><strong><a href="../go/vps.html?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> — The Honest Con:</strong> Even with 1-click container hosting, there is a steeper learning curve for non-technical ops teammates—you own credential rotation, webhook TLS, and version updates.</li>
-        <li><strong><a href="../go/zapier.html?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Zapier</a> — The Downside:</strong> Unbeatable 5-minute OAuth setup for niche legacy apps, but per-task billing adds up fast once you add multi-branch AI routing and JSON parsing steps.</li>
-        <li><strong><a href="../go/notion.html?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Notion</a> — The Limitation:</strong> Great as an approval UI and SOP store, but never use Notion formulas or native workspace AI credits to orchestrate high-volume external webhooks.</li>
+        <li><strong><a href="/go/make?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Make.com</a> — The Catch:</strong> You still pay per module operation. If you forget the early noise filter on step 2 or loop over large arrays without an aggregator, you will burn past the 10,000-op Core allowance quickly.</li>
+        <li><strong><a href="/go/vps?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> — The Honest Con:</strong> Even with 1-click container hosting, there is a steeper learning curve for non-technical ops teammates—you own credential rotation, webhook TLS, and version updates.</li>
+        <li><strong><a href="/go/zapier?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Zapier</a> — The Downside:</strong> Unbeatable 5-minute OAuth setup for niche legacy apps, but per-task billing adds up fast once you add multi-branch AI routing and JSON parsing steps.</li>
+        <li><strong><a href="/go/notion?src=2026-12-01-issue-008" target="_blank" rel="noopener sponsored">Notion</a> — The Limitation:</strong> Great as an approval UI and SOP store, but never use Notion formulas or native workspace AI credits to orchestrate high-volume external webhooks.</li>
       </ul>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>Your 10-Minute Action Checklist Today</h2>
@@ -150,8 +152,8 @@
         <li><strong>100% Ownership:</strong> Full importable JSON + optional $149/mo managed VPS ops.</li>
       </ul>
       <div class="cta-strip" style="margin-bottom:0;">
-        <a class="cta-btn cta-vps" href="../migrate.html?plan=49&amp;src=guide-2026-12-01-issue-008#request-form">Start With $49 Stack Audit →</a>
-        <a class="cta-btn cta-neutral" href="../migrate.html?plan=399&amp;src=guide-2026-12-01-issue-008">See $399 Sprint &amp; Agency Pricing →</a>
+        <a class="cta-btn cta-vps" href="/migrate?plan=49&amp;src=guide-2026-12-01-issue-008#request-form">Start With $49 Stack Audit →</a>
+        <a class="cta-btn cta-neutral" href="/migrate?plan=399&amp;src=guide-2026-12-01-issue-008">See $399 Sprint &amp; Agency Pricing →</a>
       </div>
     </div>
     </div>
@@ -162,15 +164,15 @@
       <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
         <a class="btn-primary" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
         <a class="cta-btn cta-neutral" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">All 42 Blueprints + Prod Docker ($19) →</a>
-        <a class="cta-btn cta-neutral" href="../index.html">Open Cost Calculator →</a>
+        <a class="cta-btn cta-neutral" href="/">Open Cost Calculator →</a>
       </div>
     </div>
   </main>
 
   <footer>
     <div class="container">
-      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="../about.html">About</a> · <a href="../benchmarks.html">Benchmarks</a> · <a href="../disclosure.html">Affiliate Disclosure</a> · <a href="../privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="../index.html">Cost Calculator</a> · <a href="../blueprints/index.html">JSON Templates</a> · <a href="../guides/index.html">Guides</a> · <a href="../migrate.html">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
-      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="../disclosure.html">Read full FTC &amp; editorial policy →</a></p>
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="/about">About</a> · <a href="/radar">Shutdown Radar</a> · <a href="/benchmarks">Benchmarks</a> · <a href="/disclosure">Affiliate Disclosure</a> · <a href="/privacy">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="/">Cost Calculator</a> · <a href="/blueprints/">JSON Templates</a> · <a href="/guides/">Guides</a> · <a href="/migrate">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="/disclosure">Read full FTC &amp; editorial policy →</a></p>
     </div>
   </footer>
   <div id="postDlModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="postDlTitle" onclick="if(event.target===this)closePostDlModal()">
@@ -183,8 +185,8 @@
       <div class="modal-step">
         <div class="modal-step-title">Step 1 // Launch Runtime (Partner Perks Included)</div>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <a id="postDlMakeBtn" class="cta-btn cta-make" href="../go/make.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
-          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="../go/vps.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
+          <a id="postDlMakeBtn" class="cta-btn cta-make" href="/go/make?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
+          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="/go/vps?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
         </div>
       </div>
 
@@ -192,7 +194,7 @@
         <div class="modal-step-title">Step 2 // Weekly Cost-Verified FinOps Blueprints</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="btn-primary" style="flex:1;min-width:200px;" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
-          <a class="cta-btn cta-neutral" href="../github/index.html" target="_blank" rel="noopener">GitHub Repo ↗</a>
+          <a class="cta-btn cta-neutral" href="/github/" target="_blank" rel="noopener">GitHub Repo ↗</a>
         </div>
       </div>
 
@@ -201,7 +203,7 @@
         <a class="cta-btn cta-neutral" style="display:block;width:100%;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Get All 42 Blueprints + 2026 Setup Guide ($19) →</a>
       </div>
 
-      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="../migrate.html?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
+      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="/migrate?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
     </div>
   </div>
   <script>

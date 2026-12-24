@@ -69,7 +69,7 @@
 <body>
   <header class="site-header">
     <nav class="swiss-nav" aria-label="Primary navigation">
-      <a class="brand-cell" href="index.html">
+      <a class="brand-cell" href="/">
         <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
           <rect width="64" height="64" rx="4" fill="#18181B"/>
           <path d="M18 18 H46 L24 46 H46" fill="none" stroke="#F4F4F0" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter"/>
@@ -79,22 +79,24 @@
         <span>ZERO-FLUFF OPS<span class="brand-sub"> // FINOPS LAB</span></span>
       </a>
       <div class="nav-cells">
-        <a class="nav-cell" href="index.html"><span class="nav-idx">01</span>Calculator</a>
-        <a class="nav-cell active" href="audit.html"><span class="nav-idx">02</span>JSON Audit</a>
-        <a class="nav-cell" href="blueprints/index.html"><span class="nav-idx">03</span>Blueprints (42)</a>
-        <a class="nav-cell" href="migrate.html"><span class="nav-idx">04</span>Migrate ($49+)</a>
+        <a class="nav-cell" href="/"><span class="nav-idx">01</span>Calculator</a>
+        <a class="nav-cell active" href="/audit"><span class="nav-idx">02</span>JSON Audit</a>
+        <a class="nav-cell" href="/radar"><span class="nav-idx">03</span>Radar</a>
+        <a class="nav-cell" href="/blueprints/"><span class="nav-idx">04</span>Blueprints (42)</a>
+        <a class="nav-cell" href="/migrate"><span class="nav-idx">05</span>Migrate ($49+)</a>
       </div>
       <a class="nav-cta-cell" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe →</a>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNavDrawer" onclick="var d=document.getElementById('mobileNavDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'CLOSE':'MENU';">MENU</button>
     </nav>
     <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
-      <a href="index.html"><span>01 Calculator</span><span>→</span></a>
-      <a class="active" href="audit.html"><span>02 JSON Audit</span><span>→</span></a>
-      <a href="blueprints/index.html"><span>03 Blueprints (42)</span><span>→</span></a>
-      <a href="migrate.html"><span>04 Migrate ($49+)</span><span>→</span></a>
-      <a href="benchmarks.html"><span>05 Benchmarks</span><span>→</span></a>
-      <a href="guides/index.html"><span>06 Guides</span><span>→</span></a>
-      <a href="compare/make-vs-zapier.html"><span>07 Comparisons</span><span>→</span></a>
+      <a href="/"><span>01 Calculator</span><span>→</span></a>
+      <a class="active" href="/audit"><span>02 JSON Audit</span><span>→</span></a>
+      <a href="/radar"><span>03 Shutdown Radar</span><span>→</span></a>
+      <a href="/blueprints/"><span>04 Blueprints (42)</span><span>→</span></a>
+      <a href="/migrate"><span>05 Migrate ($49+)</span><span>→</span></a>
+      <a href="/benchmarks"><span>06 Benchmarks</span><span>→</span></a>
+      <a href="/guides/"><span>07 Guides</span><span>→</span></a>
+      <a href="/radar#all-comparisons"><span>08 Comparisons</span><span>→</span></a>
       <a class="mobile-cta" href="https://zerofluffops.substack.com" target="_blank" rel="noopener"><span>Subscribe Free</span><span>→</span></a>
     </div>
   </header>
@@ -259,8 +261,8 @@
           <summary style="font-family:var(--font-mono);font-size:11px;">More options (42 Blueprints $19 · $49 Stack Audit · 1-Click VPS)</summary>
           <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;">
             <a href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Pro Kit: 42 Blueprints + Docker ($19) →</a>
-            <a href="migrate.html">Book $49 Async Stack Audit →</a>
-            <a href="go/vps.html?src=audit-more" target="_blank" rel="noopener sponsored">1-Click n8n VPS (~$6/mo) →</a>
+            <a href="/migrate">Book $49 Async Stack Audit →</a>
+            <a href="/go/vps?src=audit-more" target="_blank" rel="noopener sponsored">1-Click n8n VPS (~$6/mo) →</a>
           </div>
         </details>
 
@@ -275,8 +277,8 @@
 
   <footer>
     <div class="container">
-      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="about.html">About</a> · <a href="benchmarks.html">Benchmarks</a> · <a href="disclosure.html">Affiliate Disclosure</a> · <a href="privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="index.html">Cost Calculator</a> · <a href="blueprints/index.html">JSON Templates</a> · <a href="guides/index.html">Guides</a> · <a href="migrate.html">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
-      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="disclosure.html">Read full FTC &amp; editorial policy →</a></p>
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="/about">About</a> · <a href="/radar">Shutdown Radar</a> · <a href="/benchmarks">Benchmarks</a> · <a href="/disclosure">Affiliate Disclosure</a> · <a href="/privacy">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="/">Cost Calculator</a> · <a href="/blueprints/">JSON Templates</a> · <a href="/guides/">Guides</a> · <a href="/migrate">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="/disclosure">Read full FTC &amp; editorial policy →</a></p>
     </div>
   </footer>
   <script>
@@ -973,24 +975,24 @@
               '<div class="mono" style="font-size:10.5px;font-weight:700;color:#15803d;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Recommended Next Step // Optimize In-Place</div>' +
               '<div style="font-size:13px;color:#18181b;margin-bottom:10px;">No migration needed at this spend. Grab our free filter patterns &amp; guides to stop noise leaks in-place:</div>' +
               '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-              '<a class="cta-btn cta-vps" style="font-size:11px;padding:7px 12px;" href="blueprints/index.html">Free .JSON Blueprints →</a>' +
-              '<a class="cta-btn cta-neutral" style="font-size:11px;padding:7px 12px;" href="guides/index.html">Cost-Cut Guides →</a>' +
+              '<a class="cta-btn cta-vps" style="font-size:11px;padding:7px 12px;" href="/blueprints/">Free .JSON Blueprints →</a>' +
+              '<a class="cta-btn cta-neutral" style="font-size:11px;padding:7px 12px;" href="/guides/">Cost-Cut Guides →</a>' +
               '</div>';
           } else if ((j && j.hasScraping) || plat === 'clay') {
             smartBox.innerHTML =
               '<div class="mono" style="font-size:10.5px;font-weight:700;color:#ea580c;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Recommended // Scraping &amp; Enrichment Stack</div>' +
               '<div style="font-size:13px;color:#18181b;margin-bottom:10px;">Replace overpriced native web-search &amp; Clay credits with flat-rate scraping actors + LLM-ready Markdown:</div>' +
               '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-              '<a class="cta-btn cta-vps" style="font-size:11px;padding:7px 12px;" href="go/apify.html?src=audit-smart" target="_blank" rel="noopener sponsored">Apify Actors (Free Tier) ↗</a>' +
-              '<a class="cta-btn cta-make" style="font-size:11px;padding:7px 12px;" href="go/firecrawl.html?src=audit-smart" target="_blank" rel="noopener sponsored">Firecrawl API (10% Off) ↗</a>' +
+              '<a class="cta-btn cta-vps" style="font-size:11px;padding:7px 12px;" href="/go/apify?src=audit-smart" target="_blank" rel="noopener sponsored">Apify Actors (Free Tier) ↗</a>' +
+              '<a class="cta-btn cta-make" style="font-size:11px;padding:7px 12px;" href="/go/firecrawl?src=audit-smart" target="_blank" rel="noopener sponsored">Firecrawl API (10% Off) ↗</a>' +
               '</div>';
           } else if (runs >= 10000 || (j && j.v3PurgedNodes && j.v3PurgedNodes.length > 0)) {
             smartBox.innerHTML =
               '<div class="mono" style="font-size:10.5px;font-weight:700;color:#ea580c;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Recommended // High-Volume (' + runs.toLocaleString() + '+ Runs/Mo)</div>' +
               '<div style="font-size:13px;color:#18181b;margin-bottom:10px;">Per-task billing explodes at this volume. Move to flat-rate self-hosted n8n or book an async architecture review:</div>' +
               '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-              '<a class="cta-btn cta-vps" style="font-size:11px;padding:7px 12px;" href="go/vps.html?src=audit-smart" target="_blank" rel="noopener sponsored">Deploy 1-Click n8n VPS (~$6/mo) ↗</a>' +
-              '<a class="cta-btn cta-neutral" style="font-size:11px;padding:7px 12px;" href="migrate.html">Book $49 Stack Audit →</a>' +
+              '<a class="cta-btn cta-vps" style="font-size:11px;padding:7px 12px;" href="/go/vps?src=audit-smart" target="_blank" rel="noopener sponsored">Deploy 1-Click n8n VPS (~$6/mo) ↗</a>' +
+              '<a class="cta-btn cta-neutral" style="font-size:11px;padding:7px 12px;" href="/migrate">Book $49 Stack Audit →</a>' +
               '</div>';
           } else if (plat === 'make' || (j && j.isN8n)) {
             smartBox.innerHTML =
@@ -998,14 +1000,14 @@
               '<div style="font-size:13px;color:#18181b;margin-bottom:10px;">Drop in pre-filtered, production-hardened blueprints + Postgres backup Docker or get a 48h async review:</div>' +
               '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
               '<a class="cta-btn cta-vps" style="font-size:11px;padding:7px 12px;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">All 42 Blueprints + Docker ($19) →</a>' +
-              '<a class="cta-btn cta-neutral" style="font-size:11px;padding:7px 12px;" href="migrate.html">Book $49 Stack Audit →</a>' +
+              '<a class="cta-btn cta-neutral" style="font-size:11px;padding:7px 12px;" href="/migrate">Book $49 Stack Audit →</a>' +
               '</div>';
           } else {
             smartBox.innerHTML =
               '<div class="mono" style="font-size:10.5px;font-weight:700;color:#ea580c;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Fastest Cost-Cut Path For Your Stack</div>' +
               '<div style="font-size:13px;color:#18181b;margin-bottom:10px;">Import pre-filtered Make.com or n8n blueprints today—skip 10+ hours of rebuilding from scratch:</div>' +
               '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-              '<a class="cta-btn cta-vps" style="font-size:11px;padding:7px 12px;" href="go/make.html?src=audit-smart" target="_blank" rel="noopener sponsored">Claim 1 Mo Make Core Free ↗</a>' +
+              '<a class="cta-btn cta-vps" style="font-size:11px;padding:7px 12px;" href="/go/make?src=audit-smart" target="_blank" rel="noopener sponsored">Claim 1 Mo Make Core Free ↗</a>' +
               '<a class="cta-btn cta-neutral" style="font-size:11px;padding:7px 12px;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">All 42 Blueprints ($19) →</a>' +
               '</div>';
           }

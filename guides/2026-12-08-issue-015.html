@@ -21,7 +21,7 @@
 <body>
   <header class="site-header">
     <nav class="swiss-nav" aria-label="Primary navigation">
-      <a class="brand-cell" href="../index.html">
+      <a class="brand-cell" href="/">
         <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
           <rect width="64" height="64" rx="4" fill="#18181B"/>
           <path d="M18 18 H46 L24 46 H46" fill="none" stroke="#F4F4F0" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter"/>
@@ -31,29 +31,31 @@
         <span>ZERO-FLUFF OPS<span class="brand-sub"> // FINOPS LAB</span></span>
       </a>
       <div class="nav-cells">
-        <a class="nav-cell" href="../index.html"><span class="nav-idx">01</span>Calculator</a>
-        <a class="nav-cell" href="../audit.html"><span class="nav-idx">02</span>JSON Audit</a>
-        <a class="nav-cell" href="../blueprints/index.html"><span class="nav-idx">03</span>Blueprints (42)</a>
-        <a class="nav-cell" href="../migrate.html"><span class="nav-idx">04</span>Migrate ($49+)</a>
+        <a class="nav-cell" href="/"><span class="nav-idx">01</span>Calculator</a>
+        <a class="nav-cell" href="/audit"><span class="nav-idx">02</span>JSON Audit</a>
+        <a class="nav-cell" href="/radar"><span class="nav-idx">03</span>Radar</a>
+        <a class="nav-cell" href="/blueprints/"><span class="nav-idx">04</span>Blueprints (42)</a>
+        <a class="nav-cell" href="/migrate"><span class="nav-idx">05</span>Migrate ($49+)</a>
       </div>
       <a class="nav-cta-cell" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe →</a>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNavDrawer" onclick="var d=document.getElementById('mobileNavDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'CLOSE':'MENU';">MENU</button>
     </nav>
     <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
-      <a href="../index.html"><span>01 Calculator</span><span>→</span></a>
-      <a href="../audit.html"><span>02 JSON Audit</span><span>→</span></a>
-      <a href="../blueprints/index.html"><span>03 Blueprints (42)</span><span>→</span></a>
-      <a href="../migrate.html"><span>04 Migrate ($49+)</span><span>→</span></a>
-      <a href="../benchmarks.html"><span>05 Benchmarks</span><span>→</span></a>
-      <a class="active" href="../guides/index.html"><span>06 Guides</span><span>→</span></a>
-      <a href="../compare/make-vs-zapier.html"><span>07 Comparisons</span><span>→</span></a>
+      <a href="/"><span>01 Calculator</span><span>→</span></a>
+      <a href="/audit"><span>02 JSON Audit</span><span>→</span></a>
+      <a href="/radar"><span>03 Shutdown Radar</span><span>→</span></a>
+      <a href="/blueprints/"><span>04 Blueprints (42)</span><span>→</span></a>
+      <a href="/migrate"><span>05 Migrate ($49+)</span><span>→</span></a>
+      <a href="/benchmarks"><span>06 Benchmarks</span><span>→</span></a>
+      <a class="active" href="/guides/"><span>07 Guides</span><span>→</span></a>
+      <a href="/radar#all-comparisons"><span>08 Comparisons</span><span>→</span></a>
       <a class="mobile-cta" href="https://zerofluffops.substack.com" target="_blank" rel="noopener"><span>Subscribe Free</span><span>→</span></a>
     </div>
   </header>
 
   <main class="container article-wrap">
     <div class="editorial-sheet">
-      <p class="breadcrumb-meta"><a href="index.html">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-08</span></p>
+      <p class="breadcrumb-meta"><a href="/guides/">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-08</span></p>
       <h1>Atlassian Usage-Based Billing Starts: Cut Jira Rovo &amp; Automation Costs 96%</h1>
       <p class="lead">Atlassian turned on pay-as-you-go Rovo credits ($0.01/credit) &amp; Automation steps ($0.50/1k) Dec 3. Here is the 20-seat cost math + free Make &amp; n8n offload JSON.</p>
     <figure style="margin:18px 0 22px;">
@@ -69,8 +71,8 @@
         <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-12-08-issue-015-n8n-workflow.json', 'n8n')">⬇ Download n8n Workflow (.json)</button>
       </div>
       <div class="cta-strip" style="margin:12px 0 0;">
-        <a class="cta-btn cta-make" href="../go/make.html?src=bp-2026-12-08-issue-015" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
-        <a class="cta-btn cta-vps" href="../go/vps.html?src=bp-2026-12-08-issue-015" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
+        <a class="cta-btn cta-make" href="/go/make?src=bp-2026-12-08-issue-015" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
+        <a class="cta-btn cta-vps" href="/go/vps?src=bp-2026-12-08-issue-015" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
       </div>
     </div>
     <script>
@@ -96,17 +98,17 @@
         <li><strong>Rovo Overage:</strong> 39,750 credits used − 500 included (20 seats × 25) = 39,250 extra credits × $0.01 = <strong>$392.50/mo</strong>.</li>
         <li><strong>Automation Step Overage:</strong> 30,000 steps used − 8,000 included (20 seats × 400) = 22,000 extra steps × $0.50/1k = <strong>$11.00/mo</strong>.</li>
         <li><strong>Total Overage Bill:</strong> <strong>$403.50/mo ($4,842.00/year)</strong> <em>on top of</em> your base Jira Standard seat licenses.</li>
-        <li><strong>Option 2 — <a href="../go/zapier.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">Zapier</a> Team (20,000 Tasks/Month) + BYO LLM API:</strong></li>
+        <li><strong>Option 2 — <a href="/go/zapier?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">Zapier</a> Team (20,000 Tasks/Month) + BYO LLM API:</strong></li>
         <li><strong>Task Burn:</strong> Offloading via Jira System Webhooks (0 Jira Automation steps) into a 5-step Zap = 15,000 tasks/mo, requiring Zapier Team (20,000 tasks/mo) at <strong>$189.00/mo annual / $283.50/mo monthly</strong>.</li>
         <li><strong>LLM API Cost:</strong> 3,150 calls via a fast BYO model (Gemini Flash / GPT-5-nano / Claude Haiku at ~$0.002/call) = <strong>~$6.00/mo</strong>.</li>
         <li><strong>Total:</strong> <strong>$195.00/mo annual ($2,340/year)</strong> — cuts overages by 52%, but per-task billing still eats $189/mo.</li>
-        <li><strong>Option 3 — Path A (No-Code Cloud): <a href="../go/make.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">Make.com</a> Core + BYO LLM API:</strong></li>
+        <li><strong>Option 3 — Path A (No-Code Cloud): <a href="/go/make?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">Make.com</a> Core + BYO LLM API:</strong></li>
         <li><strong>Op Burn:</strong> Jira System Webhooks push JSON payloads straight to Make (consuming <strong>0 Jira Automation steps</strong> and <strong>0 Rovo credits</strong>). With an early step-2 filter dropping bot/duplicate updates, 3,000 triaged tickets × 3 modules = <strong>9,000 ops/mo</strong>, fitting inside <strong>1 Make Core pack</strong> (10,000 ops/mo at <strong>$12.00/mo annual / $16.00/mo monthly</strong>).</li>
         <li><strong>LLM API Cost:</strong> <strong>~$6.00/mo</strong> direct BYO model billing.</li>
         <li><strong>Total:</strong> <strong>$18.00/mo annual / $22.00/mo monthly ($216/year)</strong> — saves <strong>$385.50/mo ($4,626/year, 96% cut)</strong> vs. Atlassian pay-as-you-go overages, with zero servers to maintain.</li>
-        <li><strong>Option 4 — Path B (Self-Hosted Scale): <a href="../go/vps.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + BYO LLM API + <a href="../go/uptimerobot.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free:</strong></li>
-        <li><strong>Execution Burn:</strong> 3,000–15,000 multi-step webhook executions/month runs flat on a small <a href="../go/vps.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> at <strong>$6.00/mo</strong> (vs. <a href="../go/n8n.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">n8n</a> Cloud Pro at <strong>$54.00/mo annual / $64.00/mo monthly</strong> for 10,000 executions).</li>
-        <li><strong>LLM API + Monitoring:</strong> <strong>~$6.00/mo</strong> BYO LLM API + <strong>$0.00/mo</strong> <a href="../go/uptimerobot.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free (5-minute <code>/healthz</code> checks so Jira webhooks never fail silently).</li>
+        <li><strong>Option 4 — Path B (Self-Hosted Scale): <a href="/go/vps?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + BYO LLM API + <a href="/go/uptimerobot?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free:</strong></li>
+        <li><strong>Execution Burn:</strong> 3,000–15,000 multi-step webhook executions/month runs flat on a small <a href="/go/vps?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> at <strong>$6.00/mo</strong> (vs. <a href="/go/n8n?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">n8n</a> Cloud Pro at <strong>$54.00/mo annual / $64.00/mo monthly</strong> for 10,000 executions).</li>
+        <li><strong>LLM API + Monitoring:</strong> <strong>~$6.00/mo</strong> BYO LLM API + <strong>$0.00/mo</strong> <a href="/go/uptimerobot?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free (5-minute <code>/healthz</code> checks so Jira webhooks never fail silently).</li>
         <li><strong>Total:</strong> <strong>$12.00/mo flat ($144/year)</strong> — saves <strong>$391.50/mo ($4,698/year, 97% cut)</strong> vs. Atlassian overages.</li>
       </ul>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
@@ -115,9 +117,9 @@
       <ol>
         <li><strong>Cap or Disable Pay-As-You-Go in Atlassian Admin Today:</strong> Open <code>admin.atlassian.com</code> → <strong>Usage</strong> → <strong>Meters</strong>, select both <strong>Rovo Credits</strong> and <strong>Automation Steps</strong>, and set a strict monthly dollar cap (or toggle pay-as-you-go off) so an accidental loop cannot trigger a surprise bill.</li>
         <li><strong>Swap Metered Jira Automation Triggers for Native System Webhooks:</strong> In Jira <strong>Settings &gt; System &gt; WebHooks</strong>, create a single <code>issue_created</code> + <code>issue_updated</code> webhook scoped with JQL (<code>project IN (ENG, OPS) AND issuetype != Sub-task</code>). Native System Webhooks do <strong>not</strong> burn Jira Automation step allowances.</li>
-        <li><strong>Filter Noise Before Calling Any LLM:</strong> In <a href="../go/make.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">Make.com</a> (module 2 filter) or <a href="../go/vps.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> (IF node), drop automated bot comments, empty descriptions, and already-triaged tickets (<code>labels</code> contains <code>ai-triaged</code>) so you never pay for duplicate runs.</li>
-        <li><strong>Route Triage &amp; Deep Analysis to Your Own LLM Key:</strong> Send clean ticket payloads to a cheap fast model for severity, component tagging, and Slack summaries (~$0.002/ticket), and only escalate P0/P1 incidents to a reasoning model—then write labels and comments back via the Jira REST API and log metrics in <a href="../go/notion.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">Notion</a>.</li>
-        <li><strong>Attach a 5-Minute Endpoint Monitor:</strong> Point <a href="../go/uptimerobot.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free at your <a href="../go/vps.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> <code>/healthz</code> endpoint (or Make error webhook) so your team gets alerted within 5 minutes if an endpoint drops.</li>
+        <li><strong>Filter Noise Before Calling Any LLM:</strong> In <a href="/go/make?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">Make.com</a> (module 2 filter) or <a href="/go/vps?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> (IF node), drop automated bot comments, empty descriptions, and already-triaged tickets (<code>labels</code> contains <code>ai-triaged</code>) so you never pay for duplicate runs.</li>
+        <li><strong>Route Triage &amp; Deep Analysis to Your Own LLM Key:</strong> Send clean ticket payloads to a cheap fast model for severity, component tagging, and Slack summaries (~$0.002/ticket), and only escalate P0/P1 incidents to a reasoning model—then write labels and comments back via the Jira REST API and log metrics in <a href="/go/notion?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">Notion</a>.</li>
+        <li><strong>Attach a 5-Minute Endpoint Monitor:</strong> Point <a href="/go/uptimerobot?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free at your <a href="/go/vps?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> <code>/healthz</code> endpoint (or Make error webhook) so your team gets alerted within 5 minutes if an endpoint drops.</li>
       </ol>
       <p>&gt; <strong>Download the Free Importable Blueprints:</strong> Grab both <code>make_blueprint.json</code> (Jira webhook filter → BYO LLM triage → Jira REST label/comment writeback) and <code>n8n_workflow.json</code> (2-tier AI router + Jira REST update + Slack P1 alert) plus our live 2026 cost calculator at <a href="https://zerofluffops.com/guides/2026-12-08-issue-015.html" target="_blank" rel="noopener sponsored">Zero-Fluff Ops Issue #015 Guide</a>. Want our team to audit your Atlassian meters or migrate your Jira workflows in 48 hours? See our <a href="https://zerofluffops.com/migrate.html" target="_blank" rel="noopener sponsored">$49 Stack FinOps Audit, $399 48h Migration Sprint, or $149/mo Managed n8n VPS Ops</a>.</p>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
@@ -125,16 +127,16 @@
       <p>Every setup has a real tradeoff you should weigh upfront:</p>
       <ul>
         <li><strong>Native Atlassian Rovo &amp; Automation ($403.50/mo overage) — The Honest Con:</strong> Zero external API tokens and native Confluence/Teamwork Graph context, yet default-on pay-as-you-go billing punishes active teams fast once 25 credits/user/mo vanish.</li>
-        <li><strong><a href="../go/make.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">Make.com</a> Core ($18/mo total) — The Downside:</strong> Zero Docker or VPS upkeep and fast visual debugging, but per-operation pricing scales up if you forget to scope your Jira JQL webhook filter and process thousands of noisy field edits.</li>
-        <li><strong><a href="../go/vps.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> ($12/mo total) — The Catch:</strong> Unbeatable flat <strong>$6/mo</strong> infrastructure math for complex multi-step loops and deep RAG lookups, yet <em>you</em> own Docker version pinning, backups, and Jira API token rotation.</li>
-        <li><strong><a href="../go/zapier.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">Zapier</a> Team ($195/mo total) — The Tradeoff:</strong> Easiest plug-and-play Jira connectors for non-technical managers, but paying $189/mo for 15,000 routine webhook tasks defeats the purpose of escaping metered SaaS bills.</li>
+        <li><strong><a href="/go/make?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">Make.com</a> Core ($18/mo total) — The Downside:</strong> Zero Docker or VPS upkeep and fast visual debugging, but per-operation pricing scales up if you forget to scope your Jira JQL webhook filter and process thousands of noisy field edits.</li>
+        <li><strong><a href="/go/vps?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> ($12/mo total) — The Catch:</strong> Unbeatable flat <strong>$6/mo</strong> infrastructure math for complex multi-step loops and deep RAG lookups, yet <em>you</em> own Docker version pinning, backups, and Jira API token rotation.</li>
+        <li><strong><a href="/go/zapier?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">Zapier</a> Team ($195/mo total) — The Tradeoff:</strong> Easiest plug-and-play Jira connectors for non-technical managers, but paying $189/mo for 15,000 routine webhook tasks defeats the purpose of escaping metered SaaS bills.</li>
       </ul>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>Your 10-Minute Action Checklist Today</h2>
       <ul>
         <li>Open <code>admin.atlassian.com</code> → <strong>Usage</strong> → <strong>Meters</strong> right now and check your December burn rate on <strong>Rovo Credits</strong> and <strong>Automation Steps</strong>; set a hard spending cap immediately.</li>
         <li>Export your top 3 highest-step Jira Automation rules (especially scheduled JQL loops and AI summary rules) and move their triggers to a JQL-scoped Jira System Webhook.</li>
-        <li>Import the free <a href="https://zerofluffops.com/guides/2026-12-08-issue-015.html" target="_blank" rel="noopener sponsored">Issue #015 Make &amp; n8n Jira Offload JSON blueprints</a>, plug in your own LLM API key, and monitor your endpoint with <a href="../go/uptimerobot.html?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free.</li>
+        <li>Import the free <a href="https://zerofluffops.com/guides/2026-12-08-issue-015.html" target="_blank" rel="noopener sponsored">Issue #015 Make &amp; n8n Jira Offload JSON blueprints</a>, plug in your own LLM API key, and monitor your endpoint with <a href="/go/uptimerobot?src=2026-12-08-issue-015" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free.</li>
       </ul>
       <p><em>Disclosure: Some links in this issue are affiliate links (including Make.com, Railway/VPS hosting, UptimeRobot, n8n, Zapier, and Notion). If you sign up or upgrade through them, Zero-Fluff Ops may earn a commission at zero extra cost to you. All 2026 cost models are verified independently against public pricing tiers.</em></p>
 
@@ -153,8 +155,8 @@
         <li><strong>100% Ownership:</strong> Full importable JSON + optional $149/mo managed VPS ops.</li>
       </ul>
       <div class="cta-strip" style="margin-bottom:0;">
-        <a class="cta-btn cta-vps" href="../migrate.html?plan=49&amp;src=guide-2026-12-08-issue-015#request-form">Start With $49 Stack Audit →</a>
-        <a class="cta-btn cta-neutral" href="../migrate.html?plan=399&amp;src=guide-2026-12-08-issue-015">See $399 Sprint &amp; Agency Pricing →</a>
+        <a class="cta-btn cta-vps" href="/migrate?plan=49&amp;src=guide-2026-12-08-issue-015#request-form">Start With $49 Stack Audit →</a>
+        <a class="cta-btn cta-neutral" href="/migrate?plan=399&amp;src=guide-2026-12-08-issue-015">See $399 Sprint &amp; Agency Pricing →</a>
       </div>
     </div>
     </div>
@@ -165,15 +167,15 @@
       <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
         <a class="btn-primary" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
         <a class="cta-btn cta-neutral" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">All 42 Blueprints + Prod Docker ($19) →</a>
-        <a class="cta-btn cta-neutral" href="../index.html">Open Cost Calculator →</a>
+        <a class="cta-btn cta-neutral" href="/">Open Cost Calculator →</a>
       </div>
     </div>
   </main>
 
   <footer>
     <div class="container">
-      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="../about.html">About</a> · <a href="../benchmarks.html">Benchmarks</a> · <a href="../disclosure.html">Affiliate Disclosure</a> · <a href="../privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="../index.html">Cost Calculator</a> · <a href="../blueprints/index.html">JSON Templates</a> · <a href="../guides/index.html">Guides</a> · <a href="../migrate.html">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
-      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="../disclosure.html">Read full FTC &amp; editorial policy →</a></p>
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="/about">About</a> · <a href="/radar">Shutdown Radar</a> · <a href="/benchmarks">Benchmarks</a> · <a href="/disclosure">Affiliate Disclosure</a> · <a href="/privacy">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="/">Cost Calculator</a> · <a href="/blueprints/">JSON Templates</a> · <a href="/guides/">Guides</a> · <a href="/migrate">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="/disclosure">Read full FTC &amp; editorial policy →</a></p>
     </div>
   </footer>
   <div id="postDlModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="postDlTitle" onclick="if(event.target===this)closePostDlModal()">
@@ -186,8 +188,8 @@
       <div class="modal-step">
         <div class="modal-step-title">Step 1 // Launch Runtime (Partner Perks Included)</div>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <a id="postDlMakeBtn" class="cta-btn cta-make" href="../go/make.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
-          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="../go/vps.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
+          <a id="postDlMakeBtn" class="cta-btn cta-make" href="/go/make?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
+          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="/go/vps?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
         </div>
       </div>
 
@@ -195,7 +197,7 @@
         <div class="modal-step-title">Step 2 // Weekly Cost-Verified FinOps Blueprints</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="btn-primary" style="flex:1;min-width:200px;" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
-          <a class="cta-btn cta-neutral" href="../github/index.html" target="_blank" rel="noopener">GitHub Repo ↗</a>
+          <a class="cta-btn cta-neutral" href="/github/" target="_blank" rel="noopener">GitHub Repo ↗</a>
         </div>
       </div>
 
@@ -204,7 +206,7 @@
         <a class="cta-btn cta-neutral" style="display:block;width:100%;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Get All 42 Blueprints + 2026 Setup Guide ($19) →</a>
       </div>
 
-      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="../migrate.html?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
+      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="/migrate?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
     </div>
   </div>
   <script>

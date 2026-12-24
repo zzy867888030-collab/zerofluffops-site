@@ -21,7 +21,7 @@
 <body>
   <header class="site-header">
     <nav class="swiss-nav" aria-label="Primary navigation">
-      <a class="brand-cell" href="../index.html">
+      <a class="brand-cell" href="/">
         <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
           <rect width="64" height="64" rx="4" fill="#18181B"/>
           <path d="M18 18 H46 L24 46 H46" fill="none" stroke="#F4F4F0" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter"/>
@@ -31,29 +31,31 @@
         <span>ZERO-FLUFF OPS<span class="brand-sub"> // FINOPS LAB</span></span>
       </a>
       <div class="nav-cells">
-        <a class="nav-cell" href="../index.html"><span class="nav-idx">01</span>Calculator</a>
-        <a class="nav-cell" href="../audit.html"><span class="nav-idx">02</span>JSON Audit</a>
-        <a class="nav-cell" href="../blueprints/index.html"><span class="nav-idx">03</span>Blueprints (42)</a>
-        <a class="nav-cell" href="../migrate.html"><span class="nav-idx">04</span>Migrate ($49+)</a>
+        <a class="nav-cell" href="/"><span class="nav-idx">01</span>Calculator</a>
+        <a class="nav-cell" href="/audit"><span class="nav-idx">02</span>JSON Audit</a>
+        <a class="nav-cell" href="/radar"><span class="nav-idx">03</span>Radar</a>
+        <a class="nav-cell" href="/blueprints/"><span class="nav-idx">04</span>Blueprints (42)</a>
+        <a class="nav-cell" href="/migrate"><span class="nav-idx">05</span>Migrate ($49+)</a>
       </div>
       <a class="nav-cta-cell" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe →</a>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNavDrawer" onclick="var d=document.getElementById('mobileNavDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'CLOSE':'MENU';">MENU</button>
     </nav>
     <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
-      <a href="../index.html"><span>01 Calculator</span><span>→</span></a>
-      <a href="../audit.html"><span>02 JSON Audit</span><span>→</span></a>
-      <a href="../blueprints/index.html"><span>03 Blueprints (42)</span><span>→</span></a>
-      <a href="../migrate.html"><span>04 Migrate ($49+)</span><span>→</span></a>
-      <a href="../benchmarks.html"><span>05 Benchmarks</span><span>→</span></a>
-      <a class="active" href="../guides/index.html"><span>06 Guides</span><span>→</span></a>
-      <a href="../compare/make-vs-zapier.html"><span>07 Comparisons</span><span>→</span></a>
+      <a href="/"><span>01 Calculator</span><span>→</span></a>
+      <a href="/audit"><span>02 JSON Audit</span><span>→</span></a>
+      <a href="/radar"><span>03 Shutdown Radar</span><span>→</span></a>
+      <a href="/blueprints/"><span>04 Blueprints (42)</span><span>→</span></a>
+      <a href="/migrate"><span>05 Migrate ($49+)</span><span>→</span></a>
+      <a href="/benchmarks"><span>06 Benchmarks</span><span>→</span></a>
+      <a class="active" href="/guides/"><span>07 Guides</span><span>→</span></a>
+      <a href="/radar#all-comparisons"><span>08 Comparisons</span><span>→</span></a>
       <a class="mobile-cta" href="https://zerofluffops.substack.com" target="_blank" rel="noopener"><span>Subscribe Free</span><span>→</span></a>
     </div>
   </header>
 
   <main class="container article-wrap">
     <div class="editorial-sheet">
-      <p class="breadcrumb-meta"><a href="index.html">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-12</span></p>
+      <p class="breadcrumb-meta"><a href="/guides/">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-12</span></p>
       <h1>monday.com Raises Prices &amp; Meters AI at $0.01/Credit: Cut Costs 94%</h1>
       <p class="lead">monday.com raised Dec 2026 seat prices and bills AI Blocks at 8 credits ($0.08) and Agents at 50–250+ credits. Here is the 10-seat math + free Make &amp; n8n JSON.</p>
     <figure style="margin:18px 0 22px;">
@@ -69,8 +71,8 @@
         <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-12-12-issue-019-n8n-workflow.json', 'n8n')">⬇ Download n8n Workflow (.json)</button>
       </div>
       <div class="cta-strip" style="margin:12px 0 0;">
-        <a class="cta-btn cta-make" href="../go/make.html?src=bp-2026-12-12-issue-019" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
-        <a class="cta-btn cta-vps" href="../go/vps.html?src=bp-2026-12-12-issue-019" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
+        <a class="cta-btn cta-make" href="/go/make?src=bp-2026-12-12-issue-019" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
+        <a class="cta-btn cta-vps" href="/go/vps?src=bp-2026-12-12-issue-019" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
       </div>
     </div>
     <script>
@@ -95,17 +97,17 @@
         <li><strong>Option 1 — Native monday.com AI Credits (Overage on 10-Seat Pro):</strong></li>
         <li><strong>Credit Burn:</strong> (2,500 AI Block/Column actions × 8 credits = <strong>20,000 credits</strong>) + (500 intermediate monday Agent runs × 50 credits = <strong>25,000 credits</strong>) = <strong>45,000 AI credits/month</strong>.</li>
         <li><strong>Net Overage Cost:</strong> Subtracting a 10-seat Pro workspace&#x27;s ~15,000 bundled monthly credits leaves <strong>30,000 overage credits/month</strong> × $0.01/credit = <strong>$300.00/mo ($3,600/year)</strong> in extra AI credit buckets—<em>on top of</em> the newly raised <strong>$220.00/mo</strong> 10-seat Pro subscription (<strong>$520.00/mo total</strong>).</li>
-        <li><strong>Option 2 — <a href="../go/zapier.html?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">Zapier</a> Team/Pro (10,000 Tasks/Month) + BYO LLM API:</strong></li>
+        <li><strong>Option 2 — <a href="/go/zapier?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">Zapier</a> Team/Pro (10,000 Tasks/Month) + BYO LLM API:</strong></li>
         <li><strong>Task Burn:</strong> 2,500 items × 4 steps (monday webhook → loop-guard filter → LLM JSON extraction → monday GraphQL column update) = <strong>10,000 tasks/month</strong>, requiring Zapier Team/Pro (10,000 tasks/mo) at <strong>$129.00/mo annual / $193.50/mo monthly</strong>.</li>
         <li><strong>BYO LLM API:</strong> 3,000 structured JSON extractions/briefs (~3,000 tokens/run) = <strong>~$5.00/mo</strong>.</li>
         <li><strong>Total:</strong> <strong>$134.00/mo annual / $198.50/mo monthly ($1,608/year)</strong> — cuts native $300/mo AI credit overages by 55%, but per-task billing still eats $129/mo before retries.</li>
-        <li><strong>Option 3 — Path A (No-Code Cloud): <a href="../go/make.html?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">Make.com</a> Core + BYO LLM API:</strong></li>
+        <li><strong>Option 3 — Path A (No-Code Cloud): <a href="/go/make?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">Make.com</a> Core + BYO LLM API:</strong></li>
         <li><strong>Op Burn:</strong> Keep monday.com strictly as your board UI and trigger a standard monday webhook on item creation or status change (consumes <strong>0 monday AI credits</strong>). With a step-2 filter blocking bot-authored edits (preventing infinite webhook loops) and blank descriptions, 2,500 runs × 4 modules = <strong>10,000 ops/mo</strong>, fitting inside <strong>1 Make Core pack</strong> (<strong>$12.00/mo annual / $16.00/mo monthly</strong>).</li>
-        <li><strong>BYO LLM API:</strong> <strong>~$5.00/mo</strong> (pair with <a href="../go/firecrawl.html?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">Firecrawl</a> only if your CRM brief also scrapes prospect websites into clean Markdown).</li>
+        <li><strong>BYO LLM API:</strong> <strong>~$5.00/mo</strong> (pair with <a href="/go/firecrawl?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">Firecrawl</a> only if your CRM brief also scrapes prospect websites into clean Markdown).</li>
         <li><strong>Total:</strong> <strong>$17.00/mo annual / $21.00/mo monthly ($204/year)</strong> — saves <strong>$283.00/mo ($3,396/year, 94% cut)</strong> vs. native $300/mo AI credit overages, with zero servers to maintain.</li>
-        <li><strong>Option 4 — Path B (Self-Hosted Scale): <a href="../go/vps.html?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + BYO LLM API + <a href="../go/uptimerobot.html?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free:</strong></li>
-        <li><strong>Execution Burn:</strong> 2,500–3,000 runs/month (scaling up to 15,000 runs/mo) runs flat on a small <a href="../go/vps.html?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> at <strong>$6.00/mo</strong> (vs. <a href="../go/n8n.html?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">n8n</a> Cloud Starter at <strong>$22.00/mo annual / $26.00/mo monthly</strong> for 2,500 executions).</li>
-        <li><strong>BYO LLM API + Monitoring:</strong> ~$5.00/mo + <strong>$0.00/mo</strong> <a href="../go/uptimerobot.html?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free (<code>/healthz</code> alerts).</li>
+        <li><strong>Option 4 — Path B (Self-Hosted Scale): <a href="/go/vps?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + BYO LLM API + <a href="/go/uptimerobot?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free:</strong></li>
+        <li><strong>Execution Burn:</strong> 2,500–3,000 runs/month (scaling up to 15,000 runs/mo) runs flat on a small <a href="/go/vps?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> at <strong>$6.00/mo</strong> (vs. <a href="/go/n8n?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">n8n</a> Cloud Starter at <strong>$22.00/mo annual / $26.00/mo monthly</strong> for 2,500 executions).</li>
+        <li><strong>BYO LLM API + Monitoring:</strong> ~$5.00/mo + <strong>$0.00/mo</strong> <a href="/go/uptimerobot?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free (<code>/healthz</code> alerts).</li>
         <li><strong>Total:</strong> <strong>$11.00/mo flat ($132/year)</strong> — saves <strong>$289.00/mo ($3,468/year, 96% cut)</strong> vs. native $300/mo AI credit overages.</li>
       </ul>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
@@ -113,10 +115,10 @@
       <p>Keep monday.com for team visibility and approvals, but stop paying $0.08 per AI column update and $0.50–$2.50 per Agent run:</p>
       <ol>
         <li><strong>Audit Top Credit Drains in AI Cost Center:</strong> Open <strong>Admin → Billing / AI Cost Center</strong>, inspect which boards, subitem automations, and monday Agents trigger the 80% threshold alert, and disable auto-running AI Columns on high-churn intake boards.</li>
-        <li><strong>Replace AI Blocks With One Standard Webhook:</strong> In your board&#x27;s <strong>Automations → Integrations</strong>, add <code>When an item is created (or status changes to Ready for Triage), send a webhook</code> pointing to <a href="../go/make.html?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">Make.com</a> or your <a href="../go/vps.html?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a>. Standard webhooks burn <strong>0 monday AI credits</strong>.</li>
+        <li><strong>Replace AI Blocks With One Standard Webhook:</strong> In your board&#x27;s <strong>Automations → Integrations</strong>, add <code>When an item is created (or status changes to Ready for Triage), send a webhook</code> pointing to <a href="/go/make?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">Make.com</a> or your <a href="/go/vps?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a>. Standard webhooks burn <strong>0 monday AI credits</strong>.</li>
         <li><strong>Add a Step-2 Loop Guard &amp; Noise Filter:</strong> Immediately drop events triggered by your own automation service account (<code>userId == BOT_USER_ID</code>), empty descriptions, or test items so writebacks never re-trigger an infinite billing loop.</li>
         <li><strong>Extract Strict JSON + Write Back via GraphQL:</strong> Call your BYO LLM API with a strict schema (<code>priority</code>, <code>category</code>, <code>summary</code>, <code>confidence_score</code>). When <code>confidence_score &gt;= 0.85</code>, update multiple monday columns in a single <code>change_multiple_column_values</code> GraphQL mutation; route anything below <code>0.85</code> to a Slack review channel.</li>
-        <li><strong>Monitor Webhook Health for $0:</strong> Point <a href="../go/uptimerobot.html?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free at your <a href="../go/vps.html?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> <code>/healthz</code> endpoint (or Make error webhook) so CRM lead triage never stalls silently.</li>
+        <li><strong>Monitor Webhook Health for $0:</strong> Point <a href="/go/uptimerobot?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free at your <a href="/go/vps?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> <code>/healthz</code> endpoint (or Make error webhook) so CRM lead triage never stalls silently.</li>
       </ol>
       <p>&gt; <strong>Download the Free Blueprints:</strong> Grab <code>make_blueprint.json</code> and <code>n8n_workflow.json</code> plus our live 2026 cost calculator at <a href="https://zerofluffops.com/guides/2026-12-12-issue-019.html" target="_blank" rel="noopener sponsored">Zero-Fluff Ops Issue #019 Guide</a>. Want us to audit your monday.com AI Credit burn or migrate your automations? See our <a href="https://zerofluffops.com/migrate.html" target="_blank" rel="noopener sponsored">$49 Stack FinOps Audit, $399 48h Migration Sprint, or $149/mo Managed n8n VPS Ops</a>.</p>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
@@ -124,16 +126,16 @@
       <p>Every setup carries a real operational tradeoff:</p>
       <ul>
         <li><strong>Native monday.com AI Credits ($300/mo overage) — The Honest Con:</strong> Zero external API keys or webhook setup required for non-technical managers, yet 8 credits per AI Column/subitem and 50–250+ credits per Agent run make high-volume ops 18x–27x pricier than BYO APIs.</li>
-        <li><strong><a href="../go/make.html?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">Make.com</a> Core ($17/mo total) — The Downside:</strong> Fastest visual setup with zero server upkeep, but per-operation billing climbs fast if a noisy board fires webhooks on every keystroke or status edit without a strict step-2 loop guard.</li>
-        <li><strong><a href="../go/vps.html?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> ($11/mo total) — The Catch:</strong> Unbeatable <strong>$6/mo</strong> flat infrastructure math for subitem batching and multi-step CRM enrichment, yet <em>you</em> own Docker updates, monday API token rotation, and VPS backups.</li>
-        <li><strong><a href="../go/zapier.html?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">Zapier</a> Team/Pro ($134/mo total) — The Tradeoff:</strong> Cleanest pre-built monday.com triggers for small teams, but paying $129/mo for 10,000 tasks costs 7x–12x more than Make Core or self-hosted n8n.</li>
+        <li><strong><a href="/go/make?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">Make.com</a> Core ($17/mo total) — The Downside:</strong> Fastest visual setup with zero server upkeep, but per-operation billing climbs fast if a noisy board fires webhooks on every keystroke or status edit without a strict step-2 loop guard.</li>
+        <li><strong><a href="/go/vps?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> ($11/mo total) — The Catch:</strong> Unbeatable <strong>$6/mo</strong> flat infrastructure math for subitem batching and multi-step CRM enrichment, yet <em>you</em> own Docker updates, monday API token rotation, and VPS backups.</li>
+        <li><strong><a href="/go/zapier?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">Zapier</a> Team/Pro ($134/mo total) — The Tradeoff:</strong> Cleanest pre-built monday.com triggers for small teams, but paying $129/mo for 10,000 tasks costs 7x–12x more than Make Core or self-hosted n8n.</li>
       </ul>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>Your 10-Minute Action Checklist Today</h2>
       <ul>
         <li>Open <strong>monday.com Admin → AI Cost Center</strong> right now to check whether AI Columns on subitem boards or monday Agents are pushing you past your bundled monthly credit pool.</li>
         <li>Pause auto-running AI Blocks on your highest-volume intake board and replace them with one standard webhook trigger (0 AI credits).</li>
-        <li>Import the free <a href="https://zerofluffops.com/guides/2026-12-12-issue-019.html" target="_blank" rel="noopener sponsored">Issue #019 Make &amp; n8n monday.com AI Offload JSON blueprints</a>, configure your <code>BOT_USER_ID</code> loop guard, and attach <a href="../go/uptimerobot.html?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free before your next billing cycle resets.</li>
+        <li>Import the free <a href="https://zerofluffops.com/guides/2026-12-12-issue-019.html" target="_blank" rel="noopener sponsored">Issue #019 Make &amp; n8n monday.com AI Offload JSON blueprints</a>, configure your <code>BOT_USER_ID</code> loop guard, and attach <a href="/go/uptimerobot?src=2026-12-12-issue-019" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free before your next billing cycle resets.</li>
       </ul>
       <p><em>Disclosure: Some links in this issue are affiliate links (including Make.com, Railway/VPS hosting, Firecrawl, UptimeRobot, n8n, and Zapier). If you sign up or upgrade through them, Zero-Fluff Ops may earn a commission at zero extra cost to you. All 2026 cost models are verified independently against public pricing tiers.</em></p>
 
@@ -152,8 +154,8 @@
         <li><strong>100% Ownership:</strong> Full importable JSON + optional $149/mo managed VPS ops.</li>
       </ul>
       <div class="cta-strip" style="margin-bottom:0;">
-        <a class="cta-btn cta-vps" href="../migrate.html?plan=49&amp;src=guide-2026-12-12-issue-019#request-form">Start With $49 Stack Audit →</a>
-        <a class="cta-btn cta-neutral" href="../migrate.html?plan=399&amp;src=guide-2026-12-12-issue-019">See $399 Sprint &amp; Agency Pricing →</a>
+        <a class="cta-btn cta-vps" href="/migrate?plan=49&amp;src=guide-2026-12-12-issue-019#request-form">Start With $49 Stack Audit →</a>
+        <a class="cta-btn cta-neutral" href="/migrate?plan=399&amp;src=guide-2026-12-12-issue-019">See $399 Sprint &amp; Agency Pricing →</a>
       </div>
     </div>
     </div>
@@ -164,15 +166,15 @@
       <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
         <a class="btn-primary" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
         <a class="cta-btn cta-neutral" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">All 42 Blueprints + Prod Docker ($19) →</a>
-        <a class="cta-btn cta-neutral" href="../index.html">Open Cost Calculator →</a>
+        <a class="cta-btn cta-neutral" href="/">Open Cost Calculator →</a>
       </div>
     </div>
   </main>
 
   <footer>
     <div class="container">
-      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="../about.html">About</a> · <a href="../benchmarks.html">Benchmarks</a> · <a href="../disclosure.html">Affiliate Disclosure</a> · <a href="../privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="../index.html">Cost Calculator</a> · <a href="../blueprints/index.html">JSON Templates</a> · <a href="../guides/index.html">Guides</a> · <a href="../migrate.html">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
-      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="../disclosure.html">Read full FTC &amp; editorial policy →</a></p>
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="/about">About</a> · <a href="/radar">Shutdown Radar</a> · <a href="/benchmarks">Benchmarks</a> · <a href="/disclosure">Affiliate Disclosure</a> · <a href="/privacy">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="/">Cost Calculator</a> · <a href="/blueprints/">JSON Templates</a> · <a href="/guides/">Guides</a> · <a href="/migrate">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="/disclosure">Read full FTC &amp; editorial policy →</a></p>
     </div>
   </footer>
   <div id="postDlModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="postDlTitle" onclick="if(event.target===this)closePostDlModal()">
@@ -185,8 +187,8 @@
       <div class="modal-step">
         <div class="modal-step-title">Step 1 // Launch Runtime (Partner Perks Included)</div>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <a id="postDlMakeBtn" class="cta-btn cta-make" href="../go/make.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
-          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="../go/vps.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
+          <a id="postDlMakeBtn" class="cta-btn cta-make" href="/go/make?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
+          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="/go/vps?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
         </div>
       </div>
 
@@ -194,7 +196,7 @@
         <div class="modal-step-title">Step 2 // Weekly Cost-Verified FinOps Blueprints</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="btn-primary" style="flex:1;min-width:200px;" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
-          <a class="cta-btn cta-neutral" href="../github/index.html" target="_blank" rel="noopener">GitHub Repo ↗</a>
+          <a class="cta-btn cta-neutral" href="/github/" target="_blank" rel="noopener">GitHub Repo ↗</a>
         </div>
       </div>
 
@@ -203,7 +205,7 @@
         <a class="cta-btn cta-neutral" style="display:block;width:100%;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Get All 42 Blueprints + 2026 Setup Guide ($19) →</a>
       </div>
 
-      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="../migrate.html?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
+      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="/migrate?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
     </div>
   </div>
   <script>

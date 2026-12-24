@@ -97,6 +97,17 @@ export default {
       return Response.redirect(`https://zerofluffops.com${url.pathname}${url.search}`, 301);
     }
 
+    // 301 permanent redirect legacy .html URLs to clean canonical paths (replaces Assets' default 307)
+    if (url.pathname === "/index.html") {
+      return Response.redirect(`https://zerofluffops.com/${url.search}`, 301);
+    }
+    if (url.pathname.endsWith("/index.html")) {
+      return Response.redirect(`https://zerofluffops.com${url.pathname.slice(0, -10)}${url.search}`, 301);
+    }
+    if (url.pathname.endsWith(".html")) {
+      return Response.redirect(`https://zerofluffops.com${url.pathname.slice(0, -5)}${url.search}`, 301);
+    }
+
     // CORS preflight for /api/*
     if (url.pathname.startsWith("/api/") && request.method === "OPTIONS") {
       return new Response(null, {

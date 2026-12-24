@@ -21,7 +21,7 @@
 <body>
   <header class="site-header">
     <nav class="swiss-nav" aria-label="Primary navigation">
-      <a class="brand-cell" href="../index.html">
+      <a class="brand-cell" href="/">
         <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
           <rect width="64" height="64" rx="4" fill="#18181B"/>
           <path d="M18 18 H46 L24 46 H46" fill="none" stroke="#F4F4F0" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter"/>
@@ -31,29 +31,31 @@
         <span>ZERO-FLUFF OPS<span class="brand-sub"> // FINOPS LAB</span></span>
       </a>
       <div class="nav-cells">
-        <a class="nav-cell" href="../index.html"><span class="nav-idx">01</span>Calculator</a>
-        <a class="nav-cell" href="../audit.html"><span class="nav-idx">02</span>JSON Audit</a>
-        <a class="nav-cell" href="../blueprints/index.html"><span class="nav-idx">03</span>Blueprints (42)</a>
-        <a class="nav-cell" href="../migrate.html"><span class="nav-idx">04</span>Migrate ($49+)</a>
+        <a class="nav-cell" href="/"><span class="nav-idx">01</span>Calculator</a>
+        <a class="nav-cell" href="/audit"><span class="nav-idx">02</span>JSON Audit</a>
+        <a class="nav-cell" href="/radar"><span class="nav-idx">03</span>Radar</a>
+        <a class="nav-cell" href="/blueprints/"><span class="nav-idx">04</span>Blueprints (42)</a>
+        <a class="nav-cell" href="/migrate"><span class="nav-idx">05</span>Migrate ($49+)</a>
       </div>
       <a class="nav-cta-cell" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe →</a>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNavDrawer" onclick="var d=document.getElementById('mobileNavDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'CLOSE':'MENU';">MENU</button>
     </nav>
     <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
-      <a href="../index.html"><span>01 Calculator</span><span>→</span></a>
-      <a href="../audit.html"><span>02 JSON Audit</span><span>→</span></a>
-      <a href="../blueprints/index.html"><span>03 Blueprints (42)</span><span>→</span></a>
-      <a href="../migrate.html"><span>04 Migrate ($49+)</span><span>→</span></a>
-      <a href="../benchmarks.html"><span>05 Benchmarks</span><span>→</span></a>
-      <a class="active" href="../guides/index.html"><span>06 Guides</span><span>→</span></a>
-      <a href="../compare/make-vs-zapier.html"><span>07 Comparisons</span><span>→</span></a>
+      <a href="/"><span>01 Calculator</span><span>→</span></a>
+      <a href="/audit"><span>02 JSON Audit</span><span>→</span></a>
+      <a href="/radar"><span>03 Shutdown Radar</span><span>→</span></a>
+      <a href="/blueprints/"><span>04 Blueprints (42)</span><span>→</span></a>
+      <a href="/migrate"><span>05 Migrate ($49+)</span><span>→</span></a>
+      <a href="/benchmarks"><span>06 Benchmarks</span><span>→</span></a>
+      <a class="active" href="/guides/"><span>07 Guides</span><span>→</span></a>
+      <a href="/radar#all-comparisons"><span>08 Comparisons</span><span>→</span></a>
       <a class="mobile-cta" href="https://zerofluffops.substack.com" target="_blank" rel="noopener"><span>Subscribe Free</span><span>→</span></a>
     </div>
   </header>
 
   <main class="container article-wrap">
     <div class="editorial-sheet">
-      <p class="breadcrumb-meta"><a href="index.html">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-09</span></p>
+      <p class="breadcrumb-meta"><a href="/guides/">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-09</span></p>
       <h1>HubSpot Credits ($0.01/Credit) vs. Make &amp; n8n: Cut Breeze AI Costs 92%</h1>
       <p class="lead">HubSpot lowered email credit rates Dec 1, but Breeze Agents still burn 10–100 credits/action ($0.10–$1.00). Here is the 1,500-lead math + free Make &amp; n8n JSON.</p>
     <figure style="margin:18px 0 22px;">
@@ -69,8 +71,8 @@
         <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-12-09-issue-016-n8n-workflow.json', 'n8n')">⬇ Download n8n Workflow (.json)</button>
       </div>
       <div class="cta-strip" style="margin:12px 0 0;">
-        <a class="cta-btn cta-make" href="../go/make.html?src=bp-2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
-        <a class="cta-btn cta-vps" href="../go/vps.html?src=bp-2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
+        <a class="cta-btn cta-make" href="/go/make?src=bp-2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
+        <a class="cta-btn cta-vps" href="/go/vps?src=bp-2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
       </div>
     </div>
     <script>
@@ -95,17 +97,17 @@
         <li><strong>Option 1 — Native HubSpot Credits Overages (Pay-As-You-Go / Packs):</strong></li>
         <li><strong>Credit Burn:</strong> 75,000 credits used − 3,000 included on Professional = 72,000 overage credits × $0.01 = <strong>$720.00/mo</strong>.</li>
         <li><strong>Total Overage Bill:</strong> <strong>$720.00/mo ($8,640/year)</strong> <em>on top of</em> your base HubSpot Professional seat licenses.</li>
-        <li><strong>Option 2 — <a href="../go/zapier.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Zapier</a> Team/Pro (10,000 Tasks/Month) + BYO APIs:</strong></li>
+        <li><strong>Option 2 — <a href="/go/zapier?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Zapier</a> Team/Pro (10,000 Tasks/Month) + BYO APIs:</strong></li>
         <li><strong>Task Burn:</strong> Offloading 1,800 CRM/support webhooks through a 5-step Zap = <strong>9,000 tasks/mo</strong>, requiring Zapier Team/Pro (10,000 tasks/mo) at <strong>$129.00/mo annual / $193.50/mo monthly</strong>.</li>
-        <li><strong>BYO Tool Stack:</strong> <a href="../go/firecrawl.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Firecrawl</a> ($16/mo) + <a href="../go/emaillistverify.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">EmailListVerify</a> ($15/mo) + <a href="../go/woodpecker.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Woodpecker</a> ($29/mo) + fast BYO LLM API (~$8/mo) = <strong>$68.00/mo</strong>.</li>
+        <li><strong>BYO Tool Stack:</strong> <a href="/go/firecrawl?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Firecrawl</a> ($16/mo) + <a href="/go/emaillistverify?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">EmailListVerify</a> ($15/mo) + <a href="/go/woodpecker?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Woodpecker</a> ($29/mo) + fast BYO LLM API (~$8/mo) = <strong>$68.00/mo</strong>.</li>
         <li><strong>Total:</strong> <strong>$197.00/mo annual ($2,364/year)</strong> — cuts overages by 73%, but per-task billing still eats $129/mo.</li>
-        <li><strong>Option 3 — Path A (No-Code Cloud): <a href="../go/make.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Make.com</a> Core + BYO Research &amp; Outbound Stack:</strong></li>
+        <li><strong>Option 3 — Path A (No-Code Cloud): <a href="/go/make?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Make.com</a> Core + BYO Research &amp; Outbound Stack:</strong></li>
         <li><strong>Op Burn:</strong> HubSpot CRM webhooks push contact and ticket payloads directly to Make (consuming <strong>0 HubSpot Credits</strong>). With an early step-2 filter dropping free-mail and duplicate contacts, 1,800 events × 4 modules = <strong>7,200 ops/mo</strong>, fitting inside <strong>1 Make Core pack</strong> (10,000 ops/mo at <strong>$12.00/mo annual / $16.00/mo monthly</strong>).</li>
-        <li><strong>BYO Stack:</strong> <a href="../go/firecrawl.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Firecrawl</a> ($16/mo live company research) + <a href="../go/emaillistverify.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">EmailListVerify</a> ($15/mo bounce protection) + <a href="../go/woodpecker.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Woodpecker</a> ($29/mo B2B sequencing) + fast BYO LLM API (~$8/mo for triage/drafting; or pair with <a href="../go/algomo.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Algomo</a> for hosted AI support).</li>
+        <li><strong>BYO Stack:</strong> <a href="/go/firecrawl?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Firecrawl</a> ($16/mo live company research) + <a href="/go/emaillistverify?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">EmailListVerify</a> ($15/mo bounce protection) + <a href="/go/woodpecker?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Woodpecker</a> ($29/mo B2B sequencing) + fast BYO LLM API (~$8/mo for triage/drafting; or pair with <a href="/go/algomo?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Algomo</a> for hosted AI support).</li>
         <li><strong>Total:</strong> <strong>$80.00/mo annual / $84.00/mo monthly ($960/year)</strong> — saves <strong>$640.00/mo ($7,680/year, 89% cut)</strong> vs. HubSpot Credit overages, with zero servers to manage.</li>
-        <li><strong>Option 4 — Path B (Self-Hosted Scale): <a href="../go/vps.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + BYO APIs + <a href="../go/uptimerobot.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free:</strong></li>
-        <li><strong>Execution Burn:</strong> 1,800–15,000 multi-step CRM webhook executions/month runs flat on a small <a href="../go/vps.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> at <strong>$6.00/mo</strong> (vs. <a href="../go/n8n.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">n8n</a> Cloud Starter at <strong>$22.00/mo annual / $26.00/mo monthly</strong> for 2,500 executions).</li>
-        <li><strong>BYO Stack + Monitoring:</strong> <a href="../go/firecrawl.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Firecrawl</a> ($16/mo) + <a href="../go/emaillistverify.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">EmailListVerify</a> ($15/mo) + BYO LLM API (~$8/mo) + dedicated transactional/outbound SMTP ($14/mo) + <strong>$0.00/mo</strong> <a href="../go/uptimerobot.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free (<code>/healthz</code> alerts).</li>
+        <li><strong>Option 4 — Path B (Self-Hosted Scale): <a href="/go/vps?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + BYO APIs + <a href="/go/uptimerobot?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free:</strong></li>
+        <li><strong>Execution Burn:</strong> 1,800–15,000 multi-step CRM webhook executions/month runs flat on a small <a href="/go/vps?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> at <strong>$6.00/mo</strong> (vs. <a href="/go/n8n?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">n8n</a> Cloud Starter at <strong>$22.00/mo annual / $26.00/mo monthly</strong> for 2,500 executions).</li>
+        <li><strong>BYO Stack + Monitoring:</strong> <a href="/go/firecrawl?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Firecrawl</a> ($16/mo) + <a href="/go/emaillistverify?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">EmailListVerify</a> ($15/mo) + BYO LLM API (~$8/mo) + dedicated transactional/outbound SMTP ($14/mo) + <strong>$0.00/mo</strong> <a href="/go/uptimerobot?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free (<code>/healthz</code> alerts).</li>
         <li><strong>Total:</strong> <strong>$59.00/mo flat ($708/year)</strong> — saves <strong>$661.00/mo ($7,932/year, 92% cut)</strong> vs. HubSpot Credit overages.</li>
       </ul>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
@@ -113,10 +115,10 @@
       <p>Keep HubSpot as your system of record, but stop paying $0.10–$1.00 per automated AI action. Run this exact sequence:</p>
       <ol>
         <li><strong>Set a Hard Monthly Credit Cap in HubSpot Billing:</strong> Go to <strong>Settings → Account &amp; Billing → Usage &amp; Limits → HubSpot Credits</strong> and enable a strict monthly credit cap (and disable legacy auto-upgrades if your portal predates Sept 16, 2026) so a list import cannot trigger a $500+ bill.</li>
-        <li><strong>Trigger on Native HubSpot Webhooks Instead of Breeze Agents:</strong> Configure a lightweight HubSpot Private App webhook for <code>contact.creation</code> and <code>ticket.creation</code> pointing to <a href="../go/make.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Make.com</a> or your <a href="../go/vps.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a>. Native webhooks consume <strong>0 HubSpot Credits</strong>.</li>
+        <li><strong>Trigger on Native HubSpot Webhooks Instead of Breeze Agents:</strong> Configure a lightweight HubSpot Private App webhook for <code>contact.creation</code> and <code>ticket.creation</code> pointing to <a href="/go/make?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Make.com</a> or your <a href="/go/vps?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a>. Native webhooks consume <strong>0 HubSpot Credits</strong>.</li>
         <li><strong>Filter Low-Value Contacts at Step 2:</strong> Drop disposable domains, personal Gmail/Yahoo signups, and records already tagged <code>enriched_by_ops = true</code> before calling any paid enrichment or LLM endpoint.</li>
-        <li><strong>Run the 3-Layer Research &amp; Verification Waterfall:</strong> Scrape the prospect&#x27;s live domain via <a href="../go/firecrawl.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Firecrawl</a> for clean Markdown context, verify deliverability with <a href="../go/emaillistverify.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">EmailListVerify</a>, generate a personalized icebreaker or support reply via your own LLM key (~$0.004/call), write structured fields back via HubSpot&#x27;s CRM v3 API, and push qualified leads into <a href="../go/woodpecker.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Woodpecker</a> (or route support tickets through <a href="../go/algomo.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Algomo</a>.</li>
-        <li><strong>Monitor Webhook Uptime for $0:</strong> Point <a href="../go/uptimerobot.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free at your <a href="../go/vps.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> <code>/healthz</code> URL (or Make error webhook) so CRM syncs never fail silently during a campaign launch.</li>
+        <li><strong>Run the 3-Layer Research &amp; Verification Waterfall:</strong> Scrape the prospect&#x27;s live domain via <a href="/go/firecrawl?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Firecrawl</a> for clean Markdown context, verify deliverability with <a href="/go/emaillistverify?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">EmailListVerify</a>, generate a personalized icebreaker or support reply via your own LLM key (~$0.004/call), write structured fields back via HubSpot&#x27;s CRM v3 API, and push qualified leads into <a href="/go/woodpecker?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Woodpecker</a> (or route support tickets through <a href="/go/algomo?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Algomo</a>.</li>
+        <li><strong>Monitor Webhook Uptime for $0:</strong> Point <a href="/go/uptimerobot?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free at your <a href="/go/vps?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> <code>/healthz</code> URL (or Make error webhook) so CRM syncs never fail silently during a campaign launch.</li>
       </ol>
       <p>&gt; <strong>Download the Free Importable Blueprints:</strong> Grab both <code>make_blueprint.json</code> (HubSpot webhook filter → Firecrawl + EmailListVerify + BYO LLM → HubSpot CRM v3 writeback) and <code>n8n_workflow.json</code> (self-hosted lead &amp; ticket router + Woodpecker/CRM sync) plus our live 2026 cost calculator at <a href="https://zerofluffops.com/guides/2026-12-09-issue-016.html" target="_blank" rel="noopener sponsored">Zero-Fluff Ops Issue #016 Guide</a>. Want our team to audit your HubSpot credit burn or migrate your Breeze workflows in 48 hours? See our <a href="https://zerofluffops.com/migrate.html" target="_blank" rel="noopener sponsored">$49 Stack FinOps Audit, $399 48h Migration Sprint, or $149/mo Managed n8n VPS Ops</a>.</p>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
@@ -124,16 +126,16 @@
       <p>Every architecture comes with a real tradeoff:</p>
       <ul>
         <li><strong>Native HubSpot Breeze Agents ($720/mo overage) — The Honest Con:</strong> Zero external API keys and native CRM timeline attribution, yet paying $1.00 per Prospecting lead and $0.50 per resolved ticket adds up fast once your 3,000 monthly Pro credits disappear.</li>
-        <li><strong><a href="../go/make.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Make.com</a> Core ($80/mo total) — The Downside:</strong> Fastest visual setup with zero Docker maintenance, but per-operation billing can climb if a bulk CSV import fires 20,000 <code>contact.creation</code> webhooks without a step-2 filter.</li>
-        <li><strong><a href="../go/vps.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> ($59/mo total) — The Catch:</strong> Best flat <strong>$6/mo</strong> infrastructure math for multi-step enrichment loops and RAG support routing, yet <em>you</em> own Docker updates, HubSpot Private App token rotation, and backups.</li>
-        <li><strong><a href="../go/zapier.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Zapier</a> Team/Pro ($197/mo total) — The Tradeoff:</strong> Cleanest plug-and-play HubSpot templates for non-technical marketers, but paying $129/mo for 9,000 routine webhook tasks leaves $1,400+/year on the table vs. Make or n8n.</li>
+        <li><strong><a href="/go/make?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Make.com</a> Core ($80/mo total) — The Downside:</strong> Fastest visual setup with zero Docker maintenance, but per-operation billing can climb if a bulk CSV import fires 20,000 <code>contact.creation</code> webhooks without a step-2 filter.</li>
+        <li><strong><a href="/go/vps?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> ($59/mo total) — The Catch:</strong> Best flat <strong>$6/mo</strong> infrastructure math for multi-step enrichment loops and RAG support routing, yet <em>you</em> own Docker updates, HubSpot Private App token rotation, and backups.</li>
+        <li><strong><a href="/go/zapier?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Zapier</a> Team/Pro ($197/mo total) — The Tradeoff:</strong> Cleanest plug-and-play HubSpot templates for non-technical marketers, but paying $129/mo for 9,000 routine webhook tasks leaves $1,400+/year on the table vs. Make or n8n.</li>
       </ul>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>Your 10-Minute Action Checklist Today</h2>
       <ul>
         <li>Open <strong>HubSpot Settings → Account &amp; Billing → Usage &amp; Limits</strong> right now to check whether your portal is on <strong>pay-as-you-go</strong> or <strong>auto-upgrade</strong>, and lock in a hard monthly credit ceiling.</li>
         <li>Audit which Breeze agent (Prospecting, Customer, or Data Agent) is burning &gt;70% of your monthly pool, and pause it on non-ICP or free-mail segments.</li>
-        <li>Import the free <a href="https://zerofluffops.com/guides/2026-12-09-issue-016.html" target="_blank" rel="noopener sponsored">Issue #016 Make &amp; n8n HubSpot Offload JSON blueprints</a>, plug in your <a href="../go/firecrawl.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Firecrawl</a> + <a href="../go/emaillistverify.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">EmailListVerify</a> + LLM keys, and attach <a href="../go/uptimerobot.html?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free.</li>
+        <li>Import the free <a href="https://zerofluffops.com/guides/2026-12-09-issue-016.html" target="_blank" rel="noopener sponsored">Issue #016 Make &amp; n8n HubSpot Offload JSON blueprints</a>, plug in your <a href="/go/firecrawl?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">Firecrawl</a> + <a href="/go/emaillistverify?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">EmailListVerify</a> + LLM keys, and attach <a href="/go/uptimerobot?src=2026-12-09-issue-016" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free.</li>
       </ul>
       <p><em>Disclosure: Some links in this issue are affiliate links (including Make.com, Railway/VPS hosting, Firecrawl, EmailListVerify, Woodpecker, Algomo, UptimeRobot, n8n, and Zapier). If you sign up or upgrade through them, Zero-Fluff Ops may earn a commission at zero extra cost to you. All 2026 cost models are verified independently against public pricing tiers.</em></p>
 
@@ -152,8 +154,8 @@
         <li><strong>100% Ownership:</strong> Full importable JSON + optional $149/mo managed VPS ops.</li>
       </ul>
       <div class="cta-strip" style="margin-bottom:0;">
-        <a class="cta-btn cta-vps" href="../migrate.html?plan=49&amp;src=guide-2026-12-09-issue-016#request-form">Start With $49 Stack Audit →</a>
-        <a class="cta-btn cta-neutral" href="../migrate.html?plan=399&amp;src=guide-2026-12-09-issue-016">See $399 Sprint &amp; Agency Pricing →</a>
+        <a class="cta-btn cta-vps" href="/migrate?plan=49&amp;src=guide-2026-12-09-issue-016#request-form">Start With $49 Stack Audit →</a>
+        <a class="cta-btn cta-neutral" href="/migrate?plan=399&amp;src=guide-2026-12-09-issue-016">See $399 Sprint &amp; Agency Pricing →</a>
       </div>
     </div>
     </div>
@@ -164,15 +166,15 @@
       <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
         <a class="btn-primary" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
         <a class="cta-btn cta-neutral" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">All 42 Blueprints + Prod Docker ($19) →</a>
-        <a class="cta-btn cta-neutral" href="../index.html">Open Cost Calculator →</a>
+        <a class="cta-btn cta-neutral" href="/">Open Cost Calculator →</a>
       </div>
     </div>
   </main>
 
   <footer>
     <div class="container">
-      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="../about.html">About</a> · <a href="../benchmarks.html">Benchmarks</a> · <a href="../disclosure.html">Affiliate Disclosure</a> · <a href="../privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="../index.html">Cost Calculator</a> · <a href="../blueprints/index.html">JSON Templates</a> · <a href="../guides/index.html">Guides</a> · <a href="../migrate.html">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
-      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="../disclosure.html">Read full FTC &amp; editorial policy →</a></p>
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="/about">About</a> · <a href="/radar">Shutdown Radar</a> · <a href="/benchmarks">Benchmarks</a> · <a href="/disclosure">Affiliate Disclosure</a> · <a href="/privacy">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="/">Cost Calculator</a> · <a href="/blueprints/">JSON Templates</a> · <a href="/guides/">Guides</a> · <a href="/migrate">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="/disclosure">Read full FTC &amp; editorial policy →</a></p>
     </div>
   </footer>
   <div id="postDlModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="postDlTitle" onclick="if(event.target===this)closePostDlModal()">
@@ -185,8 +187,8 @@
       <div class="modal-step">
         <div class="modal-step-title">Step 1 // Launch Runtime (Partner Perks Included)</div>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <a id="postDlMakeBtn" class="cta-btn cta-make" href="../go/make.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
-          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="../go/vps.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
+          <a id="postDlMakeBtn" class="cta-btn cta-make" href="/go/make?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
+          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="/go/vps?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
         </div>
       </div>
 
@@ -194,7 +196,7 @@
         <div class="modal-step-title">Step 2 // Weekly Cost-Verified FinOps Blueprints</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="btn-primary" style="flex:1;min-width:200px;" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
-          <a class="cta-btn cta-neutral" href="../github/index.html" target="_blank" rel="noopener">GitHub Repo ↗</a>
+          <a class="cta-btn cta-neutral" href="/github/" target="_blank" rel="noopener">GitHub Repo ↗</a>
         </div>
       </div>
 
@@ -203,7 +205,7 @@
         <a class="cta-btn cta-neutral" style="display:block;width:100%;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Get All 42 Blueprints + 2026 Setup Guide ($19) →</a>
       </div>
 
-      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="../migrate.html?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
+      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="/migrate?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
     </div>
   </div>
   <script>

@@ -43,7 +43,7 @@
 <body>
   <header class="site-header">
     <nav class="swiss-nav" aria-label="Primary navigation">
-      <a class="brand-cell" href="index.html">
+      <a class="brand-cell" href="/">
         <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
           <rect width="64" height="64" rx="4" fill="#18181B"/>
           <path d="M18 18 H46 L24 46 H46" fill="none" stroke="#F4F4F0" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter"/>
@@ -53,22 +53,24 @@
         <span>ZERO-FLUFF OPS<span class="brand-sub"> // FINOPS LAB</span></span>
       </a>
       <div class="nav-cells">
-        <a class="nav-cell" href="index.html"><span class="nav-idx">01</span>Calculator</a>
-        <a class="nav-cell" href="audit.html"><span class="nav-idx">02</span>JSON Audit</a>
-        <a class="nav-cell" href="blueprints/index.html"><span class="nav-idx">03</span>Blueprints (42)</a>
-        <a class="nav-cell" href="migrate.html"><span class="nav-idx">04</span>Migrate ($49+)</a>
+        <a class="nav-cell" href="/"><span class="nav-idx">01</span>Calculator</a>
+        <a class="nav-cell" href="/audit"><span class="nav-idx">02</span>JSON Audit</a>
+        <a class="nav-cell" href="/radar"><span class="nav-idx">03</span>Radar</a>
+        <a class="nav-cell" href="/blueprints/"><span class="nav-idx">04</span>Blueprints (42)</a>
+        <a class="nav-cell" href="/migrate"><span class="nav-idx">05</span>Migrate ($49+)</a>
       </div>
       <a class="nav-cta-cell" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe →</a>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNavDrawer" onclick="var d=document.getElementById('mobileNavDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'CLOSE':'MENU';">MENU</button>
     </nav>
     <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
-      <a href="index.html"><span>01 Calculator</span><span>→</span></a>
-      <a href="audit.html"><span>02 JSON Audit</span><span>→</span></a>
-      <a href="blueprints/index.html"><span>03 Blueprints (42)</span><span>→</span></a>
-      <a href="migrate.html"><span>04 Migrate ($49+)</span><span>→</span></a>
-      <a href="benchmarks.html"><span>05 Benchmarks</span><span>→</span></a>
-      <a href="guides/index.html"><span>06 Guides</span><span>→</span></a>
-      <a href="compare/make-vs-zapier.html"><span>07 Comparisons</span><span>→</span></a>
+      <a href="/"><span>01 Calculator</span><span>→</span></a>
+      <a href="/audit"><span>02 JSON Audit</span><span>→</span></a>
+      <a href="/radar"><span>03 Shutdown Radar</span><span>→</span></a>
+      <a href="/blueprints/"><span>04 Blueprints (42)</span><span>→</span></a>
+      <a href="/migrate"><span>05 Migrate ($49+)</span><span>→</span></a>
+      <a href="/benchmarks"><span>06 Benchmarks</span><span>→</span></a>
+      <a href="/guides/"><span>07 Guides</span><span>→</span></a>
+      <a href="/radar#all-comparisons"><span>08 Comparisons</span><span>→</span></a>
       <a class="mobile-cta" href="https://zerofluffops.substack.com" target="_blank" rel="noopener"><span>Subscribe Free</span><span>→</span></a>
     </div>
   </header>
@@ -96,7 +98,7 @@
       <h2>Our Audience &amp; Distribution Channels</h2>
       <ul>
         <li><strong>B2B Decision Makers:</strong> RevOps managers, agency owners, and technical AI builders running 1,500 to 50,000+ monthly workflow executions.</li>
-        <li><strong>Organic SEO &amp; Interactive Tools:</strong> Permanent comparison guides and our live <a href="index.html">2026 Automation Cost Calculator</a> at <code>zerofluffops.com</code>.</li>
+        <li><strong>Organic SEO &amp; Interactive Tools:</strong> Permanent comparison guides and our live <a href="/">2026 Automation Cost Calculator</a> at <code>zerofluffops.com</code>.</li>
         <li><strong>Official n8n Verified Creator:</strong> 3 vetted production workflow templates published in the official <a href="https://n8n.io/creators/zoyoe/" target="_blank" rel="noopener">n8n.io Creator Library (zoyoe) ↗</a>.</li>
         <li><strong>Weekly FinOps Operator Brief:</strong> Deep-dive pricing alerts, migration recipes, and downloadable workflows published every Tuesday on <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Substack</a>.</li>
       </ul>
@@ -109,8 +111,8 @@
       <h2>Contact &amp; Partnerships</h2>
       <p>For vendor pricing corrections, B2B partnership inquiries, or custom migration scoping, email <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a>.</p>
       <div class="cta-strip" style="margin-top:18px;margin-bottom:14px;">
-        <a class="cta-btn cta-vps" href="index.html">Open 2026 Cost Calculator →</a>
-        <a class="cta-btn cta-neutral" href="blueprints/index.html">Browse 42 Free .JSON Blueprints →</a>
+        <a class="cta-btn cta-vps" href="/">Open 2026 Cost Calculator →</a>
+        <a class="cta-btn cta-neutral" href="/blueprints/">Browse 42 Free .JSON Blueprints →</a>
         <a class="cta-btn cta-neutral" href="https://n8n.io/creators/zoyoe/" target="_blank" rel="noopener">n8n.io Creator Profile ↗</a>
         <a class="cta-btn cta-make" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Get $19 Pro Production Kit →</a>
       </div>
@@ -120,8 +122,8 @@
   </main>
   <footer>
     <div class="container">
-      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="about.html">About</a> · <a href="benchmarks.html">Benchmarks</a> · <a href="disclosure.html">Affiliate Disclosure</a> · <a href="privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="index.html">Cost Calculator</a> · <a href="blueprints/index.html">JSON Templates</a> · <a href="guides/index.html">Guides</a> · <a href="migrate.html">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
-      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="disclosure.html">Read full FTC &amp; editorial policy →</a></p>
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="/about">About</a> · <a href="/radar">Shutdown Radar</a> · <a href="/benchmarks">Benchmarks</a> · <a href="/disclosure">Affiliate Disclosure</a> · <a href="/privacy">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="/">Cost Calculator</a> · <a href="/blueprints/">JSON Templates</a> · <a href="/guides/">Guides</a> · <a href="/migrate">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="/disclosure">Read full FTC &amp; editorial policy →</a></p>
     </div>
   </footer>
   <!-- Production Host Guard + Cloudflare Web Analytics (excludes workers.dev & localhost) -->

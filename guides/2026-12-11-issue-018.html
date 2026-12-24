@@ -21,7 +21,7 @@
 <body>
   <header class="site-header">
     <nav class="swiss-nav" aria-label="Primary navigation">
-      <a class="brand-cell" href="../index.html">
+      <a class="brand-cell" href="/">
         <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
           <rect width="64" height="64" rx="4" fill="#18181B"/>
           <path d="M18 18 H46 L24 46 H46" fill="none" stroke="#F4F4F0" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter"/>
@@ -31,29 +31,31 @@
         <span>ZERO-FLUFF OPS<span class="brand-sub"> // FINOPS LAB</span></span>
       </a>
       <div class="nav-cells">
-        <a class="nav-cell" href="../index.html"><span class="nav-idx">01</span>Calculator</a>
-        <a class="nav-cell" href="../audit.html"><span class="nav-idx">02</span>JSON Audit</a>
-        <a class="nav-cell" href="../blueprints/index.html"><span class="nav-idx">03</span>Blueprints (42)</a>
-        <a class="nav-cell" href="../migrate.html"><span class="nav-idx">04</span>Migrate ($49+)</a>
+        <a class="nav-cell" href="/"><span class="nav-idx">01</span>Calculator</a>
+        <a class="nav-cell" href="/audit"><span class="nav-idx">02</span>JSON Audit</a>
+        <a class="nav-cell" href="/radar"><span class="nav-idx">03</span>Radar</a>
+        <a class="nav-cell" href="/blueprints/"><span class="nav-idx">04</span>Blueprints (42)</a>
+        <a class="nav-cell" href="/migrate"><span class="nav-idx">05</span>Migrate ($49+)</a>
       </div>
       <a class="nav-cta-cell" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe →</a>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNavDrawer" onclick="var d=document.getElementById('mobileNavDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'CLOSE':'MENU';">MENU</button>
     </nav>
     <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
-      <a href="../index.html"><span>01 Calculator</span><span>→</span></a>
-      <a href="../audit.html"><span>02 JSON Audit</span><span>→</span></a>
-      <a href="../blueprints/index.html"><span>03 Blueprints (42)</span><span>→</span></a>
-      <a href="../migrate.html"><span>04 Migrate ($49+)</span><span>→</span></a>
-      <a href="../benchmarks.html"><span>05 Benchmarks</span><span>→</span></a>
-      <a class="active" href="../guides/index.html"><span>06 Guides</span><span>→</span></a>
-      <a href="../compare/make-vs-zapier.html"><span>07 Comparisons</span><span>→</span></a>
+      <a href="/"><span>01 Calculator</span><span>→</span></a>
+      <a href="/audit"><span>02 JSON Audit</span><span>→</span></a>
+      <a href="/radar"><span>03 Shutdown Radar</span><span>→</span></a>
+      <a href="/blueprints/"><span>04 Blueprints (42)</span><span>→</span></a>
+      <a href="/migrate"><span>05 Migrate ($49+)</span><span>→</span></a>
+      <a href="/benchmarks"><span>06 Benchmarks</span><span>→</span></a>
+      <a class="active" href="/guides/"><span>07 Guides</span><span>→</span></a>
+      <a href="/radar#all-comparisons"><span>08 Comparisons</span><span>→</span></a>
       <a class="mobile-cta" href="https://zerofluffops.substack.com" target="_blank" rel="noopener"><span>Subscribe Free</span><span>→</span></a>
     </div>
   </header>
 
   <main class="container article-wrap">
     <div class="editorial-sheet">
-      <p class="breadcrumb-meta"><a href="index.html">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-11</span></p>
+      <p class="breadcrumb-meta"><a href="/guides/">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-11</span></p>
       <h1>Microsoft Copilot Credits Jump 25% Jan 1: Cut Power Automate AI Costs 96%</h1>
       <p class="lead">AI Builder credits hit EOL Nov 1 and Copilot Credit packs jump from $200 to $250/mo on Jan 1, 2027. Here is the 5,000-page math + free Make &amp; n8n JSON.</p>
     <figure style="margin:18px 0 22px;">
@@ -69,8 +71,8 @@
         <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-12-11-issue-018-n8n-workflow.json', 'n8n')">⬇ Download n8n Workflow (.json)</button>
       </div>
       <div class="cta-strip" style="margin:12px 0 0;">
-        <a class="cta-btn cta-make" href="../go/make.html?src=bp-2026-12-11-issue-018" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
-        <a class="cta-btn cta-vps" href="../go/vps.html?src=bp-2026-12-11-issue-018" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
+        <a class="cta-btn cta-make" href="/go/make?src=bp-2026-12-11-issue-018" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
+        <a class="cta-btn cta-vps" href="/go/vps?src=bp-2026-12-11-issue-018" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
       </div>
     </div>
     <script>
@@ -96,17 +98,17 @@
         <li><strong>Credit Burn:</strong> 5,000 pages × 8 Copilot Credits/page = <strong>40,000 Copilot Credits/month</strong>.</li>
         <li><strong>2 Capacity Packs ($250/mo each):</strong> Because packs sell in 25,000-credit blocks, 40,000 credits requires 2 packs = <strong>$500.00/mo ($6,000/year)</strong>—up 25% from $400/mo before Jan 1, 2027—<em>on top of</em> your existing Power Automate licenses.</li>
         <li><strong>1 Capacity Pack + PAYG Overage ($0.01/credit):</strong> $250.00 + (15,000 overage credits × $0.01 = $150.00) = <strong>$400.00/mo ($4,800/year)</strong>.</li>
-        <li><strong>Option 2 — <a href="../go/zapier.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">Zapier</a> Team/Pro (10,000 Tasks/Month) + BYO Vision LLM API:</strong></li>
+        <li><strong>Option 2 — <a href="/go/zapier?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">Zapier</a> Team/Pro (10,000 Tasks/Month) + BYO Vision LLM API:</strong></li>
         <li><strong>Task Burn:</strong> 2,500 PDFs × 4 steps (Webhook trigger → fetch file → Vision LLM JSON extraction → write back to SharePoint/ERP) = <strong>10,000 tasks/month</strong>, requiring Zapier Team/Pro (10,000 tasks/mo) at <strong>$129.00/mo annual / $193.50/mo monthly</strong>.</li>
         <li><strong>BYO Vision LLM API:</strong> 5,000 pages processed via a fast multimodal LLM (~$0.002/page) = <strong>~$10.00/mo</strong>.</li>
         <li><strong>Total:</strong> <strong>$139.00/mo annual / $203.50/mo monthly ($1,668/year)</strong> — cuts 2-pack Copilot Credits by 72%, but per-task billing still eats $129/mo before retries.</li>
-        <li><strong>Option 3 — Path A (No-Code Cloud): <a href="../go/make.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">Make.com</a> Core + BYO Vision LLM API:</strong></li>
+        <li><strong>Option 3 — Path A (No-Code Cloud): <a href="/go/make?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">Make.com</a> Core + BYO Vision LLM API:</strong></li>
         <li><strong>Op Burn:</strong> Keep Power Automate as a lightweight trigger that fires a single standard HTTP webhook (consuming <strong>0 Copilot Credits</strong> and <strong>0 AI Builder credits</strong>). With a step-2 filter rejecting non-PDFs, zero-byte attachments, and duplicate file hashes, 2,500 documents × 4 modules = <strong>10,000 ops/mo</strong>, fitting inside <strong>1 Make Core pack</strong> (10,000 ops/mo at <strong>$12.00/mo annual / $16.00/mo monthly</strong>).</li>
-        <li><strong>BYO Vision LLM API:</strong> 5,000 pages (~$0.002/page) = <strong>~$10.00/mo</strong> (add <a href="../go/firecrawl.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">Firecrawl</a> only if you also scrape vendor billing portals into clean Markdown).</li>
+        <li><strong>BYO Vision LLM API:</strong> 5,000 pages (~$0.002/page) = <strong>~$10.00/mo</strong> (add <a href="/go/firecrawl?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">Firecrawl</a> only if you also scrape vendor billing portals into clean Markdown).</li>
         <li><strong>Total:</strong> <strong>$22.00/mo annual / $26.00/mo monthly ($264/year)</strong> — saves <strong>$478.00/mo ($5,736/year, 96% cut)</strong> vs. 2 Copilot Credit Packs and <strong>$378.00/mo ($4,536/year, 95% cut)</strong> vs. 1 Pack + PAYG, with zero servers to maintain.</li>
-        <li><strong>Option 4 — Path B (Self-Hosted Scale): <a href="../go/vps.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + BYO Vision LLM API + <a href="../go/uptimerobot.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free:</strong></li>
-        <li><strong>Execution Burn:</strong> 2,500 multi-page invoice runs/month (up to 15,000 runs/mo) runs flat on a small <a href="../go/vps.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> at <strong>$6.00/mo</strong> (vs. <a href="../go/n8n.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">n8n</a> Cloud Starter at <strong>$22.00/mo annual / $26.00/mo monthly</strong> for 2,500 executions).</li>
-        <li><strong>BYO Vision LLM API + Monitoring:</strong> ~$10.00/mo + <strong>$0.00/mo</strong> <a href="../go/uptimerobot.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free (<code>/healthz</code> alerts).</li>
+        <li><strong>Option 4 — Path B (Self-Hosted Scale): <a href="/go/vps?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + BYO Vision LLM API + <a href="/go/uptimerobot?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free:</strong></li>
+        <li><strong>Execution Burn:</strong> 2,500 multi-page invoice runs/month (up to 15,000 runs/mo) runs flat on a small <a href="/go/vps?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> at <strong>$6.00/mo</strong> (vs. <a href="/go/n8n?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">n8n</a> Cloud Starter at <strong>$22.00/mo annual / $26.00/mo monthly</strong> for 2,500 executions).</li>
+        <li><strong>BYO Vision LLM API + Monitoring:</strong> ~$10.00/mo + <strong>$0.00/mo</strong> <a href="/go/uptimerobot?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free (<code>/healthz</code> alerts).</li>
         <li><strong>Total:</strong> <strong>$16.00/mo flat ($192/year)</strong> — saves <strong>$484.00/mo ($5,808/year, 97% cut)</strong> vs. 2 Copilot Credit Packs and <strong>$384.00/mo ($4,608/year, 96% cut)</strong> vs. 1 Pack + PAYG.</li>
       </ul>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
@@ -114,10 +116,10 @@
       <p>Keep SharePoint, Outlook, and Power Automate as your Microsoft 365 intake layer, but stop paying 8 Copilot Credits per page for routine extraction:</p>
       <ol>
         <li><strong>Audit Expiring AI Builder Entitlements &amp; Disable Auto-Renew:</strong> Open <strong>Power Platform Admin Center → Licensing → Capacity</strong> to inspect peak monthly AI Builder consumption, verify your contract renewal cutoff, and turn off legacy AI Builder add-on auto-renewals before Jan 1.</li>
-        <li><strong>Swap AI Builder Actions for One Standard HTTP Webhook:</strong> In Power Automate, replace the <code>Extract information from invoices</code> AI Builder step with a single <code>HTTP POST</code> action sending the file URL, SharePoint item ID, and MIME type to <a href="../go/make.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">Make.com</a> or your <a href="../go/vps.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a>. Standard HTTP calls burn <strong>0 Copilot Credits</strong>.</li>
+        <li><strong>Swap AI Builder Actions for One Standard HTTP Webhook:</strong> In Power Automate, replace the <code>Extract information from invoices</code> AI Builder step with a single <code>HTTP POST</code> action sending the file URL, SharePoint item ID, and MIME type to <a href="/go/make?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">Make.com</a> or your <a href="/go/vps?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a>. Standard HTTP calls burn <strong>0 Copilot Credits</strong>.</li>
         <li><strong>Filter Non-PDFs &amp; Duplicate Hashes at Step 2:</strong> Reject inline email signatures (<code>.png</code>/<code>.jpg</code>), files over 15 MB, or already-processed SHA-256 hashes immediately so junk attachments never hit your LLM API or burn extra Make operations.</li>
         <li><strong>Extract Strict JSON + Confidence Gate:</strong> Send the document to your BYO Vision LLM with a strict schema (<code>vendor_name</code>, <code>invoice_number</code>, <code>total_amount</code>, <code>currency</code>, <code>confidence_score</code>). Auto-post to your ERP or SharePoint list when <code>confidence_score &gt;= 0.90</code>, and route anything below <code>0.90</code> to a Teams/Slack human-review queue.</li>
-        <li><strong>Monitor Webhook Uptime for $0:</strong> Point <a href="../go/uptimerobot.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free at your <a href="../go/vps.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> <code>/healthz</code> endpoint (or Make error webhook) so month-end invoice batches never stall silently.</li>
+        <li><strong>Monitor Webhook Uptime for $0:</strong> Point <a href="/go/uptimerobot?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free at your <a href="/go/vps?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> <code>/healthz</code> endpoint (or Make error webhook) so month-end invoice batches never stall silently.</li>
       </ol>
       <p>&gt; <strong>Download the Free Blueprints:</strong> Grab <code>make_blueprint.json</code> and <code>n8n_workflow.json</code> plus our live 2026 cost calculator at <a href="https://zerofluffops.com/guides/2026-12-11-issue-018.html" target="_blank" rel="noopener sponsored">Zero-Fluff Ops Issue #018 Guide</a>. Need a fast migration off AI Builder before Jan 1? See our <a href="https://zerofluffops.com/migrate.html" target="_blank" rel="noopener sponsored">$49 Stack FinOps Audit, $399 48h Migration Sprint, or $149/mo Managed n8n VPS Ops</a>.</p>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
@@ -125,16 +127,16 @@
       <p>Every architecture has a real tradeoff:</p>
       <ul>
         <li><strong>Native Microsoft Copilot Credits ($400–$500/mo) — The Honest Con:</strong> Easiest path for strict Microsoft-only compliance teams that cannot route PDFs outside their Azure tenant, yet 8 credits/page at the Jan 1 <strong>$250/pack</strong> rate makes high-volume document ops 25x–30x pricier than BYO APIs.</li>
-        <li><strong><a href="../go/make.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">Make.com</a> Core ($22/mo total) — The Downside:</strong> Zero Docker maintenance and rapid visual debugging, but per-operation billing climbs fast if an inbox loop sends hundreds of non-invoice attachments without a strict step-2 filter.</li>
-        <li><strong><a href="../go/vps.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> ($16/mo total) — The Catch:</strong> Unbeatable <strong>$6/mo</strong> flat infrastructure math for multi-page batching and custom ERP retries, yet <em>you</em> own Docker updates, Microsoft Graph token rotation, and encrypted backups.</li>
-        <li><strong><a href="../go/zapier.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">Zapier</a> Team/Pro ($139/mo total) — The Tradeoff:</strong> Cleanest pre-built Microsoft 365 connectors for non-technical ops leads, but paying $129/mo for 10,000 tasks costs 6x–8x more than Make Core or self-hosted n8n.</li>
+        <li><strong><a href="/go/make?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">Make.com</a> Core ($22/mo total) — The Downside:</strong> Zero Docker maintenance and rapid visual debugging, but per-operation billing climbs fast if an inbox loop sends hundreds of non-invoice attachments without a strict step-2 filter.</li>
+        <li><strong><a href="/go/vps?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> ($16/mo total) — The Catch:</strong> Unbeatable <strong>$6/mo</strong> flat infrastructure math for multi-page batching and custom ERP retries, yet <em>you</em> own Docker updates, Microsoft Graph token rotation, and encrypted backups.</li>
+        <li><strong><a href="/go/zapier?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">Zapier</a> Team/Pro ($139/mo total) — The Tradeoff:</strong> Cleanest pre-built Microsoft 365 connectors for non-technical ops leads, but paying $129/mo for 10,000 tasks costs 6x–8x more than Make Core or self-hosted n8n.</li>
       </ul>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>Your 10-Minute Action Checklist Today</h2>
       <ul>
         <li>Check <strong>Power Platform Admin Center → Licensing → Capacity</strong> right now to confirm when your seeded AI Builder credits expire and whether flows are about to hit Copilot Credit fallbacks.</li>
         <li>List your top 3 Power Automate flows using AI Builder document or prompt actions and measure their monthly page count.</li>
-        <li>Import the free <a href="https://zerofluffops.com/guides/2026-12-11-issue-018.html" target="_blank" rel="noopener sponsored">Issue #018 Make &amp; n8n Power Automate Offload JSON blueprints</a>, set your confidence gate to <code>0.90</code>, and attach <a href="../go/uptimerobot.html?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free before the Jan 1 price hike takes effect.</li>
+        <li>Import the free <a href="https://zerofluffops.com/guides/2026-12-11-issue-018.html" target="_blank" rel="noopener sponsored">Issue #018 Make &amp; n8n Power Automate Offload JSON blueprints</a>, set your confidence gate to <code>0.90</code>, and attach <a href="/go/uptimerobot?src=2026-12-11-issue-018" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free before the Jan 1 price hike takes effect.</li>
       </ul>
       <p><em>Disclosure: Some links in this issue are affiliate links (including Make.com, Railway/VPS hosting, Firecrawl, UptimeRobot, n8n, and Zapier). If you sign up or upgrade through them, Zero-Fluff Ops may earn a commission at zero extra cost to you. All 2026–2027 cost models are verified independently against public pricing tiers.</em></p>
 
@@ -153,8 +155,8 @@
         <li><strong>100% Ownership:</strong> Full importable JSON + optional $149/mo managed VPS ops.</li>
       </ul>
       <div class="cta-strip" style="margin-bottom:0;">
-        <a class="cta-btn cta-vps" href="../migrate.html?plan=49&amp;src=guide-2026-12-11-issue-018#request-form">Start With $49 Stack Audit →</a>
-        <a class="cta-btn cta-neutral" href="../migrate.html?plan=399&amp;src=guide-2026-12-11-issue-018">See $399 Sprint &amp; Agency Pricing →</a>
+        <a class="cta-btn cta-vps" href="/migrate?plan=49&amp;src=guide-2026-12-11-issue-018#request-form">Start With $49 Stack Audit →</a>
+        <a class="cta-btn cta-neutral" href="/migrate?plan=399&amp;src=guide-2026-12-11-issue-018">See $399 Sprint &amp; Agency Pricing →</a>
       </div>
     </div>
     </div>
@@ -165,15 +167,15 @@
       <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
         <a class="btn-primary" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
         <a class="cta-btn cta-neutral" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">All 42 Blueprints + Prod Docker ($19) →</a>
-        <a class="cta-btn cta-neutral" href="../index.html">Open Cost Calculator →</a>
+        <a class="cta-btn cta-neutral" href="/">Open Cost Calculator →</a>
       </div>
     </div>
   </main>
 
   <footer>
     <div class="container">
-      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="../about.html">About</a> · <a href="../benchmarks.html">Benchmarks</a> · <a href="../disclosure.html">Affiliate Disclosure</a> · <a href="../privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="../index.html">Cost Calculator</a> · <a href="../blueprints/index.html">JSON Templates</a> · <a href="../guides/index.html">Guides</a> · <a href="../migrate.html">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
-      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="../disclosure.html">Read full FTC &amp; editorial policy →</a></p>
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="/about">About</a> · <a href="/radar">Shutdown Radar</a> · <a href="/benchmarks">Benchmarks</a> · <a href="/disclosure">Affiliate Disclosure</a> · <a href="/privacy">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="/">Cost Calculator</a> · <a href="/blueprints/">JSON Templates</a> · <a href="/guides/">Guides</a> · <a href="/migrate">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="/disclosure">Read full FTC &amp; editorial policy →</a></p>
     </div>
   </footer>
   <div id="postDlModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="postDlTitle" onclick="if(event.target===this)closePostDlModal()">
@@ -186,8 +188,8 @@
       <div class="modal-step">
         <div class="modal-step-title">Step 1 // Launch Runtime (Partner Perks Included)</div>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <a id="postDlMakeBtn" class="cta-btn cta-make" href="../go/make.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
-          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="../go/vps.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
+          <a id="postDlMakeBtn" class="cta-btn cta-make" href="/go/make?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
+          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="/go/vps?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
         </div>
       </div>
 
@@ -195,7 +197,7 @@
         <div class="modal-step-title">Step 2 // Weekly Cost-Verified FinOps Blueprints</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="btn-primary" style="flex:1;min-width:200px;" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
-          <a class="cta-btn cta-neutral" href="../github/index.html" target="_blank" rel="noopener">GitHub Repo ↗</a>
+          <a class="cta-btn cta-neutral" href="/github/" target="_blank" rel="noopener">GitHub Repo ↗</a>
         </div>
       </div>
 
@@ -204,7 +206,7 @@
         <a class="cta-btn cta-neutral" style="display:block;width:100%;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Get All 42 Blueprints + 2026 Setup Guide ($19) →</a>
       </div>
 
-      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="../migrate.html?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
+      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="/migrate?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
     </div>
   </div>
   <script>

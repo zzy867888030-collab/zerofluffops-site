@@ -21,7 +21,7 @@
 <body>
   <header class="site-header">
     <nav class="swiss-nav" aria-label="Primary navigation">
-      <a class="brand-cell" href="../index.html">
+      <a class="brand-cell" href="/">
         <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
           <rect width="64" height="64" rx="4" fill="#18181B"/>
           <path d="M18 18 H46 L24 46 H46" fill="none" stroke="#F4F4F0" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter"/>
@@ -31,29 +31,31 @@
         <span>ZERO-FLUFF OPS<span class="brand-sub"> // FINOPS LAB</span></span>
       </a>
       <div class="nav-cells">
-        <a class="nav-cell" href="../index.html"><span class="nav-idx">01</span>Calculator</a>
-        <a class="nav-cell" href="../audit.html"><span class="nav-idx">02</span>JSON Audit</a>
-        <a class="nav-cell" href="../blueprints/index.html"><span class="nav-idx">03</span>Blueprints (42)</a>
-        <a class="nav-cell" href="../migrate.html"><span class="nav-idx">04</span>Migrate ($49+)</a>
+        <a class="nav-cell" href="/"><span class="nav-idx">01</span>Calculator</a>
+        <a class="nav-cell" href="/audit"><span class="nav-idx">02</span>JSON Audit</a>
+        <a class="nav-cell" href="/radar"><span class="nav-idx">03</span>Radar</a>
+        <a class="nav-cell" href="/blueprints/"><span class="nav-idx">04</span>Blueprints (42)</a>
+        <a class="nav-cell" href="/migrate"><span class="nav-idx">05</span>Migrate ($49+)</a>
       </div>
       <a class="nav-cta-cell" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe →</a>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNavDrawer" onclick="var d=document.getElementById('mobileNavDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'CLOSE':'MENU';">MENU</button>
     </nav>
     <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
-      <a href="../index.html"><span>01 Calculator</span><span>→</span></a>
-      <a href="../audit.html"><span>02 JSON Audit</span><span>→</span></a>
-      <a href="../blueprints/index.html"><span>03 Blueprints (42)</span><span>→</span></a>
-      <a href="../migrate.html"><span>04 Migrate ($49+)</span><span>→</span></a>
-      <a href="../benchmarks.html"><span>05 Benchmarks</span><span>→</span></a>
-      <a class="active" href="../guides/index.html"><span>06 Guides</span><span>→</span></a>
-      <a href="../compare/make-vs-zapier.html"><span>07 Comparisons</span><span>→</span></a>
+      <a href="/"><span>01 Calculator</span><span>→</span></a>
+      <a href="/audit"><span>02 JSON Audit</span><span>→</span></a>
+      <a href="/radar"><span>03 Shutdown Radar</span><span>→</span></a>
+      <a href="/blueprints/"><span>04 Blueprints (42)</span><span>→</span></a>
+      <a href="/migrate"><span>05 Migrate ($49+)</span><span>→</span></a>
+      <a href="/benchmarks"><span>06 Benchmarks</span><span>→</span></a>
+      <a class="active" href="/guides/"><span>07 Guides</span><span>→</span></a>
+      <a href="/radar#all-comparisons"><span>08 Comparisons</span><span>→</span></a>
       <a class="mobile-cta" href="https://zerofluffops.substack.com" target="_blank" rel="noopener"><span>Subscribe Free</span><span>→</span></a>
     </div>
   </header>
 
   <main class="container article-wrap">
     <div class="editorial-sheet">
-      <p class="breadcrumb-meta"><a href="index.html">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-07</span></p>
+      <p class="breadcrumb-meta"><a href="/guides/">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-07</span></p>
       <h1>n8n v3 Drops npm Installs: Docker Migration Checklist &amp; 2026 Cost Math</h1>
       <p class="lead">n8n v3.4.1 went stable Dec 2 with mandatory Docker, purged legacy nodes, and one-way DB upgrades. Here is the 10k-run cost math + free audit &amp; failover JSON.</p>
     <figure style="margin:18px 0 22px;">
@@ -69,8 +71,8 @@
         <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-12-07-issue-014-n8n-workflow.json', 'n8n')">⬇ Download n8n Workflow (.json)</button>
       </div>
       <div class="cta-strip" style="margin:12px 0 0;">
-        <a class="cta-btn cta-make" href="../go/make.html?src=bp-2026-12-07-issue-014" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
-        <a class="cta-btn cta-vps" href="../go/vps.html?src=bp-2026-12-07-issue-014" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
+        <a class="cta-btn cta-make" href="/go/make?src=bp-2026-12-07-issue-014" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
+        <a class="cta-btn cta-vps" href="/go/vps?src=bp-2026-12-07-issue-014" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
       </div>
     </div>
     <script>
@@ -92,46 +94,46 @@
       <h2>The Real 2026 Cost Math (10,000 Multi-Step Runs/Month, 6 Steps/Run)</h2>
       <p>Model a realistic agency or SaaS ops stack: <strong>10,000 workflow runs/month</strong>, averaging <strong>6 steps per run</strong> (<strong>60,000 total step executions/month</strong>). Assume half of inbound webhooks are filtered out at step 2 when properly structured.</p>
       <ul>
-        <li><strong>Option 1 — <a href="../go/zapier.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">Zapier</a> Team (50,000+ Tasks/Month):</strong></li>
+        <li><strong>Option 1 — <a href="/go/zapier?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">Zapier</a> Team (50,000+ Tasks/Month):</strong></li>
         <li><strong>Task Burn:</strong> 10,000 runs × 6 steps = 60,000 tasks/mo (exceeds the 50,000-task Team tier at <strong>$299.00/mo annual / $448.50/mo monthly</strong>, before overage packs).</li>
         <li><strong>Total:</strong> <strong>$299.00+/mo annual ($3,588+/year)</strong> — zero server work, but brutal per-step taxation on multi-node loops.</li>
-        <li><strong>Option 2 — <a href="../go/n8n.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">n8n</a> Cloud Pro (Managed v3 Upgrades, 10,000 Executions/Month):</strong></li>
+        <li><strong>Option 2 — <a href="/go/n8n?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">n8n</a> Cloud Pro (Managed v3 Upgrades, 10,000 Executions/Month):</strong></li>
         <li><strong>Execution Burn:</strong> Counts full workflow runs, not steps. Starter (<strong>$22.00/mo annual / $26.00/mo monthly</strong>) caps at 2,500 executions/mo, forcing an upgrade to Pro (<strong>10,000 executions/mo</strong>).</li>
         <li><strong>Total:</strong> <strong>$54.00/mo annual / $64.00/mo monthly ($648/year)</strong> — managed hosting and automatic infrastructure, but 9× pricier than self-hosting at this volume.</li>
-        <li><strong>Option 3 — Path A (Zero-Docker Cloud Alternative): <a href="../go/make.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">Make.com</a> Core:</strong></li>
+        <li><strong>Option 3 — Path A (Zero-Docker Cloud Alternative): <a href="/go/make?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">Make.com</a> Core:</strong></li>
         <li><strong>Op Burn:</strong> With early step-2 filtering cutting noise by 50%, 30,000 ops/mo requires 3 Core packs (10,000 ops each at <strong>$12.00/mo annual / $16.00/mo monthly</strong>). Lighter teams under 10,000 ops/mo pay just <strong>$12.00/mo annual</strong>.</li>
         <li><strong>Total:</strong> <strong>$36.00/mo annual / $48.00/mo monthly ($432/year)</strong> — saves <strong>$216/year (33% cut)</strong> vs. n8n Cloud Pro and <strong>$3,156/year (88% cut)</strong> vs. Zapier, with zero Docker tags, SSL certs, or one-way database migrations to maintain.</li>
-        <li><strong>Option 4 — Path B (Self-Hosted Docker Scale): <a href="../go/vps.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + <a href="../go/uptimerobot.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free:</strong></li>
+        <li><strong>Option 4 — Path B (Self-Hosted Docker Scale): <a href="/go/vps?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + <a href="/go/uptimerobot?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free:</strong></li>
         <li><strong>Execution Burn:</strong> 10,000 multi-step runs/month sits comfortably inside a small 1-click Docker VPS ceiling (15,000 runs/mo) at <strong>$6.00/mo flat</strong> — zero per-step or per-execution fees.</li>
-        <li><strong>Monitoring &amp; Staging:</strong> Pair with <a href="../go/uptimerobot.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free (<strong>$0.00/mo</strong> for 50 monitors, 5-minute <code>/healthz</code> checks). Spin up a temporary $6 staging container for 48 hours (~$0.40 prorated) to dry-run v3 before switching production.</li>
+        <li><strong>Monitoring &amp; Staging:</strong> Pair with <a href="/go/uptimerobot?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free (<strong>$0.00/mo</strong> for 50 monitors, 5-minute <code>/healthz</code> checks). Spin up a temporary $6 staging container for 48 hours (~$0.40 prorated) to dry-run v3 before switching production.</li>
         <li><strong>Total:</strong> <strong>$6.00/mo flat ($72/year)</strong> — saves <strong>$576/year (89% cut)</strong> vs. n8n Cloud Pro and <strong>$3,516/year (98% cut)</strong> vs. Zapier.</li>
       </ul>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>The 5-Step Zero-Downtime n8n v3 Migration Recipe (15 Minutes)</h2>
       <p>Do not flip your production container to <code>:latest</code> blind. Follow this exact sequence:</p>
       <ol>
-        <li><strong>Pin Your Docker Tag to Late <code>2.x</code> Immediately:</strong> Lock your <code>docker-compose.yml</code> or <a href="../go/vps.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> image to a specific <code>2.x</code> release (e.g., <code>n8nio/n8n:2.50.x</code>) and disable Watchtower auto-pulls so your stack cannot accidentally upgrade overnight.</li>
+        <li><strong>Pin Your Docker Tag to Late <code>2.x</code> Immediately:</strong> Lock your <code>docker-compose.yml</code> or <a href="/go/vps?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> image to a specific <code>2.x</code> release (e.g., <code>n8nio/n8n:2.50.x</code>) and disable Watchtower auto-pulls so your stack cannot accidentally upgrade overnight.</li>
         <li><strong>Audit Purged Nodes via Migration Report + API Script:</strong> Upgrade to the latest <code>2.x</code> build first, then open <strong>Settings &gt; Migration Report</strong> (removed in <code>v3.5+</code>). For multi-instance teams, import our free <code>n8n_workflow.json</code> pre-upgrade scanner to flag every workflow still using <code>function</code>, <code>functionItem</code>, <code>itemLists</code>, <code>cron</code>, <code>interval</code>, <code>readPDF</code>, or <code>htmlExtract</code>.</li>
         <li><strong>Export Both Your Database AND <code>N8N_ENCRYPTION_KEY</code>:</strong> Dump your PostgreSQL/SQLite database and verify your <code>N8N_ENCRYPTION_KEY</code> in a password manager. Without that exact key, your OAuth tokens and API credentials cannot be decrypted if you need to restore.</li>
-        <li><strong>Dry-Run on a Cloned Staging Container First:</strong> Deploy a second Docker container on your <a href="../go/vps.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> pointed at a copy of your database, set the image to <code>n8nio/n8n:3.4.1</code>, and replay your top 5 revenue-critical webhooks (Stripe, CRM, lead intake).</li>
-        <li><strong>Attach an External Failover &amp; 5-Minute Heartbeat:</strong> Point <a href="../go/uptimerobot.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free at <code>https://your-n8n-domain/healthz</code> and deploy our <code>make_blueprint.json</code> failover scenario on <a href="../go/make.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">Make.com</a> Core so any non-200 response during cutover alerts Slack and queues incoming payloads in <a href="../go/notion.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">Notion</a> until v3 is green.</li>
+        <li><strong>Dry-Run on a Cloned Staging Container First:</strong> Deploy a second Docker container on your <a href="/go/vps?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> pointed at a copy of your database, set the image to <code>n8nio/n8n:3.4.1</code>, and replay your top 5 revenue-critical webhooks (Stripe, CRM, lead intake).</li>
+        <li><strong>Attach an External Failover &amp; 5-Minute Heartbeat:</strong> Point <a href="/go/uptimerobot?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free at <code>https://your-n8n-domain/healthz</code> and deploy our <code>make_blueprint.json</code> failover scenario on <a href="/go/make?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">Make.com</a> Core so any non-200 response during cutover alerts Slack and queues incoming payloads in <a href="/go/notion?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">Notion</a> until v3 is green.</li>
       </ol>
       <p>&gt; <strong>Download the Free Importable Blueprints:</strong> Grab both <code>n8n_workflow.json</code> (deprecated-node v3 pre-upgrade scanner + health check) and <code>make_blueprint.json</code> (external v3 heartbeat &amp; webhook failover queue) plus our live 2026 cost calculator at <a href="https://zerofluffops.com/guides/2026-12-07-issue-014.html" target="_blank" rel="noopener sponsored">Zero-Fluff Ops Issue #014 Guide</a>. Want our team to handle your n8n v3 Docker migration or ongoing server ops? See our <a href="https://zerofluffops.com/migrate.html" target="_blank" rel="noopener sponsored">$49 Stack FinOps Audit, $399 48h Migration Sprint, or $149/mo Managed n8n VPS Ops</a>.</p>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>Honest Cons Before You Decide</h2>
       <p>Every automation architecture carries a real maintenance tradeoff:</p>
       <ul>
-        <li><strong><a href="../go/vps.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> (Self-Hosted Docker) — The Honest Con:</strong> Unbeatable <strong>$6/mo</strong> flat math for heavy AI loops, yet <em>you</em> own Docker version pinning, database dumps, <code>N8N_ENCRYPTION_KEY</code> custody, and major-version upgrades like v3. One unpinned <code>:latest</code> pull can take down production webhooks.</li>
-        <li><strong><a href="../go/n8n.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">n8n</a> Cloud Pro ($54/mo) — The Catch:</strong> Removes Docker babysitting and handles managed hosting, but costs 9× more than a $6 VPS at 10,000 runs/mo and still requires you to refactor purged v2 nodes before migrating.</li>
-        <li><strong><a href="../go/make.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">Make.com</a> Core ($12–$36/mo) — The Downside:</strong> Completely eliminates Docker maintenance, server patching, and one-way database upgrades, but per-operation billing punishes chatty 20-step AI agent loops unless you filter aggressively at step 2.</li>
-        <li><strong><a href="../go/zapier.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">Zapier</a> Team ($299+/mo) — The Tradeoff:</strong> Largest plug-and-play connector catalog for non-technical ops managers, yet per-task pricing makes 10,000+ multi-step runs financially painful compared to both Make and n8n.</li>
+        <li><strong><a href="/go/vps?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> (Self-Hosted Docker) — The Honest Con:</strong> Unbeatable <strong>$6/mo</strong> flat math for heavy AI loops, yet <em>you</em> own Docker version pinning, database dumps, <code>N8N_ENCRYPTION_KEY</code> custody, and major-version upgrades like v3. One unpinned <code>:latest</code> pull can take down production webhooks.</li>
+        <li><strong><a href="/go/n8n?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">n8n</a> Cloud Pro ($54/mo) — The Catch:</strong> Removes Docker babysitting and handles managed hosting, but costs 9× more than a $6 VPS at 10,000 runs/mo and still requires you to refactor purged v2 nodes before migrating.</li>
+        <li><strong><a href="/go/make?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">Make.com</a> Core ($12–$36/mo) — The Downside:</strong> Completely eliminates Docker maintenance, server patching, and one-way database upgrades, but per-operation billing punishes chatty 20-step AI agent loops unless you filter aggressively at step 2.</li>
+        <li><strong><a href="/go/zapier?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">Zapier</a> Team ($299+/mo) — The Tradeoff:</strong> Largest plug-and-play connector catalog for non-technical ops managers, yet per-task pricing makes 10,000+ multi-step runs financially painful compared to both Make and n8n.</li>
       </ul>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>Your 10-Minute Action Checklist Today</h2>
       <ul>
         <li>Check your self-hosted n8n <code>docker-compose.yml</code> or PaaS config right now: if the image says <code>:latest</code> or <code>:stable</code>, pin it to your current <code>2.x</code> version today.</li>
         <li>Back up your database and copy <code>N8N_ENCRYPTION_KEY</code> into a secure vault before running <strong>Settings &gt; Migration Report</strong>.</li>
-        <li>Import the free <a href="https://zerofluffops.com/guides/2026-12-07-issue-014.html" target="_blank" rel="noopener sponsored">Issue #014 n8n Scanner &amp; Make Failover JSON blueprints</a>, and add a free 5-minute <code>/healthz</code> monitor on <a href="../go/uptimerobot.html?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">UptimeRobot</a> before touching v3.</li>
+        <li>Import the free <a href="https://zerofluffops.com/guides/2026-12-07-issue-014.html" target="_blank" rel="noopener sponsored">Issue #014 n8n Scanner &amp; Make Failover JSON blueprints</a>, and add a free 5-minute <code>/healthz</code> monitor on <a href="/go/uptimerobot?src=2026-12-07-issue-014" target="_blank" rel="noopener sponsored">UptimeRobot</a> before touching v3.</li>
       </ul>
       <p><em>Disclosure: Some links in this issue are affiliate links (including Make.com, Railway/VPS hosting, UptimeRobot, n8n, Zapier, and Notion). If you sign up or upgrade through them, Zero-Fluff Ops may earn a commission at zero extra cost to you. All 2026 cost models are verified independently against public pricing tiers.</em></p>
 
@@ -150,8 +152,8 @@
         <li><strong>100% Ownership:</strong> Full importable JSON + optional $149/mo managed VPS ops.</li>
       </ul>
       <div class="cta-strip" style="margin-bottom:0;">
-        <a class="cta-btn cta-vps" href="../migrate.html?plan=49&amp;src=guide-2026-12-07-issue-014#request-form">Start With $49 Stack Audit →</a>
-        <a class="cta-btn cta-neutral" href="../migrate.html?plan=399&amp;src=guide-2026-12-07-issue-014">See $399 Sprint &amp; Agency Pricing →</a>
+        <a class="cta-btn cta-vps" href="/migrate?plan=49&amp;src=guide-2026-12-07-issue-014#request-form">Start With $49 Stack Audit →</a>
+        <a class="cta-btn cta-neutral" href="/migrate?plan=399&amp;src=guide-2026-12-07-issue-014">See $399 Sprint &amp; Agency Pricing →</a>
       </div>
     </div>
     </div>
@@ -162,15 +164,15 @@
       <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
         <a class="btn-primary" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
         <a class="cta-btn cta-neutral" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">All 42 Blueprints + Prod Docker ($19) →</a>
-        <a class="cta-btn cta-neutral" href="../index.html">Open Cost Calculator →</a>
+        <a class="cta-btn cta-neutral" href="/">Open Cost Calculator →</a>
       </div>
     </div>
   </main>
 
   <footer>
     <div class="container">
-      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="../about.html">About</a> · <a href="../benchmarks.html">Benchmarks</a> · <a href="../disclosure.html">Affiliate Disclosure</a> · <a href="../privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="../index.html">Cost Calculator</a> · <a href="../blueprints/index.html">JSON Templates</a> · <a href="../guides/index.html">Guides</a> · <a href="../migrate.html">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
-      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="../disclosure.html">Read full FTC &amp; editorial policy →</a></p>
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="/about">About</a> · <a href="/radar">Shutdown Radar</a> · <a href="/benchmarks">Benchmarks</a> · <a href="/disclosure">Affiliate Disclosure</a> · <a href="/privacy">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="/">Cost Calculator</a> · <a href="/blueprints/">JSON Templates</a> · <a href="/guides/">Guides</a> · <a href="/migrate">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="/disclosure">Read full FTC &amp; editorial policy →</a></p>
     </div>
   </footer>
   <div id="postDlModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="postDlTitle" onclick="if(event.target===this)closePostDlModal()">
@@ -183,8 +185,8 @@
       <div class="modal-step">
         <div class="modal-step-title">Step 1 // Launch Runtime (Partner Perks Included)</div>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <a id="postDlMakeBtn" class="cta-btn cta-make" href="../go/make.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
-          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="../go/vps.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
+          <a id="postDlMakeBtn" class="cta-btn cta-make" href="/go/make?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
+          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="/go/vps?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
         </div>
       </div>
 
@@ -192,7 +194,7 @@
         <div class="modal-step-title">Step 2 // Weekly Cost-Verified FinOps Blueprints</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="btn-primary" style="flex:1;min-width:200px;" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
-          <a class="cta-btn cta-neutral" href="../github/index.html" target="_blank" rel="noopener">GitHub Repo ↗</a>
+          <a class="cta-btn cta-neutral" href="/github/" target="_blank" rel="noopener">GitHub Repo ↗</a>
         </div>
       </div>
 
@@ -201,7 +203,7 @@
         <a class="cta-btn cta-neutral" style="display:block;width:100%;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Get All 42 Blueprints + 2026 Setup Guide ($19) →</a>
       </div>
 
-      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="../migrate.html?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
+      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="/migrate?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
     </div>
   </div>
   <script>

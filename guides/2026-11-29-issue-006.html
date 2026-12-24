@@ -21,7 +21,7 @@
 <body>
   <header class="site-header">
     <nav class="swiss-nav" aria-label="Primary navigation">
-      <a class="brand-cell" href="../index.html">
+      <a class="brand-cell" href="/">
         <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
           <rect width="64" height="64" rx="4" fill="#18181B"/>
           <path d="M18 18 H46 L24 46 H46" fill="none" stroke="#F4F4F0" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter"/>
@@ -31,29 +31,31 @@
         <span>ZERO-FLUFF OPS<span class="brand-sub"> // FINOPS LAB</span></span>
       </a>
       <div class="nav-cells">
-        <a class="nav-cell" href="../index.html"><span class="nav-idx">01</span>Calculator</a>
-        <a class="nav-cell" href="../audit.html"><span class="nav-idx">02</span>JSON Audit</a>
-        <a class="nav-cell" href="../blueprints/index.html"><span class="nav-idx">03</span>Blueprints (42)</a>
-        <a class="nav-cell" href="../migrate.html"><span class="nav-idx">04</span>Migrate ($49+)</a>
+        <a class="nav-cell" href="/"><span class="nav-idx">01</span>Calculator</a>
+        <a class="nav-cell" href="/audit"><span class="nav-idx">02</span>JSON Audit</a>
+        <a class="nav-cell" href="/radar"><span class="nav-idx">03</span>Radar</a>
+        <a class="nav-cell" href="/blueprints/"><span class="nav-idx">04</span>Blueprints (42)</a>
+        <a class="nav-cell" href="/migrate"><span class="nav-idx">05</span>Migrate ($49+)</a>
       </div>
       <a class="nav-cta-cell" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe →</a>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNavDrawer" onclick="var d=document.getElementById('mobileNavDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'CLOSE':'MENU';">MENU</button>
     </nav>
     <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
-      <a href="../index.html"><span>01 Calculator</span><span>→</span></a>
-      <a href="../audit.html"><span>02 JSON Audit</span><span>→</span></a>
-      <a href="../blueprints/index.html"><span>03 Blueprints (42)</span><span>→</span></a>
-      <a href="../migrate.html"><span>04 Migrate ($49+)</span><span>→</span></a>
-      <a href="../benchmarks.html"><span>05 Benchmarks</span><span>→</span></a>
-      <a class="active" href="../guides/index.html"><span>06 Guides</span><span>→</span></a>
-      <a href="../compare/make-vs-zapier.html"><span>07 Comparisons</span><span>→</span></a>
+      <a href="/"><span>01 Calculator</span><span>→</span></a>
+      <a href="/audit"><span>02 JSON Audit</span><span>→</span></a>
+      <a href="/radar"><span>03 Shutdown Radar</span><span>→</span></a>
+      <a href="/blueprints/"><span>04 Blueprints (42)</span><span>→</span></a>
+      <a href="/migrate"><span>05 Migrate ($49+)</span><span>→</span></a>
+      <a href="/benchmarks"><span>06 Benchmarks</span><span>→</span></a>
+      <a class="active" href="/guides/"><span>07 Guides</span><span>→</span></a>
+      <a href="/radar#all-comparisons"><span>08 Comparisons</span><span>→</span></a>
       <a class="mobile-cta" href="https://zerofluffops.substack.com" target="_blank" rel="noopener"><span>Subscribe Free</span><span>→</span></a>
     </div>
   </header>
 
   <main class="container article-wrap">
     <div class="editorial-sheet">
-      <p class="breadcrumb-meta"><a href="index.html">← All Workflow Blueprints &amp; Guides</a> · <span>2026-11-29</span></p>
+      <p class="breadcrumb-meta"><a href="/guides/">← All Workflow Blueprints &amp; Guides</a> · <span>2026-11-29</span></p>
       <h1>Zapier MCP (2x Tax) vs. Make vs. n8n MCP Server: 2026 Cost Math</h1>
       <p class="lead">Zapier MCP charges 2 tasks per tool call—here is the 5,000-call math vs. Make, n8n MCP Server Trigger, and Notion/ClickUp credit caps.</p>
     <figure style="margin:18px 0 22px;">
@@ -69,8 +71,8 @@
         <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-11-29-issue-006-n8n-workflow.json', 'n8n')">⬇ Download n8n Workflow (.json)</button>
       </div>
       <div class="cta-strip" style="margin:12px 0 0;">
-        <a class="cta-btn cta-make" href="../go/make.html?src=bp-2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
-        <a class="cta-btn cta-vps" href="../go/vps.html?src=bp-2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
+        <a class="cta-btn cta-make" href="/go/make?src=bp-2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
+        <a class="cta-btn cta-vps" href="/go/vps?src=bp-2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
       </div>
     </div>
     <script>
@@ -90,46 +92,46 @@
     }
     </script>
       <p>Every major AI client—Claude Desktop, Cursor, ChatGPT, and even Adobe Creative Cloud after Adobe MAX—now speaks <strong>MCP (Model Context Protocol)</strong>. Instead of building brittle one-off integrations, you plug an MCP endpoint into your AI assistant and let it search docs, update tickets, and post to Slack on demand.</p>
-      <p>The catch? <strong>AI assistants are chatty.</strong> A single prompt like <em>&quot;Check our onboarding SOP, verify this customer&#x27;s CRM status, and log a follow-up&quot;</em> often triggers <strong>3 to 5 sequential MCP tool calls</strong>. And if you wire those calls through <strong><a href="../go/zapier.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Zapier</a> MCP</strong>, every successful tool call bills <strong>2 tasks</strong>—twice the normal rate.</p>
-      <p>Here is the real 2026 cost math at <strong>5,000</strong> and <strong>15,000 monthly MCP calls</strong> across <strong><a href="../go/zapier.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Zapier</a></strong>, <strong><a href="../go/make.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Make.com</a></strong>, and <strong><a href="../go/n8n.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">n8n</a></strong>, plus how to keep <strong><a href="../go/notion.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Notion</a></strong> and <strong><a href="../go/clickup.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">ClickUp</a></strong> credit pools from draining overnight.</p>
+      <p>The catch? <strong>AI assistants are chatty.</strong> A single prompt like <em>&quot;Check our onboarding SOP, verify this customer&#x27;s CRM status, and log a follow-up&quot;</em> often triggers <strong>3 to 5 sequential MCP tool calls</strong>. And if you wire those calls through <strong><a href="/go/zapier?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Zapier</a> MCP</strong>, every successful tool call bills <strong>2 tasks</strong>—twice the normal rate.</p>
+      <p>Here is the real 2026 cost math at <strong>5,000</strong> and <strong>15,000 monthly MCP calls</strong> across <strong><a href="/go/zapier?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Zapier</a></strong>, <strong><a href="/go/make?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Make.com</a></strong>, and <strong><a href="/go/n8n?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">n8n</a></strong>, plus how to keep <strong><a href="/go/notion?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Notion</a></strong> and <strong><a href="/go/clickup?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">ClickUp</a></strong> credit pools from draining overnight.</p>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>1. The Hidden Multiplier: How MCP Tools Actually Bill</h2>
       <p>Traditional webhook automations fire once per event. MCP tool servers run inside an agent loop, which changes two things: retries happen silently, and per-step multipliers stack fast.</p>
       <ul>
-        <li><strong><a href="../go/zapier.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Zapier</a> MCP (<code>2x</code> per call):</strong> Connects to 9,000+ apps in minutes, and failed tool calls cost 0 tasks. However, <strong>every successful MCP tool call deducts 2 tasks</strong> from your monthly quota.</li>
-        <li><strong><a href="../go/make.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Make.com</a> (<code>1</code> credit per module):</strong> Standard modules cost <strong>1 credit</strong> each, while Routers and Error Handlers cost <strong>0 credits</strong>.</li>
-        <li><strong><a href="../go/n8n.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">n8n</a> (<code>1</code> execution per call):</strong> Ships with a native <strong>MCP Server Trigger</strong> node. Whether your tool workflow has 2 nodes or 15 nodes (auth check, Notion lookup, CRM filter, Slack log), one MCP call counts as <strong>1 execution</strong>.</li>
+        <li><strong><a href="/go/zapier?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Zapier</a> MCP (<code>2x</code> per call):</strong> Connects to 9,000+ apps in minutes, and failed tool calls cost 0 tasks. However, <strong>every successful MCP tool call deducts 2 tasks</strong> from your monthly quota.</li>
+        <li><strong><a href="/go/make?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Make.com</a> (<code>1</code> credit per module):</strong> Standard modules cost <strong>1 credit</strong> each, while Routers and Error Handlers cost <strong>0 credits</strong>.</li>
+        <li><strong><a href="/go/n8n?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">n8n</a> (<code>1</code> execution per call):</strong> Ships with a native <strong>MCP Server Trigger</strong> node. Whether your tool workflow has 2 nodes or 15 nodes (auth check, Notion lookup, CRM filter, Slack log), one MCP call counts as <strong>1 execution</strong>.</li>
       </ul>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>2. The 5,000 vs. 15,000 Monthly MCP Call Verdict</h2>
       <p>Assume a 3-person ops or engineering team whose AI assistants make <strong>5,000 MCP tool calls/month</strong> (~165 calls/day) for SOP lookups, CRM checks, and task creation—and then scales to <strong>15,000 calls/month</strong>.</p>
-      <h3 style="margin:20px 0 8px;font-size:18px;"><a href="../go/zapier.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Zapier</a> MCP — Fastest OAuth, Steepest Scale Curve</h3>
+      <h3 style="margin:20px 0 8px;font-size:18px;"><a href="/go/zapier?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Zapier</a> MCP — Fastest OAuth, Steepest Scale Curve</h3>
       <ul>
         <li><strong>5,000 calls/month math:</strong> <code>5,000 × 2 tasks = 10,000 tasks/month</code>. Zapier&#x27;s 10K Professional plan runs <strong>$129/mo</strong> billed annually ($193.50/mo monthly).</li>
         <li><strong>15,000 calls/month math:</strong> <code>15,000 × 2 tasks = 30,000 tasks/month</code>, pushing you into the <strong>50K-task tier (~$249–$289/mo annual)</strong>—nearly <strong>$3,000–$3,468/year</strong>.</li>
         <li><strong>The honest con:</strong> Setup takes five minutes and OAuth coverage is unmatched, but the <strong>2x task tax</strong> adds up fast when Claude or Cursor chains multiple lookups per question.</li>
       </ul>
-      <h3 style="margin:20px 0 8px;font-size:18px;"><a href="../go/make.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Make.com</a> (Webhook / Tool Scenarios) — Best Mid-Tier Visual Ops</h3>
+      <h3 style="margin:20px 0 8px;font-size:18px;"><a href="/go/make?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Make.com</a> (Webhook / Tool Scenarios) — Best Mid-Tier Visual Ops</h3>
       <ul>
-        <li><strong>5,000 calls/month math:</strong> A 2-module tool scenario (Webhook trigger + Notion/CRM action) burns <strong>10,000 credits/month</strong>. <strong><a href="../go/make.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Make.com</a> Core</strong> (10,000 credits) starts at <strong>$12/mo annual</strong> ($16/mo monthly)—<strong>90% cheaper</strong> than Zapier at the same call volume.</li>
+        <li><strong>5,000 calls/month math:</strong> A 2-module tool scenario (Webhook trigger + Notion/CRM action) burns <strong>10,000 credits/month</strong>. <strong><a href="/go/make?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Make.com</a> Core</strong> (10,000 credits) starts at <strong>$12/mo annual</strong> ($16/mo monthly)—<strong>90% cheaper</strong> than Zapier at the same call volume.</li>
         <li><strong>15,000 calls/month math:</strong> <code>30,000 credits/month</code> lands around <strong>~$36/mo</strong> on Core volume sliders, saving <strong>~$2,500+/year</strong> vs. Zapier 50K.</li>
         <li><strong>The honest con:</strong> There is a small integration tradeoff—exposing custom Make scenarios to MCP clients requires an HTTP/MCP bridge or webhook wrapper rather than a built-in native MCP trigger, and array loops still consume 1 credit per module.</li>
       </ul>
-      <h3 style="margin:20px 0 8px;font-size:18px;"><a href="../go/n8n.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">n8n</a> (<code>MCP Server Trigger</code>) — Best Native MCP Server</h3>
+      <h3 style="margin:20px 0 8px;font-size:18px;"><a href="/go/n8n?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">n8n</a> (<code>MCP Server Trigger</code>) — Best Native MCP Server</h3>
       <ul>
-        <li><strong>5,000 calls/month math (Cloud vs. VPS):</strong> On <strong><a href="../go/n8n.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">n8n</a></strong> Cloud, Starter (<strong>€20/mo annual</strong>, ~<strong>$22/mo</strong>, 2,500 executions) caps out halfway through the month, so 5,000 calls requires <strong>Cloud Pro (€50/mo annual, ~$54/mo, 10,000 executions)</strong>. Prefer flat infrastructure pricing? Community Edition ($0 software) on a <strong><a href="../go/vps.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">1-click n8n cloud VPS</a></strong> runs <strong>~$6/mo flat</strong> with unlimited executions.</li>
-        <li><strong>15,000 calls/month math:</strong> The same <strong><a href="../go/vps.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">1-click n8n cloud VPS</a></strong> (~$6–$12/mo) handles 15,000+ MCP calls without overage penalties, while Cloud Pro hits its 10,000-execution ceiling.</li>
+        <li><strong>5,000 calls/month math (Cloud vs. VPS):</strong> On <strong><a href="/go/n8n?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">n8n</a></strong> Cloud, Starter (<strong>€20/mo annual</strong>, ~<strong>$22/mo</strong>, 2,500 executions) caps out halfway through the month, so 5,000 calls requires <strong>Cloud Pro (€50/mo annual, ~$54/mo, 10,000 executions)</strong>. Prefer flat infrastructure pricing? Community Edition ($0 software) on a <strong><a href="/go/vps?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">1-click n8n cloud VPS</a></strong> runs <strong>~$6/mo flat</strong> with unlimited executions.</li>
+        <li><strong>15,000 calls/month math:</strong> The same <strong><a href="/go/vps?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">1-click n8n cloud VPS</a></strong> (~$6–$12/mo) handles 15,000+ MCP calls without overage penalties, while Cloud Pro hits its 10,000-execution ceiling.</li>
         <li><strong>The honest con:</strong> Self-hosting carries a steeper learning curve because you own Docker updates and TLS/SSL backups, and Cloud Starter&#x27;s 2,500-execution cap feels tight for agentic workloads.</li>
       </ul>
       <h3 style="margin:20px 0 8px;font-size:18px;">Don&#x27;t Burn Workspace AI Credits on Routing</h3>
-      <p>In November 2026, <strong><a href="../go/notion.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Notion</a></strong> completed its shift to unified AI credits (<strong>Business at $20/seat/mo annual</strong> includes <strong>1,500 Standard + 500 Select credits/seat/mo</strong>, with extra pools at <strong>$10 per 1,000 credits</strong>). <strong><a href="../go/clickup.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">ClickUp</a></strong> Business (<strong>$17/seat/mo annual</strong>) includes <strong>1,500 AI Super Credits/seat/mo</strong> ($10 per 10,000 top-up credits). Reserve those native workspace credits for in-doc drafting—not repetitive MCP search and ticket-routing calls.</p>
+      <p>In November 2026, <strong><a href="/go/notion?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Notion</a></strong> completed its shift to unified AI credits (<strong>Business at $20/seat/mo annual</strong> includes <strong>1,500 Standard + 500 Select credits/seat/mo</strong>, with extra pools at <strong>$10 per 1,000 credits</strong>). <strong><a href="/go/clickup?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">ClickUp</a></strong> Business (<strong>$17/seat/mo annual</strong>) includes <strong>1,500 AI Super Credits/seat/mo</strong> ($10 per 10,000 top-up credits). Reserve those native workspace credits for in-doc drafting—not repetitive MCP search and ticket-routing calls.</p>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>3. Copy-Paste Recipe: 15-Minute Scoped MCP Tool Gateway</h2>
       <p>Do not expose wide-open admin permissions to an AI assistant. Import our ready-to-use <code>n8n_workflow.json</code> or <code>make_blueprint.json</code> from the <a href="https://zerofluffops.com/guides/2026-11-29-issue-006.html" target="_blank" rel="noopener sponsored">Zero-Fluff Ops Blueprint Guide</a> (or browse the <a href="https://zerofluffops.com/blueprints/index.html" target="_blank" rel="noopener sponsored">Blueprints Library</a>) and follow these 5 steps:</p>
       <ol>
-        <li><strong>Create One Scoped Endpoint:</strong> Drop in an <code>MCP Server Trigger</code> in <strong><a href="../go/n8n.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">n8n</a></strong> (or a Custom Webhook in <strong><a href="../go/make.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Make.com</a></strong>) protected by a required <code>Authorization: Bearer</code> header.</li>
+        <li><strong>Create One Scoped Endpoint:</strong> Drop in an <code>MCP Server Trigger</code> in <strong><a href="/go/n8n?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">n8n</a></strong> (or a Custom Webhook in <strong><a href="/go/make?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Make.com</a></strong>) protected by a required <code>Authorization: Bearer</code> header.</li>
         <li><strong>Place an Early Input Guardrail:</strong> Reject empty <code>query</code> strings (&lt;3 characters) or unapproved <code>action</code> names before touching any database node so bad calls cost <strong>$0</strong>.</li>
-        <li><strong>Route Deterministically (<code>Switch</code> / <code>Router</code>):</strong> Map <code>action == search_sop</code> directly to a <strong><a href="../go/notion.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Notion</a></strong> database search and <code>action == create_task</code> to <strong><a href="../go/clickup.html?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">ClickUp</a></strong>—keep LLM reasoning inside your client (Claude/Cursor), not inside the tool server.</li>
+        <li><strong>Route Deterministically (<code>Switch</code> / <code>Router</code>):</strong> Map <code>action == search_sop</code> directly to a <strong><a href="/go/notion?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">Notion</a></strong> database search and <code>action == create_task</code> to <strong><a href="/go/clickup?src=2026-11-29-issue-006" target="_blank" rel="noopener sponsored">ClickUp</a></strong>—keep LLM reasoning inside your client (Claude/Cursor), not inside the tool server.</li>
         <li><strong>Cap Returned Records at 3 Items:</strong> Limit database lookups to 3 concise fields (<code>title</code>, <code>status</code>, <code>url</code>) so your MCP response stays compact and prevents client-side retry loops.</li>
         <li><strong>Log Every Execution:</strong> Append <code>{action, caller, status}</code> to a lightweight audit table so you can spot noisy prompts before they spike your monthly quota.</li>
       </ol>
@@ -154,8 +156,8 @@
         <li><strong>100% Ownership:</strong> Full importable JSON + optional $149/mo managed VPS ops.</li>
       </ul>
       <div class="cta-strip" style="margin-bottom:0;">
-        <a class="cta-btn cta-vps" href="../migrate.html?plan=49&amp;src=guide-2026-11-29-issue-006#request-form">Start With $49 Stack Audit →</a>
-        <a class="cta-btn cta-neutral" href="../migrate.html?plan=399&amp;src=guide-2026-11-29-issue-006">See $399 Sprint &amp; Agency Pricing →</a>
+        <a class="cta-btn cta-vps" href="/migrate?plan=49&amp;src=guide-2026-11-29-issue-006#request-form">Start With $49 Stack Audit →</a>
+        <a class="cta-btn cta-neutral" href="/migrate?plan=399&amp;src=guide-2026-11-29-issue-006">See $399 Sprint &amp; Agency Pricing →</a>
       </div>
     </div>
     </div>
@@ -166,15 +168,15 @@
       <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
         <a class="btn-primary" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
         <a class="cta-btn cta-neutral" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">All 42 Blueprints + Prod Docker ($19) →</a>
-        <a class="cta-btn cta-neutral" href="../index.html">Open Cost Calculator →</a>
+        <a class="cta-btn cta-neutral" href="/">Open Cost Calculator →</a>
       </div>
     </div>
   </main>
 
   <footer>
     <div class="container">
-      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="../about.html">About</a> · <a href="../benchmarks.html">Benchmarks</a> · <a href="../disclosure.html">Affiliate Disclosure</a> · <a href="../privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="../index.html">Cost Calculator</a> · <a href="../blueprints/index.html">JSON Templates</a> · <a href="../guides/index.html">Guides</a> · <a href="../migrate.html">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
-      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="../disclosure.html">Read full FTC &amp; editorial policy →</a></p>
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="/about">About</a> · <a href="/radar">Shutdown Radar</a> · <a href="/benchmarks">Benchmarks</a> · <a href="/disclosure">Affiliate Disclosure</a> · <a href="/privacy">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="/">Cost Calculator</a> · <a href="/blueprints/">JSON Templates</a> · <a href="/guides/">Guides</a> · <a href="/migrate">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="/disclosure">Read full FTC &amp; editorial policy →</a></p>
     </div>
   </footer>
   <div id="postDlModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="postDlTitle" onclick="if(event.target===this)closePostDlModal()">
@@ -187,8 +189,8 @@
       <div class="modal-step">
         <div class="modal-step-title">Step 1 // Launch Runtime (Partner Perks Included)</div>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <a id="postDlMakeBtn" class="cta-btn cta-make" href="../go/make.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
-          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="../go/vps.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
+          <a id="postDlMakeBtn" class="cta-btn cta-make" href="/go/make?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
+          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="/go/vps?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
         </div>
       </div>
 
@@ -196,7 +198,7 @@
         <div class="modal-step-title">Step 2 // Weekly Cost-Verified FinOps Blueprints</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="btn-primary" style="flex:1;min-width:200px;" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
-          <a class="cta-btn cta-neutral" href="../github/index.html" target="_blank" rel="noopener">GitHub Repo ↗</a>
+          <a class="cta-btn cta-neutral" href="/github/" target="_blank" rel="noopener">GitHub Repo ↗</a>
         </div>
       </div>
 
@@ -205,7 +207,7 @@
         <a class="cta-btn cta-neutral" style="display:block;width:100%;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Get All 42 Blueprints + 2026 Setup Guide ($19) →</a>
       </div>
 
-      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="../migrate.html?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
+      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="/migrate?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
     </div>
   </div>
   <script>

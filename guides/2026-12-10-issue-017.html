@@ -21,7 +21,7 @@
 <body>
   <header class="site-header">
     <nav class="swiss-nav" aria-label="Primary navigation">
-      <a class="brand-cell" href="../index.html">
+      <a class="brand-cell" href="/">
         <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
           <rect width="64" height="64" rx="4" fill="#18181B"/>
           <path d="M18 18 H46 L24 46 H46" fill="none" stroke="#F4F4F0" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter"/>
@@ -31,29 +31,31 @@
         <span>ZERO-FLUFF OPS<span class="brand-sub"> // FINOPS LAB</span></span>
       </a>
       <div class="nav-cells">
-        <a class="nav-cell" href="../index.html"><span class="nav-idx">01</span>Calculator</a>
-        <a class="nav-cell" href="../audit.html"><span class="nav-idx">02</span>JSON Audit</a>
-        <a class="nav-cell" href="../blueprints/index.html"><span class="nav-idx">03</span>Blueprints (42)</a>
-        <a class="nav-cell" href="../migrate.html"><span class="nav-idx">04</span>Migrate ($49+)</a>
+        <a class="nav-cell" href="/"><span class="nav-idx">01</span>Calculator</a>
+        <a class="nav-cell" href="/audit"><span class="nav-idx">02</span>JSON Audit</a>
+        <a class="nav-cell" href="/radar"><span class="nav-idx">03</span>Radar</a>
+        <a class="nav-cell" href="/blueprints/"><span class="nav-idx">04</span>Blueprints (42)</a>
+        <a class="nav-cell" href="/migrate"><span class="nav-idx">05</span>Migrate ($49+)</a>
       </div>
       <a class="nav-cta-cell" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe →</a>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNavDrawer" onclick="var d=document.getElementById('mobileNavDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'CLOSE':'MENU';">MENU</button>
     </nav>
     <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
-      <a href="../index.html"><span>01 Calculator</span><span>→</span></a>
-      <a href="../audit.html"><span>02 JSON Audit</span><span>→</span></a>
-      <a href="../blueprints/index.html"><span>03 Blueprints (42)</span><span>→</span></a>
-      <a href="../migrate.html"><span>04 Migrate ($49+)</span><span>→</span></a>
-      <a href="../benchmarks.html"><span>05 Benchmarks</span><span>→</span></a>
-      <a class="active" href="../guides/index.html"><span>06 Guides</span><span>→</span></a>
-      <a href="../compare/make-vs-zapier.html"><span>07 Comparisons</span><span>→</span></a>
+      <a href="/"><span>01 Calculator</span><span>→</span></a>
+      <a href="/audit"><span>02 JSON Audit</span><span>→</span></a>
+      <a href="/radar"><span>03 Shutdown Radar</span><span>→</span></a>
+      <a href="/blueprints/"><span>04 Blueprints (42)</span><span>→</span></a>
+      <a href="/migrate"><span>05 Migrate ($49+)</span><span>→</span></a>
+      <a href="/benchmarks"><span>06 Benchmarks</span><span>→</span></a>
+      <a class="active" href="/guides/"><span>07 Guides</span><span>→</span></a>
+      <a href="/radar#all-comparisons"><span>08 Comparisons</span><span>→</span></a>
       <a class="mobile-cta" href="https://zerofluffops.substack.com" target="_blank" rel="noopener"><span>Subscribe Free</span><span>→</span></a>
     </div>
   </header>
 
   <main class="container article-wrap">
     <div class="editorial-sheet">
-      <p class="breadcrumb-meta"><a href="index.html">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-10</span></p>
+      <p class="breadcrumb-meta"><a href="/guides/">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-10</span></p>
       <h1>Zendesk Legacy Bot Builder Shuts Off Today: Cut $1.50–$2.00 AI Resolution Costs 98%</h1>
       <p class="lead">Zendesk retires legacy Bot Builder &amp; AI Agents Essential on Dec 10, 2026, pushing teams to $1.50–$2.00/resolution billing. Here is the 1,000-ticket math + free Make &amp; n8n JSON.</p>
     <figure style="margin:18px 0 22px;">
@@ -69,8 +71,8 @@
         <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-12-10-issue-017-n8n-workflow.json', 'n8n')">⬇ Download n8n Workflow (.json)</button>
       </div>
       <div class="cta-strip" style="margin:12px 0 0;">
-        <a class="cta-btn cta-make" href="../go/make.html?src=bp-2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
-        <a class="cta-btn cta-vps" href="../go/vps.html?src=bp-2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
+        <a class="cta-btn cta-make" href="/go/make?src=bp-2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
+        <a class="cta-btn cta-vps" href="/go/vps?src=bp-2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
       </div>
     </div>
     <script>
@@ -95,17 +97,17 @@
         <li><strong>Option 1 — Native Zendesk AI Agents Overages (Pay-As-You-Go vs. Committed):</strong></li>
         <li><strong>Pay-As-You-Go ($2.00/resolution):</strong> 900 overage resolutions × $2.00 = <strong>$1,800.00/mo ($21,600/year)</strong> <em>on top of</em> your base Zendesk agent seats.</li>
         <li><strong>Committed Pack ($1.50/resolution):</strong> 900 overage resolutions × $1.50 = <strong>$1,350.00/mo ($16,200/year)</strong> <em>on top of</em> base agent seats.</li>
-        <li><strong>Option 2 — <a href="../go/zapier.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Zapier</a> Professional (5,000 Tasks/Month) + BYO Docs &amp; LLM:</strong></li>
+        <li><strong>Option 2 — <a href="/go/zapier?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Zapier</a> Professional (5,000 Tasks/Month) + BYO Docs &amp; LLM:</strong></li>
         <li><strong>Task Burn:</strong> Routing 1,000 Zendesk ticket webhooks through a 5-step Zap = <strong>5,000 tasks/mo</strong>, requiring Zapier Professional (5,000 tasks/mo) at <strong>$89.00/mo annual / $133.50/mo monthly</strong> (or Team/Pro 10k tasks at <strong>$129.00/mo annual</strong> for retry headroom).</li>
-        <li><strong>BYO Stack:</strong> <a href="../go/firecrawl.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Firecrawl</a> ($16/mo to crawl your live Help Center into clean Markdown) + fast BYO LLM API (~$8/mo at ~$0.008/ticket) = <strong>$24.00/mo</strong>.</li>
+        <li><strong>BYO Stack:</strong> <a href="/go/firecrawl?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Firecrawl</a> ($16/mo to crawl your live Help Center into clean Markdown) + fast BYO LLM API (~$8/mo at ~$0.008/ticket) = <strong>$24.00/mo</strong>.</li>
         <li><strong>Total:</strong> <strong>$113.00/mo annual / $157.50/mo monthly ($1,356/year)</strong> — cuts PAYG overages by 94%, but per-task billing still eats $89/mo before retries.</li>
-        <li><strong>Option 3 — Path A (No-Code Cloud): <a href="../go/make.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Make.com</a> Core + <a href="../go/firecrawl.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Firecrawl</a> + BYO LLM (or <a href="../go/algomo.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Algomo</a>):</strong></li>
+        <li><strong>Option 3 — Path A (No-Code Cloud): <a href="/go/make?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Make.com</a> Core + <a href="/go/firecrawl?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Firecrawl</a> + BYO LLM (or <a href="/go/algomo?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Algomo</a>):</strong></li>
         <li><strong>Op Burn:</strong> A native Zendesk Trigger fires a webhook on new tickets (consuming <strong>0 Zendesk automated resolutions</strong>). With a step-2 filter dropping internal notes, VIP escalations, and closed tickets, 1,000 tickets × 4 modules = <strong>4,000 ops/mo</strong>, fitting inside <strong>1 Make Core pack</strong> (10,000 ops/mo at <strong>$12.00/mo annual / $16.00/mo monthly</strong>).</li>
-        <li><strong>BYO Stack:</strong> <a href="../go/firecrawl.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Firecrawl</a> ($16/mo live Help Center sync) + fast BYO LLM API (~$8/mo) = <strong>$24.00/mo</strong> (or pair with <a href="../go/algomo.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Algomo</a> if you want a hosted multilingual AI support widget without maintaining custom chat UI).</li>
+        <li><strong>BYO Stack:</strong> <a href="/go/firecrawl?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Firecrawl</a> ($16/mo live Help Center sync) + fast BYO LLM API (~$8/mo) = <strong>$24.00/mo</strong> (or pair with <a href="/go/algomo?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Algomo</a> if you want a hosted multilingual AI support widget without maintaining custom chat UI).</li>
         <li><strong>Total:</strong> <strong>$36.00/mo annual / $40.00/mo monthly ($432/year)</strong> — saves <strong>$1,764.00/mo ($21,168/year, 98% cut)</strong> vs. Zendesk PAYG and <strong>$1,314.00/mo ($15,768/year, 97% cut)</strong> vs. Committed, with zero servers to manage.</li>
-        <li><strong>Option 4 — Path B (Self-Hosted Scale): <a href="../go/vps.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + <a href="../go/firecrawl.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Firecrawl</a> + <a href="../go/uptimerobot.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free:</strong></li>
-        <li><strong>Execution Burn:</strong> 1,000–15,000 multi-step ticket triage, RAG lookup, and Zendesk writeback runs/month runs flat on a small <a href="../go/vps.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> at <strong>$6.00/mo</strong> (vs. <a href="../go/n8n.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">n8n</a> Cloud Starter at <strong>$22.00/mo annual / $26.00/mo monthly</strong> for 2,500 executions).</li>
-        <li><strong>BYO Stack + Monitoring:</strong> <a href="../go/firecrawl.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Firecrawl</a> ($16/mo) + fast BYO LLM API (~$8/mo) + <strong>$0.00/mo</strong> <a href="../go/uptimerobot.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free (<code>/healthz</code> alerts).</li>
+        <li><strong>Option 4 — Path B (Self-Hosted Scale): <a href="/go/vps?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + <a href="/go/firecrawl?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Firecrawl</a> + <a href="/go/uptimerobot?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free:</strong></li>
+        <li><strong>Execution Burn:</strong> 1,000–15,000 multi-step ticket triage, RAG lookup, and Zendesk writeback runs/month runs flat on a small <a href="/go/vps?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> at <strong>$6.00/mo</strong> (vs. <a href="/go/n8n?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">n8n</a> Cloud Starter at <strong>$22.00/mo annual / $26.00/mo monthly</strong> for 2,500 executions).</li>
+        <li><strong>BYO Stack + Monitoring:</strong> <a href="/go/firecrawl?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Firecrawl</a> ($16/mo) + fast BYO LLM API (~$8/mo) + <strong>$0.00/mo</strong> <a href="/go/uptimerobot?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free (<code>/healthz</code> alerts).</li>
         <li><strong>Total:</strong> <strong>$30.00/mo flat ($360/year)</strong> — saves <strong>$1,770.00/mo ($21,240/year, 98% cut)</strong> vs. Zendesk PAYG and <strong>$1,320.00/mo ($15,840/year, 98% cut)</strong> vs. Committed.</li>
       </ul>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
@@ -113,10 +115,10 @@
       <p>Keep Zendesk as your ticketing system of record, but stop paying $1.50–$2.00 every time a bot answers a routine FAQ. Run this exact sequence:</p>
       <ol>
         <li><strong>Lock Down Zendesk Overage Billing First:</strong> Open <strong>Zendesk Admin Center → Account → Usage → Overage</strong> and pause pay-as-you-go automated resolution overages once your free monthly seat pool runs out so a ticket spike cannot trigger a $1,800 bill.</li>
-        <li><strong>Replace Legacy Bot Builder With a Native Ticket Webhook:</strong> Under <strong>Admin Center → Apps and integrations → Webhooks</strong>, create a JSON POST webhook triggered on <code>ticket.created</code> (filtered to <code>channel != internal</code> and <code>status == new</code>) pointing to <a href="../go/make.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Make.com</a> or your <a href="../go/vps.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a>. Native webhooks consume <strong>0 Zendesk automated resolutions</strong>.</li>
+        <li><strong>Replace Legacy Bot Builder With a Native Ticket Webhook:</strong> Under <strong>Admin Center → Apps and integrations → Webhooks</strong>, create a JSON POST webhook triggered on <code>ticket.created</code> (filtered to <code>channel != internal</code> and <code>status == new</code>) pointing to <a href="/go/make?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Make.com</a> or your <a href="/go/vps?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a>. Native webhooks consume <strong>0 Zendesk automated resolutions</strong>.</li>
         <li><strong>Filter High-Risk Tickets at Step 2:</strong> Immediately bypass automation—and route straight to human agents—for tickets tagged <code>vip</code>, <code>legal</code>, <code>chargeback</code>, or <code>security</code>, or messages with empty bodies / auto-responder headers.</li>
-        <li><strong>Ground Replies in Live Docs + Confidence Gate:</strong> Pull Help Center pages as Markdown via <a href="../go/firecrawl.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Firecrawl</a>, pass the ticket to your BYO LLM with a strict JSON schema (<code>confidence_score</code>, <code>reply_text</code>, <code>should_escalate</code>), and write back via Zendesk Tickets API v2. Post a <strong>public reply</strong> when <code>confidence_score &gt;= 0.85</code>, or an <strong>internal draft note</strong> + <code>needs_human_review</code> tag below 0.85 (or use <a href="../go/algomo.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Algomo</a> for live chat).</li>
-        <li><strong>Monitor Webhook Uptime for $0:</strong> Point <a href="../go/uptimerobot.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free at your <a href="../go/vps.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> <code>/healthz</code> URL (or Make error webhook) so support triage never drops silently during an outage.</li>
+        <li><strong>Ground Replies in Live Docs + Confidence Gate:</strong> Pull Help Center pages as Markdown via <a href="/go/firecrawl?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Firecrawl</a>, pass the ticket to your BYO LLM with a strict JSON schema (<code>confidence_score</code>, <code>reply_text</code>, <code>should_escalate</code>), and write back via Zendesk Tickets API v2. Post a <strong>public reply</strong> when <code>confidence_score &gt;= 0.85</code>, or an <strong>internal draft note</strong> + <code>needs_human_review</code> tag below 0.85 (or use <a href="/go/algomo?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Algomo</a> for live chat).</li>
+        <li><strong>Monitor Webhook Uptime for $0:</strong> Point <a href="/go/uptimerobot?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free at your <a href="/go/vps?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> <code>/healthz</code> URL (or Make error webhook) so support triage never drops silently during an outage.</li>
       </ol>
       <p>&gt; <strong>Download the Free Blueprints:</strong> Grab <code>make_blueprint.json</code> and <code>n8n_workflow.json</code> plus our live 2026 cost calculator at <a href="https://zerofluffops.com/guides/2026-12-10-issue-017.html" target="_blank" rel="noopener sponsored">Zero-Fluff Ops Issue #017 Guide</a>. Need a fast migration off legacy Bot Builder? See our <a href="https://zerofluffops.com/migrate.html" target="_blank" rel="noopener sponsored">$49 Stack FinOps Audit, $399 48h Migration Sprint, or $149/mo Managed n8n VPS Ops</a>.</p>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
@@ -124,16 +126,16 @@
       <p>Every architecture comes with a real tradeoff:</p>
       <ul>
         <li><strong>Native Zendesk AI Agents ($1,350–$1,800/mo overage) — The Honest Con:</strong> Tightest native widget integration and zero external API keys, yet paying $1.50–$2.00 per verified resolution quickly outpaces your base helpdesk seat cost once L1 volume scales.</li>
-        <li><strong><a href="../go/make.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Make.com</a> Core ($36/mo total) — The Downside:</strong> Fastest visual setup with zero Docker administration, but per-operation pricing can spike if an email loop or spam wave triggers thousands of webhooks without a strict step-2 filter.</li>
-        <li><strong><a href="../go/vps.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> ($30/mo total) — The Catch:</strong> Unbeatable <strong>$6/mo</strong> flat infrastructure math for multi-turn RAG lookups and custom CRM checks, yet <em>you</em> own Docker upgrades, Zendesk API token rotation, and backups.</li>
-        <li><strong><a href="../go/zapier.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Zapier</a> Professional ($113/mo total) — The Tradeoff:</strong> Cleanest pre-built Zendesk triggers for non-technical support leads, but paying $89/mo for 5,000 routine tasks costs 3x more than Make Core or self-hosted n8n.</li>
+        <li><strong><a href="/go/make?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Make.com</a> Core ($36/mo total) — The Downside:</strong> Fastest visual setup with zero Docker administration, but per-operation pricing can spike if an email loop or spam wave triggers thousands of webhooks without a strict step-2 filter.</li>
+        <li><strong><a href="/go/vps?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> ($30/mo total) — The Catch:</strong> Unbeatable <strong>$6/mo</strong> flat infrastructure math for multi-turn RAG lookups and custom CRM checks, yet <em>you</em> own Docker upgrades, Zendesk API token rotation, and backups.</li>
+        <li><strong><a href="/go/zapier?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Zapier</a> Professional ($113/mo total) — The Tradeoff:</strong> Cleanest pre-built Zendesk triggers for non-technical support leads, but paying $89/mo for 5,000 routine tasks costs 3x more than Make Core or self-hosted n8n.</li>
       </ul>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>Your 10-Minute Action Checklist Today</h2>
       <ul>
         <li>Check <strong>Zendesk Admin Center → Account → Usage → Overage</strong> right now to verify whether PAYG overages ($2.00/resolution) are enabled after today&#x27;s Dec 10 legacy Bot Builder shut-off.</li>
-        <li>Audit your top 20 legacy Bot Builder answers and export their Help Center URLs for <a href="../go/firecrawl.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Firecrawl</a> Markdown ingestion.</li>
-        <li>Import the free <a href="https://zerofluffops.com/guides/2026-12-10-issue-017.html" target="_blank" rel="noopener sponsored">Issue #017 Make &amp; n8n Zendesk Offload JSON blueprints</a>, set your confidence threshold to <code>0.85</code> (internal draft below 0.85), and attach <a href="../go/uptimerobot.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free.</li>
+        <li>Audit your top 20 legacy Bot Builder answers and export their Help Center URLs for <a href="/go/firecrawl?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Firecrawl</a> Markdown ingestion.</li>
+        <li>Import the free <a href="https://zerofluffops.com/guides/2026-12-10-issue-017.html" target="_blank" rel="noopener sponsored">Issue #017 Make &amp; n8n Zendesk Offload JSON blueprints</a>, set your confidence threshold to <code>0.85</code> (internal draft below 0.85), and attach <a href="/go/uptimerobot?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free.</li>
       </ul>
       <p><em>Disclosure: Some links in this issue are affiliate links (including Make.com, Railway/VPS hosting, Firecrawl, Algomo, UptimeRobot, n8n, and Zapier). If you sign up or upgrade through them, Zero-Fluff Ops may earn a commission at zero extra cost to you. All 2026 cost models are verified independently against public pricing tiers.</em></p>
 
@@ -152,8 +154,8 @@
         <li><strong>100% Ownership:</strong> Full importable JSON + optional $149/mo managed VPS ops.</li>
       </ul>
       <div class="cta-strip" style="margin-bottom:0;">
-        <a class="cta-btn cta-vps" href="../migrate.html?plan=49&amp;src=guide-2026-12-10-issue-017#request-form">Start With $49 Stack Audit →</a>
-        <a class="cta-btn cta-neutral" href="../migrate.html?plan=399&amp;src=guide-2026-12-10-issue-017">See $399 Sprint &amp; Agency Pricing →</a>
+        <a class="cta-btn cta-vps" href="/migrate?plan=49&amp;src=guide-2026-12-10-issue-017#request-form">Start With $49 Stack Audit →</a>
+        <a class="cta-btn cta-neutral" href="/migrate?plan=399&amp;src=guide-2026-12-10-issue-017">See $399 Sprint &amp; Agency Pricing →</a>
       </div>
     </div>
     </div>
@@ -164,15 +166,15 @@
       <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
         <a class="btn-primary" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
         <a class="cta-btn cta-neutral" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">All 42 Blueprints + Prod Docker ($19) →</a>
-        <a class="cta-btn cta-neutral" href="../index.html">Open Cost Calculator →</a>
+        <a class="cta-btn cta-neutral" href="/">Open Cost Calculator →</a>
       </div>
     </div>
   </main>
 
   <footer>
     <div class="container">
-      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="../about.html">About</a> · <a href="../benchmarks.html">Benchmarks</a> · <a href="../disclosure.html">Affiliate Disclosure</a> · <a href="../privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="../index.html">Cost Calculator</a> · <a href="../blueprints/index.html">JSON Templates</a> · <a href="../guides/index.html">Guides</a> · <a href="../migrate.html">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
-      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="../disclosure.html">Read full FTC &amp; editorial policy →</a></p>
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="/about">About</a> · <a href="/radar">Shutdown Radar</a> · <a href="/benchmarks">Benchmarks</a> · <a href="/disclosure">Affiliate Disclosure</a> · <a href="/privacy">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="/">Cost Calculator</a> · <a href="/blueprints/">JSON Templates</a> · <a href="/guides/">Guides</a> · <a href="/migrate">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="/disclosure">Read full FTC &amp; editorial policy →</a></p>
     </div>
   </footer>
   <div id="postDlModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="postDlTitle" onclick="if(event.target===this)closePostDlModal()">
@@ -185,8 +187,8 @@
       <div class="modal-step">
         <div class="modal-step-title">Step 1 // Launch Runtime (Partner Perks Included)</div>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <a id="postDlMakeBtn" class="cta-btn cta-make" href="../go/make.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
-          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="../go/vps.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
+          <a id="postDlMakeBtn" class="cta-btn cta-make" href="/go/make?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
+          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="/go/vps?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
         </div>
       </div>
 
@@ -194,7 +196,7 @@
         <div class="modal-step-title">Step 2 // Weekly Cost-Verified FinOps Blueprints</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="btn-primary" style="flex:1;min-width:200px;" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
-          <a class="cta-btn cta-neutral" href="../github/index.html" target="_blank" rel="noopener">GitHub Repo ↗</a>
+          <a class="cta-btn cta-neutral" href="/github/" target="_blank" rel="noopener">GitHub Repo ↗</a>
         </div>
       </div>
 
@@ -203,7 +205,7 @@
         <a class="cta-btn cta-neutral" style="display:block;width:100%;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Get All 42 Blueprints + 2026 Setup Guide ($19) →</a>
       </div>
 
-      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="../migrate.html?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
+      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="/migrate?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
     </div>
   </div>
   <script>

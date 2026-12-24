@@ -13,6 +13,7 @@ Last Verified: 2026-12-24
 
 ## Interactive Tools & Core Pages
 - [2026 AI Automation Cost Calculator (n8n vs Make vs Zapier)](https://zerofluffops.com/): Interactive apples-to-apples annual vs monthly workflow pricing calculator.
+- [2026–2027 Shutdown & Pricing Hike Radar](https://zerofluffops.com/radar): Verified API sunsets, pricing hike deadlines, credit cap alerts, and all 34 comparison guides.
 - [Free Client-Side Bill, JSON & Jan 2027 Shutdown Auditor](https://zerofluffops.com/audit): 100% browser-local AST auditor and local n8n Auto-Patcher (zero bytes uploaded).
 - [Free Make.com & n8n Workflow Blueprints Library (42 .JSON Templates)](https://zerofluffops.com/blueprints/): Ready-to-import dual-platform workflow templates.
 - [Live Production Benchmarks](https://zerofluffops.com/benchmarks): Reproducible 100-payload n8n benchmark dataset and latency/noise-drop logs.

@@ -312,12 +312,7 @@ header {
   }
 }
 
-@media (max-width: 960px) {
-  .swiss-nav {
-    max-width: 100%;
-    border-left: 0;
-    border-right: 0;
-  }
+@media (max-width: 1120px) {
   .brand-sub {
     display: none;
   }
@@ -326,7 +321,12 @@ header {
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
+  .swiss-nav {
+    max-width: 100%;
+    border-left: 0;
+    border-right: 0;
+  }
   .nav-cells,
   .nav-cta-cell {
     display: none;

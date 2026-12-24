@@ -21,7 +21,7 @@
 <body>
   <header class="site-header">
     <nav class="swiss-nav" aria-label="Primary navigation">
-      <a class="brand-cell" href="../index.html">
+      <a class="brand-cell" href="/">
         <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
           <rect width="64" height="64" rx="4" fill="#18181B"/>
           <path d="M18 18 H46 L24 46 H46" fill="none" stroke="#F4F4F0" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter"/>
@@ -31,29 +31,31 @@
         <span>ZERO-FLUFF OPS<span class="brand-sub"> // FINOPS LAB</span></span>
       </a>
       <div class="nav-cells">
-        <a class="nav-cell" href="../index.html"><span class="nav-idx">01</span>Calculator</a>
-        <a class="nav-cell" href="../audit.html"><span class="nav-idx">02</span>JSON Audit</a>
-        <a class="nav-cell" href="../blueprints/index.html"><span class="nav-idx">03</span>Blueprints (42)</a>
-        <a class="nav-cell" href="../migrate.html"><span class="nav-idx">04</span>Migrate ($49+)</a>
+        <a class="nav-cell" href="/"><span class="nav-idx">01</span>Calculator</a>
+        <a class="nav-cell" href="/audit"><span class="nav-idx">02</span>JSON Audit</a>
+        <a class="nav-cell" href="/radar"><span class="nav-idx">03</span>Radar</a>
+        <a class="nav-cell" href="/blueprints/"><span class="nav-idx">04</span>Blueprints (42)</a>
+        <a class="nav-cell" href="/migrate"><span class="nav-idx">05</span>Migrate ($49+)</a>
       </div>
       <a class="nav-cta-cell" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe →</a>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNavDrawer" onclick="var d=document.getElementById('mobileNavDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'CLOSE':'MENU';">MENU</button>
     </nav>
     <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
-      <a href="../index.html"><span>01 Calculator</span><span>→</span></a>
-      <a href="../audit.html"><span>02 JSON Audit</span><span>→</span></a>
-      <a href="../blueprints/index.html"><span>03 Blueprints (42)</span><span>→</span></a>
-      <a href="../migrate.html"><span>04 Migrate ($49+)</span><span>→</span></a>
-      <a href="../benchmarks.html"><span>05 Benchmarks</span><span>→</span></a>
-      <a class="active" href="../guides/index.html"><span>06 Guides</span><span>→</span></a>
-      <a href="../compare/make-vs-zapier.html"><span>07 Comparisons</span><span>→</span></a>
+      <a href="/"><span>01 Calculator</span><span>→</span></a>
+      <a href="/audit"><span>02 JSON Audit</span><span>→</span></a>
+      <a href="/radar"><span>03 Shutdown Radar</span><span>→</span></a>
+      <a href="/blueprints/"><span>04 Blueprints (42)</span><span>→</span></a>
+      <a href="/migrate"><span>05 Migrate ($49+)</span><span>→</span></a>
+      <a href="/benchmarks"><span>06 Benchmarks</span><span>→</span></a>
+      <a class="active" href="/guides/"><span>07 Guides</span><span>→</span></a>
+      <a href="/radar#all-comparisons"><span>08 Comparisons</span><span>→</span></a>
       <a class="mobile-cta" href="https://zerofluffops.substack.com" target="_blank" rel="noopener"><span>Subscribe Free</span><span>→</span></a>
     </div>
   </header>
 
   <main class="container article-wrap">
     <div class="editorial-sheet">
-      <p class="breadcrumb-meta"><a href="index.html">← All Workflow Blueprints &amp; Guides</a> · <span>2026-11-28</span></p>
+      <p class="breadcrumb-meta"><a href="/guides/">← All Workflow Blueprints &amp; Guides</a> · <span>2026-11-28</span></p>
       <h1>OpenAI Agent Builder Shuts Down in 48 Hours: Zapier vs. Make vs. n8n Migration Math</h1>
       <p class="lead">OpenAI Agent Builder, Evals, and v1/prompts sunset Nov 30, 2026. Why Zapier&#x27;s 3x–5x AI multipliers spike bills—plus Make &amp; n8n JSON blueprints.</p>
     <figure style="margin:18px 0 22px;">
@@ -69,8 +71,8 @@
         <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-11-28-issue-005-n8n-workflow.json', 'n8n')">⬇ Download n8n Workflow (.json)</button>
       </div>
       <div class="cta-strip" style="margin:12px 0 0;">
-        <a class="cta-btn cta-make" href="../go/make.html?src=bp-2026-11-28-issue-005" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
-        <a class="cta-btn cta-vps" href="../go/vps.html?src=bp-2026-11-28-issue-005" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
+        <a class="cta-btn cta-make" href="/go/make?src=bp-2026-11-28-issue-005" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
+        <a class="cta-btn cta-vps" href="/go/vps?src=bp-2026-11-28-issue-005" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
       </div>
     </div>
     <script>
@@ -91,35 +93,35 @@
     </script>
       <p>If you still have production workflows sitting inside OpenAI&#x27;s visual <strong>Agent Builder</strong>, you have less than <strong>48 hours</strong> to get them out.</p>
       <p>On <strong>November 30, 2026</strong>, OpenAI permanently shuts down <strong>Agent Builder</strong> (its visual drag-and-drop canvas), the hosted <strong>Evals</strong> dashboard and API (read-only since October 31), and the reusable <strong><code>v1/prompts</code></strong> API. <strong>ChatKit</strong> stays alive as a frontend UI kit, but every hosted Agent Builder workflow ID stops responding on Monday.</p>
-      <p>The catch? OpenAI&#x27;s official export (<code>Code -&gt; Agents SDK</code>) only hands you raw Python or TypeScript boilerplate—not an importable visual graph. And if you blindly rebuild those workflows inside <strong><a href="../go/zapier.html?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">Zapier</a></strong>, its new AI step multipliers can quietly push a 5,000-run agent workflow past <strong>$250/month</strong>.</p>
-      <p>Here is the honest 2026 migration math across OpenAI Agents SDK, <strong><a href="../go/zapier.html?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">Zapier</a></strong>, <strong><a href="../go/make.html?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">Make.com</a></strong>, and <strong><a href="../go/n8n.html?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">n8n</a></strong>, plus a 15-minute copy-paste blueprint you can import today.</p>
+      <p>The catch? OpenAI&#x27;s official export (<code>Code -&gt; Agents SDK</code>) only hands you raw Python or TypeScript boilerplate—not an importable visual graph. And if you blindly rebuild those workflows inside <strong><a href="/go/zapier?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">Zapier</a></strong>, its new AI step multipliers can quietly push a 5,000-run agent workflow past <strong>$250/month</strong>.</p>
+      <p>Here is the honest 2026 migration math across OpenAI Agents SDK, <strong><a href="/go/zapier?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">Zapier</a></strong>, <strong><a href="/go/make?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">Make.com</a></strong>, and <strong><a href="/go/n8n?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">n8n</a></strong>, plus a 15-minute copy-paste blueprint you can import today.</p>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>1. What Actually Breaks on November 30, 2026</h2>
       <p>Before moving a single node, export three assets from your OpenAI dashboard today:</p>
       <ul>
         <li><strong>Workflow logic (<code>Code -&gt; Agents SDK</code>):</strong> Saves your model settings and handoff structure, though app credentials, retries, and webhook plumbing must be rebuilt.</li>
         <li><strong>Prompt templates &amp; schemas:</strong> Copy every system prompt and JSON schema out of <code>v1/prompts</code> before the endpoint retires.</li>
-        <li><strong>ChatKit endpoints:</strong> If you embed ChatKit in a product or internal portal, switch it from hosted workflow IDs to your own backend endpoint (Agents SDK, LangGraph, or <strong><a href="../go/n8n.html?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">n8n</a></strong>).</li>
+        <li><strong>ChatKit endpoints:</strong> If you embed ChatKit in a product or internal portal, switch it from hosted workflow IDs to your own backend endpoint (Agents SDK, LangGraph, or <strong><a href="/go/n8n?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">n8n</a></strong>).</li>
       </ul>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>2. The 5,000-Run Migration Cost Verdict</h2>
-      <p>Assume a standard 3-step AI agent workflow running <strong>5,000 times/month</strong>: <em>(1) classify &amp; extract JSON -&gt; (2) tool call / lookup -&gt; (3) route &amp; write to Slack or <strong><a href="../go/notion.html?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">Notion</a></strong></em>.</p>
-      <h3 style="margin:20px 0 8px;font-size:18px;"><a href="../go/zapier.html?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">Zapier</a> — Fastest Draft, Expensive AI Multipliers</h3>
+      <p>Assume a standard 3-step AI agent workflow running <strong>5,000 times/month</strong>: <em>(1) classify &amp; extract JSON -&gt; (2) tool call / lookup -&gt; (3) route &amp; write to Slack or <strong><a href="/go/notion?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">Notion</a></strong></em>.</p>
+      <h3 style="margin:20px 0 8px;font-size:18px;"><a href="/go/zapier?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">Zapier</a> — Fastest Draft, Expensive AI Multipliers</h3>
       <p>Zapier folded standalone Zapier Agents into <strong>AI by Zapier</strong> steps—and introduced task multipliers per step: <strong>1x</strong> for Standard (no tools), <strong>3x</strong> for Advanced (now the default, with tool support), and <strong>5x</strong> for Premium reasoning. <strong>Zapier MCP</strong> calls consume <strong>2x</strong> tasks.</p>
       <ul>
         <li><strong>The 5,000-run math:</strong> One 3x classify step + one 5x tool-calling step + one 1x write step = <strong>9 tasks per run</strong>. At 5,000 runs/month, that burns <strong>45,000 tasks/month</strong>—pushing a solo builder from the 10K Professional tier (<strong>$129/mo</strong> annual, $193.50 monthly) up into the <strong>~$249–$289/mo</strong> (annual) 50K-task range (<strong>~$2,988–$3,468/year</strong>).</li>
         <li><strong>The honest con:</strong> Task multipliers punish multi-step agent loops fast, and you still have to reconnect every OAuth integration manually.</li>
       </ul>
-      <h3 style="margin:20px 0 8px;font-size:18px;"><a href="../go/make.html?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">Make.com</a> + BYO API Key — Best Visual Canvas Parity</h3>
-      <p>If your ops team loved Agent Builder&#x27;s visual flow, <strong><a href="../go/make.html?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">Make.com</a></strong> gives you drag-and-drop routing, Make Grid visibility, and <strong>BYO LLM API keys</strong> on all paid plans—zero markup on OpenAI, Anthropic, or Gemini tokens.</p>
+      <h3 style="margin:20px 0 8px;font-size:18px;"><a href="/go/make?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">Make.com</a> + BYO API Key — Best Visual Canvas Parity</h3>
+      <p>If your ops team loved Agent Builder&#x27;s visual flow, <strong><a href="/go/make?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">Make.com</a></strong> gives you drag-and-drop routing, Make Grid visibility, and <strong>BYO LLM API keys</strong> on all paid plans—zero markup on OpenAI, Anthropic, or Gemini tokens.</p>
       <ul>
         <li><strong>The 5,000-run math:</strong> 5,000 × 3 modules = <strong>15,000 credits/month</strong>. Core (10K credits) starts at <strong>~$10.59–$12/mo</strong> annual; scaling to 20K credits plus <strong>~$10/mo</strong> in direct <code>gpt-4o-mini</code> / <code>gemini</code> API calls lands around <strong>$22–$30/month</strong> total (<strong>~$2,700+/year saved</strong> vs. Zapier 50K).</li>
         <li><strong>The honest con:</strong> Make still bills per module execution inside array loops—skip an early Filter on a noisy webhook and wasted runs add up fast.</li>
       </ul>
-      <h3 style="margin:20px 0 8px;font-size:18px;"><a href="../go/n8n.html?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">n8n</a> — Best 1:1 Agent + ChatKit Backend</h3>
-      <p><strong><a href="../go/n8n.html?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">n8n</a></strong> bills <strong>per full workflow execution</strong>, not per node or AI multiplier—and natively includes <strong>AI Agent nodes</strong>, <strong>MCP Server Triggers</strong>, and OpenTelemetry audit tracing.</p>
+      <h3 style="margin:20px 0 8px;font-size:18px;"><a href="/go/n8n?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">n8n</a> — Best 1:1 Agent + ChatKit Backend</h3>
+      <p><strong><a href="/go/n8n?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">n8n</a></strong> bills <strong>per full workflow execution</strong>, not per node or AI multiplier—and natively includes <strong>AI Agent nodes</strong>, <strong>MCP Server Triggers</strong>, and OpenTelemetry audit tracing.</p>
       <ul>
-        <li><strong>The 5,000-run math:</strong> Self-host Community Edition ($0 software) on a <strong><a href="../go/vps.html?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">1-click n8n cloud VPS</a></strong> (~$6/mo) + ~$10 direct API usage = <strong>~$16/month</strong>. Prefer zero server maintenance? <strong><a href="../go/n8n.html?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">n8n</a></strong> Cloud Starter is <strong>$20/mo</strong> annual (2,500 executions) and Cloud Pro is <strong>$50/mo</strong> annual (10,000 executions), totaling <strong>~$60/month</strong> with API tokens.</li>
+        <li><strong>The 5,000-run math:</strong> Self-host Community Edition ($0 software) on a <strong><a href="/go/vps?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">1-click n8n cloud VPS</a></strong> (~$6/mo) + ~$10 direct API usage = <strong>~$16/month</strong>. Prefer zero server maintenance? <strong><a href="/go/n8n?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">n8n</a></strong> Cloud Starter is <strong>$20/mo</strong> annual (2,500 executions) and Cloud Pro is <strong>$50/mo</strong> annual (10,000 executions), totaling <strong>~$60/month</strong> with API tokens.</li>
         <li><strong>The honest con:</strong> Self-hosting puts Docker updates and SSL backups on your plate, and Cloud Starter&#x27;s 2,500-execution cap forces a jump to Pro ($50/mo) once volume grows.</li>
       </ul>
       <h3 style="margin:20px 0 8px;font-size:18px;">OpenAI Agents SDK + Promptfoo — Best for Pure App Code</h3>
@@ -129,12 +131,12 @@
       </ul>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>3. Copy-Paste Recipe: 15-Minute Agent Builder Replacement Blueprint</h2>
-      <p>Skip rewriting brittle webhook boilerplate. Import this 5-step pattern into <strong><a href="../go/make.html?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">Make.com</a></strong> or <strong><a href="../go/n8n.html?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">n8n</a></strong> (you can download both ready-to-import <code>.json</code> files in our <a href="https://zerofluffops.com/guides/2026-11-28-issue-005.html" target="_blank" rel="noopener sponsored">Issue #005 Blueprint Guide</a>):</p>
+      <p>Skip rewriting brittle webhook boilerplate. Import this 5-step pattern into <strong><a href="/go/make?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">Make.com</a></strong> or <strong><a href="/go/n8n?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">n8n</a></strong> (you can download both ready-to-import <code>.json</code> files in our <a href="https://zerofluffops.com/guides/2026-11-28-issue-005.html" target="_blank" rel="noopener sponsored">Issue #005 Blueprint Guide</a>):</p>
       <ol>
         <li><strong>Webhook / ChatKit Trigger:</strong> Accept incoming JSON (<code>user_id</code>, <code>message</code>, <code>channel</code>) and validate a shared header secret before touching any LLM.</li>
         <li><strong>Guardrail Filter:</strong> Reject empty payloads, messages under 12 characters, or bot-originated events immediately so loops cost <strong>$0</strong>.</li>
         <li><strong>Structured Router (BYO API Key):</strong> Call <code>gpt-4o-mini</code> or <code>claude-3-5-haiku</code> with strict JSON output (<code>intent</code>, <code>urgency</code>, <code>tool_needed</code>, <code>draft_reply</code>).</li>
-        <li><strong>Deterministic Tool Branch:</strong> Route <code>tool_needed</code> to a real database lookup (<strong><a href="../go/notion.html?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">Notion</a></strong> or CRM) via standard API nodes—never burn reasoning tokens on static lookups.</li>
+        <li><strong>Deterministic Tool Branch:</strong> Route <code>tool_needed</code> to a real database lookup (<strong><a href="/go/notion?src=2026-11-28-issue-005" target="_blank" rel="noopener sponsored">Notion</a></strong> or CRM) via standard API nodes—never burn reasoning tokens on static lookups.</li>
         <li><strong>Log, Audit &amp; Reply:</strong> Write the trace (<code>intent</code>, model, latency) to Notion or OpenTelemetry, return the reply to ChatKit/Slack, and alert a human only when <code>urgency == high</code>.</li>
       </ol>
       <p><strong>Result:</strong> You replace a dying Agent Builder flow in <strong>15 minutes</strong>, cut monthly run costs by <strong>80%–93%</strong> vs. multiplied Zapier tasks, and own your prompts and logs permanently.</p>
@@ -158,8 +160,8 @@
         <li><strong>100% Ownership:</strong> Full importable JSON + optional $149/mo managed VPS ops.</li>
       </ul>
       <div class="cta-strip" style="margin-bottom:0;">
-        <a class="cta-btn cta-vps" href="../migrate.html?plan=49&amp;src=guide-2026-11-28-issue-005#request-form">Start With $49 Stack Audit →</a>
-        <a class="cta-btn cta-neutral" href="../migrate.html?plan=399&amp;src=guide-2026-11-28-issue-005">See $399 Sprint &amp; Agency Pricing →</a>
+        <a class="cta-btn cta-vps" href="/migrate?plan=49&amp;src=guide-2026-11-28-issue-005#request-form">Start With $49 Stack Audit →</a>
+        <a class="cta-btn cta-neutral" href="/migrate?plan=399&amp;src=guide-2026-11-28-issue-005">See $399 Sprint &amp; Agency Pricing →</a>
       </div>
     </div>
     </div>
@@ -170,15 +172,15 @@
       <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
         <a class="btn-primary" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
         <a class="cta-btn cta-neutral" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">All 42 Blueprints + Prod Docker ($19) →</a>
-        <a class="cta-btn cta-neutral" href="../index.html">Open Cost Calculator →</a>
+        <a class="cta-btn cta-neutral" href="/">Open Cost Calculator →</a>
       </div>
     </div>
   </main>
 
   <footer>
     <div class="container">
-      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="../about.html">About</a> · <a href="../benchmarks.html">Benchmarks</a> · <a href="../disclosure.html">Affiliate Disclosure</a> · <a href="../privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="../index.html">Cost Calculator</a> · <a href="../blueprints/index.html">JSON Templates</a> · <a href="../guides/index.html">Guides</a> · <a href="../migrate.html">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
-      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="../disclosure.html">Read full FTC &amp; editorial policy →</a></p>
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="/about">About</a> · <a href="/radar">Shutdown Radar</a> · <a href="/benchmarks">Benchmarks</a> · <a href="/disclosure">Affiliate Disclosure</a> · <a href="/privacy">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="/">Cost Calculator</a> · <a href="/blueprints/">JSON Templates</a> · <a href="/guides/">Guides</a> · <a href="/migrate">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="/disclosure">Read full FTC &amp; editorial policy →</a></p>
     </div>
   </footer>
   <div id="postDlModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="postDlTitle" onclick="if(event.target===this)closePostDlModal()">
@@ -191,8 +193,8 @@
       <div class="modal-step">
         <div class="modal-step-title">Step 1 // Launch Runtime (Partner Perks Included)</div>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <a id="postDlMakeBtn" class="cta-btn cta-make" href="../go/make.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
-          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="../go/vps.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
+          <a id="postDlMakeBtn" class="cta-btn cta-make" href="/go/make?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
+          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="/go/vps?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
         </div>
       </div>
 
@@ -200,7 +202,7 @@
         <div class="modal-step-title">Step 2 // Weekly Cost-Verified FinOps Blueprints</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="btn-primary" style="flex:1;min-width:200px;" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
-          <a class="cta-btn cta-neutral" href="../github/index.html" target="_blank" rel="noopener">GitHub Repo ↗</a>
+          <a class="cta-btn cta-neutral" href="/github/" target="_blank" rel="noopener">GitHub Repo ↗</a>
         </div>
       </div>
 
@@ -209,7 +211,7 @@
         <a class="cta-btn cta-neutral" style="display:block;width:100%;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Get All 42 Blueprints + 2026 Setup Guide ($19) →</a>
       </div>
 
-      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="../migrate.html?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
+      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="/migrate?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
     </div>
   </div>
   <script>

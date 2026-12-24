@@ -21,7 +21,7 @@
 <body>
   <header class="site-header">
     <nav class="swiss-nav" aria-label="Primary navigation">
-      <a class="brand-cell" href="../index.html">
+      <a class="brand-cell" href="/">
         <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
           <rect width="64" height="64" rx="4" fill="#18181B"/>
           <path d="M18 18 H46 L24 46 H46" fill="none" stroke="#F4F4F0" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter"/>
@@ -31,29 +31,31 @@
         <span>ZERO-FLUFF OPS<span class="brand-sub"> // FINOPS LAB</span></span>
       </a>
       <div class="nav-cells">
-        <a class="nav-cell" href="../index.html"><span class="nav-idx">01</span>Calculator</a>
-        <a class="nav-cell" href="../audit.html"><span class="nav-idx">02</span>JSON Audit</a>
-        <a class="nav-cell" href="../blueprints/index.html"><span class="nav-idx">03</span>Blueprints (42)</a>
-        <a class="nav-cell" href="../migrate.html"><span class="nav-idx">04</span>Migrate ($49+)</a>
+        <a class="nav-cell" href="/"><span class="nav-idx">01</span>Calculator</a>
+        <a class="nav-cell" href="/audit"><span class="nav-idx">02</span>JSON Audit</a>
+        <a class="nav-cell" href="/radar"><span class="nav-idx">03</span>Radar</a>
+        <a class="nav-cell" href="/blueprints/"><span class="nav-idx">04</span>Blueprints (42)</a>
+        <a class="nav-cell" href="/migrate"><span class="nav-idx">05</span>Migrate ($49+)</a>
       </div>
       <a class="nav-cta-cell" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe →</a>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNavDrawer" onclick="var d=document.getElementById('mobileNavDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'CLOSE':'MENU';">MENU</button>
     </nav>
     <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
-      <a href="../index.html"><span>01 Calculator</span><span>→</span></a>
-      <a href="../audit.html"><span>02 JSON Audit</span><span>→</span></a>
-      <a href="../blueprints/index.html"><span>03 Blueprints (42)</span><span>→</span></a>
-      <a href="../migrate.html"><span>04 Migrate ($49+)</span><span>→</span></a>
-      <a href="../benchmarks.html"><span>05 Benchmarks</span><span>→</span></a>
-      <a class="active" href="../guides/index.html"><span>06 Guides</span><span>→</span></a>
-      <a href="../compare/make-vs-zapier.html"><span>07 Comparisons</span><span>→</span></a>
+      <a href="/"><span>01 Calculator</span><span>→</span></a>
+      <a href="/audit"><span>02 JSON Audit</span><span>→</span></a>
+      <a href="/radar"><span>03 Shutdown Radar</span><span>→</span></a>
+      <a href="/blueprints/"><span>04 Blueprints (42)</span><span>→</span></a>
+      <a href="/migrate"><span>05 Migrate ($49+)</span><span>→</span></a>
+      <a href="/benchmarks"><span>06 Benchmarks</span><span>→</span></a>
+      <a class="active" href="/guides/"><span>07 Guides</span><span>→</span></a>
+      <a href="/radar#all-comparisons"><span>08 Comparisons</span><span>→</span></a>
       <a class="mobile-cta" href="https://zerofluffops.substack.com" target="_blank" rel="noopener"><span>Subscribe Free</span><span>→</span></a>
     </div>
   </header>
 
   <main class="container article-wrap">
     <div class="editorial-sheet">
-      <p class="breadcrumb-meta"><a href="index.html">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-15</span></p>
+      <p class="breadcrumb-meta"><a href="/guides/">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-15</span></p>
       <h1>OpenAI Kills GPT-4o &amp; GPT-4.1 in 30 Days: Cut Migration Costs 93%</h1>
       <p class="lead">OpenAI shuts down gpt-4o, gpt-4o-mini, gpt-4.1, and fine-tunes Jan 14, 2027. Here is the 5,000-run cost math + free Make &amp; n8n gpt-6-luna router JSON.</p>
     <figure style="margin:18px 0 22px;">
@@ -69,8 +71,8 @@
         <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-12-15-issue-021-n8n-workflow.json', 'n8n')">⬇ Download n8n Workflow (.json)</button>
       </div>
       <div class="cta-strip" style="margin:12px 0 0;">
-        <a class="cta-btn cta-make" href="../go/make.html?src=bp-2026-12-15-issue-021" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
-        <a class="cta-btn cta-vps" href="../go/vps.html?src=bp-2026-12-15-issue-021" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
+        <a class="cta-btn cta-make" href="/go/make?src=bp-2026-12-15-issue-021" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
+        <a class="cta-btn cta-vps" href="/go/vps?src=bp-2026-12-15-issue-021" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
       </div>
     </div>
     <script>
@@ -92,17 +94,17 @@
       <h2>The Real 2026 Cost Math (5,000 AI Workflow Runs/Month)</h2>
       <p>Model an ops or AI engineering team processing <strong>5,000 tickets, leads, or documents/month</strong>—averaging <strong>2,000 input tokens + 500 output tokens</strong> per run (<strong>10M input + 2.5M output tokens/month</strong>) across a 4-step workflow (Webhook → Guard/Filter → OpenAI Call → CRM/Slack Write = <strong>20,000 steps/ops/month</strong>):</p>
       <ul>
-        <li><strong>Option 1 — <a href="../go/zapier.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">Zapier</a> Team (20,000 Tasks/mo) + Blanket <code>gpt-6.2-sol</code> Upgrade:</strong></li>
+        <li><strong>Option 1 — <a href="/go/zapier?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">Zapier</a> Team (20,000 Tasks/mo) + Blanket <code>gpt-6.2-sol</code> Upgrade:</strong></li>
         <li><strong>Orchestration:</strong> 5,000 runs × 4 steps = <strong>20,000 tasks/month</strong>, requiring Zapier Team at <strong>$189.00/mo annual / $283.50/mo monthly</strong>.</li>
         <li><strong>LLM API (<code>gpt-6.2-sol</code> at $2.00 in / $10.00 out):</strong> 10M input ($20.00) + 2.5M output ($25.00) = <strong>$45.00/mo</strong>.</li>
         <li><strong>Total:</strong> <strong>$234.00/mo annual / $328.50/mo monthly ($2,808/year)</strong> — zero routing logic, paying mid-tier token rates and per-task glue for every trivial payload.</li>
-        <li><strong>Option 2 — Path A (No-Code Cloud): <a href="../go/make.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">Make.com</a> Core + 80/20 <code>gpt-6-luna</code> / <code>gpt-6.2-sol</code> Router:</strong></li>
+        <li><strong>Option 2 — Path A (No-Code Cloud): <a href="/go/make?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">Make.com</a> Core + 80/20 <code>gpt-6-luna</code> / <code>gpt-6.2-sol</code> Router:</strong></li>
         <li><strong>Orchestration:</strong> With a step-2 payload guard blocking empty or test webhooks, 5,000 runs × 4 modules = <strong>20,000 ops/mo</strong>, fitting inside <strong>2 Make Core packs</strong> (<strong>$24.00/mo annual / $32.00/mo monthly</strong>, at $12/mo annual per 10k ops).</li>
         <li><strong>LLM API (80/20 Router):</strong> 4,000 routine runs on <code>gpt-6-luna</code> with <code>reasoning.effort: &quot;none&quot;</code> (8M in = $0.80 + 2M out = $1.00 = <strong>$1.80/mo</strong>) + 1,000 complex escalations on <code>gpt-6.2-sol</code> (2M in = $4.00 + 0.5M out = $5.00 = <strong>$9.00/mo</strong>) = <strong>$10.80/mo</strong> <em>(or <strong>$2.25/mo</strong> on 100% <code>gpt-6-luna</code>!)</em>.</li>
         <li><strong>Total:</strong> <strong>$34.80/mo annual / $42.80/mo monthly ($417.60/year)</strong> — saves <strong>$199.20/mo ($2,390.40/year, 85% cut)</strong> vs. Zapier + <code>gpt-6.2-sol</code> (or <strong>$26.25/mo, 89% cut</strong> on 100% <code>gpt-6-luna</code>), with zero servers to manage.</li>
-        <li><strong>Option 3 — Path B (Self-Hosted AI Scale): <a href="../go/vps.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + 80/20 Router + <a href="../go/uptimerobot.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free:</strong></li>
-        <li><strong>Orchestration:</strong> 5,000 runs/month (scaling up to 15,000 runs/mo) runs flat on a small <a href="../go/vps.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> at <strong>$6.00/mo</strong> (vs. <a href="../go/n8n.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">n8n</a> Cloud Pro at <strong>$54.00/mo annual / $64.00/mo monthly</strong> for 10,000 executions, since 5,000 runs exceeds Cloud Starter&#x27;s 2,500-execution cap at $22/mo annual).</li>
-        <li><strong>LLM API + Monitoring:</strong> Same 80/20 <code>gpt-6-luna</code> / <code>gpt-6.2-sol</code> router (<strong>$10.80/mo</strong>, or <strong>$2.25/mo</strong> on pure <code>gpt-6-luna</code>) + <a href="../go/uptimerobot.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free (<strong>$0.00/mo</strong>) for <code>/healthz</code> checks.</li>
+        <li><strong>Option 3 — Path B (Self-Hosted AI Scale): <a href="/go/vps?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + 80/20 Router + <a href="/go/uptimerobot?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free:</strong></li>
+        <li><strong>Orchestration:</strong> 5,000 runs/month (scaling up to 15,000 runs/mo) runs flat on a small <a href="/go/vps?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> at <strong>$6.00/mo</strong> (vs. <a href="/go/n8n?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">n8n</a> Cloud Pro at <strong>$54.00/mo annual / $64.00/mo monthly</strong> for 10,000 executions, since 5,000 runs exceeds Cloud Starter&#x27;s 2,500-execution cap at $22/mo annual).</li>
+        <li><strong>LLM API + Monitoring:</strong> Same 80/20 <code>gpt-6-luna</code> / <code>gpt-6.2-sol</code> router (<strong>$10.80/mo</strong>, or <strong>$2.25/mo</strong> on pure <code>gpt-6-luna</code>) + <a href="/go/uptimerobot?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free (<strong>$0.00/mo</strong>) for <code>/healthz</code> checks.</li>
         <li><strong>Total:</strong> <strong>$16.80/mo ($201.60/year)</strong> — saves <strong>$217.20/mo ($2,606.40/year, 93% cut)</strong> vs. Zapier + <code>gpt-6.2-sol</code> (and drops to <strong>$8.25/mo, 96% cut</strong> on 100% <code>gpt-6-luna</code>).</li>
       </ul>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
@@ -110,10 +112,10 @@
       <p>Swap out every retiring model before January 14 without triggering hidden reasoning latency or breaking downstream JSON parsers:</p>
       <ol>
         <li><strong>Audit Every Hardcoded Model String &amp; Fine-Tune:</strong> Search your Make scenarios, n8n workflows, and HTTP nodes for <code>gpt-4o</code>, <code>gpt-4.1</code>, and <code>ft:gpt-4</code>. Flag any node returning strict JSON or running inside a 10-second webhook timeout.</li>
-        <li><strong>Deploy One Centralized Router Webhook:</strong> Stand up a single webhook in <a href="../go/make.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">Make.com</a> or your <a href="../go/vps.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> accepting <code>{ &quot;text&quot;: &quot;...&quot;, &quot;complexity&quot;: &quot;low|high&quot;, &quot;schema&quot;: &quot;...&quot; }</code>, with a step-2 filter rejecting blank payloads (&lt; 10 chars).</li>
+        <li><strong>Deploy One Centralized Router Webhook:</strong> Stand up a single webhook in <a href="/go/make?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">Make.com</a> or your <a href="/go/vps?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> accepting <code>{ &quot;text&quot;: &quot;...&quot;, &quot;complexity&quot;: &quot;low|high&quot;, &quot;schema&quot;: &quot;...&quot; }</code>, with a step-2 filter rejecting blank payloads (&lt; 10 chars).</li>
         <li><strong>Force <code>reasoning: { effort: &quot;none&quot; }</code> on <code>gpt-6-luna</code>:</strong> Route 80% of standard extraction, tagging, and routing runs to <code>gpt-6-luna</code> with <code>reasoning.effort</code> explicitly set to <code>&quot;none&quot;</code> so it matches <code>gpt-4o-mini</code> speed without burning hidden thinking tokens. Escalate only <code>complexity == &quot;high&quot;</code> payloads to <code>gpt-6.2-sol</code>.</li>
         <li><strong>Replace Fine-Tuned Models With Cached Few-Shot Prompts:</strong> Move your top 15–20 labeled examples from your retiring <code>ft:gpt-4o</code> dataset into a static prefix in the system prompt. OpenAI caches static prefixes on <code>gpt-6-luna</code> at <strong>$0.01 per 1M tokens</strong> (a 90% input discount), matching fine-tune consistency without managing checkpoints.</li>
-        <li><strong>Wire Free Uptime &amp; Error Alerts Before Holidays:</strong> Point <a href="../go/uptimerobot.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free at your <a href="../go/vps.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> <code>/healthz</code> endpoint and log any HTTP <code>404</code>/<code>410</code> model-deprecation errors straight to Slack so zero legacy workflows fail silently on January 14.</li>
+        <li><strong>Wire Free Uptime &amp; Error Alerts Before Holidays:</strong> Point <a href="/go/uptimerobot?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free at your <a href="/go/vps?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> <code>/healthz</code> endpoint and log any HTTP <code>404</code>/<code>410</code> model-deprecation errors straight to Slack so zero legacy workflows fail silently on January 14.</li>
       </ol>
       <p>&gt; <strong>Download the Free Blueprints:</strong> Grab <code>make_blueprint.json</code> and <code>n8n_workflow.json</code> plus our live 2026 cost calculator at <a href="https://zerofluffops.com/guides/2026-12-15-issue-021.html" target="_blank" rel="noopener sponsored">Zero-Fluff Ops Issue #021 Guide</a>. Want us to audit your retiring GPT-4o/4.1 endpoints or migrate your AI workflows before Jan 14? See our <a href="https://zerofluffops.com/migrate.html" target="_blank" rel="noopener sponsored">$49 Stack FinOps Audit, $399 48h Migration Sprint, or $149/mo Managed n8n VPS Ops</a>.</p>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
@@ -121,16 +123,16 @@
       <p>Every migration path carries a real operational tradeoff:</p>
       <ul>
         <li><strong><code>gpt-6-luna</code> ($0.10/$0.50 per 1M) — The Honest Con:</strong> Cheaper and faster than <code>gpt-4o-mini</code> once tuned, yet its default <code>medium</code> reasoning effort silently adds latency and output tokens if a developer forgets to set <code>reasoning.effort: &quot;none&quot;</code>, and it offers zero fine-tuning support.</li>
-        <li><strong><a href="../go/make.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">Make.com</a> Core ($12/mo annual per 10k ops) — The Tradeoff:</strong> Zero server ops and a visual router any ops manager can edit in minutes, but per-operation billing still rises linearly if you loop over individual array items instead of batching payloads.</li>
-        <li><strong><a href="../go/vps.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> ($6/mo flat) — The Catch:</strong> Unbeatable flat unit economics up to 15,000 runs/mo with full JavaScript/Python control over prompt caching and JSON schema validation, yet <em>you</em> own Docker upgrades, TLS renewals, and backup snapshots.</li>
-        <li><strong><a href="../go/zapier.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">Zapier</a> Team ($189/mo annual) — The Downside:</strong> Still has the broadest long-tail SaaS connector library, but paying per-task fees on top of LLM calls makes multi-step AI routing 6x–14x more expensive than Make or self-hosted n8n.</li>
+        <li><strong><a href="/go/make?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">Make.com</a> Core ($12/mo annual per 10k ops) — The Tradeoff:</strong> Zero server ops and a visual router any ops manager can edit in minutes, but per-operation billing still rises linearly if you loop over individual array items instead of batching payloads.</li>
+        <li><strong><a href="/go/vps?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> ($6/mo flat) — The Catch:</strong> Unbeatable flat unit economics up to 15,000 runs/mo with full JavaScript/Python control over prompt caching and JSON schema validation, yet <em>you</em> own Docker upgrades, TLS renewals, and backup snapshots.</li>
+        <li><strong><a href="/go/zapier?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">Zapier</a> Team ($189/mo annual) — The Downside:</strong> Still has the broadest long-tail SaaS connector library, but paying per-task fees on top of LLM calls makes multi-step AI routing 6x–14x more expensive than Make or self-hosted n8n.</li>
       </ul>
       <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>Your 10-Minute Action Checklist Today</h2>
       <ul>
         <li>Grep all active workflows, scripts, and custom GPT actions for <code>gpt-4o</code>, <code>gpt-4.1</code>, and <code>ft:gpt-4</code>—you have <strong>30 days</strong> before the January 14, 2027 hard shutdown.</li>
         <li>Test your golden 20-prompt eval set on <code>gpt-6-luna</code> with <code>reasoning: { effort: &quot;none&quot; }</code> first, and convert any fine-tuned classifiers into cached few-shot system prompts ($0.01/1M cached input).</li>
-        <li>Import the free <a href="https://zerofluffops.com/guides/2026-12-15-issue-021.html" target="_blank" rel="noopener sponsored">Issue #021 Make &amp; n8n GPT-4o Migration Router JSON blueprints</a> and attach <a href="../go/uptimerobot.html?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free before the year-end code freeze.</li>
+        <li>Import the free <a href="https://zerofluffops.com/guides/2026-12-15-issue-021.html" target="_blank" rel="noopener sponsored">Issue #021 Make &amp; n8n GPT-4o Migration Router JSON blueprints</a> and attach <a href="/go/uptimerobot?src=2026-12-15-issue-021" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free before the year-end code freeze.</li>
       </ul>
       <p><em>Disclosure: Some links in this issue are affiliate links (including Make.com, Railway/VPS hosting, UptimeRobot, n8n, and Zapier). If you sign up or upgrade through them, Zero-Fluff Ops may earn a commission at zero extra cost to you. All 2026 cost models are verified independently against public pricing tiers.</em></p>
 
@@ -149,8 +151,8 @@
         <li><strong>100% Ownership:</strong> Full importable JSON + optional $149/mo managed VPS ops.</li>
       </ul>
       <div class="cta-strip" style="margin-bottom:0;">
-        <a class="cta-btn cta-vps" href="../migrate.html?plan=49&amp;src=guide-2026-12-15-issue-021#request-form">Start With $49 Stack Audit →</a>
-        <a class="cta-btn cta-neutral" href="../migrate.html?plan=399&amp;src=guide-2026-12-15-issue-021">See $399 Sprint &amp; Agency Pricing →</a>
+        <a class="cta-btn cta-vps" href="/migrate?plan=49&amp;src=guide-2026-12-15-issue-021#request-form">Start With $49 Stack Audit →</a>
+        <a class="cta-btn cta-neutral" href="/migrate?plan=399&amp;src=guide-2026-12-15-issue-021">See $399 Sprint &amp; Agency Pricing →</a>
       </div>
     </div>
     </div>
@@ -161,15 +163,15 @@
       <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
         <a class="btn-primary" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
         <a class="cta-btn cta-neutral" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">All 42 Blueprints + Prod Docker ($19) →</a>
-        <a class="cta-btn cta-neutral" href="../index.html">Open Cost Calculator →</a>
+        <a class="cta-btn cta-neutral" href="/">Open Cost Calculator →</a>
       </div>
     </div>
   </main>
 
   <footer>
     <div class="container">
-      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="../about.html">About</a> · <a href="../benchmarks.html">Benchmarks</a> · <a href="../disclosure.html">Affiliate Disclosure</a> · <a href="../privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="../index.html">Cost Calculator</a> · <a href="../blueprints/index.html">JSON Templates</a> · <a href="../guides/index.html">Guides</a> · <a href="../migrate.html">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
-      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="../disclosure.html">Read full FTC &amp; editorial policy →</a></p>
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="/about">About</a> · <a href="/radar">Shutdown Radar</a> · <a href="/benchmarks">Benchmarks</a> · <a href="/disclosure">Affiliate Disclosure</a> · <a href="/privacy">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="/">Cost Calculator</a> · <a href="/blueprints/">JSON Templates</a> · <a href="/guides/">Guides</a> · <a href="/migrate">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="/disclosure">Read full FTC &amp; editorial policy →</a></p>
     </div>
   </footer>
   <div id="postDlModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="postDlTitle" onclick="if(event.target===this)closePostDlModal()">
@@ -182,8 +184,8 @@
       <div class="modal-step">
         <div class="modal-step-title">Step 1 // Launch Runtime (Partner Perks Included)</div>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <a id="postDlMakeBtn" class="cta-btn cta-make" href="../go/make.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
-          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="../go/vps.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
+          <a id="postDlMakeBtn" class="cta-btn cta-make" href="/go/make?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
+          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="/go/vps?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
         </div>
       </div>
 
@@ -191,7 +193,7 @@
         <div class="modal-step-title">Step 2 // Weekly Cost-Verified FinOps Blueprints</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="btn-primary" style="flex:1;min-width:200px;" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
-          <a class="cta-btn cta-neutral" href="../github/index.html" target="_blank" rel="noopener">GitHub Repo ↗</a>
+          <a class="cta-btn cta-neutral" href="/github/" target="_blank" rel="noopener">GitHub Repo ↗</a>
         </div>
       </div>
 
@@ -200,7 +202,7 @@
         <a class="cta-btn cta-neutral" style="display:block;width:100%;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Get All 42 Blueprints + 2026 Setup Guide ($19) →</a>
       </div>
 
-      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="../migrate.html?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
+      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="/migrate?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
     </div>
   </div>
   <script>

@@ -29,7 +29,7 @@
 <body>
   <header class="site-header">
     <nav class="swiss-nav" aria-label="Primary navigation">
-      <a class="brand-cell" href="index.html">
+      <a class="brand-cell" href="/">
         <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
           <rect width="64" height="64" rx="4" fill="#18181B"/>
           <path d="M18 18 H46 L24 46 H46" fill="none" stroke="#F4F4F0" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter"/>
@@ -39,22 +39,24 @@
         <span>ZERO-FLUFF OPS<span class="brand-sub"> // FINOPS LAB</span></span>
       </a>
       <div class="nav-cells">
-        <a class="nav-cell active" href="index.html"><span class="nav-idx">01</span>Calculator</a>
-        <a class="nav-cell" href="audit.html"><span class="nav-idx">02</span>JSON Audit</a>
-        <a class="nav-cell" href="blueprints/index.html"><span class="nav-idx">03</span>Blueprints (42)</a>
-        <a class="nav-cell" href="migrate.html"><span class="nav-idx">04</span>Migrate ($49+)</a>
+        <a class="nav-cell active" href="/"><span class="nav-idx">01</span>Calculator</a>
+        <a class="nav-cell" href="/audit"><span class="nav-idx">02</span>JSON Audit</a>
+        <a class="nav-cell" href="/radar"><span class="nav-idx">03</span>Radar</a>
+        <a class="nav-cell" href="/blueprints/"><span class="nav-idx">04</span>Blueprints (42)</a>
+        <a class="nav-cell" href="/migrate"><span class="nav-idx">05</span>Migrate ($49+)</a>
       </div>
       <a class="nav-cta-cell" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe →</a>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNavDrawer" onclick="var d=document.getElementById('mobileNavDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'CLOSE':'MENU';">MENU</button>
     </nav>
     <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
-      <a class="active" href="index.html"><span>01 Calculator</span><span>→</span></a>
-      <a href="audit.html"><span>02 JSON Audit</span><span>→</span></a>
-      <a href="blueprints/index.html"><span>03 Blueprints (42)</span><span>→</span></a>
-      <a href="migrate.html"><span>04 Migrate ($49+)</span><span>→</span></a>
-      <a href="benchmarks.html"><span>05 Benchmarks</span><span>→</span></a>
-      <a href="guides/index.html"><span>06 Guides</span><span>→</span></a>
-      <a href="compare/make-vs-zapier.html"><span>07 Comparisons</span><span>→</span></a>
+      <a class="active" href="/"><span>01 Calculator</span><span>→</span></a>
+      <a href="/audit"><span>02 JSON Audit</span><span>→</span></a>
+      <a href="/radar"><span>03 Shutdown Radar</span><span>→</span></a>
+      <a href="/blueprints/"><span>04 Blueprints (42)</span><span>→</span></a>
+      <a href="/migrate"><span>05 Migrate ($49+)</span><span>→</span></a>
+      <a href="/benchmarks"><span>06 Benchmarks</span><span>→</span></a>
+      <a href="/guides/"><span>07 Guides</span><span>→</span></a>
+      <a href="/radar#all-comparisons"><span>08 Comparisons</span><span>→</span></a>
       <a class="mobile-cta" href="https://zerofluffops.substack.com" target="_blank" rel="noopener"><span>Subscribe Free</span><span>→</span></a>
     </div>
   </header>
@@ -69,8 +71,8 @@
         <div class="spec-ledger" aria-label="Benchmark verification ledger">
           <div class="spec-row"><span class="spec-key">Verified</span><span class="spec-val">2026-12-24</span></div>
           <div class="spec-row"><span class="spec-key">Creator</span><a class="spec-val spec-val-ok" href="https://n8n.io/creators/zoyoe/" target="_blank" rel="noopener">N8N VERIFIED (#25981) ↗</a></div>
-          <div class="spec-row"><span class="spec-key">Pricing</span><a class="spec-val" href="benchmarks.html">OPEN JSON ↗</a></div>
-          <div class="spec-row"><span class="spec-key">Privacy</span><a class="spec-val" href="audit.html">100% LOCAL AUDIT →</a></div>
+          <div class="spec-row"><span class="spec-key">Pricing</span><a class="spec-val" href="/benchmarks">OPEN JSON ↗</a></div>
+          <div class="spec-row"><span class="spec-key">Privacy</span><a class="spec-val" href="/audit">100% LOCAL AUDIT →</a></div>
         </div>
       </section>
 
@@ -147,8 +149,8 @@
           </div>
           <div id="resultsGrid"></div>
           <div class="wb-footnote">
-            <span>Need zero server upkeep? <a href="go/make.html?src=calc-footnote" target="_blank" rel="noopener sponsored">Make.com Core ($12/mo) ↗</a></span>
-            <span>No time to rebuild? <a href="migrate.html?plan=49&amp;src=calc-footnote">$49 Audit / $399 Done-For-You →</a></span>
+            <span>Need zero server upkeep? <a href="/go/make?src=calc-footnote" target="_blank" rel="noopener sponsored">Make.com Core ($12/mo) ↗</a></span>
+            <span>No time to rebuild? <a href="/migrate?plan=49&amp;src=calc-footnote">$49 Audit / $399 Done-For-You →</a></span>
           </div>
         </div>
       </section>
@@ -170,20 +172,20 @@
     <section class="section">
       <div class="section-bar">
         <h2><span class="section-idx">04 //</span>Latest Blueprints (.JSON) &amp; Cost Verdicts</h2>
-        <a class="section-meta" href="guides/index.html">VIEW ALL GUIDES →</a>
+        <a class="section-meta" href="/guides/">VIEW ALL GUIDES →</a>
       </div>
       <div class="pseo-grid">
-        <a class="pseo-card" href="guides/2026-12-15-issue-021.html">
+        <a class="pseo-card" href="/guides/2026-12-15-issue-021">
           <div class="card-kicker is-green">JSON BLUEPRINT INCLUDED · 2026-12-15</div>
           <h3>OpenAI Kills GPT-4o &amp; GPT-4.1 in 30 Days: Cut Migration Costs 93%</h3>
           <p>OpenAI shuts down gpt-4o, gpt-4o-mini, gpt-4.1, and fine-tunes Jan 14, 2027. Here is the 5,000-run cost math + free Make &amp; n8n gpt-6-luna router JSON.</p>
         </a>
-        <a class="pseo-card" href="guides/2026-12-13-issue-020.html">
+        <a class="pseo-card" href="/guides/2026-12-13-issue-020">
           <div class="card-kicker is-green">JSON BLUEPRINT INCLUDED · 2026-12-13</div>
           <h3>Google Custom Search API Shuts Down Jan 1: Cut Search Costs 89%</h3>
           <p>Google kills customsearch/v1 on Jan 1, 2027. Here is the 2,500-query cost math (Firecrawl vs. Apify vs. SerpApi) + free Make &amp; n8n JSON blueprints.</p>
         </a>
-        <a class="pseo-card" href="guides/2026-12-12-issue-019.html">
+        <a class="pseo-card" href="/guides/2026-12-12-issue-019">
           <div class="card-kicker is-green">JSON BLUEPRINT INCLUDED · 2026-12-12</div>
           <h3>monday.com Raises Prices &amp; Meters AI at $0.01/Credit: Cut Costs 94%</h3>
           <p>monday.com raised Dec 2026 seat prices and bills AI Blocks at 8 credits ($0.08) and Agents at 50–250+ credits. Here is the 10-seat math + free Make &amp; n8n JSON.</p>
@@ -197,25 +199,25 @@
         <span class="section-meta">4 TESTED ADD-ONS</span>
       </div>
       <div class="swiss-grid-4">
-        <a class="pseo-card" href="go/apify.html?src=home-stack" target="_blank" rel="noopener sponsored">
+        <a class="pseo-card" href="/go/apify?src=home-stack" target="_blank" rel="noopener sponsored">
           <div class="card-kicker">SCRAPING &amp; ACTORS</div>
           <h3>Apify</h3>
           <p>4,000+ ready-made web scrapers (Maps, LinkedIn, pricing monitors) for n8n &amp; Make with zero headless browsers.</p>
           <div class="card-link-foot">Free Tier ↗</div>
         </a>
-        <a class="pseo-card" href="go/firecrawl.html?src=home-stack" target="_blank" rel="noopener sponsored">
+        <a class="pseo-card" href="/go/firecrawl?src=home-stack" target="_blank" rel="noopener sponsored">
           <div class="card-kicker is-accent">RAG &amp; MARKDOWN</div>
           <h3>Firecrawl</h3>
           <p>Turn any homepage or docs site into clean LLM-ready Markdown—cuts Make AI Web Search burn by 60%.</p>
           <div class="card-link-foot">10% Off First Order ↗</div>
         </a>
-        <a class="pseo-card" href="go/uptimerobot.html?src=home-stack" target="_blank" rel="noopener sponsored">
+        <a class="pseo-card" href="/go/uptimerobot?src=home-stack" target="_blank" rel="noopener sponsored">
           <div class="card-kicker is-green">VPS SAFEGUARD</div>
           <h3>UptimeRobot</h3>
           <p>Instant Slack/email alerts if your $6/mo self-hosted n8n container or webhook endpoint ever drops.</p>
           <div class="card-link-foot">50 Free Monitors ↗</div>
         </a>
-        <a class="pseo-card" href="go/woodpecker.html?src=home-stack" target="_blank" rel="noopener sponsored">
+        <a class="pseo-card" href="/go/woodpecker?src=home-stack" target="_blank" rel="noopener sponsored">
           <div class="card-kicker">OUTBOUND SEQUENCING</div>
           <h3>Woodpecker.co</h3>
           <p>Wire your BYO-key lead enrichment waterfall directly into deliverability-safe Tier-A B2B follow-ups.</p>
@@ -226,152 +228,44 @@
 
     <section class="section">
       <div class="section-bar">
-        <h2><span class="section-idx">06 //</span>Deep-Dive 2026 Comparisons</h2>
-        <span class="section-meta">34 INDEPENDENT BENCHMARKS</span>
+        <h2><span class="section-idx">06 //</span>Shutdown Radar &amp; 2026 Comparisons</h2>
+        <a class="section-meta" href="/radar">VIEW ALL 34 RADAR ALERTS &amp; COMPARISONS →</a>
       </div>
-      <div class="presets" style="justify-content:flex-start;margin:0 0 16px;" aria-label="Filter comparisons">
-        <button class="preset-btn active" type="button" onclick="filterPseo('top', this)">Top 6 Picks</button>
-        <button class="preset-btn" type="button" onclick="filterPseo('core', this)">Platform vs. Platform</button>
-        <button class="preset-btn" type="button" onclick="filterPseo('ai_caps', this)">AI Credit Caps</button>
-        <button class="preset-btn" type="button" onclick="filterPseo('migration', this)">Shutdown &amp; v3 Migrations</button>
-        <button class="preset-btn" type="button" onclick="filterPseo('all', this)">Show All (34)</button>
+      <div class="cta-strip" style="margin:0 0 16px;">
+        <a class="cta-btn cta-vps" href="/radar#shutdowns">Shutdown &amp; Migration Alerts →</a>
+        <a class="cta-btn cta-neutral" href="/radar#pricing-hikes">Pricing Hikes &amp; AI Credit Caps →</a>
+        <a class="cta-btn cta-neutral" href="/radar#all-comparisons">Platform Comparisons (34) →</a>
       </div>
       <div class="pseo-grid" id="pseoHomeGrid">
-        <a class="pseo-card pseo-filterable" data-cat="core" data-top="1" href="compare/make-vs-zapier.html">
-          <h3>Make.com vs. Zapier Pricing (2026): Real Cost Breakdown</h3>
-          <p>Compare Make.com vs Zapier pricing for multi-step workflows in 2026. See exact monthly bills at 1,500 to 15,000 runs and how to save 70%+.</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="core" data-top="1" href="compare/n8n-vs-make.html">
-          <h3>n8n vs. Make.com (2026): Which AI Workflow Engine Should You Pick?</h3>
-          <p>Honest 2026 comparison of n8n vs Make.com for AI agents, RAG workflows, pricing, and reliability. Includes interactive cost calculator.</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="core" data-top="0" href="compare/n8n-vs-zapier.html" style="display:none;">
-          <h3>n8n vs. Zapier (2026): Self-Hosted AI Agents vs. Per-Task Billing</h3>
-          <p>Should you replace Zapier with n8n in 2026? Compare Cloud vs 1-Click Self-Hosted n8n pricing against Zapier task tiers.</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="migration" data-top="1" href="compare/best-zapier-alternatives.html">
-          <h3>Best Cheaper Zapier Alternatives in 2026 (Tested & Priced)</h3>
-          <p>Tired of Zapier overages? Compare the top 2026 Zapier alternatives—Make.com, n8n Cloud, and 1-click self-hosted n8n—with real cost math.</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="core" data-top="0" href="compare/ai-agent-workflow-cost.html" style="display:none;">
-          <h3>AI Agent Workflow Cost Calculator (2026): Credits vs. Executions</h3>
-          <p>Calculate the true monthly automation bill for running multi-step AI agents on Make.com, n8n, and Zapier before you build.</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="ai_caps" data-top="0" href="compare/notion-automation-stack.html" style="display:none;">
-          <h3>The 2026 Notion + AI Automation Stack (Make & n8n Blueprint)</h3>
-          <p>Learn how to turn Notion into a human-in-the-loop AI control plane connected to Make.com and n8n—without burning automation credits.</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="ai_caps" data-top="0" href="compare/notion-ai-credit-cap-alternatives.html" style="display:none;">
-          <h3>Notion AI Credit Cap (2026): Cheaper BYO-Key & Workspace Alternatives</h3>
-          <p>Hitting Notion Business's 1,500 Standard / 500 Select monthly AI credit cap? Compare 5-seat costs vs Make BYO-key, Superhuman Docs, and ClickUp.</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="ai_caps" data-top="0" href="compare/clickup-vs-notion-pricing.html" style="display:none;">
-          <h3>ClickUp vs. Notion Pricing (2026): 5-Seat AI & Automation Math</h3>
-          <p>Honest 2026 cost breakdown of ClickUp Core ($9/seat) vs Notion Plus ($10) and Business ($20) for small operations teams.</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="migration" data-top="0" href="compare/pipedream-alternatives-2026.html" style="display:none;">
+        <a class="pseo-card" href="/compare/pipedream-alternatives-2026">
+          <div class="card-kicker is-accent">MIGRATION &amp; ALTERNATIVES</div>
           <h3>Pipedream Workflows Shut Down Dec 17, 2026: Emergency n8n & Make Migration Guide</h3>
           <p>Pipedream Workflows & String shut down early on Dec 17, 2026 (JSON export open until Apr 30, 2027—no secrets/OAuth). Compare Make.com, n8n VPS ($6/mo), and Pipedream Connect ($99/mo).</p>
         </a>
-        <a class="pseo-card pseo-filterable" data-cat="ai_caps" data-top="0" href="compare/mcp-automation-stack-2026.html" style="display:none;">
-          <h3>MCP + No-Code Automation Stack (2026): n8n vs. Make.com vs. Zapier</h3>
-          <p>How Model Context Protocol (MCP) works with n8n, Make.com, and Zapier in 2026—and how to wrap multi-step workflows as safe AI agent tools.</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="core" data-top="0" href="compare/ai-meeting-notes-crm-cost.html" style="display:none;">
-          <h3>AI Meeting Notes to Notion & CRM Cost Breakdown (2026)</h3>
-          <p>Compare the real monthly cost of automating Fathom or Granola meeting notes into Notion and HubSpot/Attio using Make.com vs. Zapier vs. n8n.</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="core" data-top="0" href="compare/agency-automation-pricing-2026.html" style="display:none;">
-          <h3>Agency Automation Pricing (2026): Make.com vs. Zapier vs. n8n for 10+ Clients</h3>
-          <p>Running client automations for 10+ accounts? Compare Make.com, Zapier, and 1-click self-hosted n8n margins and multi-client architecture in 2026.</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="migration" data-top="0" href="compare/openai-agent-builder-alternatives.html" style="display:none;">
-          <h3>OpenAI Agent Builder Shutting Down Nov 30, 2026: Best Visual Alternatives</h3>
-          <p>OpenAI Agent Builder sunsets November 30, 2026. Learn how to export your TypeScript/Python logic and migrate cleanly to n8n, Make.com, or Zapier.</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="ai_caps" data-top="0" href="compare/zapier-ai-task-multipliers-2026.html" style="display:none;">
-          <h3>Zapier AI Task Multipliers (2026): 3x/5x Agent & 2x MCP Cost Math</h3>
-          <p>Understand Zapier's 2026 1x/3x/5x AI by Zapier and 2x Zapier MCP task multipliers—and how Make.com BYO-key or n8n saves $2,500+/year.</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="ai_caps" data-top="0" href="compare/clickup-ai-super-credits-2026.html" style="display:none;">
-          <h3>ClickUp AI Super Credits Cap (2026): Stop Silent Credit Drain</h3>
-          <p>Understand ClickUp's 2026 monthly AI credit allowances (1,000 Core to 10,000 Max/seat, no rollover) and how Make.com or n8n BYO-key saves $500+/yr.</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="core" data-top="0" href="compare/elevenlabs-automation-cost-2026.html" style="display:none;">
-          <h3>ElevenLabs + Make.com vs. n8n Audio Workflow Cost (2026)</h3>
-          <p>Model the real monthly cost of automating ElevenLabs voiceovers, daily executive audio briefings, and multilingual support replies with Make.com vs. n8n vs. Zapier.</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="ai_caps" data-top="0" href="compare/zapier-mcp-vs-n8n-mcp-server.html" style="display:none;">
-          <h3>Zapier MCP (2x Tax) vs. Make vs. n8n MCP Server Cost (2026)</h3>
-          <p>Compare Zapier MCP's 2-task-per-call tax against Make.com webhook bridges and n8n's native MCP Server Trigger at 5,000 to 15,000 monthly AI tool calls.</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="ai_caps" data-top="0" href="compare/ai-model-router-cost-2026.html" style="display:none;">
-          <h3>Gemini 4 API Price Hike (Dec 2026): Cut Workflow Costs 79% With Model Routing</h3>
-          <p>Gemini 4 Argon & Carbon API rates doubled to $4/$20 on Dec 1, 2026. Compare single-model Zapier bills vs 2-tier model routing on Make.com and 1-click n8n VPS.</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="ai_caps" data-top="0" href="compare/clay-vs-make-n8n-enrichment-2026.html" style="display:none;">
-          <h3>Clay ($446/mo) vs. Make & n8n Lead Enrichment Cost (2026 Math)</h3>
-          <p>Compare Clay's 2026 Actions + Data Credits pricing ($167 Launch / $446 Growth for CRM sync) vs BYO-key lead waterfalls on Make.com ($65/mo) and 1-click n8n VPS ($60/mo).</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="ai_caps" data-top="0" href="compare/intercom-fin-vs-n8n-make-support-2026.html" style="display:none;">
-          <h3>Intercom Fin ($0.99) & Zendesk AI ($1.50) vs. n8n & Make Support Cost (2026)</h3>
-          <p>Compare per-resolution AI support pricing (Intercom Fin $0.99/outcome, Zendesk AI $1.50+/resolution) against Make.com ($23/mo) and 1-click n8n VPS ($18/mo) for 1,000 tickets.</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="migration" data-top="0" href="compare/zapier-next-gen-zaps-pricing-2026.html" style="display:none;">
-          <h3>Zapier Next Gen Zaps Billing (Dec 2026): Make vs. n8n Cost Math</h3>
-          <p>Zapier ended free Next Gen Zaps on Dec 1, 2026 and starts 2x MCP billing Jan 5, 2027. Compare 10,000-task monthly bills vs Make.com Core ($12/mo) and 1-click n8n VPS ($6/mo).</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="ai_caps" data-top="0" href="compare/make-ai-web-search-pricing-2026.html" style="display:none;">
-          <h3>Make AI Web Search Billing Changes (Dec 10, 2026): Cut Credit Burn 60%</h3>
-          <p>Make unbundles AI Web Search input, output, and search credit billing on Dec 10, 2026. Compare exact 2,000-run monthly costs vs. Make Core + Firecrawl and 1-click n8n VPS.</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="migration" data-top="1" href="compare/n8n-v3-docker-migration-cost-2026.html">
-          <h3>n8n v3 Drops npm Installs (Dec 2026): Docker Migration & 2026 Cost Math</h3>
-          <p>n8n v3.4.1 went stable Dec 2, 2026 with mandatory Docker, purged legacy nodes, and one-way DB upgrades. Compare 10,000-run monthly bills: 1-click n8n VPS ($6/mo) vs Make Core ($36/mo) vs n8n Cloud Pro ($54/mo).</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="ai_caps" data-top="1" href="compare/jira-rovo-automation-pricing-2026.html">
-          <h3>Atlassian Usage-Based Billing (Dec 3, 2026): Jira Rovo & Automation Cost vs. Make & n8n</h3>
-          <p>Atlassian turned on pay-as-you-go Rovo credits ($0.01/credit) and Jira Automation steps ($0.50/1k) Dec 3, 2026. Compare 20-seat overage bills ($403.50/mo) vs. Make Core ($18/mo) and 1-click n8n VPS ($12/mo).</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="ai_caps" data-top="1" href="compare/hubspot-credits-breeze-ai-pricing-2026.html">
-          <h3>HubSpot Credits ($0.01/Credit) vs. Make & n8n: Cut Breeze AI Costs 92% (2026)</h3>
-          <p>HubSpot Breeze Agents burn 10–100 credits/action ($0.10–$1.00) with zero rollover. Compare 1,500-lead + 300-chat HubSpot Pro overage bills ($720/mo) vs. Make Core ($80/mo) and 1-click n8n VPS ($74/mo).</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="core" data-top="0" href="compare/zendesk-ai-agents-pricing-vs-make-n8n-2026.html" style="display:none;">
-          <h3>Zendesk Legacy Bot Builder EOL & AI Agents ($1.50–$2.00/Res) vs. Make & n8n (2026)</h3>
-          <p>Zendesk shuts off legacy Bot Builder & AI Agents Essential on Dec 10, 2026, pushing teams to $1.50–$2.00/resolution billing. Compare 1,000-ticket monthly costs ($1,800/mo PAYG) vs. Make Core ($36/mo) and 1-click n8n VPS ($30/mo).</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="core" data-top="0" href="compare/microsoft-copilot-credits-power-automate-pricing-2026.html" style="display:none;">
-          <h3>Microsoft Copilot Credits (+25% Jan 1) & Power Automate AI Builder EOL vs. Make & n8n (2026–2027)</h3>
-          <p>Microsoft AI Builder credits hit EOL Nov 1, 2026 and Copilot Credit Packs jump 25% ($200 to $250/mo) Jan 1, 2027. Compare 5,000-page PDF extraction costs ($400–$500/mo) vs. Make Core ($22/mo) and 1-click n8n VPS ($16/mo).</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="core" data-top="0" href="compare/monday-ai-credits-pricing-2026.html" style="display:none;">
-          <h3>monday.com Dec 2026 Price Hike & AI Credits ($0.01/Credit) vs. Make & n8n (2026)</h3>
-          <p>monday.com raised Dec 2026 seat prices and bills AI Blocks at 8 credits ($0.08) and Agents at 50–250+ credits. Compare 10-seat overage math ($300/mo extra) vs. Make Core ($17/mo) and 1-click n8n VPS ($11/mo).</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="core" data-top="0" href="compare/google-custom-search-api-shutdown-alternatives-2026.html" style="display:none;">
-          <h3>Google Custom Search API Shutdown (Jan 1, 2027) Alternatives: Firecrawl vs. Apify vs. SerpApi + Make & n8n</h3>
-          <p>Google shuts down customsearch/v1 on Jan 1, 2027 and Vertex AI Search is not a drop-in open-web API. Compare 2,500-search monthly cost math: Zapier + SerpApi ($204/mo) vs. Make + Firecrawl ($28/mo) and 1-click n8n VPS + Firecrawl/Apify ($22–$23/mo).</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="migration" data-top="0" href="compare/gumloop-alternatives-2026.html" style="display:none;">
-          <h3>Gumloop Retired Free Tier & 16% BYO-Key Tax (2026): Make vs. n8n Cost Math</h3>
-          <p>Gumloop discontinued its free tier ($37/mo Pro minimum) and charges an 8% orchestration fee (16% if you bring your own API key). Compare 2,000-run monthly costs vs. Make Core ($12/mo) and 1-click n8n VPS ($6/mo).</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="core" data-top="0" href="compare/lindy-vs-make-n8n-pricing-2026.html" style="display:none;">
-          <h3>Lindy ($49.99/Seat) vs. Make & n8n Pricing (2026): 5-Person Team Cost Math</h3>
-          <p>Lindy charges $49.99/active user/month (no free tier) plus $10/1,000 credit top-ups. Compare 5-seat Lindy bills ($249.95/mo) vs. Make Core ($12/mo) and 1-click n8n VPS ($6/mo).</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="core" data-top="0" href="compare/2027-ai-automation-cost-cliff.html" style="display:none;">
+        <a class="pseo-card" href="/compare/2027-ai-automation-cost-cliff">
+          <div class="card-kicker is-accent">PRICING ALERT</div>
           <h3>2027 Automation Cost Cliff (Jan 1–5): Gemini Flash 2x, Zapier MCP 2x & OpenAI Fine-Tuning Cutoff</h3>
           <p>Prepare for the Dec 15–Jan 5 automation cost cliff: OpenAI self-serve fine-tuning cutoff (Dec 15), Gemini 3.8/3.6 Flash 2x hike (Jan 1), Google Custom Search shutdown (Jan 1), and Zapier MCP 2x billing (Jan 5).</p>
         </a>
-        <a class="pseo-card pseo-filterable" data-cat="core" data-top="0" href="compare/n8n-self-hosted-business-vs-community-2026.html" style="display:none;">
-          <h3>n8n Self-Hosted Business (€667/mo) vs. Community Edition + Queue Mode vs. Activepieces (2026)</h3>
-          <p>Hitting n8n's €667/mo Self-Hosted Business SSO/SAML paywall? Compare Community Edition + Redis Queue Mode ($6–$12/mo VPS) vs. n8n Cloud Pro ($54/mo) vs. Activepieces Team ($200/mo).</p>
-        </a>
-        <a class="pseo-card pseo-filterable" data-cat="migration" data-top="0" href="compare/openai-gpt-4o-gpt-4-1-shutdown-migration-2027.html" style="display:none;">
+        <a class="pseo-card" href="/compare/openai-gpt-4o-gpt-4-1-shutdown-migration-2027">
+          <div class="card-kicker is-accent">MIGRATION ALERT</div>
           <h3>OpenAI GPT-4o & GPT-4.1 Shutdown (Jan 14, 2027): gpt-6-luna Router Cost Math & Make/n8n Blueprint</h3>
           <p>OpenAI shuts down gpt-4o, gpt-4o-mini, gpt-4.1, and fine-tunes Jan 14, 2027. Avoid the hidden gpt-6-luna reasoning token tax and cut 5,000-run automation costs 85%–93%.</p>
+        </a>
+        <a class="pseo-card" href="/compare/google-custom-search-api-shutdown-alternatives-2026">
+          <div class="card-kicker is-accent">SHUTDOWN ALERT</div>
+          <h3>Google Custom Search API Shutdown (Jan 1, 2027) Alternatives: Firecrawl vs. Apify vs. SerpApi + Make & n8n</h3>
+          <p>Google shuts down customsearch/v1 on Jan 1, 2027 and Vertex AI Search is not a drop-in open-web API. Compare 2,500-search monthly cost math: Zapier + SerpApi ($204/mo) vs. Make + Firecrawl ($28/mo) and 1-click n8n VPS + Firecrawl/Apify ($22–$23/mo).</p>
+        </a>
+        <a class="pseo-card" href="/compare/make-vs-zapier">
+          <div class="card-kicker">PLATFORM COMPARISON</div>
+          <h3>Make.com vs. Zapier Pricing (2026): Real Cost Breakdown</h3>
+          <p>Compare Make.com vs Zapier pricing for multi-step workflows in 2026. See exact monthly bills at 1,500 to 15,000 runs and how to save 70%+.</p>
+        </a>
+        <a class="pseo-card" href="/compare/n8n-vs-make">
+          <div class="card-kicker">PLATFORM COMPARISON</div>
+          <h3>n8n vs. Make.com (2026): Which AI Workflow Engine Should You Pick?</h3>
+          <p>Honest 2026 comparison of n8n vs Make.com for AI agents, RAG workflows, pricing, and reliability. Includes interactive cost calculator.</p>
         </a>
       </div>
     </section>
@@ -392,8 +286,8 @@
         <li><strong>100% Ownership:</strong> Full importable JSON + optional $149/mo managed VPS ops.</li>
       </ul>
       <div class="cta-strip" style="margin-bottom:0;">
-        <a class="cta-btn cta-vps" href="migrate.html?plan=49&amp;src=homepage#request-form">Start With $49 Stack Audit →</a>
-        <a class="cta-btn cta-neutral" href="migrate.html?plan=399&amp;src=homepage">See $399 Sprint &amp; Agency Pricing →</a>
+        <a class="cta-btn cta-vps" href="/migrate?plan=49&amp;src=homepage#request-form">Start With $49 Stack Audit →</a>
+        <a class="cta-btn cta-neutral" href="/migrate?plan=399&amp;src=homepage">See $399 Sprint &amp; Agency Pricing →</a>
       </div>
     </div>
     </section>
@@ -417,11 +311,11 @@
       </details>
       <details>
         <summary>How do I get 1 month of Make.com Core (10,000 credits) free?</summary>
-        <p>Signing up through our <a href="go/make.html?src=faq" target="_blank" rel="noopener sponsored">Make.com partner link</a> applies the 1-month Core promo offer with 10,000 credits so you can import our JSON blueprints and test production loads free.</p>
+        <p>Signing up through our <a href="/go/make?src=faq" target="_blank" rel="noopener sponsored">Make.com partner link</a> applies the 1-month Core promo offer with 10,000 credits so you can import our JSON blueprints and test production loads free.</p>
       </details>
       <details>
         <summary>What is the easiest way to self-host n8n for ~$6/month without Docker headaches?</summary>
-        <p>Use a <a href="go/vps.html?src=faq" target="_blank" rel="noopener sponsored">1-click n8n cloud template</a> (pre-configured SSL, webhook domain, and Postgres persistence) so your instance goes live in 2 minutes instead of spending an afternoon debugging reverse proxies.</p>
+        <p>Use a <a href="/go/vps?src=faq" target="_blank" rel="noopener sponsored">1-click n8n cloud template</a> (pre-configured SSL, webhook domain, and Postgres persistence) so your instance goes live in 2 minutes instead of spending an afternoon debugging reverse proxies.</p>
       </details>
     </section>
 
@@ -433,8 +327,8 @@
           <div style="font-size:13.5px;color:var(--text-muted);">Every tier formula is backed by an open 2026 pricing JSON and tested in live Make.com and self-hosted n8n workflows. No vendor can pay to change our math.</div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a class="cta-btn cta-neutral" href="github/index.html" target="_blank" rel="noopener">GitHub Blueprints ↗</a>
-          <a class="cta-btn cta-make" href="about.html">Methodology →</a>
+          <a class="cta-btn cta-neutral" href="/github/" target="_blank" rel="noopener">GitHub Blueprints ↗</a>
+          <a class="cta-btn cta-make" href="/about">Methodology →</a>
         </div>
       </div>
     </section>
@@ -442,23 +336,14 @@
 
   <footer>
     <div class="container">
-      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="about.html">About</a> · <a href="benchmarks.html">Benchmarks</a> · <a href="disclosure.html">Affiliate Disclosure</a> · <a href="privacy.html">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="index.html">Cost Calculator</a> · <a href="blueprints/index.html">JSON Templates</a> · <a href="guides/index.html">Guides</a> · <a href="migrate.html">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
-      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="disclosure.html">Read full FTC &amp; editorial policy →</a></p>
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="/about">About</a> · <a href="/radar">Shutdown Radar</a> · <a href="/benchmarks">Benchmarks</a> · <a href="/disclosure">Affiliate Disclosure</a> · <a href="/privacy">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="/">Cost Calculator</a> · <a href="/blueprints/">JSON Templates</a> · <a href="/guides/">Guides</a> · <a href="/migrate">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="/disclosure">Read full FTC &amp; editorial policy →</a></p>
     </div>
   </footer>
 
   <script>
-    window.AFF_LINKS = {"make": "go/make.html?src=calculator", "vps": "go/vps.html?src=calculator", "vps_dev": "go/vps_dev.html?src=calculator", "n8n": "go/n8n.html?src=calculator", "notion": "go/notion.html?src=calculator", "reclaim": "go/reclaim.html?src=calculator", "elevenlabs": "go/elevenlabs.html?src=calculator", "mindstudio": "go/mindstudio.html?src=calculator", "glide": "go/glide.html?src=calculator", "zapier": "go/zapier.html?src=calculator", "clickup": "go/clickup.html?src=calculator", "apify": "go/apify.html?src=calculator", "firecrawl": "go/firecrawl.html?src=calculator", "latenode": "go/latenode.html?src=calculator", "pabbly": "go/pabbly.html?src=calculator", "fillout": "go/fillout.html?src=calculator", "algomo": "go/algomo.html?src=calculator", "uptimerobot": "go/uptimerobot.html?src=calculator", "emaillistverify": "go/emaillistverify.html?src=calculator", "woodpecker": "go/woodpecker.html?src=calculator", "vultr": "go/vultr.html?src=calculator", "relevance_ai": "go/relevance_ai.html?src=calculator"};
+    window.AFF_LINKS = {"make": "/go/make?src=calculator", "vps": "/go/vps?src=calculator", "vps_dev": "/go/vps_dev?src=calculator", "n8n": "/go/n8n?src=calculator", "notion": "/go/notion?src=calculator", "reclaim": "/go/reclaim?src=calculator", "elevenlabs": "/go/elevenlabs?src=calculator", "mindstudio": "/go/mindstudio?src=calculator", "glide": "/go/glide?src=calculator", "zapier": "/go/zapier?src=calculator", "clickup": "/go/clickup?src=calculator", "apify": "/go/apify?src=calculator", "firecrawl": "/go/firecrawl?src=calculator", "latenode": "/go/latenode?src=calculator", "pabbly": "/go/pabbly?src=calculator", "fillout": "/go/fillout?src=calculator", "algomo": "/go/algomo?src=calculator", "uptimerobot": "/go/uptimerobot?src=calculator", "emaillistverify": "/go/emaillistverify?src=calculator", "woodpecker": "/go/woodpecker?src=calculator", "vultr": "/go/vultr?src=calculator", "relevance_ai": "/go/relevance_ai?src=calculator"};
     window.PRICING_2026 = {"updated_at": "2026-12-03", "currency": "USD", "notes": "Single source of truth for Zero-Fluff Ops 2026 cost calculator, pSEO comparison tables, and editorial articles. Supports apples-to-apples Annual vs. Monthly billing comparisons.", "make": {"free_ops": 1000, "core_ops_per_pack": 10000, "core_annual_usd": 12.0, "core_monthly_usd": 16.0, "pro_annual_usd_per_10k": 21.0, "pro_monthly_usd_per_10k": 29.0}, "n8n_cloud": {"starter_executions": 2500, "starter_annual_usd": 22.0, "starter_monthly_usd": 26.0, "pro_executions": 10000, "pro_annual_usd": 54.0, "pro_monthly_usd": 64.0, "extra_10k_usd": 45.0}, "n8n_selfhost": {"small_vps_max_runs": 15000, "small_vps_usd": 6.0, "medium_vps_usd": 12.0}, "zapier": {"free_tasks": 100, "tiers": [{"max_tasks": 750, "price": 19.99, "annual": 19.99, "monthly": 29.99, "label": "Professional (750 tasks/mo)"}, {"max_tasks": 2000, "price": 49.0, "annual": 49.0, "monthly": 73.5, "label": "Professional (2,000 tasks/mo)"}, {"max_tasks": 5000, "price": 89.0, "annual": 89.0, "monthly": 133.5, "label": "Professional (5,000 tasks/mo)"}, {"max_tasks": 10000, "price": 129.0, "annual": 129.0, "monthly": 193.5, "label": "Team/Pro (10,000 tasks/mo)"}, {"max_tasks": 20000, "price": 189.0, "annual": 189.0, "monthly": 283.5, "label": "Team (20,000 tasks/mo)"}, {"max_tasks": 50000, "price": 299.0, "annual": 299.0, "monthly": 448.5, "label": "Team (50,000 tasks/mo)"}], "extra_50k_usd": 250.0, "extra_50k_monthly_usd": 300.0, "mcp_multiplier": 2}, "workspaces": {"notion_business_seat_annual_usd": 20, "notion_business_standard_credits": 1500, "notion_business_select_credits": 500, "clickup_core_seat_annual_usd": 9, "clickup_business_seat_annual_usd": 17, "clickup_business_super_credits": 1500}};
-    function filterPseo(mode, btn) {
-      var wrap = btn && btn.parentNode;
-      if (wrap) wrap.querySelectorAll('.preset-btn').forEach(function(b) { b.classList.remove('active'); });
-      if (btn) btn.classList.add('active');
-      document.querySelectorAll('#pseoHomeGrid .pseo-filterable').forEach(function(card) {
-        var show = mode === 'all' || (mode === 'top' ? card.dataset.top === '1' : card.dataset.cat === mode);
-        card.style.display = show ? '' : 'none';
-      });
-    }
   </script>
   <script src="app.js"></script>
   <!-- Production Host Guard + Cloudflare Web Analytics (excludes workers.dev & localhost) -->
