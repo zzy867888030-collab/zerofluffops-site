@@ -9,126 +9,144 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-  <meta name="theme-color" content="#0b0f19" />
+  <meta name="theme-color" content="#F4F4F0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="index.html">
-        <span>Zero-Fluff Ops</span>
-        <span class="brand-badge">2026 TOOLS</span>
+  <header class="site-header">
+    <nav class="swiss-nav" aria-label="Primary navigation">
+      <a class="brand-cell" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="4" fill="#18181B"/>
+          <path d="M18 18 H46 L24 46 H46" fill="none" stroke="#F4F4F0" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter"/>
+          <rect x="13" y="13" width="10" height="10" fill="#EA580C"/>
+          <rect x="41" y="41" width="10" height="10" fill="#16A34A"/>
+        </svg>
+        <span>ZERO-FLUFF OPS<span class="brand-sub"> // FINOPS LAB</span></span>
       </a>
-      <nav class="nav-links">
-        <a href="audit.html" style="color:#38bdf8;font-weight:700;">Bill Audit</a>
-        <a href="benchmarks.html">Benchmarks</a>
-        <a href="blueprints/index.html">Templates (.JSON)</a>
-        <a href="guides/index.html">Guides</a>
-        <a class="hide-mobile" href="compare/make-vs-zapier.html">Comparisons</a>
-        <a href="migrate.html" style="color:#6ee7b7;font-weight:700;">Migrate ($49+)</a>
-        <a class="btn-nav" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Free Newsletter →</a>
-      </nav>
+      <div class="nav-cells">
+        <a class="nav-cell" href="index.html"><span class="nav-idx">01</span>Calculator</a>
+        <a class="nav-cell" href="audit.html"><span class="nav-idx">02</span>JSON Audit</a>
+        <a class="nav-cell" href="blueprints/index.html"><span class="nav-idx">03</span>Blueprints (42)</a>
+        <a class="nav-cell" href="migrate.html"><span class="nav-idx">04</span>Migrate ($49+)</a>
+      </div>
+      <a class="nav-cta-cell" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe →</a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNavDrawer" onclick="var d=document.getElementById('mobileNavDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'CLOSE':'MENU';">MENU</button>
+    </nav>
+    <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
+      <a href="index.html"><span>01 Calculator</span><span>→</span></a>
+      <a href="audit.html"><span>02 JSON Audit</span><span>→</span></a>
+      <a href="blueprints/index.html"><span>03 Blueprints (42)</span><span>→</span></a>
+      <a href="migrate.html"><span>04 Migrate ($49+)</span><span>→</span></a>
+      <a class="active" href="benchmarks.html"><span>05 Benchmarks</span><span>→</span></a>
+      <a href="guides/index.html"><span>06 Guides</span><span>→</span></a>
+      <a href="compare/make-vs-zapier.html"><span>07 Comparisons</span><span>→</span></a>
+      <a class="mobile-cta" href="https://zerofluffops.substack.com" target="_blank" rel="noopener"><span>Subscribe Free</span><span>→</span></a>
     </div>
   </header>
 
   <main class="container" style="padding-bottom:64px;">
-    <section class="hero" style="padding-bottom:10px;">
-      <span class="pill" style="background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.4);color:#6ee7b7;">REPRODUCIBLE FINOPS DATA · RUN DATE: 2026-12-10</span>
-      <h1>100-Payload Live Automation<br/>Benchmark &amp; Methodology</h1>
+    <section class="hero hero-left">
+      <span class="pill pill-green">REPRODUCIBLE FINOPS DATA · RUN DATE: 2026-12-10</span>
+      <h1>100-Payload Live Automation Benchmark &amp; Methodology</h1>
       <p>Instead of guessing savings percentages, we fired 100 standardized B2B inbound payloads (65 real leads/incidents + 35 real-world <code>no-reply@</code>, bounce, and bot-ping noise items) at a live n8n Cloud workflow and published every raw artifact below.</p>
-      <div class="cta-strip" style="margin-top:16px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
-        <a class="cta-btn cta-vps" href="go/vps.html?src=benchmarks-hero" target="_blank" rel="noopener sponsored">Deploy Self-Hosted n8n (~$6/mo VPS) →</a>
-        <a class="cta-btn cta-make" href="go/make.html?src=benchmarks-hero" target="_blank" rel="noopener sponsored">Try Make.com Core ($12/mo) →</a>
-        <a class="cta-btn cta-neutral" href="index.html">Open 2026 Cost Calculator</a>
+      <div class="cta-strip" style="margin-top:16px;margin-bottom:0;">
+        <a class="cta-btn cta-vps" href="go/vps.html?src=benchmarks-hero" target="_blank" rel="noopener sponsored">Deploy Self-Hosted n8n (~$6/mo VPS) ↗</a>
+        <a class="cta-btn cta-make" href="go/make.html?src=benchmarks-hero" target="_blank" rel="noopener sponsored">Try Make.com Core ($12/mo) ↗</a>
+        <a class="cta-btn cta-neutral" href="index.html">Open Cost Calculator →</a>
       </div>
     </section>
 
-    <section class="panel" style="border-color:rgba(52,211,153,0.45);margin-top:16px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-        <h2 style="margin:0;font-size:20px;">Live Run #01: Early Noise Filter Triage (n8n Cloud Starter)</h2>
-        <span class="pill" style="background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.4);color:#7dd3fc;">Target: zerofluffops.app.n8n.cloud</span>
+    <section class="panel" style="margin-top:8px;">
+      <div class="section-bar" style="margin-bottom:14px;">
+        <h2 style="font-size:19px;margin:0;">Live Run #01: Early Noise Filter Triage</h2>
+        <span class="pill" style="margin:0;">TARGET: zerofluffops.app.n8n.cloud</span>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:16px;">
-        <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;">
-          <small style="color:#94a3b8;font-size:11.5px;text-transform:uppercase;">HTTP 200 Success</small>
-          <strong style="display:block;font-size:24px;color:#6ee7b7;margin-top:4px;">100 / 100</strong>
-          <span style="font-size:12px;color:#94a3b8;">0 errors · 0 dropped hooks</span>
+      <div class="swiss-grid-4">
+        <div class="stat-card">
+          <small>HTTP 200 Success</small>
+          <strong class="is-green">100 / 100</strong>
+          <span>0 errors · 0 dropped hooks</span>
         </div>
-        <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;">
-          <small style="color:#94a3b8;font-size:11.5px;text-transform:uppercase;">Noise Dropped (0-Token)</small>
-          <strong style="display:block;font-size:24px;color:#7dd3fc;margin-top:4px;">35.0%</strong>
-          <span style="font-size:12px;color:#94a3b8;">35/35 noise payloads blocked</span>
+        <div class="stat-card">
+          <small>Noise Dropped (0-Token)</small>
+          <strong class="is-accent">35.0%</strong>
+          <span>35/35 noise payloads blocked</span>
         </div>
-        <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;">
-          <small style="color:#94a3b8;font-size:11.5px;text-transform:uppercase;">Round-Trip Latency P50</small>
-          <strong style="display:block;font-size:24px;color:#f8fafc;margin-top:4px;">1,309.6 ms</strong>
-          <span style="font-size:12px;color:#94a3b8;">Webhook -> IF -> Respond</span>
+        <div class="stat-card">
+          <small>Latency P50</small>
+          <strong>1,309.6 ms</strong>
+          <span>Webhook → IF → Respond</span>
         </div>
-        <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;">
-          <small style="color:#94a3b8;font-size:11.5px;text-transform:uppercase;">Round-Trip Latency P95</small>
-          <strong style="display:block;font-size:24px;color:#fde68a;margin-top:4px;">2,505.0 ms</strong>
-          <span style="font-size:12px;color:#94a3b8;">Over public HTTPS</span>
+        <div class="stat-card">
+          <small>Latency P95</small>
+          <strong>2,505.0 ms</strong>
+          <span>Over public HTTPS</span>
         </div>
       </div>
     </section>
 
-    <section class="panel" style="margin-top:20px;">
-      <h2 style="margin-top:0;font-size:20px;">Metering Comparison Across 100 Identical Payloads (1,000-Run Scaled)</h2>
-      <p style="font-size:13.5px;color:#94a3b8;">We strictly separate <strong>Live Measured</strong> runs from <strong>Official Published Meter Calculations</strong> so you can verify every number.</p>
-      <div style="overflow-x:auto;">
-        <table style="width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px;">
+    <section class="panel" style="margin-top:18px;">
+      <h2 style="font-family:var(--font-display);margin:0 0 6px;font-size:20px;">Metering Comparison Across 100 Identical Payloads</h2>
+      <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:12px;">We strictly separate <strong>Live Measured</strong> runs from <strong>Official Published Meter Calculations</strong> so you can verify every number.</p>
+      <div class="cost-table-wrap" style="margin:0;">
+        <table class="cost-table">
           <thead>
-            <tr style="border-bottom:1px solid #26334d;color:#94a3b8;text-align:left;">
-              <th style="padding:8px;">Platform / Architecture</th>
-              <th style="padding:8px;">Verification Basis</th>
-              <th style="padding:8px;">Unfiltered (100 runs)</th>
-              <th style="padding:8px;">Early-Filtered (100 runs)</th>
-              <th style="padding:8px;">Billable Impact</th>
+            <tr>
+              <th>Platform / Architecture</th>
+              <th>Verification Basis</th>
+              <th>Unfiltered (100 runs)</th>
+              <th>Early-Filtered (100 runs)</th>
+              <th>Billable Impact</th>
             </tr>
           </thead>
           <tbody>
-            <tr style="border-bottom:1px solid rgba(38,51,77,0.5);">
-              <td style="padding:10px 8px;font-weight:700;color:#6ee7b7;">n8n (Cloud / Self-Hosted)</td>
-              <td style="padding:10px 8px;"><span class="pill" style="font-size:11px;padding:2px 8px;background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.4);color:#6ee7b7;">Live Measured</span></td>
-              <td style="padding:10px 8px;">100 execs · 100 LLM calls</td>
-              <td style="padding:10px 8px;">100 execs · <strong>65 LLM calls</strong></td>
-              <td style="padding:10px 8px;">35% LLM token &amp; CRM write cut; flat execution meter</td>
-            </tr>
-            <tr style="border-bottom:1px solid rgba(38,51,77,0.5);">
-              <td style="padding:10px 8px;font-weight:700;color:#d8b4fe;">Make.com (4-Module Flow)</td>
-              <td style="padding:10px 8px;"><span class="pill" style="font-size:11px;padding:2px 8px;background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.4);color:#7dd3fc;">Official Meter Calc</span></td>
-              <td style="padding:10px 8px;">400 ops</td>
-              <td style="padding:10px 8px;"><strong>330 ops</strong> (2 ops on dropped)</td>
-              <td style="padding:10px 8px;">17.5% ops reduction + 35% LLM API cost cut</td>
+            <tr>
+              <td><strong>n8n (Cloud / Self-Hosted)</strong></td>
+              <td><span class="pill pill-green" style="margin:0;">Live Measured</span></td>
+              <td>100 execs · 100 LLM calls</td>
+              <td>100 execs · <strong>65 LLM calls</strong></td>
+              <td>35% LLM token &amp; CRM write cut; flat execution meter</td>
             </tr>
             <tr>
-              <td style="padding:10px 8px;font-weight:700;color:#fca5a5;">Zapier (4-Step + 3x AI Step)</td>
-              <td style="padding:10px 8px;"><span class="pill" style="font-size:11px;padding:2px 8px;background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.4);color:#7dd3fc;">Official Meter Calc</span></td>
-              <td style="padding:10px 8px;">600 billable tasks</td>
-              <td style="padding:10px 8px;"><strong>425 billable tasks</strong></td>
-              <td style="padding:10px 8px;">29.2% task cut (triggers free, Filter + AI steps billed)</td>
+              <td><strong>Make.com (4-Module Flow)</strong></td>
+              <td><span class="pill" style="margin:0;">Official Meter Calc</span></td>
+              <td>400 ops</td>
+              <td><strong>330 ops</strong> (2 ops on dropped)</td>
+              <td>17.5% ops reduction + 35% LLM API cost cut</td>
+            </tr>
+            <tr>
+              <td><strong>Zapier (4-Step + 3x AI Step)</strong></td>
+              <td><span class="pill" style="margin:0;">Official Meter Calc</span></td>
+              <td class="val-high">600 billable tasks</td>
+              <td><strong>425 billable tasks</strong></td>
+              <td>29.2% task cut (triggers free, Filter + AI billed)</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section class="panel" style="margin-top:20px;">
-      <h2 style="margin-top:0;font-size:20px;">Download &amp; Reproduce This Benchmark Yourself</h2>
-      <p style="font-size:13.5px;color:#cbd5e1;">Every file used in Run #01 is public. Import the workflow JSON into your own n8n instance and replay the 100 payloads:</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
-        <a class="cta-btn cta-vps" style="font-size:13px;padding:9px 14px;" href="benchmarks/benchmark_dataset_100.json" download>Download 100-Payload Dataset (.JSON) →</a>
-        <a class="cta-btn cta-make" style="font-size:13px;padding:9px 14px;" href="benchmarks/zfo_benchmark_triage_workflow.json" download>Download n8n Benchmark Workflow (.JSON) →</a>
-        <a class="cta-btn cta-neutral" style="font-size:13px;padding:9px 14px;" href="benchmarks/results_2026-12-10_173402.json" download>Download Raw Live Log (2026-12-10) →</a>
+    <section class="panel" style="margin-top:18px;">
+      <h2 style="font-family:var(--font-display);margin:0 0 6px;font-size:20px;">Download &amp; Reproduce This Benchmark Yourself</h2>
+      <p style="font-size:13.5px;color:var(--text-muted);">Every file used in Run #01 is public. Import the workflow JSON into your own n8n instance and replay the 100 payloads:</p>
+      <div class="cta-strip" style="margin:12px 0 0;">
+        <a class="cta-btn cta-vps" href="benchmarks/benchmark_dataset_100.json" download>100-Payload Dataset (.JSON) ↓</a>
+        <a class="cta-btn cta-make" href="benchmarks/zfo_benchmark_triage_workflow.json" download>n8n Benchmark Workflow (.JSON) ↓</a>
+        <a class="cta-btn cta-neutral" href="benchmarks/results_2026-12-10_173402.json" download>Raw Live Log (2026-12-10) ↓</a>
       </div>
     </section>
 
-    <section class="panel" style="margin-top:20px;">
-      <h2 style="margin-top:0;font-size:20px;">Public Engineering &amp; Correction Log</h2>
-      <ul style="font-size:13.5px;color:#cbd5e1;line-height:1.7;padding-left:20px;margin:0;">
+    <section class="panel" style="margin-top:18px;">
+      <h2 style="font-family:var(--font-display);margin:0 0 10px;font-size:20px;">Public Engineering &amp; Correction Log</h2>
+      <ul style="font-size:14px;color:var(--text-body);line-height:1.75;padding-left:20px;margin:0;">
         <li><strong>2026-12-10 (Live Run #01):</strong> Published first 100-payload live benchmark on <code>zerofluffops.app.n8n.cloud</code> (100/100 HTTP 200, 35.0% noise dropped, 1,309.6 ms P50).</li>
         <li><strong>2026-12-10 (Make Regex Fix):</strong> Fixed a false positive in <code>/audit.html</code> where bare <code>/ai/i</code> matched <code>email:</code> and <code>mailchimp:</code> modules; added 16-case automated Golden Set regression suite.</li>
-        <li><strong>2026-12-10 (AST Graph Upgrade):</strong> Replaced substring matching in <code>/audit.html</code> with BFS graph traversal (<code>nodes[]</code> + <code>connections</code>) after catching a false <code>Early filter detected</code> bug on <code>Legacy Unfiltered AI Lead Triage</code>, added <code>STAY PUT</code> verdict for bills under $50/mo, and added 3-tier conservative/typical/best ROI ranges.</li>
+        <li><strong>2026-12-10 (AST Graph Upgrade):</strong> Replaced substring matching in <code>/audit.html</code> with BFS graph traversal (<code>nodes[]</code> + <code>connections</code>), added <code>STAY PUT</code> verdict for bills under $50/mo, and added 3-tier conservative/typical/best ROI ranges.</li>
+        <li><strong>2026-12-24 (Swiss Grid Design System v4):</strong> Unified all pages under the light Swiss Grid + Editorial reading system, fixed undefined CSS variable tokens, rebuilt mobile navigation drawer, and aligned Pipedream Dec 17 shutdown wording sitewide.</li>
       </ul>
     </section>
   </main>

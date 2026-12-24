@@ -9,144 +9,159 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-  <meta name="theme-color" content="#0b0f19" />
+  <meta name="theme-color" content="#F4F4F0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="index.html">
-        <span>Zero-Fluff Ops</span>
-        <span class="brand-badge">2026 TOOLS</span>
+  <header class="site-header">
+    <nav class="swiss-nav" aria-label="Primary navigation">
+      <a class="brand-cell" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="4" fill="#18181B"/>
+          <path d="M18 18 H46 L24 46 H46" fill="none" stroke="#F4F4F0" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter"/>
+          <rect x="13" y="13" width="10" height="10" fill="#EA580C"/>
+          <rect x="41" y="41" width="10" height="10" fill="#16A34A"/>
+        </svg>
+        <span>ZERO-FLUFF OPS<span class="brand-sub"> // FINOPS LAB</span></span>
       </a>
-      <nav class="nav-links">
-        <a href="audit.html" style="color:#38bdf8;font-weight:700;">Bill Audit</a>
-        <a href="benchmarks.html">Benchmarks</a>
-        <a href="blueprints/index.html">Templates (.JSON)</a>
-        <a href="guides/index.html">Guides</a>
-        <a class="hide-mobile" href="compare/make-vs-zapier.html">Comparisons</a>
-        <a href="migrate.html" style="color:#6ee7b7;font-weight:700;">Migrate ($49+)</a>
-        <a class="btn-nav" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Free Newsletter →</a>
-      </nav>
+      <div class="nav-cells">
+        <a class="nav-cell" href="index.html"><span class="nav-idx">01</span>Calculator</a>
+        <a class="nav-cell" href="audit.html"><span class="nav-idx">02</span>JSON Audit</a>
+        <a class="nav-cell" href="blueprints/index.html"><span class="nav-idx">03</span>Blueprints (42)</a>
+        <a class="nav-cell active" href="migrate.html"><span class="nav-idx">04</span>Migrate ($49+)</a>
+      </div>
+      <a class="nav-cta-cell" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe →</a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNavDrawer" onclick="var d=document.getElementById('mobileNavDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'CLOSE':'MENU';">MENU</button>
+    </nav>
+    <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
+      <a href="index.html"><span>01 Calculator</span><span>→</span></a>
+      <a href="audit.html"><span>02 JSON Audit</span><span>→</span></a>
+      <a href="blueprints/index.html"><span>03 Blueprints (42)</span><span>→</span></a>
+      <a class="active" href="migrate.html"><span>04 Migrate ($49+)</span><span>→</span></a>
+      <a href="benchmarks.html"><span>05 Benchmarks</span><span>→</span></a>
+      <a href="guides/index.html"><span>06 Guides</span><span>→</span></a>
+      <a href="compare/make-vs-zapier.html"><span>07 Comparisons</span><span>→</span></a>
+      <a class="mobile-cta" href="https://zerofluffops.substack.com" target="_blank" rel="noopener"><span>Subscribe Free</span><span>→</span></a>
     </div>
   </header>
 
   <main class="container article-wrap">
-    <section class="hero" style="padding-bottom:12px;">
-      <span class="pill" style="background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.4);color:#6ee7b7;">NO PASSWORDS SHARED · 48-HOUR DELIVERY · OFFICIAL N8N VERIFIED CREATOR · FORMAL RECEIPT</span>
-      <h1>Cut Your Team&rsquo;s Zapier Bill by 70%–90%<br/>Without Downtime or Risking Client Data</h1>
-      <p>Paying $150–$600/month to Zapier, Pipedream, Clay, or workspace AI caps? Our <a href="https://n8n.io/creators/zoyoe/" target="_blank" rel="noopener" style="color:#6ee7b7;font-weight:700;">Official n8n Verified Creator (3 approved official workflows) ↗</a> rebuilds your highest-cost workflows into clean, ready-to-import Make.com or n8n files in 48 hours—most teams earn back the fee in 30–60 days.</p>
+    <section class="hero hero-left" style="padding-bottom:24px;margin-bottom:20px;">
+      <span class="pill pill-green">ZERO PASSWORDS · 48-HOUR DELIVERY · OFFICIAL N8N VERIFIED CREATOR · FORMAL RECEIPT</span>
+      <h1>Cut Your Team&rsquo;s Zapier Bill by 70%–90% Without Downtime or Risking Client Data</h1>
+      <p>Paying $150–$600/month to Zapier, Pipedream, Clay, or workspace AI caps? Our <a href="https://n8n.io/creators/zoyoe/" target="_blank" rel="noopener" style="font-weight:700;">Official n8n Verified Creator (3 approved workflows) ↗</a> rebuilds your highest-cost workflows into clean, ready-to-import Make.com or n8n files in 48 hours—most teams earn back the fee in 30–60 days.</p>
       <div class="cta-strip" style="margin:16px 0 8px;"><a class="cta-btn cta-vps" href="https://zerofluffops.gumroad.com/l/stack-finops-audit" target="_blank" rel="noopener">Pay $49 &amp; Start Stack Audit Instantly →</a></div>
     </section>
 
-    <div class="panel" style="margin-top:12px;border-color:rgba(52,211,153,0.35);background:rgba(16,185,129,0.06);">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;font-size:13.5px;color:#e2e8f0;">
-        <div><strong style="color:#6ee7b7;">1. Zero Passwords Needed</strong><br/><span style="color:#cbd5e1;">Never share CRM, email, or API keys. Import our ready-made workflow files directly inside your own account.</span></div>
-        <div><strong style="color:#6ee7b7;">2. Zero Lost Leads</strong><br/><span style="color:#cbd5e1;">Run old and new workflows side-by-side for 24h–7 days. Cancel your old plan only after outputs match 100%.</span></div>
-        <div><strong style="color:#6ee7b7;">3. Pays Back in 1–2 Months</strong><br/><span style="color:#cbd5e1;">Moving a $280/mo Zapier bill to $12/mo Make or ~$6 n8n saves $3,200+/yr from month one.</span></div>
-        <div><strong style="color:#6ee7b7;">4. Expense-Ready Receipt</strong><br/><span style="color:#cbd5e1;">Formal digital invoice/receipt provided for every order so your finance team can reimburse cleanly.</span></div>
+    <div class="panel" style="margin-bottom:16px;">
+      <div class="swiss-grid-4" style="gap:16px;">
+        <div style="font-size:13px;color:var(--text-body);"><strong class="mono" style="display:block;font-size:11px;margin-bottom:4px;color:var(--green-dark);">01 // ZERO PASSWORDS</strong>Never share CRM, email, or API keys. Import our workflow files directly inside your own account.</div>
+        <div style="font-size:13px;color:var(--text-body);"><strong class="mono" style="display:block;font-size:11px;margin-bottom:4px;color:var(--green-dark);">02 // ZERO LOST LEADS</strong>Run old and new flows side-by-side for 24h–7 days. Cancel only after outputs match 100%.</div>
+        <div style="font-size:13px;color:var(--text-body);"><strong class="mono" style="display:block;font-size:11px;margin-bottom:4px;color:var(--green-dark);">03 // 30–60D PAYBACK</strong>Moving a $280/mo Zapier bill to $12/mo Make or ~$6 n8n saves $3,200+/yr from month one.</div>
+        <div style="font-size:13px;color:var(--text-body);"><strong class="mono" style="display:block;font-size:11px;margin-bottom:4px;color:var(--green-dark);">04 // FORMAL RECEIPT</strong>Digital invoice/receipt provided for every order for clean finance reimbursement.</div>
       </div>
-      <div class="cta-strip" style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(52,211,153,0.22);display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
-        <span style="font-size:12.5px;color:#94a3b8;font-weight:700;">Prefer DIY?</span>
-        <a class="cta-btn cta-make" href="go/make.html?src=migrate-hero" target="_blank" rel="noopener sponsored" style="padding:8px 14px;font-size:13px;">Try Make.com (No-Code · $12/mo) →</a>
-        <a class="cta-btn cta-vps" href="go/vps.html?src=migrate-hero" target="_blank" rel="noopener sponsored" style="padding:8px 14px;font-size:13px;">1-Click n8n Server (~$6/mo + $300 Credit) →</a>
-        <a class="cta-btn cta-neutral" href="blueprints/" style="padding:8px 14px;font-size:13px;">Browse 42 Free Templates</a>
-      </div>
-    </div>
-
-<div class="panel" style="margin-top:12px;border-color:rgba(52,211,153,0.45);background:linear-gradient(135deg,rgba(16,185,129,0.12),rgba(15,23,42,0.92));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;"><div style="font-size:13px;color:#e2e8f0;line-height:1.55;"><span style="display:inline-flex;align-items:center;gap:5px;padding:2px 9px;margin-right:8px;border-radius:999px;background:rgba(16,185,129,0.2);border:1px solid rgba(52,211,153,0.55);color:#6ee7b7;font-size:11px;font-weight:800;letter-spacing:0.03em;">✓ OFFICIAL N8N VERIFIED CREATOR</span><a href="https://n8n.io/workflows/25981" target="_blank" rel="noopener" style="color:#a7f3d0;font-weight:700;text-decoration:none;border-bottom:1px dotted rgba(110,231,183,0.5);">#25981 Govern AI agent spend and PII policy ↗</a> &nbsp;·&nbsp; <a href="https://n8n.io/workflows/25206" target="_blank" rel="noopener" style="color:#a7f3d0;font-weight:700;text-decoration:none;border-bottom:1px dotted rgba(110,231,183,0.5);">#25206 Score and route B2B leads ↗</a> &nbsp;·&nbsp; <a href="https://n8n.io/workflows/24609" target="_blank" rel="noopener" style="color:#a7f3d0;font-weight:700;text-decoration:none;border-bottom:1px dotted rgba(110,231,183,0.5);">#24609 Triage Jira incidents ↗</a></div><a href="https://n8n.io/creators/zoyoe/" target="_blank" rel="noopener" style="font-size:12.5px;color:#6ee7b7;font-weight:800;white-space:nowrap;text-decoration:none;">Verify on n8n.io ↗</a></div>
-
-
-
-    <div class="panel" id="kit-19" style="margin-top:16px;border-color:rgba(251,191,36,0.5);background:linear-gradient(135deg,rgba(251,191,36,0.08),rgba(15,23,42,0.9));">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">
-        <div style="max-width:620px;">
-          <span class="pill" style="margin-bottom:8px;background:rgba(251,191,36,0.14);border-color:rgba(251,191,36,0.45);color:#fde68a;">FASTEST SELF-SERVE OPTION · $19 ONE-TIME</span>
-          <h2 style="margin:0 0 6px;font-size:20px;color:#f8fafc;">2026 Automation Cost-Cut Pro Kit (42 Ready-Made Templates + Error Alerts)</h2>
-          <p style="margin:0;font-size:13.5px;color:#cbd5e1;">Prefer to set things up yourself? Grab all 21 Make.com + 21 n8n workflows (including Jan 2027 migration templates), Slack error alerts, and a production setup guide in one ZIP. Formal receipt included for expense reimbursement.</p>
-        </div>
-        <div style="min-width:220px;">
-          <a class="cta-btn cta-neutral" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener" style="width:100%;text-align:center;border:1px solid rgba(251,191,36,0.65);color:#fde68a;">Instant Download — $19 One-Time →</a>
-        </div>
+      <div class="cta-strip" style="margin:14px 0 0;padding-top:12px;border-top:1px solid var(--border-subtle);align-items:center;">
+        <span class="mono" style="font-size:11px;color:var(--text-muted);font-weight:700;">PREFER DIY?</span>
+        <a class="cta-btn cta-make" href="go/make.html?src=migrate-hero" target="_blank" rel="noopener sponsored" style="padding:7px 12px;font-size:11px;">Make.com ($12/mo) ↗</a>
+        <a class="cta-btn cta-vps" href="go/vps.html?src=migrate-hero" target="_blank" rel="noopener sponsored" style="padding:7px 12px;font-size:11px;">1-Click n8n VPS (~$6/mo) ↗</a>
+        <a class="cta-btn cta-neutral" href="blueprints/" style="padding:7px 12px;font-size:11px;">42 Free Templates →</a>
       </div>
     </div>
 
-    <div class="panel" style="margin-top:16px;border-color:#26334d;">
-      <div style="font-size:12px;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">SAMPLE DELIVERABLE · REAL 2026 ARCHITECTURE &amp; COST BENCHMARK</div>
-      <img src="assets/cards/2026-12-08-issue-015.png" alt="Sample Zero-Fluff Ops 2026 Architecture &amp; Cost Offload Blueprint" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid #26334d;display:block;" />
+<div class="verified-strip"><div style="line-height:1.55;"><span class="pill pill-green" style="margin:0 8px 0 0;vertical-align:middle;">N8N VERIFIED CREATOR</span><a href="https://n8n.io/workflows/25981" target="_blank" rel="noopener">#25981 Govern AI agent spend and PII policy ↗</a> · <a href="https://n8n.io/workflows/25206" target="_blank" rel="noopener">#25206 Score and route B2B leads ↗</a> · <a href="https://n8n.io/workflows/24609" target="_blank" rel="noopener">#24609 Triage Jira incidents ↗</a></div><a href="https://n8n.io/creators/zoyoe/" target="_blank" rel="noopener" class="mono" style="font-size:11px;white-space:nowrap;text-transform:uppercase;">Verify on n8n.io ↗</a></div>
+
+
+
+    <div class="kit-banner" id="kit-19" style="margin-top:16px;">
+      <div>
+        <span class="pill pill-accent" style="margin-bottom:8px;">FASTEST SELF-SERVE · $19 ONE-TIME</span>
+        <h3>2026 Automation Cost-Cut Pro Kit (42 Templates + Error Alerts)</h3>
+        <p>Prefer to wire things yourself? Grab all 21 Make.com + 21 n8n workflows (including Jan 2027 migration templates), Slack error alerts, and production Docker Compose in one ZIP.</p>
+      </div>
+      <div style="min-width:220px;">
+        <a class="cta-btn cta-neutral" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener" style="width:100%;">Instant Download — $19 One-Time →</a>
+      </div>
     </div>
 
-    <div class="pseo-grid" style="margin-top:16px;">
-      <div class="panel" style="border-color:rgba(251,191,36,0.45);">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <span style="font-weight:800;font-size:18px;color:#fcd34d;">Stack FinOps Audit</span>
-          <span class="dfy-price" style="background:rgba(251,191,36,0.14);border-color:rgba(251,191,36,0.45);color:#fde68a;">$49 Flat</span>
+    <div class="panel" style="margin-top:16px;">
+      <div class="card-kicker" style="margin-bottom:8px;">SAMPLE COST BENCHMARK · REAL 2026 ARCHITECTURE MATH</div>
+      <img src="assets/cards/2026-12-08-issue-015.png" alt="Sample Zero-Fluff Ops 2026 Architecture &amp; Cost Offload Blueprint" loading="lazy" style="width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--border);display:block;" />
+    </div>
+
+    <div class="swiss-grid-2" style="margin-top:16px;">
+      <div class="panel" style="border-top:4px solid var(--accent);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
+          <span style="font-family:var(--font-display);font-weight:700;font-size:19px;color:var(--ink);">Stack FinOps Audit</span>
+          <span class="dfy-price">$49 FLAT</span>
         </div>
-        <p style="font-size:14px;color:#94a3b8;margin-bottom:14px;">Low-risk first step before committing to a full migration. <strong>100% credited</strong> if you upgrade to any $399+ Migration Sprint within 30 days (7-day parallel-run safety guarantee).</p>
-        <ul style="margin:0 0 18px 18px;color:#e2e8f0;font-size:14px;">
+        <p style="font-size:14px;color:var(--text-muted);margin-bottom:14px;line-height:1.6;">Low-risk first step before committing to a full migration. <strong>100% credited</strong> if you upgrade to any $399+ Migration Sprint within 30 days.</p>
+        <ul style="margin:0 0 18px 18px;font-size:13.5px;color:var(--text-body);line-height:1.65;">
           <li>Line-by-line audit of your Zapier, Clay, or Pipedream invoice &amp; task burn</li>
           <li>Exact 2026 savings model (Make Core vs. 1-click n8n VPS)</li>
           <li>Recorded 10-minute architecture &amp; migration Loom walkthrough</li>
-          <li>Delivered in 24 hours — zero passwords or account access required</li>
+          <li>Delivered in 24 hours — zero passwords required</li>
         </ul>
-        <a class="cta-btn cta-neutral" href="https://zerofluffops.gumroad.com/l/stack-finops-audit" target="_blank" rel="noopener" style="display:block;width:100%;text-align:center;border:1px solid rgba(251,191,36,0.5);color:#fde68a;">Pay $49 &amp; Start Stack Audit →</a>
+        <a class="cta-btn cta-vps" href="https://zerofluffops.gumroad.com/l/stack-finops-audit" target="_blank" rel="noopener" style="display:block;width:100%;">Pay $49 &amp; Start Stack Audit →</a>
       </div>
 
-      <div class="panel" style="border-color:rgba(52,211,153,0.5);">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <span style="font-weight:800;font-size:18px;color:#6ee7b7;">Migration Sprint</span>
-          <span class="dfy-price">$399 Flat</span>
+      <div class="panel" style="border-top:4px solid var(--ink);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
+          <span style="font-family:var(--font-display);font-weight:700;font-size:19px;color:var(--ink);">Migration Sprint</span>
+          <span class="dfy-price">$399 FLAT</span>
         </div>
-        <p style="font-size:14px;color:#94a3b8;margin-bottom:14px;">Best for solo founders &amp; lean ops teams migrating their top 3–5 bill-spiking workflows (zero downtime, zero passwords).</p>
-        <ul style="margin:0 0 18px 18px;color:#e2e8f0;font-size:14px;">
+        <p style="font-size:14px;color:var(--text-muted);margin-bottom:14px;line-height:1.6;">Best for solo founders &amp; lean ops teams migrating their top 3–5 bill-spiking workflows (zero downtime, zero passwords).</p>
+        <ul style="margin:0 0 18px 18px;font-size:13.5px;color:var(--text-body);line-height:1.65;">
           <li>Rebuild up to <strong>5 workflows</strong> into tested Make.com or n8n <code>.json</code></li>
           <li>Early noise filters + BYO OpenAI / Claude / Gemini API keys</li>
-          <li>3-step import checklist + 1-click ~$6/mo n8n VPS &amp; <a href="go/uptimerobot.html?src=migrate" target="_blank" rel="noopener sponsored" style="color:#6ee7b7;">UptimeRobot monitoring</a> guide</li>
-          <li>48-hour delivery + Parallel-Run verification checklist + 14-day bug fix guarantee</li>
+          <li>3-step import checklist + 1-click ~$6/mo n8n VPS &amp; <a href="go/uptimerobot.html?src=migrate" target="_blank" rel="noopener sponsored">UptimeRobot monitoring</a></li>
+          <li>48-hour delivery + Parallel-Run checklist + 14-day bug fix guarantee</li>
         </ul>
-        <button class="cta-btn cta-vps" type="button" style="width:100%;text-align:center;border:0;cursor:pointer;" onclick="selectPlan('399')">Select $399 Migration Sprint →</button>
+        <button class="cta-btn cta-make" type="button" style="width:100%;" onclick="selectPlan('399')">Select $399 Migration Sprint →</button>
       </div>
 
-      <div class="panel" style="border-color:rgba(56,189,248,0.45);">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <span style="font-weight:800;font-size:18px;color:#38bdf8;">Growth / Agency Stack</span>
-          <span class="dfy-price" style="background:rgba(56,189,248,0.16);border-color:rgba(56,189,248,0.45);color:#7dd3fc;">$899 Flat</span>
+      <div class="panel" style="border-top:4px solid var(--green-dark);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
+          <span style="font-family:var(--font-display);font-weight:700;font-size:19px;color:var(--ink);">Growth / Agency Stack</span>
+          <span class="dfy-price">$899 FLAT</span>
         </div>
-        <p style="font-size:14px;color:#94a3b8;margin-bottom:14px;">Best for scaling teams &amp; agencies replacing 10–15 Zaps, MCP gateways, Clay waterfalls, or Pipedream pipelines (typical agency rate: $1,500–$3,500).</p>
-        <ul style="margin:0 0 18px 18px;color:#e2e8f0;font-size:14px;">
+        <p style="font-size:14px;color:var(--text-muted);margin-bottom:14px;line-height:1.6;">Replacing 10–15 Zaps, MCP gateways, Clay waterfalls, or Pipedream pipelines (typical agency rate: $1,500–$3,500).</p>
+        <ul style="margin:0 0 18px 18px;font-size:13.5px;color:var(--text-body);line-height:1.65;">
           <li>Rebuild up to <strong>15 multi-step workflows</strong> (routers, iterators, MCP servers)</li>
           <li>Notion / ClickUp human-in-the-loop approval &amp; audit logging</li>
           <li>Error alerting (Slack / email) + retry-with-backoff &amp; dedup guardrails</li>
           <li>72-hour delivery + Parallel-Run cutover guide + 30-day tuning support</li>
         </ul>
-        <button class="cta-btn cta-make" type="button" style="width:100%;text-align:center;border:0;cursor:pointer;" onclick="selectPlan('899')">Select $899 Growth Stack →</button>
+        <button class="cta-btn cta-neutral" type="button" style="width:100%;" onclick="selectPlan('899')">Select $899 Growth Stack →</button>
       </div>
 
-      <div class="panel" style="border-color:rgba(167,139,250,0.45);">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <span style="font-weight:800;font-size:18px;color:#c4b5fd;">Managed n8n VPS Ops</span>
-          <span class="dfy-price" style="background:rgba(167,139,250,0.16);border-color:rgba(167,139,250,0.45);color:#ddd6fe;">$149/mo</span>
+      <div class="panel" style="border-top:4px solid var(--border-subtle);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
+          <span style="font-family:var(--font-display);font-weight:700;font-size:19px;color:var(--ink);">Managed n8n VPS Ops</span>
+          <span class="dfy-price">$149/MO</span>
         </div>
-        <p style="font-size:14px;color:#94a3b8;margin-bottom:14px;">Optional peace-of-mind retainer after migration. Skip Docker maintenance and €667/mo self-hosted Business tiers.</p>
-        <ul style="margin:0 0 18px 18px;color:#e2e8f0;font-size:14px;">
+        <p style="font-size:14px;color:var(--text-muted);margin-bottom:14px;line-height:1.6;">Optional peace-of-mind retainer after migration. Skip Docker maintenance and €667/mo self-hosted Business tiers.</p>
+        <ul style="margin:0 0 18px 18px;font-size:13.5px;color:var(--text-body);line-height:1.65;">
           <li>24/7 webhook &amp; instance uptime monitoring + daily encrypted backups</li>
           <li>Safe n8n version upgrades, queue-mode tuning &amp; SSL renewal checks</li>
           <li>Proactive error-alert triage &amp; up to <strong>2 workflow tweaks/month</strong></li>
-          <li>Cancel anytime — your VPS &amp; workflows remain 100% under your ownership</li>
+          <li>Cancel anytime — your VPS &amp; workflows stay 100% yours</li>
         </ul>
-        <button class="cta-btn cta-neutral" type="button" style="width:100%;text-align:center;border:1px solid rgba(167,139,250,0.5);color:#ddd6fe;cursor:pointer;" onclick="selectPlan('149')">Add $149/mo Managed Ops →</button>
+        <button class="cta-btn cta-neutral" type="button" style="width:100%;" onclick="selectPlan('149')">Add $149/mo Managed Ops →</button>
       </div>
     </div>
 
-    <div class="panel" id="request-form" style="margin-top:28px;border-color:rgba(52,211,153,0.45);">
-      <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.4);color:#6ee7b7;">STEP 1 · FREE PRE-MIGRATION ROI AUDIT &amp; BRIEF</span>
-      <h2 style="margin-top:0;margin-bottom:8px;">Send Your Stack Details (Free Savings Math in 6 Hours)</h2>
-      <p style="font-size:14px;color:#94a3b8;margin-bottom:18px;">Fill in 3 quick fields below, then click <strong>Open in Gmail Web</strong> (works in any browser) or <strong>Copy Request</strong> to send to <code>hello@zerofluffops.com</code>. No payment upfront—we confirm exact annual savings first.</p>
+    <div class="panel" id="request-form" style="margin-top:24px;border-left:4px solid var(--accent);">
+      <span class="pill pill-dark" style="margin-bottom:10px;">STEP 1 // FREE PRE-MIGRATION ROI BRIEF</span>
+      <h2 style="font-family:var(--font-display);margin:0 0 8px;font-size:22px;">Send Your Stack Details (Free Savings Math in 6 Hours)</h2>
+      <p style="font-size:14px;color:var(--text-muted);margin-bottom:18px;">Fill in 3 quick fields below, then send via your <strong>default Mail app (Outlook / Apple Mail)</strong>, copy the brief, or open pre-filled Gmail Web addressed to <code>hello@zerofluffops.com</code>. No payment upfront.</p>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:14px;">
         <div>
-          <label for="migPlan" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#e2e8f0;">Selected Package</label>
-          <select id="migPlan" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #26334d;background:#0b0f19;color:#f8fafc;font-size:14px;">
+          <label for="migPlan" class="field-label">Selected Package</label>
+          <select id="migPlan" class="field-select">
             <option value="$49 Stack FinOps Audit (24h, 100% credited to Migration)">$49 Stack FinOps Audit (24h, 100% credited)</option>
             <option value="$399 Migration Sprint (Up to 5 workflows, 48h)" selected>$399 Migration Sprint (Up to 5 workflows, 48h)</option>
             <option value="$899 Growth / Agency Stack (Up to 15 workflows, 72h)">$899 Growth / Agency Stack (Up to 15 workflows, 72h)</option>
@@ -154,12 +169,12 @@
           </select>
         </div>
         <div>
-          <label for="migCurrent" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#e2e8f0;">Current Platform &amp; Monthly Bill</label>
-          <input id="migCurrent" type="text" placeholder="e.g. Zapier $280/mo, Pipedream (shut down Dec 17), or Clay $446/mo" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #26334d;background:#0b0f19;color:#f8fafc;font-size:14px;" />
+          <label for="migCurrent" class="field-label">Current Platform &amp; Monthly Bill</label>
+          <input id="migCurrent" class="field-input" type="text" placeholder="e.g. Zapier $280/mo, Pipedream (Dec 17 EOL), Clay $446/mo" />
         </div>
         <div>
-          <label for="migTarget" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#e2e8f0;">Target Stack</label>
-          <select id="migTarget" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #26334d;background:#0b0f19;color:#f8fafc;font-size:14px;">
+          <label for="migTarget" class="field-label">Target Stack</label>
+          <select id="migTarget" class="field-select">
             <option value="1-Click Self-Hosted n8n (~$6/mo VPS)">1-Click Self-Hosted n8n (~$6/mo VPS)</option>
             <option value="Make.com Cloud (Visual Canvas)">Make.com Cloud (Visual Canvas)</option>
             <option value="Not sure — recommend the cheapest option">Not sure — recommend the cheapest option</option>
@@ -168,16 +183,16 @@
       </div>
 
       <div style="margin-bottom:16px;">
-        <label for="migNotes" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#e2e8f0;">Top Workflows to Migrate (Optional — screenshots welcome in reply)</label>
-        <textarea id="migNotes" rows="3" placeholder="e.g. 1) Typeform -> HubSpot -> Slack enrichment; 2) AI inbox triage to Notion..." style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #26334d;background:#0b0f19;color:#f8fafc;font-size:14px;font-family:inherit;"></textarea>
+        <label for="migNotes" class="field-label">Top Workflows to Migrate (Optional)</label>
+        <textarea id="migNotes" class="field-textarea" rows="3" placeholder="e.g. 1) Typeform -> HubSpot -> Slack enrichment; 2) AI inbox triage to Notion..."></textarea>
       </div>
 
       <div class="cta-strip" style="margin-bottom:10px;">
-        <button class="cta-btn cta-vps" type="button" style="border:0;cursor:pointer;" onclick="openGmailComposer()">Open in Gmail Web (Pre-Filled) →</button>
-        <button class="dl-btn" type="button" id="copyBriefBtn" onclick="copyBrief()">Copy Email &amp; Brief to Clipboard</button>
-        <a class="cta-btn cta-neutral" id="mailtoFallback" href="mailto:hello@zerofluffops.com?subject=Workflow%20FinOps%20%26%20Migration%20Request%20%28399-sprint%29&body=Hi%20Zero-Fluff%20Ops%20team%2C%0A%0AI%20want%20to%20cut%20our%20automation%20bill%20%28Audit%20%2449%20/%20Migration%20Sprint%20%24399%20/%20Growth%20Stack%20%24899%29%3A%0A-%20Current%20platform%20%28Zapier%20/%20Pipedream%20/%20Clay%20/%20Make%29%3A%20%0A-%20Current%20monthly%20bill%20%28%24%29%3A%20%0A-%20Target%20stack%20%28Make.com%20/%201-Click%20Self-Hosted%20n8n%29%3A%20%0A-%20Top%203-5%20workflows%20to%20audit%20or%20migrate%3A%20%0A%0APlease%20reply%20with%20estimated%20annual%20savings%20and%20next%20steps.">Open Local Mail App</a>
+        <a class="cta-btn cta-vps" id="mailtoFallback" href="mailto:hello@zerofluffops.com?subject=Workflow%20FinOps%20%26%20Migration%20Request%20%28399-sprint%29&body=Hi%20Zero-Fluff%20Ops%20team%2C%0A%0AI%20want%20to%20cut%20our%20automation%20bill%20%28Audit%20%2449%20/%20Migration%20Sprint%20%24399%20/%20Growth%20Stack%20%24899%29%3A%0A-%20Current%20platform%20%28Zapier%20/%20Pipedream%20/%20Clay%20/%20Make%29%3A%20%0A-%20Current%20monthly%20bill%20%28%24%29%3A%20%0A-%20Target%20stack%20%28Make.com%20/%201-Click%20Self-Hosted%20n8n%29%3A%20%0A-%20Top%203-5%20workflows%20to%20audit%20or%20migrate%3A%20%0A%0APlease%20reply%20with%20estimated%20annual%20savings%20and%20next%20steps.">Open Mail App (Outlook / Apple) →</a>
+        <button class="dl-btn" type="button" id="copyBriefBtn" onclick="copyBrief()">Copy Email &amp; Brief</button>
+        <button class="cta-btn cta-neutral" type="button" onclick="openGmailComposer()">Open in Gmail Web ↗</button>
       </div>
-      <div id="migStatus" style="font-size:13px;color:#6ee7b7;min-height:20px;"></div>
+      <div id="migStatus" class="mono" style="font-size:12px;color:var(--green-dark);min-height:20px;"></div>
     </div>
 
     <script>
@@ -255,19 +270,21 @@
     </script>
 
     <section class="section">
-      <h2>How the Zero-Password 48-Hour Process Works</h2>
-      <ol style="margin-left:20px;color:#cbd5e1;line-height:1.9;">
-        <li><strong>Send Screenshots &amp; Current Bill (No Passwords):</strong> Email <code>hello@zerofluffops.com</code> with screenshots or a bullet list of your top 3–5 Zapier / Pipedream / Clay workflows. We reply within 6 hours with a free annual savings breakdown.</li>
-        <li><strong>Clean Blueprint Engineering (48h):</strong> We rebuild your logic as modular Make.com or n8n <code>.json</code> blueprints with early noise filters and BYO LLM API routing—never touching your live Zapier account or sensitive customer data.</li>
-        <li><strong>Import &amp; 24h Parallel-Run Cutover:</strong> You import the delivered <code>.json</code> into your own Make or ~$6/mo n8n VPS account, connect your own OAuth/API keys, run both old and new flows side-by-side for 24h to verify 0 dropped leads, and cancel legacy tiers.</li>
-      </ol>
+      <div class="editorial-sheet" style="padding:28px 32px;">
+        <h2 style="margin-top:0;">How the Zero-Password 48-Hour Process Works</h2>
+        <ol style="margin-left:20px;line-height:1.85;">
+          <li><strong>Send Screenshots &amp; Current Bill (No Passwords):</strong> Email <code>hello@zerofluffops.com</code> with screenshots or a bullet list of your top 3–5 Zapier / Pipedream / Clay workflows. We reply within 6 hours with a free annual savings breakdown.</li>
+          <li><strong>Clean Blueprint Engineering (48h):</strong> We rebuild your logic as modular Make.com or n8n <code>.json</code> blueprints with early noise filters and BYO LLM API routing—never touching your live Zapier account or sensitive customer data.</li>
+          <li><strong>Import &amp; 24h Parallel-Run Cutover:</strong> You import the delivered <code>.json</code> into your own Make or ~$6/mo n8n VPS account, connect your own OAuth/API keys, run both old and new flows side-by-side for 24h to verify 0 dropped leads, and cancel legacy tiers.</li>
+        </ol>
+      </div>
     </section>
 
     <section class="section">
-      <h2>Clear Scope Boundaries (Zero Surprises)</h2>
-      <div class="panel" style="font-size:14px;color:#cbd5e1;">
-        <p style="margin-top:0;"><strong style="color:#6ee7b7;">Included:</strong> Native SaaS connectors (HubSpot, Notion, Slack, Gmail, ClickUp, Airtable, Stripe, Shopify), standard REST/HTTP webhooks, JSON/array parsing, LLM API routing, early noise filters, and retry/error alerts.</p>
-        <p style="margin-bottom:0;"><strong style="color:#f59e0b;">Not Included in Flat Tiers:</strong> Legacy on-premise ERP/OA database migrations, custom OAuth app certification from scratch, or private internal network VPN setups (we can quote separately or advise if a workflow should stay put).</p>
+      <div class="panel">
+        <div class="card-kicker" style="margin-bottom:6px;">CLEAR SCOPE BOUNDARIES · ZERO SURPRISES</div>
+        <p style="margin-top:0;font-size:14.5px;color:var(--text-body);"><strong style="color:var(--green-dark);">Included:</strong> Native SaaS connectors (HubSpot, Notion, Slack, Gmail, ClickUp, Airtable, Stripe, Shopify), standard REST/HTTP webhooks, JSON/array parsing, LLM API routing, early noise filters, and retry/error alerts.</p>
+        <p style="margin-bottom:0;font-size:14.5px;color:var(--text-body);"><strong style="color:var(--amber-dark);">Not Included in Flat Tiers:</strong> Legacy on-premise ERP/OA database migrations, custom OAuth app certification from scratch, or private internal network VPN setups (we can quote separately or advise if a workflow should stay put).</p>
       </div>
     </section>
   </main>

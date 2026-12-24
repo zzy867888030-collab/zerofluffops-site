@@ -9,88 +9,101 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-  <meta name="theme-color" content="#0b0f19" />
+  <meta name="theme-color" content="#F4F4F0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Zero-Fluff Ops Automation Bill, JSON & Jan 2027 Shutdown Auditor", "url": "https://zerofluffops.com/audit", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "dateModified": "2026-12-24", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["100% browser-local JSON AST parsing with zero bytes uploaded", "Jan 2027 API & model shutdown radar (Google customsearch/v1, Gemini 3.8/3.6 Flash 2x hike, OpenAI tts-1, GPT-4o/4.1, Claude Opus 4.5, Pipedream Dec 17 export)", "BFS hop-depth early filter verification and n8n v3 purged node detection", "One-click local n8n JSON Auto-Patcher for noise filters, retryOnFail, and JSON parsing"], "author": {"@type": "Person", "name": "Steve Li (Zero-Fluff Ops)", "url": "https://n8n.io/creators/zoyoe/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the Zero-Fluff Ops JSON auditor upload my n8n or Make.com workflow to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. The auditor runs 100% locally in your browser using client-side JavaScript. Zero bytes of your exported JSON, credentials, or webhook payloads leave your device."}}, {"@type": "Question", "name": "Which Jan 2027 API and model shutdowns does the auditor detect?", "acceptedAnswer": {"@type": "Answer", "text": "It flags Pipedream Workflows exports (shut down Dec 17, 2026), Google Custom Search API customsearch/v1 (Jan 1, 2027), Gemini 3.8/3.6 Flash 2x rate hikes (Jan 1, 2027), OpenAI legacy TTS tts-1/gpt-4o-mini-tts (Jan 6, 2027), OpenAI gpt-4o/gpt-4.1 and fine-tunes (Jan 14, 2027), retired gpt-5/o3 IDs, and Anthropic claude-opus-4-5 (Jan 22, 2027)."}}]}]}</script>
   <style>
-    .audit-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 22px; margin-top: 22px; align-items: start; }
-    @media (max-width: 900px) { .audit-grid { grid-template-columns: 1fr; } }
-    .audit-label { display: block; font-size: 13px; font-weight: 700; color: #e2e8f0; margin-bottom: 6px; }
+    .audit-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 0; border: 1px solid var(--border); background: var(--bg-card); margin-top: 20px; align-items: stretch; }
+    .audit-grid > .panel { border: 0; border-radius: 0; }
+    #auditInputsPanel { background: var(--bg); border-right: 1px solid var(--border); }
+    #auditReportPanel { background: var(--bg-card); }
+    @media (max-width: 960px) { .audit-grid { grid-template-columns: 1fr; } #auditInputsPanel { border-right: 0; border-bottom: 1px solid var(--border); } }
+    .audit-label { display: block; font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink); margin-bottom: 6px; }
     .audit-input, .audit-select, .audit-textarea {
-      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #26334d;
-      background: #0b0f19; color: #f8fafc; font-size: 14px; font-family: inherit;
+      width: 100%; padding: 9px 11px; border-radius: var(--radius); border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--ink); font-size: 13.5px; font-family: var(--font-sans);
     }
-    .audit-textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.5; }
+    .audit-textarea { font-family: var(--font-mono); font-size: 12px; line-height: 1.5; }
+    .audit-input:focus, .audit-select:focus, .audit-textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
     .audit-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
     @media (max-width: 600px) { .audit-row { grid-template-columns: 1fr; } }
-    .audit-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+    .audit-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
     @media (max-width: 600px) { .audit-kpi-grid { grid-template-columns: 1fr; } }
-    .audit-kpi { background: #0b0f19; border: 1px solid #26334d; border-radius: 12px; padding: 14px; }
-    .audit-kpi small { display: block; font-size: 11.5px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.04em; }
-    .audit-kpi strong { display: block; font-size: 22px; margin-top: 4px; color: #f8fafc; }
-    .audit-flag { padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; font-size: 13.5px; line-height: 1.5; border: 1px solid #26334d; background: rgba(15,23,42,0.7); }
-    .audit-flag.warn { border-color: rgba(248,113,113,0.45); background: rgba(239,68,68,0.08); color: #fecaca; }
-    .audit-flag.ok { border-color: rgba(52,211,153,0.45); background: rgba(16,185,129,0.08); color: #a7f3d0; }
-    .audit-flag.info { border-color: rgba(56,189,248,0.45); background: rgba(56,189,248,0.08); color: #bae6fd; }
-    .audit-flag-meta { font-size: 12px; color: #cbd5e1; margin-top: 4px; opacity: 0.92; }
-    .audit-flag-meta strong { color: #f8fafc; }
+    .audit-kpi { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
+    .audit-kpi small { display: block; font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .audit-kpi strong { display: block; font-family: var(--font-mono); font-size: 20px; margin-top: 4px; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .audit-flag { padding: 10px 12px; border-radius: var(--radius); margin-bottom: 8px; font-size: 13px; line-height: 1.5; border: 1px solid var(--border-subtle); border-left-width: 3px; background: var(--bg); color: var(--ink); }
+    .audit-flag.warn { border-color: var(--red-dark); background: var(--red-bg); color: #7f1d1d; }
+    .audit-flag.ok { border-color: var(--green-dark); background: var(--green-bg); color: #14532d; }
+    .audit-flag.info { border-color: var(--ink); background: var(--bg); color: var(--ink); }
+    .audit-flag-meta { font-size: 12px; color: var(--text-body); margin-top: 4px; }
+    .audit-flag-meta strong { color: var(--ink); }
     .audit-range-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 12px; }
     @media (max-width: 600px) { .audit-range-bar { grid-template-columns: 1fr; } }
-    .audit-range-card { background: rgba(15,23,42,0.75); border: 1px solid #26334d; border-radius: 10px; padding: 9px 10px; }
-    .audit-range-card small { display: block; font-size: 10.5px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.04em; }
-    .audit-range-card strong { display: block; font-size: 15px; margin-top: 2px; color: #f8fafc; }
-    .audit-range-card span { display: block; font-size: 11px; color: #94a3b8; margin-top: 2px; }
-    .wl-banner { display: none; margin-bottom: 12px; padding: 10px 14px; border-radius: 10px; background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.45); }
+    .audit-range-card { background: var(--bg); border: 1px solid var(--border-subtle); border-radius: var(--radius); padding: 9px 10px; }
+    .audit-range-card small { display: block; font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .audit-range-card strong { display: block; font-family: var(--font-mono); font-size: 14.5px; margin-top: 2px; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .audit-range-card span { display: block; font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); margin-top: 2px; }
+    .wl-banner { display: none; margin-bottom: 12px; padding: 10px 14px; border-radius: var(--radius); background: var(--ink); color: #f4f4f0; }
+    .audit-smart-box { background: var(--accent-bg); border: 1px solid var(--ink); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 13px 15px; margin: 12px 0; }
     @media print {
       header, footer, .hero, #auditInputsPanel, #audSmartCta, .no-print { display: none !important; }
       body { background: #ffffff !important; color: #0f172a !important; }
-      .audit-grid { display: block !important; }
-      .panel, .audit-kpi, .audit-range-card, .audit-flag, #audNodeTableWrap { background: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
-      .audit-kpi strong, .audit-range-card strong, h2, strong { color: #0f172a !important; }
-      .audit-flag-meta, p, small, span, td, th { color: #334155 !important; }
+      .audit-grid { display: block !important; border: 0 !important; }
     }
     </style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="index.html">
-        <span>Zero-Fluff Ops</span>
-        <span class="brand-badge">2026 TOOLS</span>
+  <header class="site-header">
+    <nav class="swiss-nav" aria-label="Primary navigation">
+      <a class="brand-cell" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="4" fill="#18181B"/>
+          <path d="M18 18 H46 L24 46 H46" fill="none" stroke="#F4F4F0" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter"/>
+          <rect x="13" y="13" width="10" height="10" fill="#EA580C"/>
+          <rect x="41" y="41" width="10" height="10" fill="#16A34A"/>
+        </svg>
+        <span>ZERO-FLUFF OPS<span class="brand-sub"> // FINOPS LAB</span></span>
       </a>
-      <nav class="nav-links">
-        <a href="audit.html" style="color:#38bdf8;font-weight:700;">Bill Audit</a>
-        <a href="benchmarks.html">Benchmarks</a>
-        <a href="blueprints/index.html">Templates (.JSON)</a>
-        <a href="guides/index.html">Guides</a>
-        <a class="hide-mobile" href="compare/make-vs-zapier.html">Comparisons</a>
-        <a href="migrate.html" style="color:#6ee7b7;font-weight:700;">Migrate ($49+)</a>
-        <a class="btn-nav" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Free Newsletter →</a>
-      </nav>
+      <div class="nav-cells">
+        <a class="nav-cell" href="index.html"><span class="nav-idx">01</span>Calculator</a>
+        <a class="nav-cell active" href="audit.html"><span class="nav-idx">02</span>JSON Audit</a>
+        <a class="nav-cell" href="blueprints/index.html"><span class="nav-idx">03</span>Blueprints (42)</a>
+        <a class="nav-cell" href="migrate.html"><span class="nav-idx">04</span>Migrate ($49+)</a>
+      </div>
+      <a class="nav-cta-cell" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe →</a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNavDrawer" onclick="var d=document.getElementById('mobileNavDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'CLOSE':'MENU';">MENU</button>
+    </nav>
+    <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
+      <a href="index.html"><span>01 Calculator</span><span>→</span></a>
+      <a class="active" href="audit.html"><span>02 JSON Audit</span><span>→</span></a>
+      <a href="blueprints/index.html"><span>03 Blueprints (42)</span><span>→</span></a>
+      <a href="migrate.html"><span>04 Migrate ($49+)</span><span>→</span></a>
+      <a href="benchmarks.html"><span>05 Benchmarks</span><span>→</span></a>
+      <a href="guides/index.html"><span>06 Guides</span><span>→</span></a>
+      <a href="compare/make-vs-zapier.html"><span>07 Comparisons</span><span>→</span></a>
+      <a class="mobile-cta" href="https://zerofluffops.substack.com" target="_blank" rel="noopener"><span>Subscribe Free</span><span>→</span></a>
     </div>
   </header>
 
   <main class="container" style="padding-bottom:56px;">
-    <section class="hero" style="padding-bottom:8px;">
-      <span class="pill" style="background:rgba(56,189,248,0.14);border-color:rgba(56,189,248,0.4);color:#7dd3fc;">100% BROWSER-LOCAL JSON · 2027-01 SHUTDOWN RADAR · ZERO CODE UPLOADED</span>
-      <h1>Automation Bill, JSON &amp; Jan 2027<br/>Shutdown Diagnostic Tool</h1>
+    <section class="hero hero-left" style="margin-bottom:0;">
+      <span class="pill pill-dark">100% BROWSER-LOCAL JSON · 2027-01 SHUTDOWN RADAR · ZERO BYTES UPLOADED</span>
+      <h1>Automation Bill, JSON &amp; Jan 2027 Shutdown Diagnostic</h1>
       <p>Model hidden per-task, MCP 2x, or credit-cap taxes—or paste an exported Make / n8n / Pipedream <code>.json</code> directly in your browser to scan for <strong>Jan 2027 OpenAI, Gemini, Google Search &amp; Claude shutdowns</strong> plus billing leaks.</p>
-      <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px;">
-        <button type="button" class="preset-btn" style="padding:7px 14px;font-size:13px;font-weight:700;border-color:rgba(52,211,153,0.65);background:rgba(16,185,129,0.12);color:#6ee7b7;" onclick="applyAuditDemo('n8n_broken')">⚡ Try Demo: Broken n8n JSON (See Auto-Patch)</button>
-        <button type="button" class="preset-btn" style="padding:7px 14px;font-size:13px;border-color:rgba(56,189,248,0.5);color:#7dd3fc;" onclick="applyAuditDemo('zapier_team')">💸 Demo: Zapier $283/mo (15k Tasks)</button>
-        <button type="button" class="preset-btn" style="padding:7px 14px;font-size:13px;border-color:rgba(251,191,36,0.5);color:#fde68a;" onclick="applyAuditDemo('clay_waterfall')">🔍 Demo: Clay $446/mo Enrichment</button>
-      </div>
-      <div class="no-print cta-strip" style="margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;">
-        <span style="font-size:12.5px;color:#94a3b8;font-weight:700;">DIY Fast-Start:</span>
-        <a class="cta-btn cta-vps" href="go/vps.html?src=audit-hero" target="_blank" rel="noopener sponsored" style="padding:8px 14px;font-size:13px;">Launch 1-Click n8n VPS (~$6/mo) →</a>
-        <a class="cta-btn cta-make" href="go/make.html?src=audit-hero" target="_blank" rel="noopener sponsored" style="padding:8px 14px;font-size:13px;">Try Make.com Core ($12/mo) →</a>
-        <a class="cta-btn cta-neutral" href="blueprints/" style="padding:8px 14px;font-size:13px;">Browse 42 Free .JSON Blueprints</a>
+      <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;">
+        <button type="button" class="preset-btn active" onclick="applyAuditDemo('n8n_broken')">Demo: Broken n8n JSON (Auto-Patch)</button>
+        <button type="button" class="preset-btn" onclick="applyAuditDemo('zapier_team')">Demo: Zapier $283/mo (15k Tasks)</button>
+        <button type="button" class="preset-btn" onclick="applyAuditDemo('clay_waterfall')">Demo: Clay $446/mo Enrichment</button>
       </div>
     </section>
 
     <div class="audit-grid">
       <div class="panel" id="auditInputsPanel">
-        <h2 style="margin-top:0;font-size:18px;margin-bottom:14px;">1. Current Stack &amp; Bill Inputs</h2>
+        <div class="wb-section-head"><span>01 // Stack &amp; Bill Inputs</span></div>
         <div class="audit-row">
           <div>
             <label class="audit-label" for="audPlatform">Current Platform</label>
@@ -101,8 +114,8 @@
               <option value="clay">Clay (Actions + Data Credits + CRM Paywall)</option>
               <option value="support">Intercom Fin / Zendesk AI ($0.99–$2.00/res)</option>
               <option value="workspace">Notion AI / ClickUp Super Credits Cap</option>
-              <option value="pipedream">Pipedream Workflows (Sunset Mar 31, 2027)</option>
-              <option value="openai">OpenAI Agent Builder (Sunset Nov 30, 2026)</option>
+              <option value="pipedream">Pipedream Workflows (Shut Down Dec 17, 2026)</option>
+              <option value="openai">OpenAI Agent Builder (Shut Down Nov 30, 2026)</option>
               <option value="make">Make.com (Overpaying on Unfiltered Ops / AI Search)</option>
             </select>
           </div>
@@ -125,7 +138,7 @@
 
         <label class="toggle-row" style="margin-bottom:8px;">
           <div>
-            <span>Uses AI Agent / MCP / Enrichment Steps?</span>
+            <span>AI Agent / MCP / Enrichment Steps</span>
             <small>Flags 2x–5x task multipliers &amp; single-model token waste</small>
           </div>
           <input type="checkbox" id="audAi" checked />
@@ -133,118 +146,118 @@
 
         <label class="toggle-row" style="margin-bottom:16px;">
           <div>
-            <span>No Early Noise Filter on Triggers?</span>
-            <small>Estimates ~35% wasted spend on no-reply/receipt/gmail triggers</small>
+            <span>No Early Noise Filter on Triggers</span>
+            <small>Estimates ~35% wasted spend on no-reply/receipt/bot triggers</small>
           </div>
           <input type="checkbox" id="audNoise" checked />
         </label>
 
-        <div style="border-top:1px solid #1e293b;padding-top:16px;">
+        <div style="border-top:1px solid var(--border-subtle);padding-top:16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-            <label class="audit-label" for="audJson" style="margin:0;">2. Optional: Upload or Paste Workflow JSON (100% Local)</label>
+            <label class="audit-label" for="audJson" style="margin:0;">02 // Paste or Upload Workflow .JSON (Local)</label>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <input type="file" id="audJsonFile" accept=".json,application/json" style="display:none;" onchange="handleJsonFileUpload(this)" />
-              <button type="button" class="preset-btn" style="padding:4px 10px;font-size:12px;border-color:rgba(56,189,248,0.55);color:#7dd3fc;" onclick="document.getElementById('audJsonFile').click()">📁 Pick .json File</button>
-              <button type="button" class="preset-btn" style="padding:4px 10px;font-size:12px;" onclick="loadSampleJson()">Load Sample JSON</button>
+              <button type="button" class="preset-btn" style="padding:4px 10px;font-size:11px;" onclick="document.getElementById('audJsonFile').click()">Pick .json File</button>
+              <button type="button" class="preset-btn" style="padding:4px 10px;font-size:11px;" onclick="loadSampleJson()">Load Sample</button>
             </div>
           </div>
-          <textarea id="audJson" class="audit-textarea" rows="6" placeholder="Paste any exported Make.com, n8n, or Zapier JSON here (runs 100% locally in your browser—never sent to a server)..."></textarea>
-          <div id="jsonStatus" style="font-size:12.5px;color:#94a3b8;margin-top:6px;">No JSON pasted yet — showing bill-based FinOps diagnostic.</div>
+          <textarea id="audJson" class="audit-textarea" rows="6" placeholder="Paste any exported Make.com, n8n, or Pipedream JSON here (runs 100% locally in your browser—never sent to a server)..."></textarea>
+          <div id="jsonStatus" class="mono" style="font-size:11.5px;color:var(--text-muted);margin-top:6px;">No JSON pasted yet — showing bill-based FinOps diagnostic.</div>
         </div>
 
-        <details id="agencyDetails" style="margin-top:16px;border-top:1px solid #1e293b;padding-top:14px;">
-          <summary style="cursor:pointer;font-size:13px;font-weight:700;color:#7dd3fc;">🏢 Agency White-Label Mode (Brand Proposal for Client)</summary>
-          <p style="font-size:12px;color:#94a3b8;margin:6px 0 10px;">Running an automation agency? Add your agency &amp; client name to brand the shareable ROI link, Markdown brief, and printable PDF report.</p>
+        <details id="agencyDetails" style="margin-top:16px;background:var(--bg-card);">
+          <summary style="font-size:13px;">Agency White-Label Mode (Brand Proposal for Client)</summary>
+          <p style="font-size:12px;color:var(--text-muted);margin:6px 0 10px;">Add your agency &amp; client name to brand the shareable ROI link, Markdown brief, and printable PDF report.</p>
           <div class="audit-row" style="margin-bottom:0;">
             <div>
-              <label class="audit-label" for="audAgencyName">Your Agency / Consultant Name</label>
+              <label class="audit-label" for="audAgencyName">Agency / Consultant Name</label>
               <input id="audAgencyName" class="audit-input" type="text" placeholder="e.g. Acme Ops Studio" maxlength="60" />
             </div>
             <div>
-              <label class="audit-label" for="audClientName">Prepared For (Client Name)</label>
+              <label class="audit-label" for="audClientName">Prepared For (Client)</label>
               <input id="audClientName" class="audit-input" type="text" placeholder="e.g. Northstar Logistics" maxlength="60" />
             </div>
           </div>
         </details>
       </div>
 
-      <div class="panel" id="auditReportPanel" style="border-color:rgba(52,211,153,0.45);">
+      <div class="panel" id="auditReportPanel">
         <div id="wlBanner" class="wl-banner">
-          <div id="wlClientLine" style="font-size:15px;font-weight:800;color:#f8fafc;"></div>
-          <div id="wlAgencyLine" style="font-size:12px;color:#7dd3fc;margin-top:2px;"></div>
+          <div id="wlClientLine" style="font-size:14.5px;font-weight:700;color:#ffffff;"></div>
+          <div id="wlAgencyLine" class="mono" style="font-size:11px;color:#4ade80;margin-top:2px;"></div>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-          <span class="pill" style="background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.4);color:#6ee7b7;">INSTANT FINOPS VERDICT</span>
-          <span id="audComplexity" style="font-size:12.5px;font-weight:700;color:#fde68a;">Complexity: Medium (48h Sprint)</span>
+        <div class="wb-section-head">
+          <span>03 // Instant FinOps Verdict</span>
+          <span id="audComplexity" style="color:var(--accent);">Scope: 48h Sprint</span>
         </div>
 
-        <h2 id="audHeadline" style="margin:12px 0 6px;font-size:22px;color:#f8fafc;">Calculating your annual savings...</h2>
-        <p id="audSub" style="font-size:13.5px;color:#cbd5e1;margin:0 0 12px;"></p>
+        <h2 id="audHeadline" style="font-family:var(--font-display);margin:4px 0 6px;font-size:24px;color:var(--ink);">Calculating your annual savings...</h2>
+        <p id="audSub" style="font-size:13.5px;color:var(--text-muted);margin:0 0 12px;"></p>
 
         <div class="audit-kpi-grid">
           <div class="audit-kpi">
             <small>Current / Year</small>
-            <strong id="kpiCurrent" style="color:#fca5a5;">$0</strong>
+            <strong id="kpiCurrent" style="color:var(--red-dark);">$0</strong>
           </div>
           <div class="audit-kpi">
             <small>Make Core / Yr</small>
-            <strong id="kpiMake" style="color:#d8b4fe;">$0</strong>
+            <strong id="kpiMake">$0</strong>
           </div>
-          <div class="audit-kpi">
+          <div class="audit-kpi" style="border-color:var(--green-dark);background:var(--green-bg);">
             <small>1-Click n8n / Yr</small>
-            <strong id="kpiN8n" style="color:#6ee7b7;">$0</strong>
+            <strong id="kpiN8n" style="color:var(--green-dark);">$0</strong>
           </div>
         </div>
 
         <div id="audRangeBar" class="audit-range-bar">
           <div class="audit-range-card">
-            <small>Conservative (incl. Ops Buffer)</small>
+            <small>Conservative (+Ops Buffer)</small>
             <strong id="rngCons">$0/yr</strong>
             <span id="rngConsPct">0% net cut</span>
           </div>
-          <div class="audit-range-card" style="border-color:rgba(56,189,248,0.45);">
+          <div class="audit-range-card" style="border-color:var(--ink);">
             <small>Typical (Make / Hybrid)</small>
-            <strong id="rngTyp" style="color:#7dd3fc;">$0/yr</strong>
+            <strong id="rngTyp">$0/yr</strong>
             <span id="rngTypPct">0% net cut</span>
           </div>
-          <div class="audit-range-card" style="border-color:rgba(52,211,153,0.45);">
-            <small>Best Case (Self-Host + Filter)</small>
-            <strong id="rngBest" style="color:#6ee7b7;">$0/yr</strong>
+          <div class="audit-range-card" style="border-color:var(--green-dark);background:var(--green-bg);">
+            <small>Best (Self-Host + Filter)</small>
+            <strong id="rngBest" style="color:var(--green-dark);">$0/yr</strong>
             <span id="rngBestPct">0% net cut</span>
           </div>
         </div>
 
-        <details style="margin:10px 0 12px;background:#0b0f19;border:1px solid #26334d;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#cbd5e1;">
-          <summary style="cursor:pointer;font-weight:700;color:#94a3b8;">📐 Show Exact 2026 Formula &amp; Official Pricing Sources (Snapshot: 2026-12)</summary>
-          <div id="audFormula" style="margin-top:8px;line-height:1.65;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;"></div>
-          <div style="margin-top:8px;color:#94a3b8;font-size:12px;">Official public pricing references (verified Dec 2026): <a href="https://zapier.com/pricing" target="_blank" rel="noopener">Zapier</a> · <a href="https://www.make.com/en/pricing" target="_blank" rel="noopener">Make</a> · <a href="https://n8n.io/pricing" target="_blank" rel="noopener">n8n</a> · <a href="https://www.atlassian.com/software/jira/pricing" target="_blank" rel="noopener">Atlassian Jira</a> · <a href="https://www.hubspot.com/pricing" target="_blank" rel="noopener">HubSpot</a></div>
+        <details style="margin:10px 0 12px;background:var(--bg);padding:10px 12px;font-size:12px;">
+          <summary style="font-family:var(--font-mono);font-size:11.5px;">Show Exact 2026 Formula &amp; Official Pricing Sources</summary>
+          <div id="audFormula" class="mono" style="margin-top:8px;line-height:1.65;font-size:11.5px;color:var(--text-body);"></div>
+          <div style="margin-top:8px;color:var(--text-muted);font-size:11.5px;">Official pricing references (verified Dec 2026): <a href="https://zapier.com/pricing" target="_blank" rel="noopener">Zapier</a> · <a href="https://www.make.com/en/pricing" target="_blank" rel="noopener">Make</a> · <a href="https://n8n.io/pricing" target="_blank" rel="noopener">n8n</a> · <a href="https://www.atlassian.com/software/jira/pricing" target="_blank" rel="noopener">Atlassian Jira</a> · <a href="https://www.hubspot.com/pricing" target="_blank" rel="noopener">HubSpot</a></div>
         </details>
 
         <div id="audFindings" style="margin:14px 0;"></div>
 
-        <div id="audNodeTableWrap" style="display:none;margin:12px 0;background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:12px;">
+        <div id="audNodeTableWrap" style="display:none;margin:12px 0;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:12px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-            <span style="font-size:12px;font-weight:800;color:#7dd3fc;text-transform:uppercase;letter-spacing:0.04em;">🧬 Graph Topology Breakdown (Parsed Locally)</span>
-            <button type="button" id="autoPatchBtn" class="preset-btn no-print" style="display:none;padding:5px 12px;font-size:12px;border-color:rgba(52,211,153,0.65);color:#6ee7b7;font-weight:700;" onclick="downloadPatchedJson()">🛠️ Auto-Patch &amp; Download Fixed .JSON</button>
+            <span class="mono" style="font-size:11px;font-weight:700;color:var(--ink);text-transform:uppercase;letter-spacing:0.05em;">Graph Topology Breakdown (Local AST)</span>
+            <button type="button" id="autoPatchBtn" class="cta-btn cta-vps no-print" style="display:none;padding:5px 11px;font-size:11px;" onclick="downloadPatchedJson()">Auto-Patch &amp; Download Fixed .JSON</button>
           </div>
-          <div id="audNodeTable" style="font-size:12.5px;color:#cbd5e1;overflow-x:auto;"></div>
+          <div id="audNodeTable" style="font-size:12px;color:var(--text-body);overflow-x:auto;"></div>
         </div>
 
-        <div id="audSmartCta" class="no-print" style="background:linear-gradient(135deg,rgba(56,189,248,0.10),rgba(15,23,42,0.92));border:1px solid rgba(56,189,248,0.45);border-radius:12px;padding:12px 14px;margin:12px 0;"></div>
+        <div id="audSmartCta" class="audit-smart-box no-print"></div>
 
-        <details class="no-print" style="margin:0 0 12px;font-size:12px;color:#94a3b8;">
-          <summary style="cursor:pointer;">More options (42 Blueprints $19 · $49 Stack Audit · 1-Click VPS)</summary>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
-            <a href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener" style="color:#fde68a;">Pro Kit: 42 Blueprints + Docker ($19) →</a>
-            <a href="migrate.html" style="color:#7dd3fc;">Book $49 Async Stack Audit →</a>
-            <a href="go/vps.html?src=audit-more" target="_blank" rel="noopener sponsored" style="color:#6ee7b7;">1-Click n8n VPS (~$6/mo) →</a>
+        <details class="no-print" style="margin:0 0 12px;font-size:12px;padding:10px 12px;">
+          <summary style="font-family:var(--font-mono);font-size:11px;">More options (42 Blueprints $19 · $49 Stack Audit · 1-Click VPS)</summary>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;">
+            <a href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Pro Kit: 42 Blueprints + Docker ($19) →</a>
+            <a href="migrate.html">Book $49 Async Stack Audit →</a>
+            <a href="go/vps.html?src=audit-more" target="_blank" rel="noopener sponsored">1-Click n8n VPS (~$6/mo) →</a>
           </div>
         </details>
 
         <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="share-btn" id="shareAuditBtn" onclick="copyShareAuditUrl()" style="flex:1;min-width:170px;border-color:rgba(52,211,153,0.6);color:#6ee7b7;font-weight:700;">🔗 Copy Shareable ROI Link</button>
-          <button type="button" class="share-btn" id="copyAuditBtn" onclick="copyAuditMarkdown()" style="flex:1;min-width:170px;">📋 Copy Markdown Brief</button>
-          <button type="button" class="share-btn" id="printAuditBtn" onclick="window.print()" style="min-width:130px;border-color:rgba(56,189,248,0.55);color:#7dd3fc;">🖨️ Print / PDF</button>
+          <button type="button" class="share-btn" id="shareAuditBtn" onclick="copyShareAuditUrl()" style="flex:1;min-width:170px;">Copy Shareable ROI Link</button>
+          <button type="button" class="share-btn" id="copyAuditBtn" onclick="copyAuditMarkdown()" style="flex:1;min-width:170px;">Copy Markdown Brief</button>
+          <button type="button" class="share-btn" id="printAuditBtn" onclick="window.print()" style="width:auto;padding:10px 14px;">Print / PDF</button>
         </div>
       </div>
     </div>
@@ -335,7 +348,7 @@
         lastParsedObj = null;
         if (!trimmed) {
           elJsonStatus.textContent = 'No JSON pasted yet — showing bill-based FinOps diagnostic.';
-          elJsonStatus.style.color = '#94a3b8';
+          elJsonStatus.style.color = '#52525b';
           return null;
         }
         try {
@@ -520,8 +533,8 @@
           if (v3PurgedNodes.length > 0) cats.push('v3_purged');
           if (shutdownHits.length > 0 || isPipedream) cats.push('shutdown_risk');
 
-          elJsonStatus.textContent = 'AST Graph Parsed Locally: ' + platform + ' (' + count + ' active nodes' + (shutdownHits.length ? ', ' + shutdownHits.length + ' Jan-2027 shutdown hit(s)!' : '') + ', 0 bytes uploaded) ✓';
-          elJsonStatus.style.color = (shutdownHits.length > 0 || isPipedream) ? '#fca5a5' : '#6ee7b7';
+          elJsonStatus.textContent = 'AST Graph Parsed Locally: ' + platform + ' (' + count + ' active nodes' + (shutdownHits.length ? ', ' + shutdownHits.length + ' Jan-2027 shutdown hit(s)!' : '') + ', 0 bytes uploaded)';
+          elJsonStatus.style.color = (shutdownHits.length > 0 || isPipedream) ? '#b91c1c' : '#15803d';
           return {
             isN8n, isMake, isPipedream, platform, count, hasEarlyFilter, hasLateFilter, hasLlm, hasScraping, hasCrm, hasJira,
             hasPolling, hasBadEnv, missingParse, v3PurgedNodes, missingRetryNodes, secretLeakNodes,
@@ -529,7 +542,7 @@
           };
         } catch (e) {
           elJsonStatus.textContent = 'Invalid JSON syntax: ' + e.message;
-          elJsonStatus.style.color = '#fca5a5';
+          elJsonStatus.style.color = '#b91c1c';
           return null;
         }
       }
@@ -805,16 +818,16 @@
           wrap.style.display = 'block';
           tbl.innerHTML =
             '<table style="width:100%;border-collapse:collapse;font-size:12px;">' +
-            '<thead><tr style="border-bottom:1px solid #26334d;color:#94a3b8;text-align:left;"><th style="padding:4px 6px;">Hop</th><th style="padding:4px 6px;">Node</th><th style="padding:4px 6px;">Exact Type</th><th style="padding:4px 6px;">Flags</th></tr></thead><tbody>' +
+            '<thead><tr style="border-bottom:1px solid #18181b;color:#52525b;text-align:left;font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;"><th style="padding:5px 6px;">Hop</th><th style="padding:5px 6px;">Node</th><th style="padding:5px 6px;">Exact Type</th><th style="padding:5px 6px;">Flags</th></tr></thead><tbody>' +
             j.nodeRows.map(function(r) {
-              return '<tr style="border-bottom:1px solid rgba(38,51,77,0.45);">' +
-                '<td style="padding:5px 6px;color:#94a3b8;">' + r.hop + '</td>' +
-                '<td style="padding:5px 6px;font-weight:700;color:#f8fafc;">' + escHtml(r.name) + '</td>' +
-                '<td style="padding:5px 6px;font-family:ui-monospace,monospace;color:#94a3b8;">' + escHtml(r.type) + '</td>' +
-                '<td style="padding:5px 6px;">' + (r.badges.length ? r.badges.map(function(b) {
+              return '<tr style="border-bottom:1px solid #d4d4ce;">' +
+                '<td style="padding:6px;color:#52525b;font-family:var(--font-mono);">' + r.hop + '</td>' +
+                '<td style="padding:6px;font-weight:700;color:#18181b;">' + escHtml(r.name) + '</td>' +
+                '<td style="padding:6px;font-family:var(--font-mono);color:#52525b;">' + escHtml(r.type) + '</td>' +
+                '<td style="padding:6px;">' + (r.badges.length ? r.badges.map(function(b) {
                   const isWarn = /!|No Retry|Late|Polling/.test(b);
-                  return '<span style="display:inline-block;padding:2px 6px;margin:1px 3px 1px 0;border-radius:6px;font-size:11px;font-weight:700;background:' + (isWarn ? 'rgba(248,113,113,0.16);color:#fecaca' : 'rgba(52,211,153,0.15);color:#6ee7b7') + ';">' + escHtml(b) + '</span>';
-                }).join('') : '<span style="color:#64748b;">—</span>') + '</td></tr>';
+                  return '<span style="display:inline-block;padding:2px 6px;margin:1px 3px 1px 0;border-radius:2px;font-family:var(--font-mono);font-size:10px;font-weight:700;border:1px solid ' + (isWarn ? '#b91c1c;background:#fef2f2;color:#b91c1c' : '#15803d;background:#ecfdf5;color:#15803d') + ';">' + escHtml(b) + '</span>';
+                }).join('') : '<span style="color:#71717a;">—</span>') + '</td></tr>';
             }).join('') + '</tbody></table>';
           const canPatch = j.isN8n && (!j.hasEarlyFilter || j.missingParse || j.missingRetryNodes.length > 0);
           if (patchBtn) patchBtn.style.display = canPatch ? 'inline-block' : 'none';
@@ -827,43 +840,43 @@
         if (smartBox) {
           if (shouldStayPut) {
             smartBox.innerHTML =
-              '<div style="font-size:12px;font-weight:800;color:#6ee7b7;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">🎯 Recommended Next Step (Optimize In-Place)</div>' +
-              '<div style="font-size:13.5px;color:#e2e8f0;margin-bottom:8px;">No migration needed at this spend. Grab our free filter patterns &amp; guides to stop noise leaks in-place:</div>' +
+              '<div class="mono" style="font-size:10.5px;font-weight:700;color:#15803d;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Recommended Next Step // Optimize In-Place</div>' +
+              '<div style="font-size:13px;color:#18181b;margin-bottom:10px;">No migration needed at this spend. Grab our free filter patterns &amp; guides to stop noise leaks in-place:</div>' +
               '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-              '<a class="cta-btn cta-vps" style="font-size:13px;padding:8px 12px;" href="blueprints/index.html">Browse Free .JSON Blueprints →</a>' +
-              '<a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="guides/index.html">Read 2026 Cost-Cut Guides →</a>' +
+              '<a class="cta-btn cta-vps" style="font-size:11px;padding:7px 12px;" href="blueprints/index.html">Free .JSON Blueprints →</a>' +
+              '<a class="cta-btn cta-neutral" style="font-size:11px;padding:7px 12px;" href="guides/index.html">Cost-Cut Guides →</a>' +
               '</div>';
           } else if ((j && j.hasScraping) || plat === 'clay') {
             smartBox.innerHTML =
-              '<div style="font-size:12px;font-weight:800;color:#7dd3fc;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">🎯 Recommended For Your Scraping / Enrichment Stack</div>' +
-              '<div style="font-size:13.5px;color:#e2e8f0;margin-bottom:8px;">Replace overpriced native web-search &amp; Clay credits with flat-rate scraping actors + LLM-ready Markdown:</div>' +
+              '<div class="mono" style="font-size:10.5px;font-weight:700;color:#ea580c;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Recommended // Scraping &amp; Enrichment Stack</div>' +
+              '<div style="font-size:13px;color:#18181b;margin-bottom:10px;">Replace overpriced native web-search &amp; Clay credits with flat-rate scraping actors + LLM-ready Markdown:</div>' +
               '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-              '<a class="cta-btn cta-vps" style="font-size:13px;padding:8px 12px;" href="go/apify.html?src=audit-smart" target="_blank" rel="noopener sponsored">Try Apify Actors (Free Tier) →</a>' +
-              '<a class="cta-btn cta-make" style="font-size:13px;padding:8px 12px;" href="go/firecrawl.html?src=audit-smart" target="_blank" rel="noopener sponsored">Try Firecrawl Markdown API (10% Off) →</a>' +
+              '<a class="cta-btn cta-vps" style="font-size:11px;padding:7px 12px;" href="go/apify.html?src=audit-smart" target="_blank" rel="noopener sponsored">Apify Actors (Free Tier) ↗</a>' +
+              '<a class="cta-btn cta-make" style="font-size:11px;padding:7px 12px;" href="go/firecrawl.html?src=audit-smart" target="_blank" rel="noopener sponsored">Firecrawl API (10% Off) ↗</a>' +
               '</div>';
           } else if (runs >= 10000 || (j && j.v3PurgedNodes && j.v3PurgedNodes.length > 0)) {
             smartBox.innerHTML =
-              '<div style="font-size:12px;font-weight:800;color:#6ee7b7;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">🎯 Recommended For High-Volume (' + runs.toLocaleString() + '+ Runs/Mo)</div>' +
-              '<div style="font-size:13.5px;color:#e2e8f0;margin-bottom:8px;">Per-task billing explodes at this volume. Move to flat-rate self-hosted n8n or book an async architecture review:</div>' +
+              '<div class="mono" style="font-size:10.5px;font-weight:700;color:#ea580c;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Recommended // High-Volume (' + runs.toLocaleString() + '+ Runs/Mo)</div>' +
+              '<div style="font-size:13px;color:#18181b;margin-bottom:10px;">Per-task billing explodes at this volume. Move to flat-rate self-hosted n8n or book an async architecture review:</div>' +
               '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-              '<a class="cta-btn cta-vps" style="font-size:13px;padding:8px 12px;" href="go/vps.html?src=audit-smart" target="_blank" rel="noopener sponsored">Deploy 1-Click n8n VPS (~$6/mo) →</a>' +
-              '<a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="migrate.html">Book $49 Async Stack Audit →</a>' +
+              '<a class="cta-btn cta-vps" style="font-size:11px;padding:7px 12px;" href="go/vps.html?src=audit-smart" target="_blank" rel="noopener sponsored">Deploy 1-Click n8n VPS (~$6/mo) ↗</a>' +
+              '<a class="cta-btn cta-neutral" style="font-size:11px;padding:7px 12px;" href="migrate.html">Book $49 Stack Audit →</a>' +
               '</div>';
           } else if (plat === 'make' || (j && j.isN8n)) {
             smartBox.innerHTML =
-              '<div style="font-size:12px;font-weight:800;color:#fde68a;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">🎯 Fastest Upgrade For Your Existing Make / n8n Stack</div>' +
-              '<div style="font-size:13.5px;color:#e2e8f0;margin-bottom:8px;">Drop in pre-filtered, production-hardened blueprints + Postgres backup Docker or get a 48h async review:</div>' +
+              '<div class="mono" style="font-size:10.5px;font-weight:700;color:#ea580c;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Fastest Upgrade // Make &amp; n8n Stack</div>' +
+              '<div style="font-size:13px;color:#18181b;margin-bottom:10px;">Drop in pre-filtered, production-hardened blueprints + Postgres backup Docker or get a 48h async review:</div>' +
               '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-              '<a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;border-color:rgba(251,191,36,0.65);color:#fde68a;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Download All 42 Blueprints + Docker ($19) →</a>' +
-              '<a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;" href="migrate.html">Book $49 Async Stack Audit →</a>' +
+              '<a class="cta-btn cta-vps" style="font-size:11px;padding:7px 12px;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">All 42 Blueprints + Docker ($19) →</a>' +
+              '<a class="cta-btn cta-neutral" style="font-size:11px;padding:7px 12px;" href="migrate.html">Book $49 Stack Audit →</a>' +
               '</div>';
           } else {
             smartBox.innerHTML =
-              '<div style="font-size:12px;font-weight:800;color:#fde68a;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">🎯 Fastest Cost-Cut Path For Your Stack</div>' +
-              '<div style="font-size:13.5px;color:#e2e8f0;margin-bottom:8px;">Import pre-filtered Make.com or n8n blueprints today—skip 10+ hours of rebuilding from scratch:</div>' +
+              '<div class="mono" style="font-size:10.5px;font-weight:700;color:#ea580c;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Fastest Cost-Cut Path For Your Stack</div>' +
+              '<div style="font-size:13px;color:#18181b;margin-bottom:10px;">Import pre-filtered Make.com or n8n blueprints today—skip 10+ hours of rebuilding from scratch:</div>' +
               '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-              '<a class="cta-btn cta-make" style="font-size:13px;padding:8px 12px;" href="go/make.html?src=audit-smart" target="_blank" rel="noopener sponsored">Claim 1 Mo Make.com Core Free →</a>' +
-              '<a class="cta-btn cta-neutral" style="font-size:13px;padding:8px 12px;border-color:rgba(251,191,36,0.65);color:#fde68a;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Download All 42 Blueprints ($19) →</a>' +
+              '<a class="cta-btn cta-vps" style="font-size:11px;padding:7px 12px;" href="go/make.html?src=audit-smart" target="_blank" rel="noopener sponsored">Claim 1 Mo Make Core Free ↗</a>' +
+              '<a class="cta-btn cta-neutral" style="font-size:11px;padding:7px 12px;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">All 42 Blueprints ($19) →</a>' +
               '</div>';
           }
         }
@@ -918,8 +931,8 @@
         a.remove();
         const btn = document.getElementById('autoPatchBtn');
         if (btn) {
-          btn.textContent = 'Downloaded Patched .JSON (' + patchNotes.length + ' fixes) ✓';
-          setTimeout(function() { btn.textContent = '🛠️ Auto-Patch & Download Fixed .JSON'; }, 2600);
+          btn.textContent = 'Downloaded Patched .JSON (' + patchNotes.length + ' fixes)';
+          setTimeout(function() { btn.textContent = 'Auto-Patch & Download Fixed .JSON'; }, 2600);
         }
         if (lastAuditSignal) sendFlywheelSignal(Object.assign({}, lastAuditSignal, { event: 'download', cta: 'auto-patch' }));
       };
@@ -944,8 +957,8 @@
         navigator.clipboard?.writeText(url);
         if (lastAuditSignal) sendFlywheelSignal(Object.assign({}, lastAuditSignal, { event: 'share' }));
         const btn = document.getElementById('shareAuditBtn');
-        btn.textContent = 'Copied Team ROI Link ✓ (Paste in Slack!)';
-        setTimeout(function() { btn.textContent = '🔗 Copy Shareable ROI Link (Slack / Team)'; }, 2400);
+        btn.textContent = 'Copied Shareable ROI Link';
+        setTimeout(function() { btn.textContent = 'Copy Shareable ROI Link'; }, 2400);
       };
 
       window.handleJsonFileUpload = function(input) {
@@ -1014,8 +1027,8 @@
         navigator.clipboard?.writeText(lastReportMd);
         if (lastAuditSignal) sendFlywheelSignal(Object.assign({}, lastAuditSignal, { event: 'share' }));
         const btn = document.getElementById('copyAuditBtn');
-        btn.textContent = 'Copied Markdown Report ✓';
-        setTimeout(function() { btn.textContent = 'Copy Full Diagnostic Report (Markdown)'; }, 2200);
+        btn.textContent = 'Copied Markdown Brief';
+        setTimeout(function() { btn.textContent = 'Copy Markdown Brief'; }, 2200);
       };
 
       function scheduleTelemetry() {

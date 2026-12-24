@@ -12,34 +12,52 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
-  <meta name="theme-color" content="#0b0f19" />
+  <meta name="theme-color" content="#F4F4F0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="../index.html">
-        <span>Zero-Fluff Ops</span>
-        <span class="brand-badge">2026 TOOLS</span>
+  <header class="site-header">
+    <nav class="swiss-nav" aria-label="Primary navigation">
+      <a class="brand-cell" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="4" fill="#18181B"/>
+          <path d="M18 18 H46 L24 46 H46" fill="none" stroke="#F4F4F0" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter"/>
+          <rect x="13" y="13" width="10" height="10" fill="#EA580C"/>
+          <rect x="41" y="41" width="10" height="10" fill="#16A34A"/>
+        </svg>
+        <span>ZERO-FLUFF OPS<span class="brand-sub"> // FINOPS LAB</span></span>
       </a>
-      <nav class="nav-links">
-        <a href="../audit.html" style="color:#38bdf8;font-weight:700;">Bill Audit</a>
-        <a href="../benchmarks.html">Benchmarks</a>
-        <a href="../blueprints/index.html">Templates (.JSON)</a>
-        <a href="../guides/index.html">Guides</a>
-        <a class="hide-mobile" href="../compare/make-vs-zapier.html">Comparisons</a>
-        <a href="../migrate.html" style="color:#6ee7b7;font-weight:700;">Migrate ($49+)</a>
-        <a class="btn-nav" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Free Newsletter →</a>
-      </nav>
+      <div class="nav-cells">
+        <a class="nav-cell" href="../index.html"><span class="nav-idx">01</span>Calculator</a>
+        <a class="nav-cell" href="../audit.html"><span class="nav-idx">02</span>JSON Audit</a>
+        <a class="nav-cell" href="../blueprints/index.html"><span class="nav-idx">03</span>Blueprints (42)</a>
+        <a class="nav-cell" href="../migrate.html"><span class="nav-idx">04</span>Migrate ($49+)</a>
+      </div>
+      <a class="nav-cta-cell" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe →</a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNavDrawer" onclick="var d=document.getElementById('mobileNavDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'CLOSE':'MENU';">MENU</button>
+    </nav>
+    <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
+      <a href="../index.html"><span>01 Calculator</span><span>→</span></a>
+      <a href="../audit.html"><span>02 JSON Audit</span><span>→</span></a>
+      <a href="../blueprints/index.html"><span>03 Blueprints (42)</span><span>→</span></a>
+      <a href="../migrate.html"><span>04 Migrate ($49+)</span><span>→</span></a>
+      <a href="../benchmarks.html"><span>05 Benchmarks</span><span>→</span></a>
+      <a class="active" href="../guides/index.html"><span>06 Guides</span><span>→</span></a>
+      <a href="../compare/make-vs-zapier.html"><span>07 Comparisons</span><span>→</span></a>
+      <a class="mobile-cta" href="https://zerofluffops.substack.com" target="_blank" rel="noopener"><span>Subscribe Free</span><span>→</span></a>
     </div>
   </header>
 
   <main class="container article-wrap">
-    <p style="font-size:13px;color:#94a3b8;margin-bottom:12px;"><a href="index.html">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-10</span></p>
-    <h1>Zendesk Legacy Bot Builder Shuts Off Today: Cut $1.50–$2.00 AI Resolution Costs 98%</h1>
-    <p style="color:#94a3b8;font-size:17px;">Zendesk retires legacy Bot Builder &amp; AI Agents Essential on Dec 10, 2026, pushing teams to $1.50–$2.00/resolution billing. Here is the 1,000-ticket math + free Make &amp; n8n JSON.</p>
+    <div class="editorial-sheet">
+      <p class="breadcrumb-meta"><a href="index.html">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-10</span></p>
+      <h1>Zendesk Legacy Bot Builder Shuts Off Today: Cut $1.50–$2.00 AI Resolution Costs 98%</h1>
+      <p class="lead">Zendesk retires legacy Bot Builder &amp; AI Agents Essential on Dec 10, 2026, pushing teams to $1.50–$2.00/resolution billing. Here is the 1,000-ticket math + free Make &amp; n8n JSON.</p>
     <figure style="margin:18px 0 22px;">
-      <img src="../assets/cards/2026-12-10-issue-017.png" alt="Zendesk Legacy Bot Builder Shuts Off Today: Cut $1.50–$2.00 AI Resolution Costs 98% — 2026 Cost &amp; Architecture Cheatsheet" loading="eager" style="width:100%;height:auto;border-radius:14px;border:1px solid #26334d;display:block;" />
+      <img src="../assets/cards/2026-12-10-issue-017.png" alt="Zendesk Legacy Bot Builder Shuts Off Today: Cut $1.50–$2.00 AI Resolution Costs 98% — 2026 Cost &amp; Architecture Cheatsheet" loading="eager" style="width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--border);display:block;" />
     </figure>
 
     <div class="blueprint-box">
@@ -90,7 +108,7 @@
         <li><strong>BYO Stack + Monitoring:</strong> <a href="../go/firecrawl.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Firecrawl</a> ($16/mo) + fast BYO LLM API (~$8/mo) + <strong>$0.00/mo</strong> <a href="../go/uptimerobot.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free (<code>/healthz</code> alerts).</li>
         <li><strong>Total:</strong> <strong>$30.00/mo flat ($360/year)</strong> — saves <strong>$1,770.00/mo ($21,240/year, 98% cut)</strong> vs. Zendesk PAYG and <strong>$1,320.00/mo ($15,840/year, 98% cut)</strong> vs. Committed.</li>
       </ul>
-      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>The 5-Step Zendesk AI Offload Recipe (15 Minutes)</h2>
       <p>Keep Zendesk as your ticketing system of record, but stop paying $1.50–$2.00 every time a bot answers a routine FAQ. Run this exact sequence:</p>
       <ol>
@@ -101,7 +119,7 @@
         <li><strong>Monitor Webhook Uptime for $0:</strong> Point <a href="../go/uptimerobot.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free at your <a href="../go/vps.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> <code>/healthz</code> URL (or Make error webhook) so support triage never drops silently during an outage.</li>
       </ol>
       <p>&gt; <strong>Download the Free Blueprints:</strong> Grab <code>make_blueprint.json</code> and <code>n8n_workflow.json</code> plus our live 2026 cost calculator at <a href="https://zerofluffops.com/guides/2026-12-10-issue-017.html" target="_blank" rel="noopener sponsored">Zero-Fluff Ops Issue #017 Guide</a>. Need a fast migration off legacy Bot Builder? See our <a href="https://zerofluffops.com/migrate.html" target="_blank" rel="noopener sponsored">$49 Stack FinOps Audit, $399 48h Migration Sprint, or $149/mo Managed n8n VPS Ops</a>.</p>
-      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>Honest Cons Before You Decide</h2>
       <p>Every architecture comes with a real tradeoff:</p>
       <ul>
@@ -110,7 +128,7 @@
         <li><strong><a href="../go/vps.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> ($30/mo total) — The Catch:</strong> Unbeatable <strong>$6/mo</strong> flat infrastructure math for multi-turn RAG lookups and custom CRM checks, yet <em>you</em> own Docker upgrades, Zendesk API token rotation, and backups.</li>
         <li><strong><a href="../go/zapier.html?src=2026-12-10-issue-017" target="_blank" rel="noopener sponsored">Zapier</a> Professional ($113/mo total) — The Tradeoff:</strong> Cleanest pre-built Zendesk triggers for non-technical support leads, but paying $89/mo for 5,000 routine tasks costs 3x more than Make Core or self-hosted n8n.</li>
       </ul>
-      <hr style="border:0;border-top:1px solid #26334d;margin:28px 0;" />
+      <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
       <h2>Your 10-Minute Action Checklist Today</h2>
       <ul>
         <li>Check <strong>Zendesk Admin Center → Account → Usage → Overage</strong> right now to verify whether PAYG overages ($2.00/resolution) are enabled after today&#x27;s Dec 10 legacy Bot Builder shut-off.</li>
@@ -122,14 +140,14 @@
     <div class="dfy-box" id="migrate-service">
       <div class="dfy-header">
         <div>
-          <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.4);color:#6ee7b7;">DONE-FOR-YOU FINOPS AUDIT &amp; 48H MIGRATION</span>
-          <h2>Don't Want to Debug Webhooks Yourself?</h2>
+          <span class="pill pill-dark" style="margin-bottom:10px;">DONE-FOR-YOU FINOPS AUDIT &amp; 48H MIGRATION</span>
+          <h2>Don&rsquo;t Want to Debug Webhooks Yourself?</h2>
         </div>
-        <span class="dfy-price">$49 Audit · $399 Sprint</span>
+        <span class="dfy-price">$49 AUDIT · $399 SPRINT</span>
       </div>
       <p>Start with a $49 line-by-line Stack FinOps Audit (100% credited) or hand us your top 3–5 expensive Zapier, Pipedream, or Clay workflows. We rebuild, error-proof, and deliver clean Make.com or 1-click self-hosted n8n <code>.json</code> blueprints in 48 hours—typical teams save <strong>$1,800–$3,500/year</strong>.</p>
       <ul class="dfy-points">
-        <li><strong>Zero Downtime Handoff:</strong> 24h Parallel-Run testing before you cancel Zapier.</li>
+        <li><strong>Zero Downtime Handoff:</strong> 24h–7d parallel-run testing before canceling legacy tiers.</li>
         <li><strong>Built-In Cost Guardrails:</strong> Early noise filters + BYO LLM keys included.</li>
         <li><strong>100% Ownership:</strong> Full importable JSON + optional $149/mo managed VPS ops.</li>
       </ul>
@@ -138,14 +156,15 @@
         <a class="cta-btn cta-neutral" href="../migrate.html?plan=399&amp;src=guide-2026-12-10-issue-017">See $399 Sprint &amp; Agency Pricing →</a>
       </div>
     </div>
+    </div>
 
-    <div class="newsletter-box" style="margin-top:36px;">
+    <div class="newsletter-box" style="margin-top:28px;">
       <h2>Get New Tested Blueprints Every Week</h2>
       <p>Join <strong>Zero-Fluff Ops</strong> free on Substack for real 2026 cost math, honest tool verdicts, and copy-paste JSON workflows.</p>
       <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
         <a class="btn-primary" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
-        <a class="cta-btn cta-neutral" style="border-color:rgba(251,191,36,0.65);color:#fde68a;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">All 42 Blueprints + Prod Docker ($19) →</a>
-        <a class="cta-btn cta-neutral" href="../index.html">Model Your Cost in Calculator →</a>
+        <a class="cta-btn cta-neutral" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">All 42 Blueprints + Prod Docker ($19) →</a>
+        <a class="cta-btn cta-neutral" href="../index.html">Open Cost Calculator →</a>
       </div>
     </div>
   </main>
@@ -156,35 +175,35 @@
       <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="../disclosure.html">Read full FTC &amp; editorial policy →</a></p>
     </div>
   </footer>
-  <div id="postDlModal" role="dialog" aria-modal="true" aria-labelledby="postDlTitle" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(6,10,19,0.82);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px;" onclick="if(event.target===this)closePostDlModal()">
-    <div class="panel" style="max-width:540px;width:100%;position:relative;border-color:rgba(52,211,153,0.55);box-shadow:0 24px 60px rgba(0,0,0,0.65);">
-      <button type="button" aria-label="Close" onclick="closePostDlModal()" style="position:absolute;top:14px;right:14px;background:transparent;border:1px solid #26334d;color:#94a3b8;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:16px;">✕</button>
-      <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.15);border-color:rgba(52,211,153,0.45);color:#6ee7b7;">✅ .JSON DOWNLOADED · NEXT STEPS</span>
-      <h2 id="postDlTitle" style="margin:0 0 6px;font-size:22px;">Blueprint Saved! Import &amp; Run in 2 Minutes</h2>
-      <p style="font-size:13.5px;color:#94a3b8;margin:0 0 16px;"><code id="postDlFilename" style="color:#e2e8f0;">workflow.json</code> is in your Downloads folder. Pick your runtime below:</p>
+  <div id="postDlModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="postDlTitle" onclick="if(event.target===this)closePostDlModal()">
+    <div class="modal-card">
+      <button type="button" class="modal-close" aria-label="Close" onclick="closePostDlModal()">X</button>
+      <span class="pill pill-green" style="margin-bottom:10px;">.JSON DOWNLOADED · NEXT STEPS</span>
+      <h2 id="postDlTitle" style="font-family:var(--font-display);margin:0 0 6px;font-size:22px;">Blueprint Saved — Import &amp; Run in 2 Minutes</h2>
+      <p style="font-size:13.5px;color:var(--text-muted);margin:0 0 16px;"><code id="postDlFilename">workflow.json</code> is in your Downloads folder. Pick your runtime below:</p>
 
-      <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;margin-bottom:14px;">
-        <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.04em;">Step 1 · Launch Runtime (Partner Perks Included)</div>
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          <a id="postDlMakeBtn" class="cta-btn cta-make" style="text-align:center;" href="../go/make.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
-          <a id="postDlVpsBtn" class="cta-btn cta-vps" style="text-align:center;" href="../go/vps.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
+      <div class="modal-step">
+        <div class="modal-step-title">Step 1 // Launch Runtime (Partner Perks Included)</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a id="postDlMakeBtn" class="cta-btn cta-make" href="../go/make.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
+          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="../go/vps.html?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
         </div>
       </div>
 
-      <div style="background:#0b0f19;border:1px solid #26334d;border-radius:12px;padding:14px;margin-bottom:12px;">
-        <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">Step 2 · Get Weekly Cost-Verified FinOps Blueprints</div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a class="btn-primary" style="flex:1;text-align:center;min-width:200px;" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
-          <a class="cta-btn cta-neutral" style="text-align:center;" href="../github/index.html" target="_blank" rel="noopener">★ Star on GitHub</a>
+      <div class="modal-step">
+        <div class="modal-step-title">Step 2 // Weekly Cost-Verified FinOps Blueprints</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn-primary" style="flex:1;min-width:200px;" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
+          <a class="cta-btn cta-neutral" href="../github/index.html" target="_blank" rel="noopener">GitHub Repo ↗</a>
         </div>
       </div>
 
-      <div id="postDlKitBanner" style="background:linear-gradient(135deg,rgba(251,191,36,0.12),rgba(15,23,42,0.9));border:1px solid rgba(251,191,36,0.5);border-radius:12px;padding:12px 14px;margin-bottom:12px;">
-        <div id="postDlKitHeading" style="font-size:12.5px;font-weight:800;color:#fde68a;margin-bottom:6px;">⚡ Want all 34 Make.com &amp; n8n .JSON blueprints in 1 organized ZIP?</div>
-        <a class="cta-btn cta-neutral" style="display:block;text-align:center;border:1px solid rgba(251,191,36,0.65);color:#fde68a;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Get All 42 Blueprints + 2026 Setup Guide ($19 One-Time) →</a>
+      <div id="postDlKitBanner" class="modal-step" style="border-color:var(--ink);border-left:4px solid var(--accent);background:var(--accent-bg);">
+        <div id="postDlKitHeading" class="mono" style="font-size:11.5px;font-weight:700;color:var(--ink);margin-bottom:8px;">Want all 42 Make.com &amp; n8n .JSON blueprints in 1 organized ZIP?</div>
+        <a class="cta-btn cta-neutral" style="display:block;width:100%;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Get All 42 Blueprints + 2026 Setup Guide ($19) →</a>
       </div>
 
-      <p style="font-size:12.5px;color:#94a3b8;margin:0;text-align:center;">Don't want to wire webhooks yourself? <a href="../migrate.html?plan=49&amp;src=post-dl-modal" style="color:#6ee7b7;font-weight:700;">Start with a $49 Stack Audit or $399 48h Migration →</a></p>
+      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="../migrate.html?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
     </div>
   </div>
   <script>
@@ -207,7 +226,7 @@
         localStorage.setItem('zfo_dl_count', String(dlCount));
         var kitHeading = document.getElementById('postDlKitHeading');
         if (kitHeading && dlCount >= 2) {
-          kitHeading.textContent = '🔥 You downloaded ' + dlCount + ' blueprints — save hours & grab all 34 in 1 ZIP ($19):';
+          kitHeading.textContent = 'You downloaded ' + dlCount + ' blueprints — grab all 42 in 1 ZIP ($19):';
         }
         if (navigator.sendBeacon && (location.hostname === 'zerofluffops.com' || location.hostname === 'www.zerofluffops.com')) {
           navigator.sendBeacon('/api/telemetry', JSON.stringify({ event: 'download', platform: platform === 'n8n' ? 'n8n' : 'make', path: location.pathname }));

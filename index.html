@@ -9,162 +9,172 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-  <meta name="theme-color" content="#0b0f19" />
+  <meta name="theme-color" content="#F4F4F0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "Zero-Fluff Ops", "url": "https://zerofluffops.com", "sameAs": ["https://n8n.io/creators/zoyoe/", "https://zerofluffops.substack.com", "https://x.com/zerofluffops", "https://github.com/zerofluffops/blueprints"]}, {"@type": "WebApplication", "name": "2026 AI Automation Cost Calculator (n8n vs Make vs Zapier)", "url": "https://zerofluffops.com", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "dateModified": "2026-12-24", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Make.com cheaper than Zapier in 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. For multi-step workflows, Make.com's 10,000-operation Core plan ($12/mo annual, $16/mo monthly) is typically 60% to 80% cheaper than equivalent Zapier per-task tiers."}}, {"@type": "Question", "name": "When is n8n cheaper than Make.com?", "acceptedAnswer": {"@type": "Answer", "text": "n8n becomes dramatically cheaper when workflows run multi-step AI agent loops or high monthly volume, because n8n Cloud bills per execution rather than per step—and 1-click self-hosted n8n runs on a ~$6/mo cloud VPS."}}]}]}</script>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="index.html">
-        <span>Zero-Fluff Ops</span>
-        <span class="brand-badge">2026 TOOLS</span>
+  <header class="site-header">
+    <nav class="swiss-nav" aria-label="Primary navigation">
+      <a class="brand-cell" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="4" fill="#18181B"/>
+          <path d="M18 18 H46 L24 46 H46" fill="none" stroke="#F4F4F0" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter"/>
+          <rect x="13" y="13" width="10" height="10" fill="#EA580C"/>
+          <rect x="41" y="41" width="10" height="10" fill="#16A34A"/>
+        </svg>
+        <span>ZERO-FLUFF OPS<span class="brand-sub"> // FINOPS LAB</span></span>
       </a>
-      <nav class="nav-links">
-        <a href="audit.html" style="color:#38bdf8;font-weight:700;">Bill Audit</a>
-        <a href="benchmarks.html">Benchmarks</a>
-        <a href="blueprints/index.html">Templates (.JSON)</a>
-        <a href="guides/index.html">Guides</a>
-        <a class="hide-mobile" href="compare/make-vs-zapier.html">Comparisons</a>
-        <a href="migrate.html" style="color:#6ee7b7;font-weight:700;">Migrate ($49+)</a>
-        <a class="btn-nav" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Free Newsletter →</a>
-      </nav>
+      <div class="nav-cells">
+        <a class="nav-cell active" href="index.html"><span class="nav-idx">01</span>Calculator</a>
+        <a class="nav-cell" href="audit.html"><span class="nav-idx">02</span>JSON Audit</a>
+        <a class="nav-cell" href="blueprints/index.html"><span class="nav-idx">03</span>Blueprints (42)</a>
+        <a class="nav-cell" href="migrate.html"><span class="nav-idx">04</span>Migrate ($49+)</a>
+      </div>
+      <a class="nav-cta-cell" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe →</a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNavDrawer" onclick="var d=document.getElementById('mobileNavDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'CLOSE':'MENU';">MENU</button>
+    </nav>
+    <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
+      <a class="active" href="index.html"><span>01 Calculator</span><span>→</span></a>
+      <a href="audit.html"><span>02 JSON Audit</span><span>→</span></a>
+      <a href="blueprints/index.html"><span>03 Blueprints (42)</span><span>→</span></a>
+      <a href="migrate.html"><span>04 Migrate ($49+)</span><span>→</span></a>
+      <a href="benchmarks.html"><span>05 Benchmarks</span><span>→</span></a>
+      <a href="guides/index.html"><span>06 Guides</span><span>→</span></a>
+      <a href="compare/make-vs-zapier.html"><span>07 Comparisons</span><span>→</span></a>
+      <a class="mobile-cta" href="https://zerofluffops.substack.com" target="_blank" rel="noopener"><span>Subscribe Free</span><span>→</span></a>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
-      <span class="pill">FREE 2026 AUTOMATION COST CALCULATOR · VERIFIED DEC 24, 2026</span>
-      <h1>Stop Overpaying for Zapier, Make &amp; AI:<br/>See What Your Team Should Actually Pay</h1>
-      <p>Compare real monthly bills for 5–50 person teams in plain dollars—no tech jargon required. Find out in 30 seconds whether to keep your stack, switch to no-code Make.com, or move heavy AI flows to n8n.</p>
-      <div style="margin:10px auto 14px;display:flex;justify-content:center;">
-        <a href="https://n8n.io/creators/zoyoe/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:rgba(16,185,129,0.14);border:1px solid rgba(52,211,153,0.5);color:#6ee7b7;font-size:12.5px;font-weight:700;text-decoration:none;">
-          ✓ Official n8n Verified Creator · 3 Approved Workflows (#25981, #25206, #24609) ↗
-        </a>
-      </div>
+    <div class="swiss-frame">
+      <section class="swiss-hero">
+        <div class="swiss-hero-main">
+          <h1>2026 Automation<br/>Cost Matrix.</h1>
+          <p class="swiss-hero-sub">Zapier vs. Make.com vs. n8n — Real Unit Economics &amp; Jan 2027 Shutdown Radar.</p>
+        </div>
+        <div class="spec-ledger" aria-label="Benchmark verification ledger">
+          <div class="spec-row"><span class="spec-key">Verified</span><span class="spec-val">2026-12-24</span></div>
+          <div class="spec-row"><span class="spec-key">Creator</span><a class="spec-val spec-val-ok" href="https://n8n.io/creators/zoyoe/" target="_blank" rel="noopener">N8N VERIFIED (#25981) ↗</a></div>
+          <div class="spec-row"><span class="spec-key">Pricing</span><a class="spec-val" href="benchmarks.html">OPEN JSON ↗</a></div>
+          <div class="spec-row"><span class="spec-key">Privacy</span><a class="spec-val" href="audit.html">100% LOCAL AUDIT →</a></div>
+        </div>
+      </section>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;max-width:860px;margin:16px auto 14px;text-align:left;">
-        <a href="go/make.html?src=home-card" target="_blank" rel="noopener sponsored" style="text-decoration:none;padding:11px 13px;border-radius:10px;border:1px solid rgba(168,85,247,0.4);background:rgba(168,85,247,0.08);font-size:13px;color:#e2e8f0;display:block;">
-          <strong style="color:#d8b4fe;display:block;margin-bottom:2px;">No IT Team? Pick Make.com →</strong>
-          <span style="color:#cbd5e1;">Easiest visual switch · $12/mo annual (10k ops) · zero server upkeep.</span>
-        </a>
-        <a href="go/vps.html?src=home-card" target="_blank" rel="noopener sponsored" style="text-decoration:none;padding:11px 13px;border-radius:10px;border:1px solid rgba(56,189,248,0.4);background:rgba(56,189,248,0.08);font-size:13px;color:#e2e8f0;display:block;">
-          <strong style="color:#7dd3fc;display:block;margin-bottom:2px;">Heavy AI or High Volume? Pick n8n →</strong>
-          <span style="color:#cbd5e1;">1-click ~$6/mo VPS (+ $300 credit) · cuts multi-step AI bills 70%–90%.</span>
-        </a>
-        <a href="migrate.html" style="text-decoration:none;padding:11px 13px;border-radius:10px;border:1px solid rgba(52,211,153,0.4);background:rgba(16,185,129,0.08);font-size:13px;color:#e2e8f0;display:block;">
-          <strong style="color:#6ee7b7;display:block;margin-bottom:2px;">No Time to Rebuild? We Do It →</strong>
-          <span style="color:#cbd5e1;">$49 audit or $399 done-for-you · zero passwords · receipt included.</span>
-        </a>
-      </div>
-
-      <div class="presets" aria-label="Tool mode switcher" style="margin-top:10px;margin-bottom:10px;">
-        <span class="preset-btn active" style="cursor:default;">🎛️ Quick Bill Calculator</span>
-        <a class="preset-btn" href="audit.html" style="border-color:rgba(56,189,248,0.55);color:#7dd3fc;">🛠️ For Tech Teams: Free Local Audit &amp; Jan 2027 Shutdown Scanner →</a>
-      </div>
-
-      <div class="presets" aria-label="Quick workflow presets" style="margin-top:8px;">
-        <button class="preset-btn active" data-preset="inbox">Solo Founder Inbox Triage</button>
-        <button class="preset-btn" data-preset="agency">Agency CRM &amp; Onboarding</button>
-        <button class="preset-btn" data-preset="agent">Heavy AI Agent Loop</button>
-        <button class="preset-btn" data-preset="ecom">High-Volume E-Commerce</button>
-      </div>
-    </section>
-
-    <section class="calc-grid" aria-label="Automation cost calculator">
-      <div class="panel">
-        <div class="control-group">
-          <div class="control-header">
-            <label for="runs">Workflow runs / month</label>
-            <span class="control-val" id="runsVal">1,500</span>
+      <section class="swiss-workbench" aria-label="Automation cost calculator">
+        <div class="wb-controls">
+          <div class="wb-section-head"><span>01 // Workload Parameters</span></div>
+          <div class="swiss-presets" aria-label="Quick workflow presets">
+            <button class="preset-btn" type="button" data-preset="inbox">Inbox</button>
+            <button class="preset-btn active" type="button" data-preset="agency">Agency</button>
+            <button class="preset-btn" type="button" data-preset="agent">AI Agent</button>
+            <button class="preset-btn" type="button" data-preset="ecom">E-Com</button>
           </div>
-          <input type="range" id="runs" min="100" max="25000" step="100" value="1500" />
-          <div class="control-hint">How many times your automations trigger each month.</div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label for="runs">Runs / Mo</label>
+              <span class="control-val" id="runsVal">4,000</span>
+            </div>
+            <input type="range" id="runs" min="100" max="25000" step="100" value="4000" />
+            <div class="control-hint">Monthly workflow triggers across your active stack.</div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label for="steps">Steps / Flow</label>
+              <span class="control-val" id="stepsVal">08</span>
+            </div>
+            <input type="range" id="steps" min="2" max="25" step="1" value="8" />
+            <div class="control-hint">Trigger + filters + LLM calls + CRM/Slack actions.</div>
+          </div>
+
+          <label class="toggle-row swiss-toggle">
+            <div>
+              <span>AI_AGENT_LOOP</span>
+              <small>Adds ~10 internal tool/RAG steps per run</small>
+            </div>
+            <input type="checkbox" id="aiLoop" />
+            <span class="toggle-pill" id="aiLoopPill">OFF</span>
+          </label>
+
+          <label class="toggle-row swiss-toggle">
+            <div>
+              <span>SELF_HOST_VPS</span>
+              <small>n8n Community ($0) + ~$6/mo 1-click VPS</small>
+            </div>
+            <input type="checkbox" id="selfHost" checked />
+            <span class="toggle-pill" id="selfHostPill">ON</span>
+          </label>
+
+          <label class="toggle-row swiss-toggle">
+            <div>
+              <span>MONTHLY_BILLING</span>
+              <small>Unchecked = annual vs. annual apples-to-apples</small>
+            </div>
+            <input type="checkbox" id="billingMonthly" />
+            <span class="toggle-pill" id="billingMonthlyPill">OFF</span>
+          </label>
+
+          <div class="volume-summary" id="effectiveSummary"></div>
+          <button class="share-btn" id="shareCalcBtn" type="button">Copy Share Link</button>
         </div>
 
-        <div class="control-group">
-          <div class="control-header">
-            <label for="steps">Avg. steps per workflow</label>
-            <span class="control-val" id="stepsVal">5 steps</span>
+        <div class="wb-results">
+          <div class="wb-section-head">
+            <span>02 // Live Cost Breakdown</span>
+            <span>ZERO VENDOR-PAID RANKINGS</span>
           </div>
-          <input type="range" id="steps" min="2" max="25" step="1" value="5" />
-          <div class="control-hint">Trigger + filters + LLM calls + Notion/CRM/Slack actions.</div>
+          <div class="verdict-bar">
+            <div>
+              <h2 id="winnerHeadline">BEST VALUE: N8N 1-CLICK VPS ($6/MO)</h2>
+              <div class="verdict-meta">Verified against official 2026 public tiers · Snapshot 2026-12-03</div>
+            </div>
+            <div class="savings-amount" id="savingsAmount">DELTA: -$3,516/YR</div>
+          </div>
+          <div id="resultsGrid"></div>
+          <div class="wb-footnote">
+            <span>Need zero server upkeep? <a href="go/make.html?src=calc-footnote" target="_blank" rel="noopener sponsored">Make.com Core ($12/mo) ↗</a></span>
+            <span>No time to rebuild? <a href="migrate.html?plan=49&amp;src=calc-footnote">$49 Audit / $399 Done-For-You →</a></span>
+          </div>
         </div>
-
-        <label class="toggle-row">
-          <div>
-            <span>Multi-step AI Agent loop?</span>
-            <small>Adds ~10 internal tool/RAG steps per run</small>
-          </div>
-          <input type="checkbox" id="aiLoop" />
-        </label>
-
-        <label class="toggle-row">
-          <div>
-            <span>Include 1-Click Self-Hosted n8n?</span>
-            <small>n8n Community ($0) + ~$6/mo 1-click Cloud VPS</small>
-          </div>
-          <input type="checkbox" id="selfHost" checked />
-        </label>
-
-        <label class="toggle-row">
-          <div>
-            <span>Compare Monthly Billing Rates?</span>
-            <small>Unchecked = Annual vs. Annual (apples-to-apples)</small>
-          </div>
-          <input type="checkbox" id="billingMonthly" />
-        </label>
-
-        <div class="volume-summary" id="effectiveSummary"></div>
-        <button class="share-btn" id="shareCalcBtn" type="button">Copy Shareable Calculation Link</button>
-      </div>
-
-      <div>
-        <div class="savings-banner">
-          <div>
-            <h2 id="winnerHeadline">Calculating best value...</h2>
-            <div style="font-size:12.5px;color:#cbd5e1;">✓ Verified against official 2026 public pricing tiers (Updated Dec 20, 2026) · Zero vendor-paid rankings</div>
-          </div>
-          <div class="savings-amount" id="savingsAmount"></div>
-        </div>
-        <div class="cta-strip" style="margin:0 0 14px;">
-          <a id="winnerPrimaryCta" class="cta-btn cta-vps" href="go/vps.html?src=calc-hero" target="_blank" rel="noopener sponsored">Deploy Winner: 1-Click n8n VPS (~$6/mo) →</a>
-          <a class="cta-btn cta-make" href="go/make.html?src=calc-hero" target="_blank" rel="noopener sponsored">Try Make.com Core (10k Ops · $12/mo) →</a>
-          <a class="cta-btn cta-neutral" href="blueprints/index.html">Free .JSON Blueprints →</a>
-        </div>
-        <div class="cards-grid" id="resultsGrid"></div>
-      </div>
-    </section>
-
-    <div class="panel" style="margin-top:20px;border-color:rgba(251,191,36,0.5);background:linear-gradient(135deg,rgba(251,191,36,0.09),rgba(15,23,42,0.92));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
-      <div style="max-width:680px;">
-        <span class="pill" style="margin-bottom:6px;background:rgba(251,191,36,0.14);border-color:rgba(251,191,36,0.45);color:#fde68a;">PRO PRODUCTION KIT · $19 ONE-TIME · N8N VERIFIED CREATOR · 3 OFFICIAL TEMPLATES</span>
-        <div style="font-size:18px;font-weight:800;color:#f8fafc;margin-bottom:4px;">2026 Automation Cost-Cut Pro Kit (42 Blueprints + Prod Ops Extras)</div>
-        <div style="font-size:13.5px;color:#cbd5e1;">Download individual files free anytime, or grab the complete <strong>Pro Production ZIP ($19)</strong>: all 42 Make &amp; n8n <code>.json</code> templates + <strong>Global Slack Error-Handler Sub-Workflow</strong> + <strong>Hardened n8n Docker Compose (Postgres + OOM guards)</strong> · <a href="https://n8n.io/creators/zoyoe/" target="_blank" rel="noopener" style="color:#6ee7b7;font-weight:700;">✓ n8n Verified Creator Profile ↗</a></div>
-      </div>
-      <a class="cta-btn cta-neutral" style="border:1px solid rgba(251,191,36,0.7);color:#fde68a;white-space:nowrap;font-weight:800;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Get Pro Kit ($19) →</a>
+      </section>
     </div>
 
-<section class="section" style="margin-top:24px;"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;"><div><span class="pill" style="margin-bottom:6px;background:rgba(16,185,129,0.16);border-color:rgba(52,211,153,0.55);color:#6ee7b7;">✓ OFFICIAL N8N VERIFIED CREATOR · 3 APPROVED WORKFLOWS</span><h2 style="margin:4px 0 0;">Vetted &amp; Published on the Official n8n.io Template Library</h2></div><a class="cta-btn cta-neutral" href="https://n8n.io/creators/zoyoe/" target="_blank" rel="noopener" style="border-color:rgba(52,211,153,0.55);color:#6ee7b7;white-space:nowrap;">Verify Creator Badge on n8n.io ↗</a></div><div class="pseo-grid"><a href="https://n8n.io/workflows/25981" target="_blank" rel="noopener" class="pseo-card" style="border-color:rgba(52,211,153,0.55);background:rgba(16,185,129,0.08);"><div style="font-size:11px;font-weight:800;color:#6ee7b7;letter-spacing:0.04em;margin-bottom:6px;">NEW · 65 NODES · N8N 3.0 DATA TABLES · #25981</div><h3 style="margin-bottom:6px;">Govern AI agent spend and PII policy with OpenAI, Slack and Gmail</h3><p style="margin-bottom:10px;">14 native Data Tables, 7-status synchronous Webhook gateway, PII/injection redaction, TTL hash cache, multi-tool AI Agent (Think + OpenRouter/OSV tools) & daily HTML FinOps report.</p><div style="font-size:12.5px;color:#6ee7b7;font-weight:700;margin-top:auto;">Open on n8n.io Library ↗</div></a><a href="https://n8n.io/workflows/25206" target="_blank" rel="noopener" class="pseo-card" style="border-color:rgba(52,211,153,0.28);background:var(--card);"><div style="font-size:11px;font-weight:800;color:#6ee7b7;letter-spacing:0.04em;margin-bottom:6px;">APPROVED · LEAD ENRICHMENT WATERFALL · #25206</div><h3 style="margin-bottom:6px;">Score and route B2B leads with OpenAI, Notion, HubSpot and Slack</h3><p style="margin-bottom:10px;">BYO-key lead qualification and routing waterfall engineered to replace Clay Growth CRM-sync paywalls.</p><div style="font-size:12.5px;color:#6ee7b7;font-weight:700;margin-top:auto;">Open on n8n.io Library ↗</div></a><a href="https://n8n.io/workflows/24609" target="_blank" rel="noopener" class="pseo-card" style="border-color:rgba(52,211,153,0.28);background:var(--card);"><div style="font-size:11px;font-weight:800;color:#6ee7b7;letter-spacing:0.04em;margin-bottom:6px;">APPROVED · INCIDENT TRIAGE · #24609</div><h3 style="margin-bottom:6px;">Triage Jira incidents with OpenAI and alert P1 issues to Slack</h3><p style="margin-bottom:10px;">Early-filtered incident triage workflow built to offload Atlassian Jira Automation & Rovo credit overages.</p><div style="font-size:12.5px;color:#6ee7b7;font-weight:700;margin-top:auto;">Open on n8n.io Library ↗</div></a></div></section>
+    <section class="section" style="margin-top:28px;">
+      <div class="kit-banner">
+        <div>
+          <span class="pill pill-accent" style="margin-bottom:8px;">PRO PRODUCTION KIT · $19 ONE-TIME</span>
+          <h3>2026 Automation Cost-Cut Pro Kit (42 Blueprints + Prod Ops Extras)</h3>
+          <p>Download any file free below, or grab all 42 Make &amp; n8n <code>.json</code> templates in 1 ZIP with our Global Slack Error-Handler Sub-Workflow &amp; Hardened n8n Docker Compose (Postgres + OOM guards).</p>
+        </div>
+        <a class="cta-btn cta-vps" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener" style="white-space:nowrap;">Get Pro Kit ($19) →</a>
+      </div>
+    </section>
+
+<section class="section"><div class="section-bar"><h2><span class="section-idx">03 //</span>Official n8n Verified Workflows</h2><a class="section-meta" href="https://n8n.io/creators/zoyoe/" target="_blank" rel="noopener">VERIFY CREATOR BADGE (ZOYOE) ↗</a></div><div class="pseo-grid"><a href="https://n8n.io/workflows/25981" target="_blank" rel="noopener" class="pseo-card"><div class="card-kicker is-green">NEW · 65 NODES · N8N 3.0 DATA TABLES · #25981</div><h3>Govern AI agent spend and PII policy with OpenAI, Slack and Gmail</h3><p>14 native Data Tables, 7-status synchronous Webhook gateway, PII/injection redaction, TTL hash cache, multi-tool AI Agent (Think + OpenRouter/OSV tools) & daily HTML FinOps report.</p><div class="card-link-foot is-green">Open on n8n.io Library ↗</div></a><a href="https://n8n.io/workflows/25206" target="_blank" rel="noopener" class="pseo-card"><div class="card-kicker is-green">APPROVED · LEAD ENRICHMENT WATERFALL · #25206</div><h3>Score and route B2B leads with OpenAI, Notion, HubSpot and Slack</h3><p>BYO-key lead qualification and routing waterfall engineered to replace Clay Growth CRM-sync paywalls.</p><div class="card-link-foot is-green">Open on n8n.io Library ↗</div></a><a href="https://n8n.io/workflows/24609" target="_blank" rel="noopener" class="pseo-card"><div class="card-kicker is-green">APPROVED · INCIDENT TRIAGE · #24609</div><h3>Triage Jira incidents with OpenAI and alert P1 issues to Slack</h3><p>Early-filtered incident triage workflow built to offload Atlassian Jira Automation & Rovo credit overages.</p><div class="card-link-foot is-green">Open on n8n.io Library ↗</div></a></div></section>
 
     <section class="section">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
-        <h2 style="margin-bottom:0;">Latest Workflow Blueprints (.JSON) &amp; Cost Verdicts</h2>
-        <a href="guides/index.html" style="font-weight:700;font-size:14px;">View All Blueprints →</a>
+      <div class="section-bar">
+        <h2><span class="section-idx">04 //</span>Latest Blueprints (.JSON) &amp; Cost Verdicts</h2>
+        <a class="section-meta" href="guides/index.html">VIEW ALL GUIDES →</a>
       </div>
       <div class="pseo-grid">
         <a class="pseo-card" href="guides/2026-12-15-issue-021.html">
-          <div style="font-size:12px;color:#4ade80;font-weight:700;margin-bottom:6px;">⬇ JSON BLUEPRINT INCLUDED</div>
+          <div class="card-kicker is-green">JSON BLUEPRINT INCLUDED · 2026-12-15</div>
           <h3>OpenAI Kills GPT-4o &amp; GPT-4.1 in 30 Days: Cut Migration Costs 93%</h3>
           <p>OpenAI shuts down gpt-4o, gpt-4o-mini, gpt-4.1, and fine-tunes Jan 14, 2027. Here is the 5,000-run cost math + free Make &amp; n8n gpt-6-luna router JSON.</p>
         </a>
         <a class="pseo-card" href="guides/2026-12-13-issue-020.html">
-          <div style="font-size:12px;color:#4ade80;font-weight:700;margin-bottom:6px;">⬇ JSON BLUEPRINT INCLUDED</div>
+          <div class="card-kicker is-green">JSON BLUEPRINT INCLUDED · 2026-12-13</div>
           <h3>Google Custom Search API Shuts Down Jan 1: Cut Search Costs 89%</h3>
           <p>Google kills customsearch/v1 on Jan 1, 2027. Here is the 2,500-query cost math (Firecrawl vs. Apify vs. SerpApi) + free Make &amp; n8n JSON blueprints.</p>
         </a>
         <a class="pseo-card" href="guides/2026-12-12-issue-019.html">
-          <div style="font-size:12px;color:#4ade80;font-weight:700;margin-bottom:6px;">⬇ JSON BLUEPRINT INCLUDED</div>
+          <div class="card-kicker is-green">JSON BLUEPRINT INCLUDED · 2026-12-12</div>
           <h3>monday.com Raises Prices &amp; Meters AI at $0.01/Credit: Cut Costs 94%</h3>
           <p>monday.com raised Dec 2026 seat prices and bills AI Blocks at 8 credits ($0.08) and Agents at 50–250+ credits. Here is the 10-seat math + free Make &amp; n8n JSON.</p>
         </a>
@@ -172,41 +182,47 @@
     </section>
 
     <section class="section">
-      <h2>2026 Production Companion Stack (Top Tested Tools)</h2>
-      <p style="color:#94a3b8;font-size:14.5px;margin-top:-6px;margin-bottom:16px;">The 4 highest-ROI companion tools we pair with Make.com and self-hosted n8n blueprints for web scraping, LLM Markdown, VPS uptime alerts, and B2B outreach.</p>
-      <div class="pseo-grid">
+      <div class="section-bar">
+        <h2><span class="section-idx">05 //</span>2026 Production Companion Stack</h2>
+        <span class="section-meta">4 TESTED ADD-ONS</span>
+      </div>
+      <div class="swiss-grid-4">
         <a class="pseo-card" href="go/apify.html?src=home-stack" target="_blank" rel="noopener sponsored">
-          <div style="font-size:12px;color:#38bdf8;font-weight:700;margin-bottom:6px;">🕷️ FREE TIER · SCRAPING &amp; AI ACTORS</div>
-          <h3>Apify — Cloud Scrapers &amp; Actors for n8n/Make</h3>
-          <p>Run 4,000+ ready-made web scrapers (Google Maps, LinkedIn, SaaS pricing monitors) inside n8n &amp; Make without managing headless browsers.</p>
+          <div class="card-kicker">SCRAPING &amp; ACTORS</div>
+          <h3>Apify</h3>
+          <p>4,000+ ready-made web scrapers (Maps, LinkedIn, pricing monitors) for n8n &amp; Make with zero headless browsers.</p>
+          <div class="card-link-foot">Free Tier ↗</div>
         </a>
         <a class="pseo-card" href="go/firecrawl.html?src=home-stack" target="_blank" rel="noopener sponsored">
-          <div style="font-size:12px;color:#fb923c;font-weight:700;margin-bottom:6px;">🔥 10% OFF FIRST PURCHASE · RAG &amp; MARKDOWN</div>
-          <h3>Firecrawl — LLM-Ready Web Scraping API</h3>
-          <p>Turn any company homepage or docs site into clean Markdown for n8n &amp; Make AI agents—cuts Make Dec 10 AI Web Search burn by 60%.</p>
+          <div class="card-kicker is-accent">RAG &amp; MARKDOWN</div>
+          <h3>Firecrawl</h3>
+          <p>Turn any homepage or docs site into clean LLM-ready Markdown—cuts Make AI Web Search burn by 60%.</p>
+          <div class="card-link-foot">10% Off First Order ↗</div>
         </a>
         <a class="pseo-card" href="go/uptimerobot.html?src=home-stack" target="_blank" rel="noopener sponsored">
-          <div style="font-size:12px;color:#4ade80;font-weight:700;margin-bottom:6px;">🟢 SELF-HOSTED N8N SAFEGUARD</div>
-          <h3>UptimeRobot — Webhook &amp; VPS Monitoring</h3>
-          <p>Get instant Slack/email alerts if your $6/mo self-hosted n8n container or critical webhook endpoint ever drops.</p>
+          <div class="card-kicker is-green">VPS SAFEGUARD</div>
+          <h3>UptimeRobot</h3>
+          <p>Instant Slack/email alerts if your $6/mo self-hosted n8n container or webhook endpoint ever drops.</p>
+          <div class="card-link-foot">50 Free Monitors ↗</div>
         </a>
         <a class="pseo-card" href="go/woodpecker.html?src=home-stack" target="_blank" rel="noopener sponsored">
-          <div style="font-size:12px;color:#fcd34d;font-weight:700;margin-bottom:6px;">🚀 B2B OUTBOUND SEQUENCING</div>
-          <h3>Woodpecker.co — Automated Cold Email Outreach</h3>
-          <p>Connect your BYO-key enrichment waterfall straight into Woodpecker for deliverability-safe Tier-A B2B follow-ups.</p>
+          <div class="card-kicker">OUTBOUND SEQUENCING</div>
+          <h3>Woodpecker.co</h3>
+          <p>Wire your BYO-key lead enrichment waterfall directly into deliverability-safe Tier-A B2B follow-ups.</p>
+          <div class="card-link-foot">Explore Tool ↗</div>
         </a>
       </div>
     </section>
 
     <section class="section">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
-        <h2 style="margin-bottom:0;">Deep-Dive 2026 Comparisons &amp; Stack Guides</h2>
-        <span style="font-size:13px;color:#94a3b8;">34 independent benchmarks</span>
+      <div class="section-bar">
+        <h2><span class="section-idx">06 //</span>Deep-Dive 2026 Comparisons</h2>
+        <span class="section-meta">34 INDEPENDENT BENCHMARKS</span>
       </div>
       <div class="presets" style="justify-content:flex-start;margin:0 0 16px;" aria-label="Filter comparisons">
-        <button class="preset-btn active" type="button" onclick="filterPseo('top', this)">★ Top 6 Picks</button>
+        <button class="preset-btn active" type="button" onclick="filterPseo('top', this)">Top 6 Picks</button>
         <button class="preset-btn" type="button" onclick="filterPseo('core', this)">Platform vs. Platform</button>
-        <button class="preset-btn" type="button" onclick="filterPseo('ai_caps', this)">AI Credit Caps (Jira / HubSpot / Clay)</button>
+        <button class="preset-btn" type="button" onclick="filterPseo('ai_caps', this)">AI Credit Caps</button>
         <button class="preset-btn" type="button" onclick="filterPseo('migration', this)">Shutdown &amp; v3 Migrations</button>
         <button class="preset-btn" type="button" onclick="filterPseo('all', this)">Show All (34)</button>
       </div>
@@ -354,14 +370,14 @@
     <div class="dfy-box" id="migrate-service">
       <div class="dfy-header">
         <div>
-          <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.4);color:#6ee7b7;">DONE-FOR-YOU FINOPS AUDIT &amp; 48H MIGRATION</span>
-          <h2>Don't Want to Debug Webhooks Yourself?</h2>
+          <span class="pill pill-dark" style="margin-bottom:10px;">DONE-FOR-YOU FINOPS AUDIT &amp; 48H MIGRATION</span>
+          <h2>Don&rsquo;t Want to Debug Webhooks Yourself?</h2>
         </div>
-        <span class="dfy-price">$49 Audit · $399 Sprint</span>
+        <span class="dfy-price">$49 AUDIT · $399 SPRINT</span>
       </div>
       <p>Start with a $49 line-by-line Stack FinOps Audit (100% credited) or hand us your top 3–5 expensive Zapier, Pipedream, or Clay workflows. We rebuild, error-proof, and deliver clean Make.com or 1-click self-hosted n8n <code>.json</code> blueprints in 48 hours—typical teams save <strong>$1,800–$3,500/year</strong>.</p>
       <ul class="dfy-points">
-        <li><strong>Zero Downtime Handoff:</strong> 24h Parallel-Run testing before you cancel Zapier.</li>
+        <li><strong>Zero Downtime Handoff:</strong> 24h–7d parallel-run testing before canceling legacy tiers.</li>
         <li><strong>Built-In Cost Guardrails:</strong> Early noise filters + BYO LLM keys included.</li>
         <li><strong>100% Ownership:</strong> Full importable JSON + optional $149/mo managed VPS ops.</li>
       </ul>
@@ -375,13 +391,16 @@
     <section class="section">
       <div class="newsletter-box">
         <h2>Get Ready-to-Import AI Workflow Blueprints</h2>
-        <p>Join <strong>Zero-Fluff Ops</strong> on Substack. Twice-weekly Make &amp; n8n `.json` blueprints, real credit math, and zero AI hype.</p>
+        <p>Join <strong>Zero-Fluff Ops</strong> on Substack. Weekly Tuesday Make &amp; n8n <code>.json</code> blueprints, real credit math, and zero AI hype.</p>
         <a class="btn-primary" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
       </div>
     </section>
 
     <section class="section">
-      <h2>Frequently Asked Questions</h2>
+      <div class="section-bar">
+        <h2><span class="section-idx">07 //</span>Frequently Asked Questions</h2>
+        <span class="section-meta">PLAIN ANSWERS</span>
+      </div>
       <details open>
         <summary>Why does Zapier cost so much more on multi-step AI workflows?</summary>
         <p>Zapier charges 1 task per action step. An 8-step workflow running 500 times a week burns ~14,000 billable tasks a month. Make.com packs 10,000 credits into its $12/mo annual ($16/mo monthly) Core tier, while n8n charges per full execution regardless of step count.</p>
@@ -395,16 +414,17 @@
         <p>Use a <a href="go/vps.html?src=faq" target="_blank" rel="noopener sponsored">1-click n8n cloud template</a> (pre-configured SSL, webhook domain, and Postgres persistence) so your instance goes live in 2 minutes instead of spending an afternoon debugging reverse proxies.</p>
       </details>
     </section>
+
     <section class="section">
-      <div class="panel" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;border-color:#26334d;">
+      <div class="panel" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
         <div style="max-width:720px;">
-          <div style="font-size:12px;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">BUILT IN THE OPEN · EDITORIAL INDEPENDENCE</div>
-          <div style="font-size:16px;font-weight:700;color:#f8fafc;margin-bottom:4px;">Maintained by Steve Li — Independent Automation FinOps Researcher</div>
-          <div style="font-size:13.5px;color:#94a3b8;">Every tier formula is backed by an open 2026 pricing JSON and tested in live Make.com and self-hosted n8n workflows. No vendor can pay to change our math.</div>
+          <div class="card-kicker is-accent" style="margin-bottom:4px;">BUILT IN THE OPEN · EDITORIAL INDEPENDENCE</div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--ink);margin-bottom:4px;">Maintained by Steve Li — Independent Automation FinOps Researcher</div>
+          <div style="font-size:13.5px;color:var(--text-muted);">Every tier formula is backed by an open 2026 pricing JSON and tested in live Make.com and self-hosted n8n workflows. No vendor can pay to change our math.</div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a class="cta-btn cta-neutral" href="github/index.html" target="_blank" rel="noopener">★ Open-Source Blueprints</a>
-          <a class="cta-btn cta-neutral" href="about.html">Methodology →</a>
+          <a class="cta-btn cta-neutral" href="github/index.html" target="_blank" rel="noopener">GitHub Blueprints ↗</a>
+          <a class="cta-btn cta-make" href="about.html">Methodology →</a>
         </div>
       </div>
     </section>

@@ -9,62 +9,80 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
-  <meta name="theme-color" content="#0b0f19" />
+  <meta name="theme-color" content="#F4F4F0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "HubSpot Credits & Breeze AI Pricing (2026): Cut $720/mo Overages by 89%–92% With Make or n8n", "description": "HubSpot Breeze Agents burn 10–100 credits/action ($0.10–$1.00) with zero rollover. Compare 1,500-lead + 300-chat HubSpot Pro overage bills ($720/mo) vs. Make Core ($80/mo) and 1-click n8n VPS ($74/mo).", "url": "https://zerofluffops.com/compare/hubspot-credits-breeze-ai-pricing-2026", "dateModified": "2026-12-24", "author": {"@type": "Person", "name": "Steve Li (Zero-Fluff Ops)", "url": "https://n8n.io/creators/zoyoe/"}, "publisher": {"@type": "Organization", "name": "Zero-Fluff Ops", "url": "https://zerofluffops.com", "sameAs": ["https://n8n.io/creators/zoyoe/", "https://zerofluffops.substack.com"]}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does 1,800 monthly runs cost on Zapier vs. Make.com vs. n8n in 2026?", "acceptedAnswer": {"@type": "Answer", "text": "At 1,800 runs/month with 14 effective steps (25,200 operations), Zapier costs approximately $299/mo, Make.com runs $36/mo, n8n Cloud costs $22/mo, and 1-click self-hosted n8n on a cloud VPS costs $6/mo—saving up to $3,516/year."}}, {"@type": "Question", "name": "Should I choose Make.com or self-hosted n8n for this stack?", "acceptedAnswer": {"@type": "Answer", "text": "Choose Make.com if you want zero DevOps setup, a clean visual canvas for non-technical teammates, and 1 month of Core (10,000 ops) free. Choose 1-click self-hosted n8n if you run multi-step AI agent loops, MCP servers, or high daily volume where per-step credit billing spikes."}}, {"@type": "Question", "name": "Can I migrate my existing Zapier or Pipedream workflows without downtime?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Export or document your top 3–5 highest-task workflows first, rebuild them with early noise filters in Make.com or n8n, run both in parallel for 48 hours, and only pause legacy Zaps once webhook payloads match 100%. You can also start with our $49 Stack FinOps Audit or $399 48-hour Done-For-You migration."}}]}]}</script>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="../index.html">
-        <span>Zero-Fluff Ops</span>
-        <span class="brand-badge">2026 TOOLS</span>
+  <header class="site-header">
+    <nav class="swiss-nav" aria-label="Primary navigation">
+      <a class="brand-cell" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="4" fill="#18181B"/>
+          <path d="M18 18 H46 L24 46 H46" fill="none" stroke="#F4F4F0" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter"/>
+          <rect x="13" y="13" width="10" height="10" fill="#EA580C"/>
+          <rect x="41" y="41" width="10" height="10" fill="#16A34A"/>
+        </svg>
+        <span>ZERO-FLUFF OPS<span class="brand-sub"> // FINOPS LAB</span></span>
       </a>
-      <nav class="nav-links">
-        <a href="../audit.html" style="color:#38bdf8;font-weight:700;">Bill Audit</a>
-        <a href="../benchmarks.html">Benchmarks</a>
-        <a href="../blueprints/index.html">Templates (.JSON)</a>
-        <a href="../guides/index.html">Guides</a>
-        <a class="hide-mobile" href="../compare/make-vs-zapier.html">Comparisons</a>
-        <a href="../migrate.html" style="color:#6ee7b7;font-weight:700;">Migrate ($49+)</a>
-        <a class="btn-nav" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Free Newsletter →</a>
-      </nav>
+      <div class="nav-cells">
+        <a class="nav-cell" href="../index.html"><span class="nav-idx">01</span>Calculator</a>
+        <a class="nav-cell" href="../audit.html"><span class="nav-idx">02</span>JSON Audit</a>
+        <a class="nav-cell" href="../blueprints/index.html"><span class="nav-idx">03</span>Blueprints (42)</a>
+        <a class="nav-cell" href="../migrate.html"><span class="nav-idx">04</span>Migrate ($49+)</a>
+      </div>
+      <a class="nav-cta-cell" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe →</a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNavDrawer" onclick="var d=document.getElementById('mobileNavDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'CLOSE':'MENU';">MENU</button>
+    </nav>
+    <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
+      <a href="../index.html"><span>01 Calculator</span><span>→</span></a>
+      <a href="../audit.html"><span>02 JSON Audit</span><span>→</span></a>
+      <a href="../blueprints/index.html"><span>03 Blueprints (42)</span><span>→</span></a>
+      <a href="../migrate.html"><span>04 Migrate ($49+)</span><span>→</span></a>
+      <a href="../benchmarks.html"><span>05 Benchmarks</span><span>→</span></a>
+      <a href="../guides/index.html"><span>06 Guides</span><span>→</span></a>
+      <a class="active" href="../compare/make-vs-zapier.html"><span>07 Comparisons</span><span>→</span></a>
+      <a class="mobile-cta" href="https://zerofluffops.substack.com" target="_blank" rel="noopener"><span>Subscribe Free</span><span>→</span></a>
     </div>
   </header>
 
   <main class="container article-wrap">
-    <p style="font-size:13px;color:#94a3b8;margin-bottom:12px;"><a href="../index.html">← Back to 2026 Cost Calculator</a> · <a href="../guides/index.html">Download JSON Blueprints</a> · <a href="../migrate.html">Migrate ($49+ / $399 Sprint)</a></p>
-    <h1>HubSpot Credits & Breeze AI Pricing (2026): Cut $720/mo Overages by 89%–92% With Make or n8n</h1>
-    <p style="color:#94a3b8;font-size:17px;">HubSpot Breeze Agents burn 10–100 credits/action ($0.10–$1.00) with zero rollover. Compare 1,500-lead + 300-chat HubSpot Pro overage bills ($720/mo) vs. Make Core ($80/mo) and 1-click n8n VPS ($74/mo).</p>
+    <div class="editorial-sheet">
+      <p class="breadcrumb-meta"><a href="../index.html">← Back to 2026 Cost Calculator</a> · <a href="../guides/index.html">Download JSON Blueprints</a> · <a href="../migrate.html">Migrate ($49+ / $399 Sprint)</a></p>
+      <h1>HubSpot Credits & Breeze AI Pricing (2026): Cut $720/mo Overages by 89%–92% With Make or n8n</h1>
+      <p class="lead">HubSpot Breeze Agents burn 10–100 credits/action ($0.10–$1.00) with zero rollover. Compare 1,500-lead + 300-chat HubSpot Pro overage bills ($720/mo) vs. Make Core ($80/mo) and 1-click n8n VPS ($74/mo).</p>
 
-    <div class="verdict-box">
-      <strong>2026 Quick Verdict:</strong> On HubSpot Professional (3,000 included credits/mo, no rollover), running 1,000 Data Agent enrichments + 500 Breeze Prospecting leads + 300 Customer Agent chats burns 75,000 credits ($720/mo / $8,640/yr in overages). Offloading via HubSpot CRM webhooks + BYO APIs drops that to $80/mo on Make.com Core (89% cut) or $74/mo on a 1-click self-hosted n8n VPS (90%–92% cut).
-    </div>
+      <div class="verdict-box">
+        <strong>2026 Quick Verdict:</strong> On HubSpot Professional (3,000 included credits/mo, no rollover), running 1,000 Data Agent enrichments + 500 Breeze Prospecting leads + 300 Customer Agent chats burns 75,000 credits ($720/mo / $8,640/yr in overages). Offloading via HubSpot CRM webhooks + BYO APIs drops that to $80/mo on Make.com Core (89% cut) or $74/mo on a 1-click self-hosted n8n VPS (90%–92% cut).
+      </div>
 
-    <div class="cta-strip">
-      <a class="cta-btn cta-make" href="../go/make.html?src=pseo-hubspot-credits-breeze-ai-pricing-2026" target="_blank" rel="noopener sponsored">Try Make Free (1 Mo Core + 10k Credits) →</a>
-      <a class="cta-btn cta-vps" href="../go/vps.html?src=pseo-hubspot-credits-breeze-ai-pricing-2026" target="_blank" rel="noopener sponsored">Deploy 1-Click n8n VPS (~$6/mo) →</a>
-      <a class="cta-btn cta-neutral" style="border-color:rgba(251,191,36,0.65);color:#fde68a;" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Pro Kit: 42 Blueprints ($19) →</a>
-      <a class="cta-btn cta-neutral" href="../index.html?runs=1800&steps=4&ai=1&selfhost=1">Open Pre-Filled Cost Calculator →</a>
-    </div>
+      <div class="cta-strip">
+        <a class="cta-btn cta-vps" href="../go/vps.html?src=pseo-hubspot-credits-breeze-ai-pricing-2026" target="_blank" rel="noopener sponsored">Deploy 1-Click n8n VPS (~$6/mo) →</a>
+        <a class="cta-btn cta-make" href="../go/make.html?src=pseo-hubspot-credits-breeze-ai-pricing-2026" target="_blank" rel="noopener sponsored">Try Make Free (1 Mo Core) →</a>
+        <a class="cta-btn cta-neutral" href="https://zerofluffops.gumroad.com/l/2026-cost-cut-kit" target="_blank" rel="noopener">Pro Kit: 42 Blueprints ($19) →</a>
+        <a class="cta-btn cta-neutral" href="../index.html?runs=1800&steps=4&ai=1&selfhost=1">Pre-Filled Calculator →</a>
+      </div>
 
-    <h2>2026 Monthly Cost Matrix (4 Steps + AI Agent Loop)</h2>
-    <p style="color:#94a3b8;font-size:14px;margin-bottom:8px;">Calculated from verified 2026 public annual tiers (Make Core $12/10k credits, n8n Cloud Starter $22 / Pro $54, 1-Click n8n VPS $6–$12 flat, Zapier annual task tiers).</p>
-    <div class="cost-table-wrap">
-      <table class="cost-table">
-        <thead>
+      <h2>2026 Monthly Cost Matrix (4 Steps + AI Agent Loop)</h2>
+      <p style="color:var(--text-muted);font-size:13.5px;margin-bottom:8px;">Calculated from verified 2026 public annual tiers (Make Core $12/10k credits, n8n Cloud Starter $22 / Pro $54, 1-Click n8n VPS $6–$12 flat, Zapier annual task tiers).</p>
+      <div class="cost-table-wrap">
+        <table class="cost-table">
+          <thead>
+            <tr>
+              <th>Workload Tier</th>
+              <th>Zapier</th>
+              <th>Make.com</th>
+              <th>n8n Cloud</th>
+              <th>1-Click n8n VPS</th>
+              <th>Max Annual Savings</th>
+            </tr>
+          </thead>
+          <tbody>
           <tr>
-            <th>Workload Tier</th>
-            <th>Zapier</th>
-            <th>Make.com</th>
-            <th>n8n Cloud</th>
-            <th>1-Click n8n VPS</th>
-            <th>Max Annual Savings</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Starter Volume</strong><br/><span style="font-size:12px;color:#94a3b8;">1,500 runs/mo · 14 eff. steps (21,000 ops)</span></td>
+            <td><strong>Starter Volume</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">1,500 runs/mo · 14 eff. steps (21,000 ops)</span></td>
             <td class="val-high">$189/mo</td>
             <td>$36/mo</td>
             <td>$22/mo</td>
@@ -72,7 +90,7 @@
             <td class="val-save">Save $2,196/yr</td>
           </tr>
           <tr>
-            <td><strong>Target Scenario</strong><br/><span style="font-size:12px;color:#94a3b8;">1,800 runs/mo · 14 eff. steps (25,200 ops)</span></td>
+            <td><strong>Target Scenario</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">1,800 runs/mo · 14 eff. steps (25,200 ops)</span></td>
             <td class="val-high">$299/mo</td>
             <td>$36/mo</td>
             <td>$22/mo</td>
@@ -80,16 +98,16 @@
             <td class="val-save">Save $3,516/yr</td>
           </tr>
           <tr>
-            <td><strong>High-Scale Ops</strong><br/><span style="font-size:12px;color:#94a3b8;">15,000 runs/mo · 14 eff. steps (210,000 ops)</span></td>
+            <td><strong>High-Scale Ops</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">15,000 runs/mo · 14 eff. steps (210,000 ops)</span></td>
             <td class="val-high">$1,049/mo</td>
             <td>$441/mo</td>
             <td>$99/mo</td>
             <td class="val-win">$6/mo</td>
             <td class="val-save">Save $12,516/yr</td>
           </tr>
-        </tbody>
-      </table>
-    </div>
+          </tbody>
+        </table>
+      </div>
 
       <h2>How HubSpot Credits ($0.01/Credit) Drain Fast on Breeze AI</h2>
       <p>Under HubSpot's Flexible Seats and Credits model (even after the December 1, 2026 email credit rate adjustment), Breeze AI Agents still carry steep per-action charges with zero monthly rollover: Breeze Prospecting Agent burns 100 credits ($1.00) per lead, Breeze Customer Agent burns 50 credits ($0.50) per resolved conversation, and Breeze Data Agent burns 10 credits ($0.10) per record. Once you exceed your plan pool (500 Starter / 3,000 Professional / 5,000–10,000 Enterprise), HubSpot triggers pay-as-you-go overages or auto-upgrades.</p>
@@ -101,14 +119,14 @@
     <div class="dfy-box" id="migrate-service">
       <div class="dfy-header">
         <div>
-          <span class="pill" style="margin-bottom:10px;background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.4);color:#6ee7b7;">DONE-FOR-YOU FINOPS AUDIT &amp; 48H MIGRATION</span>
-          <h2>Don't Want to Debug Webhooks Yourself?</h2>
+          <span class="pill pill-dark" style="margin-bottom:10px;">DONE-FOR-YOU FINOPS AUDIT &amp; 48H MIGRATION</span>
+          <h2>Don&rsquo;t Want to Debug Webhooks Yourself?</h2>
         </div>
-        <span class="dfy-price">$49 Audit · $399 Sprint</span>
+        <span class="dfy-price">$49 AUDIT · $399 SPRINT</span>
       </div>
       <p>Start with a $49 line-by-line Stack FinOps Audit (100% credited) or hand us your top 3–5 expensive Zapier, Pipedream, or Clay workflows. We rebuild, error-proof, and deliver clean Make.com or 1-click self-hosted n8n <code>.json</code> blueprints in 48 hours—typical teams save <strong>$1,800–$3,500/year</strong>.</p>
       <ul class="dfy-points">
-        <li><strong>Zero Downtime Handoff:</strong> 24h Parallel-Run testing before you cancel Zapier.</li>
+        <li><strong>Zero Downtime Handoff:</strong> 24h–7d parallel-run testing before canceling legacy tiers.</li>
         <li><strong>Built-In Cost Guardrails:</strong> Early noise filters + BYO LLM keys included.</li>
         <li><strong>100% Ownership:</strong> Full importable JSON + optional $149/mo managed VPS ops.</li>
       </ul>
@@ -118,8 +136,8 @@
       </div>
     </div>
 
-    <section class="section" style="margin-top:32px;">
-      <h2>Frequently Asked Questions</h2>
+      <section class="section" style="margin-top:32px;margin-bottom:0;">
+        <h2>Frequently Asked Questions</h2>
       <details open>
         <summary>How much does 1,800 monthly runs cost on Zapier vs. Make.com vs. n8n in 2026?</summary>
         <p>At 1,800 runs/month with 14 effective steps (25,200 operations), Zapier costs approximately $299/mo, Make.com runs $36/mo, n8n Cloud costs $22/mo, and 1-click self-hosted n8n on a cloud VPS costs $6/mo—saving up to $3,516/year.</p>
@@ -132,9 +150,10 @@
         <summary>Can I migrate my existing Zapier or Pipedream workflows without downtime?</summary>
         <p>Yes. Export or document your top 3–5 highest-task workflows first, rebuild them with early noise filters in Make.com or n8n, run both in parallel for 48 hours, and only pause legacy Zaps once webhook payloads match 100%. You can also start with our $49 Stack FinOps Audit or $399 48-hour Done-For-You migration.</p>
       </details>
-    </section>
+      </section>
+    </div>
 
-    <div class="newsletter-box" style="margin-top:36px;">
+    <div class="newsletter-box" style="margin-top:28px;">
       <h2>Want Ready-to-Import .JSON Workflows?</h2>
       <p>Grab our tested Make.com &amp; n8n workflow blueprints free, or join <strong>Zero-Fluff Ops</strong> on Substack.</p>
       <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
@@ -143,8 +162,12 @@
       </div>
     </div>
 
-    <h2>More 2026 Automation Comparisons</h2>
-    <ul>
+    <div class="panel" style="margin-top:24px;">
+      <div class="section-bar" style="margin-bottom:12px;">
+        <h2 style="font-size:18px;margin:0;padding:0;">More 2026 Automation Comparisons</h2>
+        <span class="section-meta">33 LINKS</span>
+      </div>
+      <ul style="columns:2;column-gap:24px;padding-left:18px;margin:0;">
         <li><a href="make-vs-zapier.html">Make.com vs. Zapier Pricing (2026): Real Cost Breakdown</a></li>
         <li><a href="n8n-vs-make.html">n8n vs. Make.com (2026): Which AI Workflow Engine Should You Pick?</a></li>
         <li><a href="n8n-vs-zapier.html">n8n vs. Zapier (2026): Self-Hosted AI Agents vs. Per-Task Billing</a></li>
@@ -178,7 +201,8 @@
         <li><a href="2027-ai-automation-cost-cliff.html">2027 Automation Cost Cliff (Jan 1–5): Gemini Flash 2x, Zapier MCP 2x & OpenAI Fine-Tuning Cutoff</a></li>
         <li><a href="n8n-self-hosted-business-vs-community-2026.html">n8n Self-Hosted Business (€667/mo) vs. Community Edition + Queue Mode vs. Activepieces (2026)</a></li>
         <li><a href="openai-gpt-4o-gpt-4-1-shutdown-migration-2027.html">OpenAI GPT-4o & GPT-4.1 Shutdown (Jan 14, 2027): gpt-6-luna Router Cost Math & Make/n8n Blueprint</a></li>
-    </ul>
+      </ul>
+    </div>
   </main>
 
   <footer>
