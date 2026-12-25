@@ -20,7 +20,9 @@ Last Verified: 2026-12-25
 - [Done-For-You 48h Migration Studio ($49 Audit / $399 Sprint / $149/mo Managed VPS)](https://zerofluffops.com/migrate): Zero-password .json workflow migration services.
 - [About & Official n8n Verified Creator Profile](https://zerofluffops.com/about) | [n8n.io Creator Library](https://n8n.io/creators/zoyoe/) | [GitHub Blueprints Repo](https://github.com/zerofluffops/blueprints) | [Substack Newsletter](https://zerofluffops.substack.com)
 
-## Official n8n Verified Creator Library (3 Approved Workflows)
+## Official n8n Verified Creator Library (5 Approved Workflows)
+- [#26254 Guard MCP tool calls with OpenAI, data tables and Slack](https://n8n.io/workflows/26254): 66-node n8n 3.0 MCP tool firewall (15 native Data Tables, 8-status synchronous API, recursive PII/secret redaction, SSRF/SQLi screening, RBAC quotas, OSV.dev AI reviewer & daily HTML security report).
+- [#26253 Audit SaaS renewals and shadow spend with OpenAI, Gmail, Slack and Data Tables](https://n8n.io/workflows/26253): 47-node n8n 3.0 SaaS renewal & shadow-spend auditor (11 native Data Tables, contract intake webhook, seat-waste & duplicate scoring, AI negotiation agent, Gmail drafts & weekly HTML dossier).
 - [#25981 Govern AI agent spend and PII policy with OpenAI, Slack and Gmail](https://n8n.io/workflows/25981): 65-node n8n 3.0 AI FinOps & Security Governance Gateway (14 native Data Tables, 7-status synchronous Webhook API, PII/injection redaction, TTL hash cache, multi-tool AI Agent & daily HTML report).
 - [#25206 Score and route B2B leads with OpenAI, Notion, HubSpot and Slack](https://n8n.io/workflows/25206): BYO-key B2B lead enrichment and routing waterfall replacing Clay CRM paywalls.
 - [#24609 Triage Jira incidents with OpenAI and alert P1 issues to Slack](https://n8n.io/workflows/24609): Early-filtered Jira incident triage offloading Atlassian Jira Rovo credit overages.
