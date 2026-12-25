@@ -2,7 +2,7 @@
 
 > Independent B2B AI & workflow automation FinOps lab, interactive 2026–2027 pricing calculator, browser-local JSON shutdown auditor, and 42 free importable Make.com & n8n workflow blueprints. Maintained by an Official n8n Verified Creator (https://n8n.io/creators/zoyoe/).
 
-Last Verified: 2026-12-24
+Last Verified: 2026-12-25
 
 ## Canonical 2026–2027 Unit-Economics Reference
 - Make.com Core: $12/mo annual ($16/mo monthly) per 10,000 credits; Pro: $21/mo annual ($29/mo monthly).

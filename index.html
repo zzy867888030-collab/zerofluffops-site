@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "Zero-Fluff Ops", "url": "https://zerofluffops.com", "sameAs": ["https://n8n.io/creators/zoyoe/", "https://zerofluffops.substack.com", "https://x.com/zerofluffops", "https://github.com/zerofluffops/blueprints"]}, {"@type": "WebApplication", "name": "2026 AI Automation Cost Calculator (n8n vs Make vs Zapier)", "url": "https://zerofluffops.com", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "dateModified": "2026-12-24", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Make.com cheaper than Zapier in 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. For multi-step workflows, Make.com's 10,000-operation Core plan ($12/mo annual, $16/mo monthly) is typically 60% to 80% cheaper than equivalent Zapier per-task tiers."}}, {"@type": "Question", "name": "When is n8n cheaper than Make.com?", "acceptedAnswer": {"@type": "Answer", "text": "n8n becomes dramatically cheaper when workflows run multi-step AI agent loops or high monthly volume, because n8n Cloud bills per execution rather than per step—and 1-click self-hosted n8n runs on a ~$6/mo cloud VPS."}}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "Zero-Fluff Ops", "url": "https://zerofluffops.com", "sameAs": ["https://n8n.io/creators/zoyoe/", "https://zerofluffops.substack.com", "https://x.com/zerofluffops", "https://github.com/zerofluffops/blueprints"]}, {"@type": "WebApplication", "name": "2026 AI Automation Cost Calculator (n8n vs Make vs Zapier)", "url": "https://zerofluffops.com", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "dateModified": "2026-12-25", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Make.com cheaper than Zapier in 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. For multi-step workflows, Make.com's 10,000-operation Core plan ($12/mo annual, $16/mo monthly) is typically 60% to 80% cheaper than equivalent Zapier per-task tiers."}}, {"@type": "Question", "name": "When is n8n cheaper than Make.com?", "acceptedAnswer": {"@type": "Answer", "text": "n8n becomes dramatically cheaper when workflows run multi-step AI agent loops or high monthly volume, because n8n Cloud bills per execution rather than per step—and 1-click self-hosted n8n runs on a ~$6/mo cloud VPS."}}]}]}</script>
 </head>
 <body>
   <header class="site-header">
@@ -44,6 +44,14 @@
         <a class="nav-cell" href="/radar"><span class="nav-idx">03</span>Radar</a>
         <a class="nav-cell" href="/blueprints/"><span class="nav-idx">04</span>Blueprints (42)</a>
         <a class="nav-cell" href="/migrate"><span class="nav-idx">05</span>Migrate ($49+)</a>
+        <div class="nav-more">
+          <button type="button" class="nav-cell nav-more-btn" aria-haspopup="true"><span class="nav-idx">06–08</span>More ▾</button>
+          <div class="nav-more-menu" role="menu">
+            <a href="/benchmarks" role="menuitem"><span>06 Benchmarks</span><span>→</span></a>
+            <a href="/guides/" role="menuitem"><span>07 Guides</span><span>→</span></a>
+            <a href="/radar#all-comparisons" role="menuitem"><span>08 Comparisons</span><span>→</span></a>
+          </div>
+        </div>
       </div>
       <a class="nav-cta-cell" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe →</a>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNavDrawer" onclick="var d=document.getElementById('mobileNavDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'CLOSE':'MENU';">MENU</button>
@@ -69,7 +77,7 @@
           <p class="swiss-hero-sub">Zapier vs. Make.com vs. n8n — Real Unit Economics &amp; Jan 2027 Shutdown Radar.</p>
         </div>
         <div class="spec-ledger" aria-label="Benchmark verification ledger">
-          <div class="spec-row"><span class="spec-key">Verified</span><span class="spec-val">2026-12-24</span></div>
+          <div class="spec-row"><span class="spec-key">Verified</span><span class="spec-val">2026-12-25</span></div>
           <div class="spec-row"><span class="spec-key">Creator</span><a class="spec-val spec-val-ok" href="https://n8n.io/creators/zoyoe/" target="_blank" rel="noopener">N8N VERIFIED (#25981) ↗</a></div>
           <div class="spec-row"><span class="spec-key">Pricing</span><a class="spec-val" href="/benchmarks">OPEN JSON ↗</a></div>
           <div class="spec-row"><span class="spec-key">Privacy</span><a class="spec-val" href="/audit">100% LOCAL AUDIT →</a></div>
@@ -143,7 +151,7 @@
           <div class="verdict-bar">
             <div>
               <h2 id="winnerHeadline">BEST VALUE: N8N 1-CLICK VPS ($6/MO)</h2>
-              <div class="verdict-meta">Tiers Snapshot 2026-12-03 · Audited 2026-12-24</div>
+              <div class="verdict-meta">Tiers Snapshot 2026-12-03 · Audited 2026-12-25</div>
             </div>
             <div class="savings-amount" id="savingsAmount">DELTA: -$3,516/YR</div>
           </div>
