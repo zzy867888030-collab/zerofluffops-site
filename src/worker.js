@@ -91,9 +91,14 @@ function applyToStats(stats, s) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    const isLocalHost = url.hostname === "localhost" || url.hostname === "127.0.0.1";
 
-    // 301 redirect preview workers.dev and www subdomain to canonical apex zerofluffops.com
-    if (url.hostname.endsWith(".workers.dev") || url.hostname === "www.zerofluffops.com") {
+    // 301 redirect preview workers.dev, www subdomain, and plaintext HTTP to canonical https://zerofluffops.com
+    if (
+      url.hostname.endsWith(".workers.dev") ||
+      url.hostname === "www.zerofluffops.com" ||
+      (!isLocalHost && url.protocol === "http:")
+    ) {
       return Response.redirect(`https://zerofluffops.com${url.pathname}${url.search}`, 301);
     }
 
@@ -106,6 +111,20 @@ export default {
     }
     if (url.pathname.endsWith(".html")) {
       return Response.redirect(`https://zerofluffops.com${url.pathname.slice(0, -5)}${url.search}`, 301);
+    }
+
+    // 301 normalize trailing slashes before env.ASSETS so Cloudflare Assets never emits 307
+    if (url.pathname === "/guides" || url.pathname === "/blueprints" || url.pathname === "/github") {
+      return Response.redirect(`https://zerofluffops.com${url.pathname}/${url.search}`, 301);
+    }
+    if (
+      url.pathname.length > 1 &&
+      url.pathname.endsWith("/") &&
+      !["/guides/", "/blueprints/", "/github/", "/api/", "/go/"].includes(url.pathname) &&
+      !url.pathname.startsWith("/api/") &&
+      !url.pathname.startsWith("/go/")
+    ) {
+      return Response.redirect(`https://zerofluffops.com${url.pathname.slice(0, -1)}${url.search}`, 301);
     }
 
     // CORS preflight for /api/*
