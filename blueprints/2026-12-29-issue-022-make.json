@@ -1,0 +1,240 @@
+{
+  "name": "Zero-Fluff Ops #022 — 72-Hour Cutoff Survival Router (Google Search -> Firecrawl | Clay -> EmailListVerify | Gemini/Copilot -> Fast LLM)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": "REPLACE_WITH_MAKE_WEBHOOK_ID",
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": { "x": 0, "y": 0 },
+        "notes": "Unified survival webhook accepting { mode: 'search'|'enrich'|'llm', query, email, text, complexity } for Dec 31–Jan 5 cutoffs."
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "filter": {
+        "name": "Early Payload Guard: Reject Empty or Noise Triggers ($0 Credit Burn)",
+        "conditions": [
+          [
+            {
+              "a": "{{length(trim(ifempty(1.query; ifempty(1.email; 1.text))))}}",
+              "b": "3",
+              "o": "number:greaterorequal"
+            }
+          ]
+        ]
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 3,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "filter": {
+                "name": "Route A (Jan 1 Google CSE Swap): Firecrawl Search -> LLM Markdown",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{lower(1.mode)}}",
+                      "b": "search",
+                      "o": "text:equal"
+                    }
+                  ]
+                ]
+              },
+              "parameters": {
+                "handleErrors": true
+              },
+              "mapper": {
+                "url": "https://api.firecrawl.dev/v1/search",
+                "serializeUrl": false,
+                "method": "post",
+                "headers": [
+                  {
+                    "name": "Authorization",
+                    "value": "Bearer REPLACE_WITH_FIRECRAWL_API_KEY"
+                  },
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "bodyType": "raw",
+                "parseResponse": true,
+                "contentType": "application/json",
+                "data": "{\"query\":\"{{trim(1.query)}}\",\"limit\":5,\"scrapeOptions\":{\"formats\":[\"markdown\"]}}"
+              },
+              "metadata": {
+                "designer": { "x": 450, "y": -200 },
+                "notes": "Drop-in replacement for retiring googleapis.com/customsearch/v1 ($28/mo Make Core + Firecrawl vs $204/mo Zapier + SerpApi)."
+              }
+            },
+            {
+              "id": 4,
+              "module": "gateway:WebhookRespond",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "status": "200",
+                "body": "{\"provider\":\"firecrawl\",\"normalized_results\":{{3.data.data}}}",
+                "headers": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ]
+              },
+              "metadata": {
+                "designer": { "x": 760, "y": -200 },
+                "notes": "Returns normalized { title, url, description, markdown } schema to downstream RAG/agent nodes."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "filter": {
+                "name": "Route B (Dec 31 Clay Exit): Pre-Verify Email Before Paid Enrichment",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{lower(1.mode)}}",
+                      "b": "enrich",
+                      "o": "text:equal"
+                    }
+                  ]
+                ]
+              },
+              "parameters": {
+                "handleErrors": true
+              },
+              "mapper": {
+                "url": "https://apps.emaillistverify.com/api/verifyEmail?secret=REPLACE_WITH_ELV_API_KEY&email={{encodeURL(trim(1.email))}}",
+                "serializeUrl": false,
+                "method": "get",
+                "headers": [],
+                "parseResponse": false
+              },
+              "metadata": {
+                "designer": { "x": 450, "y": 0 },
+                "notes": "Blocks disposable/invalid emails before burning paid enrichment credits ($66/mo Make waterfall vs $446/mo Clay Growth)."
+              }
+            },
+            {
+              "id": 6,
+              "module": "gateway:WebhookRespond",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "status": "200",
+                "body": "{\"email\":\"{{trim(1.email)}}\",\"verification_status\":\"{{5.data}}\",\"proceed_to_enrichment\":{{if(5.data = 'ok'; true; false)}}}",
+                "headers": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ]
+              },
+              "metadata": {
+                "designer": { "x": 760, "y": 0 },
+                "notes": "Only valid leads continue to enrichment & CRM upsert."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 7,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "filter": {
+                "name": "Route C (Jan 1 Gemini / Copilot Offload): Fast-Tier LLM Router",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{lower(1.mode)}}",
+                      "b": "llm",
+                      "o": "text:equal"
+                    }
+                  ]
+                ]
+              },
+              "parameters": {
+                "handleErrors": true
+              },
+              "mapper": {
+                "url": "https://api.openai.com/v1/responses",
+                "serializeUrl": false,
+                "method": "post",
+                "headers": [
+                  {
+                    "name": "Authorization",
+                    "value": "Bearer REPLACE_WITH_LLM_API_KEY"
+                  },
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "bodyType": "raw",
+                "parseResponse": true,
+                "contentType": "application/json",
+                "data": "{\"model\":\"gpt-4o-mini\",\"max_output_tokens\":400,\"input\":\"Extract structured JSON from this payload: {{1.text}}\"}"
+              },
+              "metadata": {
+                "designer": { "x": 450, "y": 200 },
+                "notes": "Offloads Power Automate HTTP webhooks (0 Copilot Credits) and caps token burn after Gemini Flash rate doubling."
+              }
+            },
+            {
+              "id": 8,
+              "module": "gateway:WebhookRespond",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "status": "200",
+                "body": "{\"route\":\"fast_tier_offload\",\"result\":{{7.data}}}",
+                "headers": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ]
+              },
+              "metadata": {
+                "designer": { "x": 760, "y": 200 },
+                "notes": "Returns extracted JSON directly to Power Automate or MCP caller."
+              }
+            }
+          ]
+        }
+      ],
+      "metadata": {
+        "designer": { "x": 220, "y": 0 }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false
+    }
+  }
+}

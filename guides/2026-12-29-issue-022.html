@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>72 Hours Left: 5 Automation Cutoffs Hit Dec 31–Jan 5 (Cost Math) | Zero-Fluff Ops</title>
+  <meta name="description" content="Clay legacy plans end Dec 31, Google Custom Search shuts down Jan 1, Gemini Flash doubles, Copilot Credits jump 25%, and Zapier MCP bills Jan 5. Here is the migration order and Make / n8n exit math." />
+  <link rel="canonical" href="https://zerofluffops.com/guides/2026-12-29-issue-022" />
+  <meta property="og:image" content="https://zerofluffops.com/assets/cards/2026-12-29-issue-022.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://zerofluffops.com/assets/cards/2026-12-29-issue-022.png" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+  <meta name="theme-color" content="#F4F4F0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="swiss-nav" aria-label="Primary navigation">
+      <a class="brand-cell" href="/">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="4" fill="#18181B"/>
+          <path d="M18 18 H46 L24 46 H46" fill="none" stroke="#F4F4F0" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter"/>
+          <rect x="13" y="13" width="10" height="10" fill="#EA580C"/>
+          <rect x="41" y="41" width="10" height="10" fill="#16A34A"/>
+        </svg>
+        <span>ZERO-FLUFF OPS<span class="brand-sub"> // FINOPS LAB</span></span>
+      </a>
+      <div class="nav-cells">
+        <a class="nav-cell" href="/"><span class="nav-idx">01</span>Calculator</a>
+        <a class="nav-cell" href="/audit"><span class="nav-idx">02</span>JSON Audit</a>
+        <a class="nav-cell" href="/radar"><span class="nav-idx">03</span>Radar</a>
+        <a class="nav-cell" href="/blueprints/"><span class="nav-idx">04</span>Blueprints (42)</a>
+        <a class="nav-cell" href="/migrate"><span class="nav-idx">05</span>Migrate ($49+)</a>
+        <div class="nav-more">
+          <button type="button" class="nav-cell nav-more-btn active" aria-haspopup="true"><span class="nav-idx">06–08</span>More ▾</button>
+          <div class="nav-more-menu" role="menu">
+            <a href="/benchmarks" role="menuitem"><span>06 Benchmarks</span><span>→</span></a>
+            <a class="active" href="/guides/" role="menuitem"><span>07 Guides</span><span>→</span></a>
+            <a href="/radar#all-comparisons" role="menuitem"><span>08 Comparisons</span><span>→</span></a>
+          </div>
+        </div>
+      </div>
+      <a class="nav-cta-cell" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe →</a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNavDrawer" onclick="var d=document.getElementById('mobileNavDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'CLOSE':'MENU';">MENU</button>
+    </nav>
+    <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
+      <a href="/"><span>01 Calculator</span><span>→</span></a>
+      <a href="/audit"><span>02 JSON Audit</span><span>→</span></a>
+      <a href="/radar"><span>03 Shutdown Radar</span><span>→</span></a>
+      <a href="/blueprints/"><span>04 Blueprints (42)</span><span>→</span></a>
+      <a href="/migrate"><span>05 Migrate ($49+)</span><span>→</span></a>
+      <a href="/benchmarks"><span>06 Benchmarks</span><span>→</span></a>
+      <a class="active" href="/guides/"><span>07 Guides</span><span>→</span></a>
+      <a href="/radar#all-comparisons"><span>08 Comparisons</span><span>→</span></a>
+      <a class="mobile-cta" href="https://zerofluffops.substack.com" target="_blank" rel="noopener"><span>Subscribe Free</span><span>→</span></a>
+    </div>
+  </header>
+
+  <main class="container article-wrap">
+    <div class="editorial-sheet">
+      <p class="breadcrumb-meta"><a href="/guides/">← All Workflow Blueprints &amp; Guides</a> · <span>2026-12-29</span></p>
+      <h1>72 Hours Left: 5 Automation Cutoffs Hit Dec 31–Jan 5 (Cost Math)</h1>
+      <p class="lead">Clay legacy plans end Dec 31, Google Custom Search shuts down Jan 1, Gemini Flash doubles, Copilot Credits jump 25%, and Zapier MCP bills Jan 5. Here is the migration order and Make / n8n exit math.</p>
+    <figure style="margin:18px 0 22px;">
+      <img src="../assets/cards/2026-12-29-issue-022.png" alt="72 Hours Left: 5 Automation Cutoffs Hit Dec 31–Jan 5 (Cost Math) — 2026 Cost &amp; Architecture Cheatsheet" loading="eager" style="width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--border);display:block;" />
+    </figure>
+
+    <div class="blueprint-box">
+      <span class="pill" style="margin-bottom:10px;">READY-TO-IMPORT WORKFLOW TEMPLATES</span>
+      <h3>Download &amp; Run This Blueprint in 2 Minutes</h3>
+      <p>Grab the pre-configured JSON file below, then import it into Make.com (cloud visual canvas) or a 1-click self-hosted n8n server:</p>
+      <div class="cta-strip" style="margin:14px 0;">
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__MAKE_BP, '2026-12-29-issue-022-make-blueprint.json', 'make')">⬇ Download Make.com Blueprint (.json)</button>
+        <button class="dl-btn" type="button" onclick="downloadBp(window.__N8N_BP, '2026-12-29-issue-022-n8n-workflow.json', 'n8n')">⬇ Download n8n Workflow (.json)</button>
+      </div>
+      <div class="cta-strip" style="margin:12px 0 0;">
+        <a class="cta-btn cta-make" href="/go/make?src=bp-2026-12-29-issue-022" target="_blank" rel="noopener sponsored">Step 1A: Get Make Free (10k Ops Promo) →</a>
+        <a class="cta-btn cta-vps" href="/go/vps?src=bp-2026-12-29-issue-022" target="_blank" rel="noopener sponsored">Step 1B: Deploy 1-Click n8n VPS (~$6/mo) →</a>
+      </div>
+    </div>
+    <script>
+    window.__MAKE_BP = "{\n  \"name\": \"Zero-Fluff Ops #022 \u2014 72-Hour Cutoff Survival Router (Google Search -> Firecrawl | Clay -> EmailListVerify | Gemini/Copilot -> Fast LLM)\",\n  \"flow\": [\n    {\n      \"id\": 1,\n      \"module\": \"gateway:CustomWebHook\",\n      \"version\": 1,\n      \"parameters\": {\n        \"hook\": \"REPLACE_WITH_MAKE_WEBHOOK_ID\",\n        \"maxResults\": 1\n      },\n      \"mapper\": {},\n      \"metadata\": {\n        \"designer\": { \"x\": 0, \"y\": 0 },\n        \"notes\": \"Unified survival webhook accepting { mode: 'search'|'enrich'|'llm', query, email, text, complexity } for Dec 31\u2013Jan 5 cutoffs.\"\n      }\n    },\n    {\n      \"id\": 2,\n      \"module\": \"builtin:BasicRouter\",\n      \"version\": 1,\n      \"filter\": {\n        \"name\": \"Early Payload Guard: Reject Empty or Noise Triggers ($0 Credit Burn)\",\n        \"conditions\": [\n          [\n            {\n              \"a\": \"{{length(trim(ifempty(1.query; ifempty(1.email; 1.text))))}}\",\n              \"b\": \"3\",\n              \"o\": \"number:greaterorequal\"\n            }\n          ]\n        ]\n      },\n      \"routes\": [\n        {\n          \"flow\": [\n            {\n              \"id\": 3,\n              \"module\": \"http:ActionSendData\",\n              \"version\": 3,\n              \"filter\": {\n                \"name\": \"Route A (Jan 1 Google CSE Swap): Firecrawl Search -> LLM Markdown\",\n                \"conditions\": [\n                  [\n                    {\n                      \"a\": \"{{lower(1.mode)}}\",\n                      \"b\": \"search\",\n                      \"o\": \"text:equal\"\n                    }\n                  ]\n                ]\n              },\n              \"parameters\": {\n                \"handleErrors\": true\n              },\n              \"mapper\": {\n                \"url\": \"https://api.firecrawl.dev/v1/search\",\n                \"serializeUrl\": false,\n                \"method\": \"post\",\n                \"headers\": [\n                  {\n                    \"name\": \"Authorization\",\n                    \"value\": \"Bearer REPLACE_WITH_FIRECRAWL_API_KEY\"\n                  },\n                  {\n                    \"name\": \"Content-Type\",\n                    \"value\": \"application/json\"\n                  }\n                ],\n                \"bodyType\": \"raw\",\n                \"parseResponse\": true,\n                \"contentType\": \"application/json\",\n                \"data\": \"{\\\"query\\\":\\\"{{trim(1.query)}}\\\",\\\"limit\\\":5,\\\"scrapeOptions\\\":{\\\"formats\\\":[\\\"markdown\\\"]}}\"\n              },\n              \"metadata\": {\n                \"designer\": { \"x\": 450, \"y\": -200 },\n                \"notes\": \"Drop-in replacement for retiring googleapis.com/customsearch/v1 ($28/mo Make Core + Firecrawl vs $204/mo Zapier + SerpApi).\"\n              }\n            },\n            {\n              \"id\": 4,\n              \"module\": \"gateway:WebhookRespond\",\n              \"version\": 1,\n              \"parameters\": {},\n              \"mapper\": {\n                \"status\": \"200\",\n                \"body\": \"{\\\"provider\\\":\\\"firecrawl\\\",\\\"normalized_results\\\":{{3.data.data}}}\",\n                \"headers\": [\n                  {\n                    \"key\": \"Content-Type\",\n                    \"value\": \"application/json\"\n                  }\n                ]\n              },\n              \"metadata\": {\n                \"designer\": { \"x\": 760, \"y\": -200 },\n                \"notes\": \"Returns normalized { title, url, description, markdown } schema to downstream RAG/agent nodes.\"\n              }\n            }\n          ]\n        },\n        {\n          \"flow\": [\n            {\n              \"id\": 5,\n              \"module\": \"http:ActionSendData\",\n              \"version\": 3,\n              \"filter\": {\n                \"name\": \"Route B (Dec 31 Clay Exit): Pre-Verify Email Before Paid Enrichment\",\n                \"conditions\": [\n                  [\n                    {\n                      \"a\": \"{{lower(1.mode)}}\",\n                      \"b\": \"enrich\",\n                      \"o\": \"text:equal\"\n                    }\n                  ]\n                ]\n              },\n              \"parameters\": {\n                \"handleErrors\": true\n              },\n              \"mapper\": {\n                \"url\": \"https://apps.emaillistverify.com/api/verifyEmail?secret=REPLACE_WITH_ELV_API_KEY&email={{encodeURL(trim(1.email))}}\",\n                \"serializeUrl\": false,\n                \"method\": \"get\",\n                \"headers\": [],\n                \"parseResponse\": false\n              },\n              \"metadata\": {\n                \"designer\": { \"x\": 450, \"y\": 0 },\n                \"notes\": \"Blocks disposable/invalid emails before burning paid enrichment credits ($66/mo Make waterfall vs $446/mo Clay Growth).\"\n              }\n            },\n            {\n              \"id\": 6,\n              \"module\": \"gateway:WebhookRespond\",\n              \"version\": 1,\n              \"parameters\": {},\n              \"mapper\": {\n                \"status\": \"200\",\n                \"body\": \"{\\\"email\\\":\\\"{{trim(1.email)}}\\\",\\\"verification_status\\\":\\\"{{5.data}}\\\",\\\"proceed_to_enrichment\\\":{{if(5.data = 'ok'; true; false)}}}\",\n                \"headers\": [\n                  {\n                    \"key\": \"Content-Type\",\n                    \"value\": \"application/json\"\n                  }\n                ]\n              },\n              \"metadata\": {\n                \"designer\": { \"x\": 760, \"y\": 0 },\n                \"notes\": \"Only valid leads continue to enrichment & CRM upsert.\"\n              }\n            }\n          ]\n        },\n        {\n          \"flow\": [\n            {\n              \"id\": 7,\n              \"module\": \"http:ActionSendData\",\n              \"version\": 3,\n              \"filter\": {\n                \"name\": \"Route C (Jan 1 Gemini / Copilot Offload): Fast-Tier LLM Router\",\n                \"conditions\": [\n                  [\n                    {\n                      \"a\": \"{{lower(1.mode)}}\",\n                      \"b\": \"llm\",\n                      \"o\": \"text:equal\"\n                    }\n                  ]\n                ]\n              },\n              \"parameters\": {\n                \"handleErrors\": true\n              },\n              \"mapper\": {\n                \"url\": \"https://api.openai.com/v1/responses\",\n                \"serializeUrl\": false,\n                \"method\": \"post\",\n                \"headers\": [\n                  {\n                    \"name\": \"Authorization\",\n                    \"value\": \"Bearer REPLACE_WITH_LLM_API_KEY\"\n                  },\n                  {\n                    \"name\": \"Content-Type\",\n                    \"value\": \"application/json\"\n                  }\n                ],\n                \"bodyType\": \"raw\",\n                \"parseResponse\": true,\n                \"contentType\": \"application/json\",\n                \"data\": \"{\\\"model\\\":\\\"gpt-4o-mini\\\",\\\"max_output_tokens\\\":400,\\\"input\\\":\\\"Extract structured JSON from this payload: {{1.text}}\\\"}\"\n              },\n              \"metadata\": {\n                \"designer\": { \"x\": 450, \"y\": 200 },\n                \"notes\": \"Offloads Power Automate HTTP webhooks (0 Copilot Credits) and caps token burn after Gemini Flash rate doubling.\"\n              }\n            },\n            {\n              \"id\": 8,\n              \"module\": \"gateway:WebhookRespond\",\n              \"version\": 1,\n              \"parameters\": {},\n              \"mapper\": {\n                \"status\": \"200\",\n                \"body\": \"{\\\"route\\\":\\\"fast_tier_offload\\\",\\\"result\\\":{{7.data}}}\",\n                \"headers\": [\n                  {\n                    \"key\": \"Content-Type\",\n                    \"value\": \"application/json\"\n                  }\n                ]\n              },\n              \"metadata\": {\n                \"designer\": { \"x\": 760, \"y\": 200 },\n                \"notes\": \"Returns extracted JSON directly to Power Automate or MCP caller.\"\n              }\n            }\n          ]\n        }\n      ],\n      \"metadata\": {\n        \"designer\": { \"x\": 220, \"y\": 0 }\n      }\n    }\n  ],\n  \"metadata\": {\n    \"version\": 1,\n    \"scenario\": {\n      \"roundtrips\": 1,\n      \"maxErrors\": 3,\n      \"autoCommit\": true,\n      \"autoCommitTriggerLast\": true,\n      \"sequential\": false\n    }\n  }\n}\n";
+    window.__N8N_BP = "{\n  \"name\": \"Zero-Fluff Ops #022 \u2014 72-Hour Cutoff Survival Router (Google CSE -> Firecrawl | Clay -> Waterfall | Copilot/Gemini Offload)\",\n  \"nodes\": [\n    {\n      \"parameters\": {\n        \"httpMethod\": \"POST\",\n        \"path\": \"cutoff-survival-router\",\n        \"responseMode\": \"responseNode\",\n        \"options\": {}\n      },\n      \"id\": \"node-webhook-in\",\n      \"name\": \"Unified Survival Webhook\",\n      \"type\": \"n8n-nodes-base.webhook\",\n      \"typeVersion\": 2,\n      \"position\": [200, 320]\n    },\n    {\n      \"parameters\": {\n        \"jsCode\": \"const body = $input.first().json.body || $input.first().json;\\nconst mode = String(body.mode || 'search').toLowerCase().trim();\\nconst query = String(body.query || '').trim();\\nconst email = String(body.email || '').trim().toLowerCase();\\nconst text = String(body.text || '').trim();\\n\\n// Deterministic $0 pre-filter: drop noise, no-reply senders, or empty queries\\nif (mode === 'search' && query.length < 3) {\\n  return [{ json: { skip: true, reason: 'Blank or short search query' } }];\\n}\\nif (mode === 'enrich' && (!email.includes('@') || /no-?reply|postmaster|mailer-daemon/.test(email))) {\\n  return [{ json: { skip: true, reason: 'Invalid or no-reply email skipped before paid enrichment' } }];\\n}\\nif (mode === 'llm' && text.length < 15) {\\n  return [{ json: { skip: true, reason: 'Short/noise payload dropped at $0 token cost' } }];\\n}\\n\\nreturn [{ json: { skip: false, mode, query, email, text, complexity: body.complexity || 'low' } }];\"\n      },\n      \"id\": \"node-guard-filter\",\n      \"name\": \"Deterministic Pre-Filter ($0 Guard)\",\n      \"type\": \"n8n-nodes-base.code\",\n      \"typeVersion\": 2,\n      \"position\": [440, 320]\n    },\n    {\n      \"parameters\": {\n        \"rules\": {\n          \"values\": [\n            {\n              \"conditions\": {\n                \"options\": { \"caseSensitive\": false, \"typeValidation\": \"strict\" },\n                \"conditions\": [\n                  {\n                    \"leftValue\": \"={{ $json.mode }}\",\n                    \"rightValue\": \"search\",\n                    \"operator\": { \"type\": \"string\", \"operation\": \"equals\" }\n                  }\n                ],\n                \"combinator\": \"and\"\n              },\n              \"renameOutput\": true,\n              \"outputKey\": \"search\"\n            },\n            {\n              \"conditions\": {\n                \"options\": { \"caseSensitive\": false, \"typeValidation\": \"strict\" },\n                \"conditions\": [\n                  {\n                    \"leftValue\": \"={{ $json.mode }}\",\n                    \"rightValue\": \"enrich\",\n                    \"operator\": { \"type\": \"string\", \"operation\": \"equals\" }\n                  }\n                ],\n                \"combinator\": \"and\"\n              },\n              \"renameOutput\": true,\n              \"outputKey\": \"enrich\"\n            },\n            {\n              \"conditions\": {\n                \"options\": { \"caseSensitive\": false, \"typeValidation\": \"strict\" },\n                \"conditions\": [\n                  {\n                    \"leftValue\": \"={{ $json.mode }}\",\n                    \"rightValue\": \"llm\",\n                    \"operator\": { \"type\": \"string\", \"operation\": \"equals\" }\n                  }\n                ],\n                \"combinator\": \"and\"\n              },\n              \"renameOutput\": true,\n              \"outputKey\": \"llm\"\n            }\n          ]\n        }\n      },\n      \"id\": \"node-mode-switch\",\n      \"name\": \"Route by Cutoff Mode\",\n      \"type\": \"n8n-nodes-base.switch\",\n      \"typeVersion\": 3,\n      \"position\": [680, 320]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"POST\",\n        \"url\": \"https://api.firecrawl.dev/v1/search\",\n        \"sendHeaders\": true,\n        \"headerParameters\": {\n          \"parameters\": [\n            { \"name\": \"Authorization\", \"value\": \"=Bearer {{ $env.FIRECRAWL_API_KEY }}\" },\n            { \"name\": \"Content-Type\", \"value\": \"application/json\" }\n          ]\n        },\n        \"sendBody\": true,\n        \"specifyBody\": \"json\",\n        \"jsonBody\": \"={{ JSON.stringify({ query: $json.query, limit: 5, scrapeOptions: { formats: ['markdown'] } }) }}\",\n        \"options\": { \"timeout\": 20000 }\n      },\n      \"id\": \"node-firecrawl-search\",\n      \"name\": \"Firecrawl Search (Google CSE Swap)\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4.2,\n      \"position\": [940, 140]\n    },\n    {\n      \"parameters\": {\n        \"jsCode\": \"const raw = $input.first().json.data || [];\\nconst normalized = raw.map(item => ({\\n  title: item.title || '',\\n  link: item.url || '',\\n  snippet: item.description || '',\\n  markdown: (item.markdown || '').slice(0, 4000)\\n}));\\nreturn [{ json: { provider: 'firecrawl', count: normalized.length, results: normalized } }];\"\n      },\n      \"id\": \"node-normalize-search\",\n      \"name\": \"Normalize Search Schema\",\n      \"type\": \"n8n-nodes-base.code\",\n      \"typeVersion\": 2,\n      \"position\": [1180, 140]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"GET\",\n        \"url\": \"=https://apps.emaillistverify.com/api/verifyEmail?secret={{ $env.EMAILLISTVERIFY_API_KEY }}&email={{ encodeURIComponent($json.email) }}\",\n        \"options\": { \"timeout\": 15000 }\n      },\n      \"id\": \"node-verify-email\",\n      \"name\": \"EmailListVerify Pre-Check (Clay Exit)\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4.2,\n      \"position\": [940, 320]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"POST\",\n        \"url\": \"https://api.openai.com/v1/responses\",\n        \"sendHeaders\": true,\n        \"headerParameters\": {\n          \"parameters\": [\n            { \"name\": \"Authorization\", \"value\": \"=Bearer {{ $env.OPENAI_API_KEY }}\" },\n            { \"name\": \"Content-Type\", \"value\": \"application/json\" }\n          ]\n        },\n        \"sendBody\": true,\n        \"specifyBody\": \"json\",\n        \"jsonBody\": \"={{ JSON.stringify({ model: $json.complexity === 'high' ? 'gpt-4o' : 'gpt-4o-mini', max_output_tokens: 450, input: 'Extract structured JSON fields from this document/message: ' + $json.text }) }}\",\n        \"options\": { \"timeout\": 20000 }\n      },\n      \"id\": \"node-llm-offload\",\n      \"name\": \"80/20 LLM Offload (Gemini & Copilot)\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4.2,\n      \"position\": [940, 500]\n    },\n    {\n      \"parameters\": {\n        \"respondWith\": \"firstIncomingItem\",\n        \"options\": {}\n      },\n      \"id\": \"node-respond\",\n      \"name\": \"Respond Normalized JSON\",\n      \"type\": \"n8n-nodes-base.respondToWebhook\",\n      \"typeVersion\": 1.1,\n      \"position\": [1420, 320]\n    }\n  ],\n  \"connections\": {\n    \"Unified Survival Webhook\": {\n      \"main\": [[{ \"node\": \"Deterministic Pre-Filter ($0 Guard)\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"Deterministic Pre-Filter ($0 Guard)\": {\n      \"main\": [[{ \"node\": \"Route by Cutoff Mode\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"Route by Cutoff Mode\": {\n      \"main\": [\n        [{ \"node\": \"Firecrawl Search (Google CSE Swap)\", \"type\": \"main\", \"index\": 0 }],\n        [{ \"node\": \"EmailListVerify Pre-Check (Clay Exit)\", \"type\": \"main\", \"index\": 0 }],\n        [{ \"node\": \"80/20 LLM Offload (Gemini & Copilot)\", \"type\": \"main\", \"index\": 0 }]\n      ]\n    },\n    \"Firecrawl Search (Google CSE Swap)\": {\n      \"main\": [[{ \"node\": \"Normalize Search Schema\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"Normalize Search Schema\": {\n      \"main\": [[{ \"node\": \"Respond Normalized JSON\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"EmailListVerify Pre-Check (Clay Exit)\": {\n      \"main\": [[{ \"node\": \"Respond Normalized JSON\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"80/20 LLM Offload (Gemini & Copilot)\": {\n      \"main\": [[{ \"node\": \"Respond Normalized JSON\", \"type\": \"main\", \"index\": 0 }]]\n    }\n  },\n  \"settings\": {\n    \"executionOrder\": \"v1\"\n  }\n}\n";
+    function downloadBp(content, filename, platform) {
+      var blob = new Blob([content], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      if (typeof showPostDlModal === "function") {
+        showPostDlModal(platform || "make", filename);
+      }
+    }
+    </script>
+      <p>| --- | --- | --- |</p>
+      <p>| <strong>Dec 31, 2026</strong> | Clay Legacy Plans | Legacy plans lose temporary access to Workflows, Audiences, Sequencer v2, MCP, CLI, and API | Move the repeatable enrichment waterfall out before CRM sync forces the $446/mo tier |</p>
+      <p>| <strong>Jan 1, 2027</strong> | Google Custom Search API | <code>customsearch/v1</code> shuts down permanently; calls return hard HTTP errors | Swap the search provider first — this one breaks in production, it does not just bill more |</p>
+      <p>| <strong>Jan 1, 2027</strong> | Gemini 3.8 / 3.6 Flash | API token rates double overnight | Add a deterministic pre-filter + 80/20 model router before renewal |</p>
+      <p>| <strong>Jan 1, 2027</strong> | Microsoft Copilot Credits | Capacity Packs jump <strong>$200 → $250/mo</strong> (+25%) | Offload high-volume PDF/document processing through a standard HTTP webhook |</p>
+      <p>| <strong>Jan 5, 2027</strong> | Zapier MCP | Free period ends; <strong>1 task per successful tool call</strong> from 12:00 PM ET | Move high-frequency Notion, CRM, and Slack MCP tools to n8n or Make |</p>
+      <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
+      <h2>1. Jan 1 — Google Custom Search Shuts Down (Fix This First)</h2>
+      <p>Google terminates the legacy Custom Search JSON API (<code>googleapis.com/customsearch/v1</code>) on <strong>January 1, 2027</strong>. Any research agent, RAG grounding flow, or lead enrichment pipeline still calling it will start returning hard HTTP <code>403</code>/<code>404</code> errors on New Year&#x27;s Day.</p>
+      <p>Google&#x27;s official replacement, Vertex AI Search, is built for restricted site search — capped at 50 domains on standard plans, with open-web search locked behind enterprise contracts. It is not a drop-in swap for automation workflows.</p>
+      <p>Here is the real monthly cost math for <strong>2,500 web searches/month</strong>, from our <a href="https://zerofluffops.com/compare/google-custom-search-api-shutdown-alternatives-2026" target="_blank" rel="noopener sponsored">full Google Search alternatives breakdown</a>:</p>
+      <ul>
+        <li><strong><a href="/go/zapier?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">Zapier</a> + SerpApi: $204/mo</strong> ($129/mo annual Zapier 10k tier + $75/mo SerpApi, returning raw snippets only — <strong>$2,448/year</strong>).</li>
+        <li><strong><a href="/go/make?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">Make.com</a> Core + <a href="/go/firecrawl?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">Firecrawl</a>: $28/mo</strong> ($12/mo annual Make Core 10k ops + $16/mo Firecrawl Hobby, returning clean LLM-ready Markdown — <strong>$336/year</strong>).</li>
+        <li><strong><a href="/go/vps?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + <a href="/go/firecrawl?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">Firecrawl</a> / <a href="/go/apify?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">Apify</a>: $22–$23/mo</strong> ($6/mo small VPS + $16–$17/mo search credits — <strong>$264–$276/year</strong>).</li>
+      </ul>
+      <p><strong>How to execute the swap without touching downstream nodes:</strong></p>
+      <ol>
+        <li>Search every scenario and workflow for hardcoded <code>customsearch/v1</code> endpoints and Google CSE <code>cx=</code> keys.</li>
+        <li>Insert a step-2 guard filter that drops blank, test, or duplicate query strings so bad triggers never burn search credits.</li>
+        <li>Route AI research and RAG queries to <a href="/go/firecrawl?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">Firecrawl</a> for clean Markdown output, or strict Google SERP/ranking queries to <a href="/go/apify?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">Apify</a>&#x27;s Google Search Scraper.</li>
+        <li>Normalize the response in one mapper node into your existing <code>{ title, link, snippet, markdown }</code> schema so nothing downstream breaks.</li>
+      </ol>
+      <p><strong>Honest con:</strong> If your product requires ultra-low-latency Google SERP parity across dozens of localized engines with zero parser maintenance, SerpApi still wins. For AI agents and internal research pipelines, paying <strong>$2,100+/year</strong> extra for snippets you still have to scrape makes no sense.</p>
+      <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
+      <h2>2. Dec 31 — Clay Legacy Plans Lose Workflows, API &amp; MCP Access</h2>
+      <p>On <strong>December 31, 2026</strong>, Clay&#x27;s legacy Starter, Explorer, and Pro plans lose temporary access to Workflows, Audiences, Sequencer v2, MCP, CLI, and API.</p>
+      <p>That change pushes any team syncing enriched leads into HubSpot or Salesforce straight into Clay&#x27;s dual-meter tiers: <strong>Launch ($167–$185/mo)</strong> caps you at 2,500 Data Credits and gates native CRM sync behind <strong>Growth at $446–$495/mo ($5,352–$5,940/year)</strong>.</p>
+      <p>Do not cancel Clay in a panic. Move the repeatable part — your daily enrichment waterfall — out first. Here is the math for <strong>1,500 enriched leads/month</strong> (from our <a href="https://zerofluffops.com/compare/clay-vs-make-n8n-enrichment-2026" target="_blank" rel="noopener sponsored">Clay vs. Make &amp; n8n breakdown</a>):</p>
+      <ul>
+        <li><strong>Clay Growth (CRM Sync Unlocked): $446–$495/mo</strong> — locked behind tier gating even if you only run one recurring waterfall.</li>
+        <li><strong>Path A (No DevOps) — <a href="/go/make?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">Make.com</a> Core + Own API Keys: ~$66/mo</strong> ($12/mo annual Make Core + ~$49/mo direct enrichment/verification keys such as <a href="/go/emaillistverify?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">EmailListVerify</a> + ~$5/mo fast LLM ICP scorer). Saves <strong>$380/mo ($4,560/year)</strong>.</li>
+        <li><strong>Path B (Flat Cost at Volume) — <a href="/go/vps?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + Own API Keys: ~$60/mo</strong> ($6/mo VPS with unmetered executions + same ~$54/mo API keys). Saves <strong>$386/mo ($4,632/year)</strong>. Developers who prefer managed containers over raw Linux can deploy on <a href="/go/vps_dev?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">Railway</a> instead.</li>
+      </ul>
+      <p><strong>The 3-layer waterfall that cuts credit waste further:</strong> check domain/MX validity and verify the email via <a href="/go/emaillistverify?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">EmailListVerify</a> <em>before</em> calling paid company/contact enrichment APIs, then score ICP fit with a low-cost LLM before upserting to your CRM.</p>
+      <p><strong>Honest con:</strong> Keep Clay&#x27;s spreadsheet UI for ad-hoc prospecting and one-off list experiments if your SDRs love it. Just stop paying a <strong>$446/mo</strong> CRM-sync paywall for a deterministic workflow that runs the exact same way every morning.</p>
+      <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
+      <h2>3. Jan 1 — Gemini Flash Doubles &amp; Copilot Credits Jump 25%</h2>
+      <p>Two separate usage meters move up on <strong>January 1, 2027</strong>, and both punish unrouted, brute-force automation.</p>
+      <h3 style="margin:20px 0 8px;font-size:18px;">Gemini 3.8 / 3.6 Flash Rates Double</h3>
+      <p>If every webhook in your stack calls a frontier or Flash model directly with zero filtering, your token bill doubles overnight with zero improvement in output quality.</p>
+      <p>The fix is a 3-stage router (full breakdown in our <a href="https://zerofluffops.com/compare/ai-model-router-cost-2026" target="_blank" rel="noopener sponsored">AI model router cost math</a>):</p>
+      <ul>
+        <li><strong>Stage 1 — Deterministic Pre-Filter ($0 tokens):</strong> Drop no-reply senders, payment receipts, out-of-office auto-replies, and internal pings (~40% of real-world webhook volume).</li>
+        <li><strong>Stage 2 — 80% Fast Tier:</strong> Route routine classification, tagging, and JSON extraction to the cheapest fast model with strict <code>max_tokens</code> caps.</li>
+        <li><strong>Stage 3 — 20% Escalation:</strong> Only escalate high-value or ambiguous payloads to a frontier reasoning model. At <strong>3,000 runs/month</strong>, this cuts total LLM spend by <strong>~79%</strong> vs. single-model routing.</li>
+      </ul>
+      <h3 style="margin:20px 0 8px;font-size:18px;">Microsoft Copilot Credits Jump $200 → $250/mo (+25%)</h3>
+      <p>Also on January 1, Microsoft Copilot Credit Capacity Packs rise from <strong>$200 to $250/month</strong> per 25,000 credits, with native document processing metering at <strong>8 credits ($0.08) per page</strong>.</p>
+      <p>Processing <strong>5,000 PDF pages/month</strong> natively burns <strong>40,000 credits</strong> — forcing two Capacity Packs at <strong>$500/mo ($6,000/year)</strong> on top of your Microsoft 365 seats.</p>
+      <p>The workaround uses a standard <strong>Power Automate HTTP webhook</strong> (which consumes <strong>zero Copilot Credits</strong>) to send the document URL to an external worker:</p>
+      <ul>
+        <li><strong><a href="/go/make?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">Make.com</a> Core + Vision LLM API: ~$22/mo</strong> ($12/mo annual Core + ~$10/mo vision tokens) — a <strong>95% reduction</strong>.</li>
+        <li><strong><a href="/go/vps?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">1-Click n8n Cloud VPS</a> + Vision LLM API: ~$16/mo</strong> ($6/mo VPS + ~$10/mo vision tokens) — a <strong>97% reduction</strong>. Full numbers in our <a href="https://zerofluffops.com/compare/microsoft-copilot-credits-power-automate-pricing-2026" target="_blank" rel="noopener sponsored">Copilot Credits breakdown</a>.</li>
+      </ul>
+      <p><strong>The catch:</strong> External HTTP webhooks require security/DLP sign-off in locked-down Microsoft 365 tenants. If compliance mandates data never leaves Azure, keep extraction inside Azure AI Document Intelligence directly instead of paying Copilot Credit markup.</p>
+      <p>Before renewing either meter at 2027 rates, audit your actual consumption. Our <a href="/go/buy-audit?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">$49 Stack FinOps Audit</a> gives you a line-by-line breakdown of where credits and tokens leak (100% credited toward migration work). If you prefer DIY templates, the <a href="/go/buy-kit?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">$19 Cost-Cut Pro Kit</a> includes the pre-filter, router, and audit blueprints ready to import.</p>
+      <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
+      <h2>4. Jan 5 — Zapier MCP Starts Billing (1 Task per Successful Call)</h2>
+      <p>Zapier MCP&#x27;s free period ends <strong>January 5, 2027 at 12:00 PM ET</strong>. From that point on, every successful MCP tool call bills <strong>1 task</strong> (down from the earlier 2-task model; batched calls also count as 1 task, and failed calls remain free).</p>
+      <p>One task sounds harmless until you measure how chatty AI assistants actually are. A single user prompt in Claude Desktop, Cursor, or ChatGPT routinely chains <strong>3–5 MCP tool calls</strong> (search Notion → read CRM record → check calendar → post Slack summary).</p>
+      <p>Here is what that costs for a team running <strong>5,000 to 15,000 MCP tool calls/month</strong> (full numbers in our <a href="https://zerofluffops.com/compare/zapier-mcp-vs-n8n-mcp-server" target="_blank" rel="noopener sponsored">Zapier MCP vs. n8n MCP Server math</a>):</p>
+      <ul>
+        <li><strong><a href="/go/zapier?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">Zapier</a> MCP:</strong> 5,000 calls/mo = <strong>$89/mo annual</strong> ($133.50/mo monthly); 15,000 calls/mo = <strong>$189/mo annual</strong> ($283.50/mo monthly).</li>
+        <li><strong><a href="/go/make?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">Make.com</a> Core Webhook Bridge:</strong> <strong>$12/mo annual</strong> per 10,000 ops ($16/mo monthly) — roughly <strong>86%–90% cheaper</strong> than Zapier for lean 2-module tool bridges.</li>
+        <li><strong><a href="/go/n8n?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">n8n</a> Native MCP Server Trigger on a <a href="/go/vps?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">$6/mo VPS</a>:</strong> Bills 1 execution per call whether the tool runs 2 nodes or 15, with <strong>unmetered executions</strong> up to ~15,000 runs/mo on a $6/mo VPS (or <strong>$22/mo annual</strong> on n8n Cloud Starter for 2,500 runs). Pair it with <a href="/go/uptimerobot?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free to monitor your <code>/healthz</code> endpoint.</li>
+      </ul>
+      <p><strong>Honest tradeoff:</strong> Keep Zapier MCP for obscure OAuth connectors where five-minute setup beats maintaining custom OAuth tokens. Move high-frequency Notion, HubSpot, Linear, and Slack tools onto n8n or Make so one enthusiastic AI session never blows up your monthly task tier.</p>
+      <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
+      <h2>What This Adds Up To (One 72-Hour Cleanup)</h2>
+      <p>Most B2B ops teams are hit by <strong>two or three</strong> of these cutoffs at once. Moving just Google Search + Clay enrichment + 10k Zapier MCP calls off legacy pricing saves <strong>$580–$750/month ($6,960–$9,000/year)</strong> without cutting a single workflow outcome.</p>
+      <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
+      <h2>Your 5-Step 72-Hour Migration Runbook</h2>
+      <p>Run this sequence with parallel testing so nothing breaks in production:</p>
+      <ol>
+        <li><strong>Today (15 minutes) — Scan Your Exported JSON Locally:</strong> Drop your exported Make, n8n, or Zapier workflow JSON into our free <a href="https://zerofluffops.com/audit" target="_blank" rel="noopener sponsored">browser-local JSON Auditor</a> (100% client-side — zero credentials or payloads leave your machine) to flag <code>customsearch/v1</code>, Gemini Flash IDs, Clay steps, and Zapier MCP calls.</li>
+        <li><strong>Before Dec 31 — Export Clay &amp; Move the Repeatable Waterfall:</strong> Export your Clay table schemas and rebuild the daily enrichment + verification waterfall in <a href="/go/make?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">Make.com</a> or on a <a href="/go/vps?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">$6/mo n8n VPS</a> before legacy API/Workflow access cuts off.</li>
+        <li><strong>Before Jan 1 — Swap Google Custom Search First:</strong> Replace <code>customsearch/v1</code> with <a href="/go/firecrawl?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">Firecrawl</a> or <a href="/go/apify?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">Apify</a> behind a normalized JSON schema and run 10 live test payloads before turning off the legacy node.</li>
+        <li><strong>Before Jan 1 — Add the Model Router &amp; Copilot Webhook:</strong> Put the deterministic pre-filter in front of Gemini Flash calls and verify whether your Power Automate PDF flows can offload to an HTTP webhook before the $250/mo Copilot pack renews.</li>
+        <li><strong>Before Jan 5 — Shift High-Frequency MCP Tools &amp; Wire Monitoring:</strong> Point Claude/Cursor at an n8n MCP Server Trigger or Make webhook for your top 3 daily tools, and point <a href="/go/uptimerobot?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">UptimeRobot</a> Free at your VPS <code>/healthz</code> URL so you catch any outage before users do.</li>
+      </ol>
+      <p>If your migration list is longer than your week, book our <strong>48-Hour Migration Sprint</strong> with a <a href="/go/buy-sprint?src=2026-12-29-issue-022" target="_blank" rel="noopener sponsored">$99 deposit</a> (credited in full toward the sprint). We rebuild your top 3–5 most expensive workflows into clean Make.com or self-hosted n8n JSON with a <strong>7-day parallel-run guarantee</strong> before anything legacy gets switched off.</p>
+      <p>Every deadline above is tracked with primary sources on the <a href="https://zerofluffops.com/radar" target="_blank" rel="noopener sponsored">Shutdown Radar</a>. Next Tuesday: the <strong>January 14 OpenAI <code>gpt-4o</code> / <code>gpt-4.1</code> shutdown</strong>, and the exact router math to survive it without hidden reasoning-token inflation.</p>
+      <hr style="border:0;border-top:1px solid var(--border-subtle);margin:28px 0;" />
+      <p><em>Disclosure: Some links in this issue are affiliate links (<code>/go/...</code>). If you sign up through them, we may earn a commission at no extra cost to you. It does not change the math — every number above is calculated from public pricing, and the cheaper option wins even when it pays us less.</em></p>
+
+    <div class="dfy-box" id="migrate-service">
+      <div class="dfy-header">
+        <div>
+          <span class="pill pill-dark" style="margin-bottom:10px;">DONE-FOR-YOU FINOPS AUDIT &amp; 48H MIGRATION</span>
+          <h2>Don&rsquo;t Want to Debug Webhooks Yourself?</h2>
+        </div>
+        <span class="dfy-price">$49 AUDIT · $399 SPRINT</span>
+      </div>
+      <p>Start with a $49 line-by-line Stack FinOps Audit (100% credited) or hand us your top 3–5 expensive Zapier, Pipedream, or Clay workflows. We rebuild, error-proof, and deliver clean Make.com or 1-click self-hosted n8n <code>.json</code> blueprints in 48 hours—typical teams save <strong>$1,800–$3,500/year</strong>.</p>
+      <ul class="dfy-points">
+        <li><strong>Zero Downtime Handoff:</strong> 24h–7d parallel-run testing before canceling legacy tiers.</li>
+        <li><strong>Built-In Cost Guardrails:</strong> Early noise filters + BYO LLM keys included.</li>
+        <li><strong>100% Ownership:</strong> Full importable JSON + optional $149/mo managed VPS ops.</li>
+      </ul>
+      <div class="cta-strip" style="margin-bottom:0;">
+        <a class="cta-btn cta-vps" href="/migrate?plan=49&amp;src=guide-2026-12-29-issue-022#request-form">Start With $49 Stack Audit →</a>
+        <a class="cta-btn cta-neutral" href="/migrate?plan=399&amp;src=guide-2026-12-29-issue-022">See $399 Sprint &amp; Agency Pricing →</a>
+      </div>
+    </div>
+    </div>
+
+    <div class="newsletter-box" style="margin-top:28px;">
+      <h2>Get New Tested Blueprints Every Week</h2>
+      <p>Join <strong>Zero-Fluff Ops</strong> free on Substack for real 2026 cost math, honest tool verdicts, and copy-paste JSON workflows.</p>
+      <div class="cta-strip" style="justify-content:center;margin-bottom:0;">
+        <a class="btn-primary" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
+        <a class="cta-btn cta-neutral" href="/go/buy-kit" target="_blank" rel="noopener">All 42 Blueprints + Prod Docker ($19) →</a>
+        <a class="cta-btn cta-neutral" href="/">Open Cost Calculator →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div><strong>Zero-Fluff Ops</strong> — Independent B2B no-code &amp; AI workflow benchmarks, blueprints, and migration studio. <a href="/about">About</a> · <a href="/radar">Shutdown Radar</a> · <a href="/benchmarks">Benchmarks</a> · <a href="/disclosure">Affiliate Disclosure</a> · <a href="/privacy">Privacy</a> · <a href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Newsletter</a> · <a href="/">Cost Calculator</a> · <a href="/blueprints/">JSON Templates</a> · <a href="/guides/">Guides</a> · <a href="/migrate">Migrate ($49+)</a> · <a href="mailto:hello@zerofluffops.com">hello@zerofluffops.com</a></div>
+      <p class="disclosure">Disclosure: Pricing tiers are 2026 public-plan estimates for comparison purposes. Some outbound links (including /go/ partner links) are affiliate links, meaning we may earn a commission at no extra cost to you if you upgrade. We never run paid ads on brand keywords and only recommend tools we test in real workflows. <a href="/disclosure">Read full FTC &amp; editorial policy →</a></p>
+    </div>
+  </footer>
+  <div id="postDlModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="postDlTitle" onclick="if(event.target===this)closePostDlModal()">
+    <div class="modal-card">
+      <button type="button" class="modal-close" aria-label="Close" onclick="closePostDlModal()">X</button>
+      <span class="pill pill-green" style="margin-bottom:10px;">.JSON DOWNLOADED · NEXT STEPS</span>
+      <h2 id="postDlTitle" style="font-family:var(--font-display);margin:0 0 6px;font-size:22px;">Blueprint Saved — Import &amp; Run in 2 Minutes</h2>
+      <p style="font-size:13.5px;color:var(--text-muted);margin:0 0 16px;"><code id="postDlFilename">workflow.json</code> is in your Downloads folder. Pick your runtime below:</p>
+
+      <div class="modal-step">
+        <div class="modal-step-title">Step 1 // Launch Runtime (Partner Perks Included)</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a id="postDlMakeBtn" class="cta-btn cta-make" href="/go/make?src=post-dl-modal" target="_blank" rel="noopener sponsored">Claim 1 Month Make.com Core Free (10,000 Credits) →</a>
+          <a id="postDlVpsBtn" class="cta-btn cta-vps" href="/go/vps?src=post-dl-modal" target="_blank" rel="noopener sponsored">Deploy 1-Click Self-Hosted n8n VPS (~$6/mo Flat) →</a>
+        </div>
+      </div>
+
+      <div class="modal-step">
+        <div class="modal-step-title">Step 2 // Weekly Cost-Verified FinOps Blueprints</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn-primary" style="flex:1;min-width:200px;" href="https://zerofluffops.substack.com" target="_blank" rel="noopener">Subscribe Free on Substack →</a>
+          <a class="cta-btn cta-neutral" href="/github/" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        </div>
+      </div>
+
+      <div id="postDlKitBanner" class="modal-step" style="border-color:var(--ink);border-left:4px solid var(--accent);background:var(--accent-bg);">
+        <div id="postDlKitHeading" class="mono" style="font-size:11.5px;font-weight:700;color:var(--ink);margin-bottom:8px;">Want all 42 Make.com &amp; n8n .JSON blueprints in 1 organized ZIP?</div>
+        <a class="cta-btn cta-neutral" style="display:block;width:100%;" href="/go/buy-kit" target="_blank" rel="noopener">Get All 42 Blueprints + 2026 Setup Guide ($19) →</a>
+      </div>
+
+      <p style="font-size:12.5px;color:var(--text-muted);margin:0;text-align:center;">Skip wiring webhooks yourself: <a href="/migrate?plan=49&amp;src=post-dl-modal" style="color:var(--ink);font-weight:700;">$49 Stack Audit or $399 48h Migration →</a></p>
+    </div>
+  </div>
+  <script>
+    function showPostDlModal(platform, filename) {
+      var modal = document.getElementById('postDlModal');
+      if (!modal) return;
+      var fnEl = document.getElementById('postDlFilename');
+      if (fnEl && filename) fnEl.textContent = filename;
+      var makeBtn = document.getElementById('postDlMakeBtn');
+      var vpsBtn = document.getElementById('postDlVpsBtn');
+      if (makeBtn && vpsBtn && makeBtn.parentNode) {
+        if (platform === 'n8n') {
+          makeBtn.parentNode.insertBefore(vpsBtn, makeBtn);
+        } else {
+          makeBtn.parentNode.insertBefore(makeBtn, vpsBtn);
+        }
+      }
+      try {
+        var dlCount = (parseInt(localStorage.getItem('zfo_dl_count') || '0', 10) || 0) + 1;
+        localStorage.setItem('zfo_dl_count', String(dlCount));
+        var kitHeading = document.getElementById('postDlKitHeading');
+        if (kitHeading && dlCount >= 2) {
+          kitHeading.textContent = 'You downloaded ' + dlCount + ' blueprints — grab all 42 in 1 ZIP ($19):';
+        }
+        if (navigator.sendBeacon && (location.hostname === 'zerofluffops.com' || location.hostname === 'www.zerofluffops.com')) {
+          navigator.sendBeacon('/api/telemetry', JSON.stringify({ event: 'download', platform: platform === 'n8n' ? 'n8n' : 'make', path: location.pathname }));
+        }
+      } catch (e) {}
+      modal.style.display = 'flex';
+    }
+    function closePostDlModal() {
+      var modal = document.getElementById('postDlModal');
+      if (modal) modal.style.display = 'none';
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closePostDlModal();
+    });
+  </script>
+  <!-- Production Host Guard + Cloudflare Web Analytics (excludes workers.dev & localhost) -->
+  <script>
+    (function () {
+      var h = window.location.hostname;
+      if (h.endsWith('.workers.dev')) {
+        window.location.replace('https://zerofluffops.com' + window.location.pathname + window.location.search + window.location.hash);
+        return;
+      }
+      if (h === 'zerofluffops.com' || h === 'www.zerofluffops.com') {
+        var s = document.createElement('script');
+        s.defer = true;
+        s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        s.setAttribute('data-cf-beacon', '{"token": "42ffdf8149ba4edf8e775fddfcb73aed"}');
+        document.body.appendChild(s);
+      }
+    })();
+  </script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

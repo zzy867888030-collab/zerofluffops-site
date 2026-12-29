@@ -1,0 +1,193 @@
+{
+  "name": "Zero-Fluff Ops #022 — 72-Hour Cutoff Survival Router (Google CSE -> Firecrawl | Clay -> Waterfall | Copilot/Gemini Offload)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "cutoff-survival-router",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "node-webhook-in",
+      "name": "Unified Survival Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [200, 320]
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst mode = String(body.mode || 'search').toLowerCase().trim();\nconst query = String(body.query || '').trim();\nconst email = String(body.email || '').trim().toLowerCase();\nconst text = String(body.text || '').trim();\n\n// Deterministic $0 pre-filter: drop noise, no-reply senders, or empty queries\nif (mode === 'search' && query.length < 3) {\n  return [{ json: { skip: true, reason: 'Blank or short search query' } }];\n}\nif (mode === 'enrich' && (!email.includes('@') || /no-?reply|postmaster|mailer-daemon/.test(email))) {\n  return [{ json: { skip: true, reason: 'Invalid or no-reply email skipped before paid enrichment' } }];\n}\nif (mode === 'llm' && text.length < 15) {\n  return [{ json: { skip: true, reason: 'Short/noise payload dropped at $0 token cost' } }];\n}\n\nreturn [{ json: { skip: false, mode, query, email, text, complexity: body.complexity || 'low' } }];"
+      },
+      "id": "node-guard-filter",
+      "name": "Deterministic Pre-Filter ($0 Guard)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 320]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": { "caseSensitive": false, "typeValidation": "strict" },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.mode }}",
+                    "rightValue": "search",
+                    "operator": { "type": "string", "operation": "equals" }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "search"
+            },
+            {
+              "conditions": {
+                "options": { "caseSensitive": false, "typeValidation": "strict" },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.mode }}",
+                    "rightValue": "enrich",
+                    "operator": { "type": "string", "operation": "equals" }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "enrich"
+            },
+            {
+              "conditions": {
+                "options": { "caseSensitive": false, "typeValidation": "strict" },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.mode }}",
+                    "rightValue": "llm",
+                    "operator": { "type": "string", "operation": "equals" }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "llm"
+            }
+          ]
+        }
+      },
+      "id": "node-mode-switch",
+      "name": "Route by Cutoff Mode",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [680, 320]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.firecrawl.dev/v1/search",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $env.FIRECRAWL_API_KEY }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ query: $json.query, limit: 5, scrapeOptions: { formats: ['markdown'] } }) }}",
+        "options": { "timeout": 20000 }
+      },
+      "id": "node-firecrawl-search",
+      "name": "Firecrawl Search (Google CSE Swap)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [940, 140]
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.data || [];\nconst normalized = raw.map(item => ({\n  title: item.title || '',\n  link: item.url || '',\n  snippet: item.description || '',\n  markdown: (item.markdown || '').slice(0, 4000)\n}));\nreturn [{ json: { provider: 'firecrawl', count: normalized.length, results: normalized } }];"
+      },
+      "id": "node-normalize-search",
+      "name": "Normalize Search Schema",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1180, 140]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://apps.emaillistverify.com/api/verifyEmail?secret={{ $env.EMAILLISTVERIFY_API_KEY }}&email={{ encodeURIComponent($json.email) }}",
+        "options": { "timeout": 15000 }
+      },
+      "id": "node-verify-email",
+      "name": "EmailListVerify Pre-Check (Clay Exit)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [940, 320]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/responses",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $env.OPENAI_API_KEY }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $json.complexity === 'high' ? 'gpt-4o' : 'gpt-4o-mini', max_output_tokens: 450, input: 'Extract structured JSON fields from this document/message: ' + $json.text }) }}",
+        "options": { "timeout": 20000 }
+      },
+      "id": "node-llm-offload",
+      "name": "80/20 LLM Offload (Gemini & Copilot)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [940, 500]
+    },
+    {
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {}
+      },
+      "id": "node-respond",
+      "name": "Respond Normalized JSON",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1420, 320]
+    }
+  ],
+  "connections": {
+    "Unified Survival Webhook": {
+      "main": [[{ "node": "Deterministic Pre-Filter ($0 Guard)", "type": "main", "index": 0 }]]
+    },
+    "Deterministic Pre-Filter ($0 Guard)": {
+      "main": [[{ "node": "Route by Cutoff Mode", "type": "main", "index": 0 }]]
+    },
+    "Route by Cutoff Mode": {
+      "main": [
+        [{ "node": "Firecrawl Search (Google CSE Swap)", "type": "main", "index": 0 }],
+        [{ "node": "EmailListVerify Pre-Check (Clay Exit)", "type": "main", "index": 0 }],
+        [{ "node": "80/20 LLM Offload (Gemini & Copilot)", "type": "main", "index": 0 }]
+      ]
+    },
+    "Firecrawl Search (Google CSE Swap)": {
+      "main": [[{ "node": "Normalize Search Schema", "type": "main", "index": 0 }]]
+    },
+    "Normalize Search Schema": {
+      "main": [[{ "node": "Respond Normalized JSON", "type": "main", "index": 0 }]]
+    },
+    "EmailListVerify Pre-Check (Clay Exit)": {
+      "main": [[{ "node": "Respond Normalized JSON", "type": "main", "index": 0 }]]
+    },
+    "80/20 LLM Offload (Gemini & Copilot)": {
+      "main": [[{ "node": "Respond Normalized JSON", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
