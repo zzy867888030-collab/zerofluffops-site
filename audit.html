@@ -266,11 +266,12 @@
         <div id="audSmartCta" class="audit-smart-box no-print"></div>
 
         <details class="no-print" style="margin:0 0 12px;font-size:12px;padding:10px 12px;">
-          <summary style="font-family:var(--font-mono);font-size:11px;">More options (42 Blueprints $19 · $49 Stack Audit · 1-Click VPS)</summary>
+          <summary style="font-family:var(--font-mono);font-size:11px;">More options (44 Blueprints $19 · $49 Stack Audit · 1-Click VPS $300 Credit · Make 10k Free)</summary>
           <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;">
-            <a href="/go/buy-kit" target="_blank" rel="noopener">Pro Kit: 42 Blueprints + Docker ($19) →</a>
+            <a href="/go/buy-kit" target="_blank" rel="noopener">Pro Kit: 44 Blueprints + Docker ($19) →</a>
             <a href="/migrate">Book $49 Async Stack Audit →</a>
-            <a href="/go/vps?src=audit-more" target="_blank" rel="noopener sponsored">1-Click n8n VPS (~$6/mo) →</a>
+            <a href="/go/vps?src=audit-more" target="_blank" rel="noopener sponsored">1-Click n8n VPS ($300 Free Credit) ↗</a>
+            <a href="/go/make?src=audit-more" target="_blank" rel="noopener sponsored">Make.com Core (10k Free Credits) ↗</a>
           </div>
         </details>
 
@@ -1000,15 +1001,17 @@
               '<div class="mono" style="font-size:10.5px;font-weight:700;color:#ea580c;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Recommended // High-Volume (' + runs.toLocaleString() + '+ Runs/Mo)</div>' +
               '<div style="font-size:13px;color:#18181b;margin-bottom:10px;">Per-task billing explodes at this volume. Move to flat-rate self-hosted n8n or book an async architecture review:</div>' +
               '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-              '<a class="cta-btn cta-vps" style="font-size:11px;padding:7px 12px;" href="/go/vps?src=audit-smart" target="_blank" rel="noopener sponsored">Deploy 1-Click n8n VPS (~$6/mo) ↗</a>' +
+              '<a class="cta-btn cta-vps" style="font-size:11px;padding:7px 12px;" href="/go/vps?src=audit-smart" target="_blank" rel="noopener sponsored">1-Click n8n VPS ($300 Free Credit) ↗</a>' +
+              '<a class="cta-btn cta-make" style="font-size:11px;padding:7px 12px;" href="/go/make?src=audit-smart" target="_blank" rel="noopener sponsored">Make Core (10k Free Credits) ↗</a>' +
               '<a class="cta-btn cta-neutral" style="font-size:11px;padding:7px 12px;" href="/migrate">Book $49 Stack Audit →</a>' +
               '</div>';
           } else if (plat === 'make' || (j && j.isN8n)) {
             smartBox.innerHTML =
               '<div class="mono" style="font-size:10.5px;font-weight:700;color:#ea580c;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Fastest Upgrade // Make &amp; n8n Stack</div>' +
-              '<div style="font-size:13px;color:#18181b;margin-bottom:10px;">Drop in pre-filtered, production-hardened blueprints + Postgres backup Docker or get a 48h async review:</div>' +
+              '<div style="font-size:13px;color:#18181b;margin-bottom:10px;">Move loop-heavy flows to flat $6/mo n8n VPS ($300 test credit) or grab 44 pre-filtered blueprints + Postgres Docker:</div>' +
               '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-              '<a class="cta-btn cta-vps" style="font-size:11px;padding:7px 12px;" href="/go/buy-kit" target="_blank" rel="noopener">All 42 Blueprints + Docker ($19) →</a>' +
+              '<a class="cta-btn cta-vps" style="font-size:11px;padding:7px 12px;" href="/go/vps?src=audit-smart" target="_blank" rel="noopener sponsored">1-Click n8n VPS ($300 Free Credit) ↗</a>' +
+              '<a class="cta-btn cta-neutral" style="font-size:11px;padding:7px 12px;" href="/go/buy-kit" target="_blank" rel="noopener">All 44 Blueprints + Docker ($19) →</a>' +
               '<a class="cta-btn cta-neutral" style="font-size:11px;padding:7px 12px;" href="/migrate">Book $49 Stack Audit →</a>' +
               '</div>';
           } else {
@@ -1016,8 +1019,9 @@
               '<div class="mono" style="font-size:10.5px;font-weight:700;color:#ea580c;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Fastest Cost-Cut Path For Your Stack</div>' +
               '<div style="font-size:13px;color:#18181b;margin-bottom:10px;">Import pre-filtered Make.com or n8n blueprints today—skip 10+ hours of rebuilding from scratch:</div>' +
               '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-              '<a class="cta-btn cta-vps" style="font-size:11px;padding:7px 12px;" href="/go/make?src=audit-smart" target="_blank" rel="noopener sponsored">Claim 1 Mo Make Core Free ↗</a>' +
-              '<a class="cta-btn cta-neutral" style="font-size:11px;padding:7px 12px;" href="/go/buy-kit" target="_blank" rel="noopener">All 42 Blueprints ($19) →</a>' +
+              '<a class="cta-btn cta-vps" style="font-size:11px;padding:7px 12px;" href="/go/vps?src=audit-smart" target="_blank" rel="noopener sponsored">1-Click n8n VPS ($300 Free Credit) ↗</a>' +
+              '<a class="cta-btn cta-make" style="font-size:11px;padding:7px 12px;" href="/go/make?src=audit-smart" target="_blank" rel="noopener sponsored">Make Core (10k Free Credits) ↗</a>' +
+              '<a class="cta-btn cta-neutral" style="font-size:11px;padding:7px 12px;" href="/go/buy-kit" target="_blank" rel="noopener">All 44 Blueprints ($19) →</a>' +
               '</div>';
           }
         }
